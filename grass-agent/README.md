@@ -294,7 +294,9 @@ For GPU execution, `benchmarks/run_remote.sh` provisions a Colab instance end to
 
 ```bash
 #    (path_to_local_copy = absolute path to your grass-agent/ checkout)
-docker run --rm --user "$(id -u):$(id -g)" -v path_to_local_copy:/grass-agent grass-agent-tests:1.0
+docker run --rm --user "$(id -u):$(id -g)" --network container:ollama -v path_to_local_copy:/grass-agent grass-agent-tests:latest python3 generate.py "compute slope from the elevation raster and generate 10m contour lines"
+# to run it on GPUs
+docker run --rm --gpus all --user "$(id -u):$(id -g)" --network container:ollama -v path_to_local_copy:/grass-agent grass-agent-tests:latest python3 generate.py "compute slope from the elevation raster and generate 10m contour lines"
 ```
 
 ### Workflow entry points
