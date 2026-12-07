@@ -1,0 +1,11 @@
+{
+  "batch": 38,
+  "model": "gemini-4-argon",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "category_counts": {
+    "multi_step": 1
+  },
+  "focus_minimums": {},
+  "reasoning_effort": "medium",
+  "response": "{\n  \"cases\": [\n    {\n      \"category\": \"multi_step\",\n      \"prompt\": \"Create a dissolved 500-meter buffer polygon around the hospitals vector points named distill_hospitals_buf500m, then select all polygons from the census vector layer that overlap that buffer and save them as distill_census_near_hospitals_500m.\",\n      \"expected_tools\": [\n        \"v.buffer\",\n        \"v.select\"\n      ],\n      \"auxiliary_inputs\": [],\n      \"outputs\": [\n        {\n          \"name\": \"distill_hospitals_buf500m\",\n          \"type\": \"vector\",\n          \"geometry\": \"area\"\n        },\n        {\n          \"name\": \"distill_census_near_hospitals_500m\",\n          \"type\": \"vector\",\n          \"geometry\": \"area\"\n        }\n      ]\n    }\n  ]\n}"
+}

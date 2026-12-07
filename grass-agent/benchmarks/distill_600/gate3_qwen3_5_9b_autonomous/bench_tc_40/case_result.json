@@ -1,0 +1,203 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=36011 (minimum 1)",
+          "expected": 1,
+          "observed": 36011,
+          "output": "bench_lake_clumps",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_lake_clumps",
+          "tolerance": null
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=33 (minimum 1)",
+          "expected": 1,
+          "observed": 33,
+          "output": "bench_lake_clump_polygons",
+          "passed": true,
+          "query": "v.info -t map=bench_lake_clump_polygons",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "bench_lake_clump_polygons",
+          "passed": true,
+          "query": "v.info -t map=bench_lake_clump_polygons",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "2c13114ecd063044e7f6e7672fb240b9397d82b7f55c5c23c84da83e4fd922aa",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "05523f89589c35e1a2dd3756b16286e7ed366c5e0bef501c6ce40fef89fb3b66",
+      "completion_tokens": 108,
+      "duplicate": false,
+      "duplicate_tool_calls": 2,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 8.980483767110854,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 2341,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [
+          "bench_lake_clumps"
+        ],
+        "vector": [
+          "bench_lake_clump_polygons"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 3572,
+      "react_completion_tokens": 195,
+      "react_prompt_tokens": 8207,
+      "react_turns": 4,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 6,
+      "tool_calls": [
+        {
+          "args": {
+            "map_name": "lakes"
+          },
+          "status": "ok",
+          "tokens": 62,
+          "tool": "describe_raster",
+          "turn": 1
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "connected components clump raster to vector"
+          },
+          "status": "ok",
+          "tokens": 263,
+          "tool": "search_modules",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "r.clump"
+          },
+          "status": "ok",
+          "tokens": 1106,
+          "tool": "get_manual_card",
+          "turn": 2
+        },
+        {
+          "args": {
+            "module_name": "r.to.vect"
+          },
+          "status": "ok",
+          "tokens": 1235,
+          "tool": "get_manual_card",
+          "turn": 2
+        },
+        {
+          "args": {
+            "module_name": "r.clump"
+          },
+          "status": "duplicate",
+          "tokens": 59,
+          "tool": "get_manual_card",
+          "turn": 3
+        },
+        {
+          "args": {
+            "module_name": "r.to.vect"
+          },
+          "status": "duplicate",
+          "tokens": 59,
+          "tool": "get_manual_card",
+          "turn": 3
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-03T00:20:36+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Identify connected components of the lakes raster and convert them to vector polygons. Write the component raster to bench_lake_clumps and the polygons to bench_lake_clump_polygons.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "qwen3.5:9b",
+    "num_ctx": 16384,
+    "pipeline": "autonomous",
+    "provider": "ollama",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_40",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

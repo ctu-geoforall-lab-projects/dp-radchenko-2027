@@ -1,0 +1,54 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "roadsmajor",
+          "census"
+        ],
+        "intent": "select named roads from the main road vector layer",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_named_roads"
+        ],
+        "tool": "v.select"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 58,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 581,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.extract",
+    "r.import",
+    "v.net.distance",
+    "v.net.components",
+    "v.net.allpairs",
+    "v.select",
+    "v.clip",
+    "v.net.bridge",
+    "v.net.centrality",
+    "v.net.connectivity",
+    "v.net.flow",
+    "v.net.path"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

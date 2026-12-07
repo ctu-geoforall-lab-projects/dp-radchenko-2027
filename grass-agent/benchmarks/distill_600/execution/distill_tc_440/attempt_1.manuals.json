@@ -1,0 +1,549 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.extract* allows a user to select vector objects from an existing\nvector map and creates a new map containing only the selected objects.\nDatabase tables can be queried with SQL statements, if a connection is\nestablished. Dissolving (optional) is based on the output categories. If\n2 adjacent areas have the same output category, the boundary is removed.\n\nIf **cats**, **file**, **random** or **where** options are not\nspecified, all features of given type and layer are extracted.\nCategories are not changed in that case.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.extract -d cats=1,2,3,4 input=soils_wake output=soil_groupa type=area new=0",
+        "v.extract -d cats=1-4 input=soils_wake output=soil_groupa type=area new=-1"
+      ],
+      "flags": [
+        "-d  Dissolve common boundaries (default is no)",
+        "-t  Do not copy attributes (see also 'new' parameter)",
+        "-r  Reverse selection"
+      ],
+      "notes": "Only features with a category number in the selected layer will be\nextracted. So if you want to extract boundaries (which are usually\nwithout category, as that information is normally held in the area's\ncentroid) you must first use *[v.category](v.category.md)* to add them,\nor use **layer=-1**.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column for dissolving areas",
+          "name": "dissolve_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Input text file with category numbers/number ranges to be extracted Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Desired new category value (enter -1 to keep original categories)",
+          "name": "new",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of random categories matching vector objects to extract",
+          "name": "random",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "point,line,boundary,centroid,area,face",
+          "description": "Types to be extracted",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area",
+            "face"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_extract(input,  layer=\"1\",  type=\"point,line,boundary,centroid,area,face\",  cats=None,  where=None,  output,  file=None,  random=None,  new=-1,  dissolve_column=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.extract.md;xml:interface-description",
+      "token_estimate": 763,
+      "tool": "v.extract"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.db.droprow* removes vector object(s) (point, line, area, face etc.)\nfrom a vector map through attribute selection in the table connected to\nthe given vector map. It automatically checks the connection for the\nspecified layer.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\nv.random output=rand5k_elev n=5000\n\nv.db.addtable map=rand5k_elev column=\"elevation double precision\"\nv.what.rast vect=rand5k_elev rast=elevation column=elevation\n\n# verify absence of some elevation attributes (\"number of NULL attributes\"):\nv.univar rand5k_elev type=point column=elevation\n\n# Remove all vector points lacking elevation attribute\nv.db.droprow rand5k_elev output=rand5k_elev_filt where=\"elevation IS NULL\"\n\n# verify:\nv.univar rand5k_elev_filt type=point column=elevation"
+      ],
+      "flags": [],
+      "notes": "v.db.droprow is a front-end to *v.extract* (reverse selection) to allow\neasier usage. The existing database connection(s) can be verified with\n*v.db.connect*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_db_droprow(input,  layer=\"1\",  where,  output,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.db.droprow.md;xml:interface-description",
+      "token_estimate": 422,
+      "tool": "v.db.droprow"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.db.select* prints attributes of a vector map from one or several user\nselected attribute table columns.\n\n### Output formats\n\nFour different formats can be used depending on the circumstances using\nthe **format** option: plain text, CSV, JSON, and vertical plain text.\n\n#### Plain text\n\nThe plain text is the default output which is most suitable for reading\nby humans, e.g., when working in the command line or obtaining specific\nvalues from the attribute table using the *v.db.select* GUI dialog.\n\nThe individual fields (attribute values) are separated by a pipe (`|`)\nwhich can be customized using the **separator** option. The records\n(rows) are separated by newlines.\n\nExample with a pipe as a separator (the default):\n\n```sh\ncat|road_name|multilane|year|length\n1|NC-50|no|2001|4825.369405\n2|NC-50|no|2002|14392.589058\n3|NC-98|no|2003|3212.981242\n4|NC-50|no|2004|13391.907552\n```\n\nWhen escaping is enabled, the following characters in the fields are\nescaped: backslash (`\\\\`), carriage return (`\\r`), line feed (`\\n`),\ntabulator (`\\t`), form feed (`\\f`), and backslash (`\\b`).\n\nNo quoting or escaping is performed by default, so if these characters\nare in the output, they look just like the separators. This is usually\nnot a problem for humans looking at the output to get a general idea\nabout query result or attribute table content.\n\nConsequently, this format is not recommended for computers, e.g., for\nreading attribute data in Python scripts. It works for further parsing\nin limited cases when the values don't contain separators or when the\nseparators are set to one of the escaped characters.\n\n#### CSV\n\nCSV (comma-separated values) has many variations. This module by default\nproduces CSV with comma (`,`) as the field separator (delimiter). All\ntext fields (based on the type) are quoted with double quotes. Double\nquotes in fields are represented as two double quotes. Newline\ncharacters in the fields are present as-is in the output. Header is\nincluded by default containing column names.\n\nAll full CSV parsers such as the ones in LibreOffice or Python are able\nto parse this format when configured to the above specification.\n\nExample with default settings:\n\n```csv\ncat,road_name,multilane,year,length\n1,\"NC-50\",\"no\",2001,4825.369405\n2,\"NC-50\",\"no\",2002,14392.589058\n3,\"NC-98\",\"no\",2003,3212.981242\n4,\"NC-50\",\"no\",2004,13391.907552\n```\n\nIf desired, the separator can be customized and escaping can be enabled\nwith the same characters being escaped as for the plain text. Notably,\nnewlines and tabs are escaped, double quotes are not, and the separator\nis not escaped either (unless it is a tab). However, the format is\nguaranteed only for the commonly used separators such as comma,\nsemicolon, pipe, and tab.\n\nNote that using multi-character separator is allowed, but not\nrecommended as it is not generally supported by CSV readers.\n\nCSV is the recommended format for further use in another analytical\napplications, especially for use with spreadsheet applications. For\nscripting, it is advantageous when tabular data is needed (rather than\nkey-value pairs).\n\n#### JSON\n\nJSON (JavaScript Object Notation) format is produced according to the\nspecification so it is readily readable by JSON parsers. The standard\nJSON escapes are performed (backslash, carriage return, line feed,\ntabulator, form feed, backslash, and double quote) for string values.\nNumbers in the database such as integers and doubles are represented as\nnumbers, while texts (TEXT, VARCHAR, etc.) and dates in the database are\nrepresented as strings in JSON. NULL values in database are represented\nas JSON `null`. Indentation and newlines in the output are minimal and\nnot guaranteed.\n\nRecords which are the result of the query are stored under key `records`\nas an array (list) of objects (collections of key-value pairs). The keys\nfor attributes are lowercase or uppercase depending on how the columns\nwere defined in the database.\n\nThe JSON also contains information about columns stored under key\n`info`. Column names and types are under key `columns`. Each column has\nSQL data type under `sql_type` in all caps. A boolean `is_number`\nspecifies whether the value is a number, i.e., integer or floating point\nnumber. The `is_number` value is added for convenience and it is\nrecommended to rely on the types derived from the JSON representation or\nthe SQL types. The definition of `is_number` may change in the future.\n\nExample with added indentation:\n\n```json\n{\n  \"info\": {\n    \"columns\": [\n      {\n        \"name\": \"road_name\",\n        \"sql_type\": \"CHARACTER\",\n        \"is_number\": false\n      },\n      {\n        \"name\": \"year\",\n        \"sql_type\": \"INTEGER\",\n        \"is_number\": true\n      },\n      {\n        \"name\": \"length\",\n        \"sql_type\": \"DOUBLE PRECISION\",\n        \"is_number\": true\n      }\n    ]\n  },\n  \"records\": [\n    {\n      \"road_name\": \"NC-50\",\n      \"year\": 2001,\n      \"length\": 4825.369405\n    },\n    {\n      \"road_name\": \"NC-50\",\n      \"year\": 2001,\n      \"length\": 14392.589058\n    }\n  ]\n}\n```\n\nJSON is the recommended format for reading the data in Python and for\nany uses and environments where convenient access to individual values\nis desired and JSON parser is available.\n\n#### Vertical plain text\n\nIn the vertical plain text format, each value is on a single line and is\npreceded by the name of the attribute (column) which is separated by\nseparator. The individual records can be separated by the vertical\nseparator (**vertical_separator** option).\n\nExample with (horizontal) separator `=` and vertical separator\n`newline`:\n\n```sh\ncat=1\nroad_name=NC-50\nmultilane=no\nyear=2001\nlength=4825.369405\n\ncat=2\nroad_name=NC-50\nmultilane=no\nyear=2002\nlength=14392.589058\n```\n\nNewline is automatically added after a vertical separator unless it is a\nnewline which allows for separating the records, e.g., by multiple\ndashes. The escaping (**-e**) need to should be enabled in case the\noutput is meant for reading by a computer rather than just as a data\noverview for humans. Escaping will ensure that values with newlines will\nbe contained to a single line. This format is for special uses in\nscripting, for example, in combination with **columns** option set to\none column only and escaping (**-e**) and no column names flags\n(**-c**). It is also advantageous when you need implement the parsing\nyourself.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.db.select map=roadsmajor\ncat|MAJORRDS_|ROAD_NAME|MULTILANE|PROPYEAR|OBJECTID|SHAPE_LEN\n1|1|NC-50|no|0|1|4825.369405\n2|2|NC-50|no|0|2|14392.589058\n3|3|NC-98|no|0|3|3212.981242\n4|4|NC-50|no|0|4|13391.907552\n...",
+        "v.db.select map=roadsmajor column=ROAD_NAME\nNC-50\nNC-50\nNC-98\nNC-50\nNC-98\n..."
+      ],
+      "flags": [
+        "-r  Print minimal region extent of selected vector features instead of attributes",
+        "-c  Do not include column names in output",
+        "-e  Escape newline and backslash characters",
+        "-f  Exclude attributes not linked to features"
+      ],
+      "notes": "- CSV and JSON were added in version 8.0 as new primary formats for\n  further consumption by scripts and other applications.\n- Escaping of plain and vertical formats was extended from just\n  backslash and newlines to all escapes from JSON except for double\n  quote character.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of attribute column(s)",
+          "name": "columns",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Name for output file (if omitted or \"-\" output to stdout)",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "csv",
+            "json",
+            "vertical"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "GROUP BY conditions of SQL statement without 'group by' keyword",
+          "name": "group",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "String representing NULL value",
+          "name": "null_value",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Output vertical record separator",
+          "name": "vertical_separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_db_select(map,  layer=\"1\",  columns=None,  where=None,  group=None,  format=\"plain\",  separator=None,  vertical_separator=None,  null_value=None,  file=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.db.select.md;xml:interface-description",
+      "token_estimate": 2559,
+      "tool": "v.db.select"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.vect.stats* counts the number of points in vector map *points*\nfalling into each area in vector map *areas*. Optionally statistics on\npoint attributes in *points* are calculated for each area. The results\nare either uploaded to the attribute table of the vector map *areas* or\nprinted to stdout.\n\n### Statistical methods\n\nUsing numeric attribute values of all points falling into a given area,\na new value is determined with the selected method. *v.vect.stats* can\nperform the following operations:\n\n**sum**  \nThe sum of values.\n\n**average**  \nThe average value of all point attributes (sum / count).\n\n**median**  \nThe value found half-way through a list of the attribute values, when\nthese are ranged in numerical order.\n\n**mode**  \nThe most frequently occurring value.\n\n**minimum**  \nThe minimum observed value.\n\n**min_cat**  \nThe point category corresponding to the minimum observed value.\n\n**maximum**  \nThe maximum observed value.\n\n**max_cat**  \nThe point category corresponding to the maximum observed value.\n\n**range**  \nThe range of the observed values.\n\n**stddev**  \nThe statistical standard deviation of the attribute values.\n\n**variance**  \nThe statistical variance of the attribute values.\n\n**diversity**  \nThe number of different attribute values.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# work on map copy for attribute editing\ng.copy vector=zipcodes_wake,myzipcodes_wake\n\n# set computational region: extent of ZIP code map, raster pixels\n# aligned to raster map\ng.region vector=myzipcodes_wake align=elev_state_500m -p\n#  generate random elevation points\nr.random elev_state_500m vector=rand5000 n=5000\nv.colors rand5000 color=elevation\n\n# visualization\nd.mon wx0\nd.vect myzipcodes_wake -c\nd.vect rand5000",
+        "v.vect.stats points=rand5000 area=myzipcodes_wake -p"
+      ],
+      "flags": [
+        "-p  First column is always area category"
+      ],
+      "notes": "Points not falling into any area are ignored. Areas without category (no\ncentroid attached or centroid without category) are ignored. If no\npoints are falling into a given area, the point count is set to 0 (zero)\nand the statistics result to \"null\".\n\nThe columns *count_column* and *stats_column* are created if not yet\nexisting. If they do already exist, the *count_column* must be of type\ninteger and the *stats_column* of type double precision.\n\nIn case that *v.vect.stats* complains about the *points_column* of the\ninput points vector map not being numeric, the module *v.db.update* can\nbe used to perform type casting, i.e. adding and populating an\nadditional numeric column with the values type converted from string\nattributes to floating point numbers.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of existing vector map with areas",
+          "name": "areas",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values for area map",
+          "name": "areas_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number for area map",
+          "name": "areas_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword for area map",
+          "name": "areas_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name to upload points count",
+          "name": "count_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "csv",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Method for aggregate statistics",
+          "name": "method",
+          "options": [
+            "sum",
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "min_cat",
+            "maximum",
+            "max_cat",
+            "range",
+            "stddev",
+            "variance",
+            "diversity"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of existing vector map with points",
+          "name": "points",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values for points map",
+          "name": "points_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name of points map to use for statistics",
+          "name": "points_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number for points map",
+          "name": "points_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword for points map",
+          "name": "points_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name to upload statistics",
+          "name": "stats_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point",
+          "description": "Feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_vect_stats(points,  areas,  type=\"point\",  points_layer=\"1\",  points_cats=None,  points_where=None,  areas_layer=\"1\",  areas_cats=None,  areas_where=None,  method=None,  points_column=None,  count_column=None,  stats_column=None,  separator=None,  format=\"plain\",  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.vect.stats.md;xml:interface-description",
+      "token_estimate": 1326,
+      "tool": "v.vect.stats"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.lrs.where* identifies line id and real milepost+offset for points in\nvector map using linear reference system.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "lines",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "llayer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "player",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "points",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "$GISDBASE/$LOCATION_NAME/$MAPSET/sqlite/sqlite.db",
+          "description": "Database name for reference system table",
+          "name": "rsdatabase",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "sqlite",
+          "description": "Driver name for reference system table",
+          "name": "rsdriver",
+          "options": [
+            "dbf",
+            "mysql",
+            "odbc",
+            "ogr",
+            "pg",
+            "sqlite"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of the reference system table",
+          "name": "rstable",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1000",
+          "description": "Maximum distance to nearest line",
+          "name": "threshold",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_lrs_where(lines,  points,  llayer=\"1\",  player=\"1\",  rsdriver=\"sqlite\",  rsdatabase=\"$GISDBASE/$LOCATION_NAME/$MAPSET/sqlite/sqlite.db\",  rstable,  threshold=1000,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.lrs.where.md;xml:interface-description",
+      "token_estimate": 316,
+      "tool": "v.lrs.where"
+    }
+  ],
+  "omissions": [],
+  "tokens": 5387,
+  "tool": null
+}

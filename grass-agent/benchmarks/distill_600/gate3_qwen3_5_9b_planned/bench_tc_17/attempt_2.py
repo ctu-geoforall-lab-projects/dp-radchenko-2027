@@ -1,0 +1,6 @@
+from grass.tools import Tools
+import grass.script
+with grass.script.RegionManager():
+    tools = Tools()
+    tools.g_region(raster="elevation", proj="-p")
+    tools.r_smooth_edgepreserve(input="elevation", output="bench_elevation_smoothed", function="tukey", threshold=5, lambda=0.1, steps=10)

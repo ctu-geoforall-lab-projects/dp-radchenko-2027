@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/distill_600/gate3_q4_k_m_manual-kb/bench_tc_32/attempt_1.py", line 14, in <module>
+    rules = io.StringIO("15 thru 90 = 1 steep\n")
+            ^^
+NameError: name 'io' is not defined. Did you mean: 'id'? Or did you forget to import 'io'?

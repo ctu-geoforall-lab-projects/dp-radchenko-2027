@@ -1,0 +1,161 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=225000 (minimum 1)",
+          "expected": 1,
+          "observed": 225000,
+          "output": "distill_geology_diag_patches",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_geology_diag_patches",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "d9284717817da0a75f7706b295520985bf62b7505b9144900e904f7c736acfd6",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "4e7551eccf1d8cc5aedc57dbca93660ffddcc3f774586b34f7e5375cae1825a2",
+      "completion_tokens": 131,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "geology"
+      ],
+      "latency_s": 8.682619768002041,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 6957,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.patch: EXAMPLES",
+        "r.patch: DESCRIPTION (truncated)",
+        "r.patch: NOTES (truncated)",
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.import: DESCRIPTION (truncated)",
+        "r.import: NOTES (truncated)",
+        "r.clump: secondary EXAMPLES",
+        "r.category: EXAMPLES",
+        "r.category: DESCRIPTION (truncated)",
+        "g.region: EXAMPLES",
+        "g.region: DESCRIPTION (truncated)",
+        "g.region: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_geology_diag_patches"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6629,
+      "react_completion_tokens": 186,
+      "react_prompt_tokens": 8034,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.patch",
+        "r.import",
+        "r.clump",
+        "r.coin",
+        "r.category"
+      ],
+      "seeded_layers": [
+        "geology"
+      ],
+      "seeded_matched_layers": [
+        "geology"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "g.region"
+          },
+          "status": "ok",
+          "tokens": 1800,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "single_tool",
+  "completed_at": "2026-12-02T19:33:53+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Group contiguous cells of identical integer categories in the geology raster (including diagonal neighbors) on its native grid into uniquely numbered patches named distill_geology_diag_patches.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_454",
+  "tier": 1,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

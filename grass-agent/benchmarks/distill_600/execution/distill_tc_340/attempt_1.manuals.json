@@ -1,0 +1,421 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.clump* finds all areas of contiguous cell category values (connected\ncomponents) in the input raster map. NULL values in the input are\nignored. It assigns a unique category value to each such area (\"clump\")\nin the resulting output raster map.\n\nCategory distinctions in the input raster map are preserved. This means\nthat if distinct category values are adjacent, they will NOT be clumped\ntogether. The user can run *[r.reclass](r.reclass.md)* prior to\n*r.clump* to recategorize cells and reassign cell category values.\n\n*r.clump* can also perform \"fuzzy\" clumping where neighboring cells that\nare not identical but similar to each other are clumped together. Here,\nthe spectral distance between two cells is scaled to the range \\[0, 1\\]\nand compared to the *threshold* value. Cells are clumped together if\ntheir spectral distance is \u2264 *threshold*. The result is very sensitive\nto this *threshold* value, a recommended start value is 0.01, then\nincreasing or decreasing this value according to the desired output.\nOnce a suitable threshold has been determined, noise can be reduced by\nmerging small clumps with the *minsize* option.\n\n*r.clump* can also use multiple raster maps of any kind (CELL, FCELL,\nDCELL) as input. In this case, the spectral distance between cells is\nused to determine the similarity of two cells. This means that input\nmaps must be metric: the difference cell 1 - cell 2 must make sense.\nCategorical maps, e.g. land cover, can not be used in this case.\nExamples for valid input maps are satellite imagery, vegetation indices,\nelevation, climatic parameters etc.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=lakes -p\n\n# report sizes by waterbody type\nr.report lakes units=h\n\n# clump per raster polygon\nr.clump lakes out=lakes_individual\n\n# report sizes by individual waterbody\nr.report lakes_individual units=h",
+        "g.region raster=lsat7_2002_10 -p\nr.clump in=lsat7_2002_10,lsat7_2002_20,lsat7_2002_30,lsat7_2002_40,lsat7_2002_50,lsat7_2002_70 \\\n        out=lsat7_2002_clump threshold=0.045\n\n# reduce noise\nr.clump in=lsat7_2002_10,lsat7_2002_20,lsat7_2002_30,lsat7_2002_40,lsat7_2002_50,lsat7_2002_70 \\\n        out=lsat7_2002_clump_min10 threshold=0.045 minsize=10"
+      ],
+      "flags": [
+        "-d  Clumps are also traced along diagonal neighboring cells",
+        "-g"
+      ],
+      "notes": "By default, the resulting clumps are connected only by their four direct\nneighbors (left, right, top, bottom). The *-d* flag activates also\ndiagonal clump tracing.\n\n*r.clump* works properly with raster map that contains only \"fat\" areas\n(more than a single cell in width). Linear elements (lines that are a\nsingle cell wide) may or may not be clumped together depending on the\ndirection of the line - horizontal and vertical lines of cells are\nconsidered to be contiguous, but diagonal lines of cells are not\nconsidered to be contiguous and are broken up into separate clumps\nunless the *-d* flag is used.\n\nA random color table and other support files are generated for the\noutput raster map.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Minimum clump size in cells",
+          "name": "minsize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "0",
+          "description": "Threshold to identify similar cells",
+          "name": "threshold",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Title for output raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_clump(input,  output=None,  title=None,  threshold=0,  minsize=1,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.clump.md;xml:interface-description",
+      "token_estimate": 1106,
+      "tool": "r.clump"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.category* prints the category values and labels for the raster map\nlayer specified by **map**=*name* to standard output. You can also use\nit to set category labels for a raster map.\n\nThe user can specify all needed parameters on the command line, and run\nthe program non-interactively. If the user does not specify any\ncategories (e.g., using the optional **cats**=*range*\\[,*range*,...\\]\nargument), then all the category values and labels for the named raster\nmap layer that occur in the map are printed. The entire *map* is read\nusing *[r.describe](r.describe.md)*, to determine which categories occur\nin the *map*. If a listing of categories is specified, then the labels\nfor those categories only are printed. The *cats* may be specified as\nsingle category values, or as ranges of values. The user may also\n(optionally) specify that a field separator other than a space or tab be\nused to separate the category value from its corresponding category\nlabel in the output, by using the\n**separator**=*character*\\|*space*\\|*tab* option (see example below). If\nno field separator is specified by the user, a tab is used to separate\nthese fields in the output, by default.\n\nThe output is sent to standard output in the form of one category per\nline, with the category value first on the line, then an ASCII TAB\ncharacter (or whatever single character or space is specified using the\n**separator** parameter), then the label for the category.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "r.category map=landclass96\n1   developed\n2   agriculture\n3   herbaceous\n4   shrubland\n5   forest\n6   water\n7   sediment",
+        "r.category map=landclass96 cats=2,5-7\n2   agriculture\n5   forest\n6   water\n7   sediment"
+      ],
+      "flags": [],
+      "notes": "Any ASCII TAB characters which may be in the label are replaced by\nspaces.\n\nThe output from *r.category* can be redirected into a file, or piped\ninto another program.\n\n### Input from a file\n\nThe **rules** option allows the user to assign category labels from\nvalues found in a file (without header). The label can refer to a single\ncategory, range of categories, floating point value, or a range of\nfloating point values. The format is given as follows (when separator is\nset to colon; no white space must be used after the separator):\n\n```sh\ncat:Label\nval1:val2:Label\n```\n\nIf the filename is given as \"-\", the category labels are read from\n`stdin`\n\n### Default and dynamic category labels\n\nDefault and dynamic category labels can be created for categories that\nare not explicitly labeled. The coefficient line can be followed by\nexplicit category labels which override the format label generation.\n\n```sh\n   0:no data\n   2:   .\n   5:   .             ## explicit category labels\n   7:   .\n```\n\nexplicit labels can be also of the form:\n\n```sh\n   5.5:5:9 label description\n   or\n   15:30  label description\n```\n\nIn the format line\n\n- `$1` refers to the value `num*5.0+1000` (ie, using the first 2\n  coefficients)\n- `$2` refers to the value `num*5.0+1005` (ie, using the last 2\n  coefficients)\n\n`$1.2` will print `$1` with 2 decimal places.\n\nAlso, the form `$?xxx$yyy$` translates into `yyy` if the category is 1,\nxxx otherwise. The `$yyy$` is optional. Thus\n\n`$1 meter$?s`\n\nwill become:  \n`1 meter` (for category 1)  \n`2 meters` (for category 2), etc.\n\n`label_format='Elevation: $1.2 to $2.2 feet' ## Format Statement`  \n`coefficients=\"5.0,1000,5.0,1005\" ## Coefficients`\n\nThe format and coefficients above would be used to generate the\nfollowing statement in creation of the format appropriate category\nstring for category \"num\":\n\n`sprintf(buff,\"Elevation: %.2f to %.2f feet\", num*5.0+1000, num*5.0*1005)`\n\nNote: while both the format and coefficient lines must be present a\nblank line for the format string will effectively suppress automatic\nlabel generation.\n\nTo use a \"`$`\" in the label without triggering the plural test, put\n\"`$$`\" in the format string.\n\nUse 'single quotes' when using a \"`$`\" on the command line to avoid\nunwanted shell substitution.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Dynamic label coefficients",
+          "name": "coefficients",
+          "options": [],
+          "required": false,
+          "type": "mult1,offset1,mult2,offset2"
+        },
+        {
+          "default": "none",
+          "description": "Color format",
+          "name": "color_format",
+          "options": [
+            "none",
+            "rgb",
+            "hex",
+            "triplet",
+            "hsv"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Output format ('plain', 'json')",
+          "name": "format",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Default label or format string for dynamic labeling",
+          "name": "label_format",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of raster map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Raster map from which to copy category table",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "File containing category label rules (or \"-\" to read from stdin) Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "rules",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "tab",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Comma separated value list",
+          "name": "values",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_category(map,  cats=None,  values=None,  separator=\"tab\",  raster=None,  rules=None,  format=None,  label_format=None,  coefficients=None,  color_format=\"none\",  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.category.md;xml:interface-description",
+      "token_estimate": 1604,
+      "tool": "r.category"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The function of *r.null* is to explicitly create the NULL-value bitmap\nfile. The intended usage is to update maps that do not have a NULL-value\nbitmap file (i.e. to indicate for each pixel if zero is a valid value or\nis to be considered as NULL, i.e. no data value). The module does not\nwork with reclassified or external maps.\n\nThe design is flexible. Ranges of values can be set to NULL and/or the\nNULL value can be eliminated and replace with a specified value.\n\nThe **setnull** parameter is used to specify values in the ranges to be\nset to NULL. A range is either a single value (e.g., 5.3), or a pair of\nvalues (e.g., 4.76-34.56). Existing NULL-values are left NULL, unless\nthe null argument is requested.\n\nThe **null** parameter eliminates the NULL value and replaces it with\nvalue. This argument is applied only to existing NULL values, and not to\nthe NULLs created by the setnull argument.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "r.null map=landcover.30m setnull=21,22",
+        "r.null map=fields null=99"
+      ],
+      "flags": [
+        "-f  Only do the work if the map is floating-point",
+        "-i  Only do the work if the map is integer",
+        "-n  Only do the work if the map doesn't have a NULL-value bitmap file",
+        "-c  Create NULL-value bitmap file validating all data cells",
+        "-r  Remove NULL-value bitmap file",
+        "-z  Re-create NULL-value bitmap file (to compress or uncompress)"
+      ],
+      "notes": "Note that the value is restricted to integer if the map is an integer\nmap.\n\n### r.null and reclassified maps\n\n*r.null* does not support reclassified maps because, if *r.null* was run\non the reclass raster it would alter the original and any other reclass\nrasters of the original. Therefore *r.null* does not allow recoding\nreclassified maps (products of *r.reclass*).  \nAs a workaround, the way to recode such a map is: The user creates a\nraster map out of the reclassified map by copying it:  \n\n```sh\nr.mapcalc \"newmap = reclass\"\n```\n\n### NULL data compression\n\nBy default no data files (i.e., NULL files) are not compressed unless a\nspecific environment variable is set. The NULL file compression must be\nexplicitly turned on with `export GRASS_COMPRESS_NULLS=1`.  \nWarning: such raster maps can then only be opened with GRASS GIS 7.2.0\nor later. NULL file compression can be managed with **r.null -z**.\n\n### External maps\n\nFrom the [r.external](r.external.md) documentation: GDAL-linked\n(*r.external*) maps do not have or use a NULL bitmap, hence *r.null*\ncannot manipulate them directly. Here NULL cells are those whose value\nmatches the value reported by the GDALGetRasterNoDataValue() function.\nTo introduce additional NULL values to a computation based on a\nGDAL-linked raster, the user needs to either create a mask with with\n*r.mask* and then \"apply\" it using e.g. *r.resample* or *r.mapcalc*, or\nuse *r.mapcalc* to create a copy with the appropriate categories changed\nto NULL (`if()` condition).",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of raster map for which to edit null values",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "The value to replace the null value by",
+          "name": "null",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "List of cell values to be set to NULL",
+          "name": "setnull",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_null(map,  setnull=None,  null=None,  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.null.md;xml:interface-description",
+      "token_estimate": 1013,
+      "tool": "r.null"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.extract* allows a user to select vector objects from an existing\nvector map and creates a new map containing only the selected objects.\nDatabase tables can be queried with SQL statements, if a connection is\nestablished. Dissolving (optional) is based on the output categories. If\n2 adjacent areas have the same output category, the boundary is removed.\n\nIf **cats**, **file**, **random** or **where** options are not\nspecified, all features of given type and layer are extracted.\nCategories are not changed in that case.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.extract -d cats=1,2,3,4 input=soils_wake output=soil_groupa type=area new=0",
+        "v.extract -d cats=1-4 input=soils_wake output=soil_groupa type=area new=-1"
+      ],
+      "flags": [
+        "-d  Dissolve common boundaries (default is no)",
+        "-t  Do not copy attributes (see also 'new' parameter)",
+        "-r  Reverse selection"
+      ],
+      "notes": "Only features with a category number in the selected layer will be\nextracted. So if you want to extract boundaries (which are usually\nwithout category, as that information is normally held in the area's\ncentroid) you must first use *[v.category](v.category.md)* to add them,\nor use **layer=-1**.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column for dissolving areas",
+          "name": "dissolve_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Input text file with category numbers/number ranges to be extracted Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Desired new category value (enter -1 to keep original categories)",
+          "name": "new",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of random categories matching vector objects to extract",
+          "name": "random",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "point,line,boundary,centroid,area,face",
+          "description": "Types to be extracted",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area",
+            "face"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_extract(input,  layer=\"1\",  type=\"point,line,boundary,centroid,area,face\",  cats=None,  where=None,  output,  file=None,  random=None,  new=-1,  dissolve_column=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.extract.md;xml:interface-description",
+      "token_estimate": 763,
+      "tool": "v.extract"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\nA true vector tracing of the area edges might appear blocky, since the\nvectors outline the edges of raster data that are stored in rectangular\ncells. To produce a better-looking vector map, *r.to.vect* smoothes the\ncorners of the vector data as they are being extracted. At each change\nin direction (i.e., each corner), the two midpoints of the corner cell\n(half the cell's height and width) are taken, and the line segment\nconnecting them is used to outline this corner in the resultant vector\nmap. (The cell's cornermost node is ignored.) Because vectors are\nsmoothed by this program, the resulting vector map will not be \"true\" to\nthe raster map from which it was created. The user should check the\nresolution of the geographic region (and the original data) to estimate\nthe possible error introduced by smoothing.\n\n*r.to.vect* extracts only area edges from the named raster input file.\nIf the raster map contains other data (i.e., line edges, or point data)\nthe output may be wrong.\n\nBy default, area centroids are often located close to boundaries and not\nin the middle of an area. Centroids can be more centrally located with\nthe *-c* flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\n# random sampling of points (note that r.random also writes vector points)\nr.random elevation raster_output=elevrand1000 n=1000\nr.to.vect input=elevrand1000 output=elevrand1000 type=point\n# univariate statistics of sample points\nv.univar elevrand1000 column=value type=point\n# compare to univariate statistics on original full raster map\nr.univar elevation",
+        "g.region raster=elevation -p\nr.watershed elev=elevation stream=elev.streams thresh=50000\nr.to.vect -s input=elev.streams output=elev_streams type=line\n# drop \"label\" column which is superfluous in this example\nv.db.dropcolumn map=elev_streams column=label\nv.db.renamecolumn map=elev_streams column=value,basin_id\n# report length per basin ID\nv.report map=elev_streams option=length units=meters sort=asc"
+      ],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 1235,
+      "tool": "r.to.vect"
+    }
+  ],
+  "omissions": [],
+  "tokens": 5722,
+  "tool": null
+}

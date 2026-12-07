@@ -1,0 +1,70 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "where=GEO_NAME IS NOT NULL"
+        ],
+        "id": 1,
+        "inputs": [
+          "geology"
+        ],
+        "intent": "Select geology polygons with non-null GEO_NAME",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "geology_non_null"
+        ],
+        "tool": "v.extract"
+      },
+      {
+        "constraints": [],
+        "id": 2,
+        "inputs": [
+          "geology_non_null"
+        ],
+        "intent": "Rename geology_non_null to bench_named_geology",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_named_geology"
+        ],
+        "tool": "v.extract"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 158,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 537,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.null",
+    "v.extract",
+    "r.to.vect",
+    "r.import",
+    "v.in.geonames",
+    "v.db.join",
+    "v.mkgrid",
+    "v.to.rast",
+    "v.to.rast3",
+    "v.extrude",
+    "v.db.select",
+    "v.clip"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

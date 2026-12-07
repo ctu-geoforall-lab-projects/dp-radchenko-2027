@@ -1,0 +1,51 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [],
+  "manual_tokens": 6722,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.to.vect",
+    "r.geomorphon",
+    "v.rast.stats",
+    "r.sunhours",
+    "v.univar"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.to.vect",
+      "r.geomorphon",
+      "v.rast.stats",
+      "r.sunhours",
+      "v.univar"
+    ],
+    "layers": [
+      "elevation",
+      "geology"
+    ],
+    "manual_tokens": 6722,
+    "matched_layers": [
+      "elevation",
+      "geology"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "r.to.vect",
+      "r.geomorphon",
+      "v.rast.stats",
+      "r.sunhours",
+      "v.univar"
+    ]
+  },
+  "synthesis_completion_tokens": 89,
+  "synthesis_prompt_tokens": 7467,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

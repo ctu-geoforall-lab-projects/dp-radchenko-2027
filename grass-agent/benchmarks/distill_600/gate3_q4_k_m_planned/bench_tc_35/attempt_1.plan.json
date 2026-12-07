@@ -1,0 +1,53 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 1,
+    "planner_invocations": 2,
+    "replan_count": 0,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elev_points"
+        ],
+        "intent": "Interpolate continuous elevation surface from elev_points using a tension spline",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_interpolated_elevation"
+        ],
+        "tool": "v.surf.rst"
+      }
+    ]
+  },
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 183,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 2683,
+  "replan_count": 0,
+  "revision": 1,
+  "shortlist": [
+    "v.surf.rst",
+    "r.import",
+    "v.vol.rst",
+    "v.surf.idw",
+    "v.extrude",
+    "r.resamp.rst",
+    "r.surf.idw",
+    "v.drape",
+    "v.surf.bspline",
+    "r.relief",
+    "v.decimate",
+    "r.sunhours"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

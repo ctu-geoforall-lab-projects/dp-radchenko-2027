@@ -1,0 +1,30 @@
+{
+  "fallback": true,
+  "pipeline": "planned",
+  "plan": null,
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 828,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1697,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.drain",
+    "r.watershed",
+    "r.water.outlet",
+    "r.horizon",
+    "r.basins.fill",
+    "r.flow",
+    "r.sunhours",
+    "r.sun",
+    "r.fill.dir",
+    "r.surf.area",
+    "r.region",
+    "r.grow.distance"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": false
+  }
+}

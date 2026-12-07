@@ -1,0 +1,40 @@
+Traceback (most recent call last):
+  File "/home/rhea/Downloads/grass-agent-opencode/benchmarks/distill_600/execution/distill_tc_409/attempt_1.py", line 20, in <module>
+    tools.v_category(
+    ~~~~~~~~~~~~~~~~^
+        input="distill_geology_bndry_lines",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        type="line",
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib64/grass85/etc/python/grass/tools/support.py", line 188, in wrapper
+    return self._run_function(tool_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/grass85/etc/python/grass/tools/session_tools.py", line 415, in run
+    result = self._run_cmd(
+        args,
+    ...<3 lines>...
+        **popen_options,
+    )
+  File "/usr/lib64/grass85/etc/python/grass/tools/session_tools.py", line 505, in _run_cmd
+    result = self.call_cmd(
+        command,
+    ...<2 lines>...
+        **popen_options,
+    )
+  File "/usr/lib64/grass85/etc/python/grass/tools/session_tools.py", line 591, in call_cmd
+    return gs.handle_errors(
+           ~~~~~~~~~~~~~~~~^
+        returncode,
+        ^^^^^^^^^^^
+    ...<6 lines>...
+        env=popen_options["env"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib64/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.tools.session_tools.ToolError: Output vector wasn't entered
+Run `v.category input=distill_geology_bndry_lines option=add cat=1 step=1 type=line` ended with an error (return code 1)

@@ -1,0 +1,222 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [],
+      "ast_sha256": "692ebbcdc44707409bf7bfc82ce16acba3ae6434e0055c341558a7eb91d31c95",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "8bbd0f4d08e893612442701ace19a9e7f172666a950a582ce632bb1d64d4a0e2",
+      "completion_tokens": 760,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": "tools.r_param_scale: unknown parameter(s): param (valid: curvature_tolerance, exponent, flags, input, method, output, overwrite, quiet, size, slope_tolerance, superquiet, verbose, zscale)",
+      "exit_code": null,
+      "failing_tool": null,
+      "failure_mode": "schema_misuse",
+      "inspected_maps": [],
+      "latency_s": 11.261964719000389,
+      "log_path": "",
+      "manual_card_tokens": 7272,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.geomorphon: secondary EXAMPLES",
+        "r.fill.dir: EXAMPLES",
+        "r.fill.dir: DESCRIPTION (truncated)"
+      ],
+      "new_maps": {
+        "raster": [],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "static_rejected",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6946,
+      "react_completion_tokens": 186,
+      "react_prompt_tokens": 7995,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.profile",
+        "r.geomorphon",
+        "r.profile",
+        "r.fill.dir",
+        "r.to.rast3elev"
+      ],
+      "seeded_layers": [
+        "elevation"
+      ],
+      "seeded_matched_layers": [
+        "elevation"
+      ],
+      "semantic_evaluated": false,
+      "semantic_passed": null,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "static",
+      "static_issues": [
+        "tools.r_param_scale: unknown parameter(s): param (valid: curvature_tolerance, exponent, flags, input, method, output, overwrite, quiet, size, slope_tolerance, superquiet, verbose, zscale)"
+      ],
+      "static_passed": false,
+      "stderr_path": "",
+      "stdout_path": "",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "query": "profile curvature terrain curvature from elevation raster"
+          },
+          "status": "ok",
+          "tokens": 358,
+          "tool": "search_modules",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "r.param.scale morphometric features curvature"
+          },
+          "status": "ok",
+          "tokens": 356,
+          "tool": "search_modules",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "",
+      "wind_hash_before": "",
+      "wind_unchanged": true
+    },
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=700 (minimum 1)",
+          "expected": 1,
+          "observed": 700,
+          "output": "distill_elev_profile_curv",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_elev_profile_curv",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "561a4ae31eebff03f007a65ca8f9746955ee2bb7f5ec71ae33852732bcba5257",
+      "autonomous_fallback": false,
+      "budget_tier": "static",
+      "code_sha256": "4a95e0512aa896003e911d7048e0c93869daa203f7351c0d2290adf01ebce1e5",
+      "completion_tokens": 604,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 7.6128263999999035,
+      "log_path": "attempt_2.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [
+          "distill_elev_profile_curv"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 2,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7421,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_2.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_2.stderr",
+      "stdout_path": "attempt_2.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 1,
+    "static_used": 1
+  },
+  "category": "single_tool",
+  "completed_at": "2026-12-02T18:19:35+00:00",
+  "failure_mode_transitions": [
+    "schema_misuse",
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": false,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Compute the terrain profile curvature from the elevation raster on its native grid and save it as distill_elev_profile_curv.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_309",
+  "tier": 1,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

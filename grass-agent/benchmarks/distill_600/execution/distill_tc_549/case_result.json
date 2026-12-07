@@ -1,0 +1,168 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=2873 (minimum 1)",
+          "expected": 1,
+          "observed": 2873,
+          "output": "distill_geology_census_intersect",
+          "passed": true,
+          "query": "v.info -t map=distill_geology_census_intersect",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "distill_geology_census_intersect",
+          "passed": true,
+          "query": "v.info -t map=distill_geology_census_intersect",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "c57c9ad4ff034c8a6d7f18c25d9bed477d54d41561839e6a539d0a3b89959f50",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "9821593c89f73caf9a77036dfd3a873c83f2c65bc0ffcf705f81225ab36d29ac",
+      "completion_tokens": 167,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "geology"
+      ],
+      "latency_s": 9.562309060998814,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 5892,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_geology_census_intersect"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6577,
+      "react_completion_tokens": 116,
+      "react_prompt_tokens": 6585,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.to.vect",
+        "v.patch",
+        "v.select",
+        "v.delaunay",
+        "v.rast.stats"
+      ],
+      "seeded_layers": [
+        "geology",
+        "census"
+      ],
+      "seeded_matched_layers": [
+        "geology",
+        "census"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "v.overlay"
+          },
+          "status": "ok",
+          "tokens": 1160,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "vector overlay intersection polygon intersect"
+          },
+          "status": "ok",
+          "tokens": 316,
+          "tool": "search_modules",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "single_tool",
+  "completed_at": "2026-12-02T20:17:36+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Compute the geometric intersection of the geology vector polygons and the census vector polygons, saving the combined polygon layer as distill_geology_census_intersect.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_549",
+  "tier": 1,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

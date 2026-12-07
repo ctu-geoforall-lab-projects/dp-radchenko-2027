@@ -1,0 +1,64 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 1,
+  "fallback_reason": "",
+  "inspected_maps": [
+    "schools"
+  ],
+  "manual_omissions": [],
+  "manual_tokens": 2794,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 44,
+  "react_prompt_tokens": 4505,
+  "react_turns": 2,
+  "retrieved_tools": [
+    "r.to.vect",
+    "v.hull",
+    "v.neighbors",
+    "v.to.lines",
+    "v.delaunay"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.to.vect",
+      "v.hull",
+      "v.neighbors",
+      "v.to.lines",
+      "v.delaunay"
+    ],
+    "layers": [
+      "schools"
+    ],
+    "manual_tokens": 2794,
+    "matched_layers": [
+      "schools"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "r.to.vect",
+      "v.hull",
+      "v.neighbors",
+      "v.to.lines",
+      "v.delaunay"
+    ]
+  },
+  "synthesis_completion_tokens": 47,
+  "synthesis_prompt_tokens": 4604,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "module_name": "v.hull"
+      },
+      "cached": null,
+      "canonical_key": "get_manual_card:{\"module_name\": \"v.hull\"}",
+      "observation": "Duplicate tool call rejected: get_manual_card({\"module_name\": \"v.hull\"}) was already pre-fetched in Step 0. Refer to the earlier result above or emit the final executable Python script now.",
+      "status": "duplicate",
+      "tokens": 60,
+      "tool": "get_manual_card",
+      "turn": 1
+    }
+  ]
+}

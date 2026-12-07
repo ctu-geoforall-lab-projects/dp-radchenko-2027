@@ -1,0 +1,84 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/gate3_v100_14b_seeded-autonomous/bench_tc_34/attempt_3.py", line 16, in <module>
+    tools.v_out_ogr(input="geology_vector", output="bench_geology_elevation", format="ESRI_Shapefile", flags="a")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/support.py", line 188, in wrapper
+    return self._run_function(tool_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 415, in run
+    result = self._run_cmd(
+        args,
+    ...<3 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 505, in _run_cmd
+    result = self.call_cmd(
+        command,
+    ...<2 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 591, in call_cmd
+    return gs.handle_errors(
+           ~~~~~~~~~~~~~~~~^
+        returncode,
+        ^^^^^^^^^^^
+    ...<6 lines>...
+        env=popen_options["env"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.tools.session_tools.ToolError: Run `v.out.ogr -a input=geology_vector output=bench_geology_elevation format=ESRI_Shapefile` ended with an error (return code 1):
+Exports a vector map layer to any of the supported OGR vector formats.
+
+Usage:
+ v.out.ogr [-uasce2mnl] input=name [layer=string]
+   [type=string[,string,...]] output=name format=string
+   [output_layer=string] [output_type=string[,string,...]]
+   [dsco=string[,string,...]] [lco=string[,string,...]] [method=string]
+   [--overwrite] [--help] [--verbose] [--quiet] [--ui]
+
+Flags:
+  -u   Open an existing OGR datasource for update
+  -a   Append to existing layer
+  -s   Skip export of GRASS category ID ('cat') attribute
+  -c   Also export features without category (not labeled). Otherwise only features with category are exported.
+  -e   Use ESRI-style .prj file format (applies to Shapefile output only)
+  -2   Force 2D output even if input is 3D (applies to Shapefile output only)
+  -m   Export vector data as multi-features
+  -n   Create a new empty layer in defined OGR datasource and exit. Nothing is read from input.
+  -l   List supported output formats and exit
+
+Parameters:
+         input   Name of input vector map to export
+         layer   Layer number or name
+                 default: 1
+          type   Feature type(s)
+                 options: point,line,boundary,centroid,area,face,kernel,auto
+                 default: auto
+        output   Name of output OGR datasource
+        format   Data format to write
+                 options: AmigoCloud,BAG,CSV,Carto,DGN,DXF,ESRI_Shapefile,
+                          Elasticsearch,FITS,FlatGeobuf,GML,GMLAS,GPKG,
+                          GPSBabel,GPX,GeoJSON,GeoJSONSeq,GeoRSS,JML,
+                          JP2OpenJPEG,JSONFG,KML,MBTiles,MEM,MSSQLSpatial,
+                          MVT,MapInfo_File,MapML,MiraMonVector,MySQL,NGW,ODS,
+                          OGR_GMT,OpenFileGDB,PCIDSK,PDF,PDS4,PGDUMP,PMTiles,
+                          PostgreSQL,S57,SQLite,Selafin,VDV,VICAR,WAsP,XLSX,
+                          netCDF
+                 default: GPKG
+  output_layer   Name for output OGR layer. If not specified, input name is used
+   output_type   Optionally change default output type
+                 options: line,boundary
+                 default: 
+          dsco   OGR dataset creation option (format specific, NAME=VALUE)
+                 default: 
+           lco   OGR layer creation option (format specific, NAME=VALUE)
+                 default: 
+        method   Method to use for export, default is fast export, use slow export in case of problems with the fast method
+                 options: fast,slow
+                 default: fast
+
+ERROR: Option <-a> requires <output_layer>
+

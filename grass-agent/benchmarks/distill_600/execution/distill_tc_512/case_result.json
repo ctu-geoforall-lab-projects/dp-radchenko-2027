@@ -1,0 +1,145 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=95 (minimum 1)",
+          "expected": 1,
+          "observed": 95,
+          "output": "distill_elementary_schools_pts",
+          "passed": true,
+          "query": "v.info -t map=distill_elementary_schools_pts",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=point, expected point",
+          "expected": "point",
+          "observed": "point",
+          "output": "distill_elementary_schools_pts",
+          "passed": true,
+          "query": "v.info -t map=distill_elementary_schools_pts",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "7cfc56e3e951bdd49e9ecbbb3164c72ed40ce7a051b7b08d45adb540dcd3a9f6",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "73cbd178cac464366935c80c9a6c6ec9e636ee14d8bedaa4213e6ac6e9a65f6c",
+      "completion_tokens": 180,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 3.892082182002923,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 6098,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_elementary_schools_pts"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7200,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.extract",
+        "r.import",
+        "v.to.points",
+        "v.db.droprow",
+        "v.vect.stats"
+      ],
+      "seeded_layers": [
+        "schools"
+      ],
+      "seeded_matched_layers": [
+        "schools"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "single_tool",
+  "completed_at": "2026-12-02T20:04:32+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Extract all vector points from the schools map where the attribute GLEVEL equals 'E' into a new point vector map named distill_elementary_schools_pts.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_512",
+  "tier": 1,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

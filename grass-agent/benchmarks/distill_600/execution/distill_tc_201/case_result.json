@@ -1,0 +1,181 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=37 (minimum 1)",
+          "expected": 1,
+          "observed": 37,
+          "output": "distill_zipcodes_with_railroads",
+          "passed": true,
+          "query": "v.info -t map=distill_zipcodes_with_railroads",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "distill_zipcodes_with_railroads",
+          "passed": true,
+          "query": "v.info -t map=distill_zipcodes_with_railroads",
+          "tolerance": null
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=37 (minimum 1)",
+          "expected": 1,
+          "observed": 37,
+          "output": "distill_zipcodes_rail_boundaries",
+          "passed": true,
+          "query": "v.info -t map=distill_zipcodes_rail_boundaries",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected line",
+          "expected": "line",
+          "observed": "area",
+          "output": "distill_zipcodes_rail_boundaries",
+          "passed": false,
+          "query": "v.info -t map=distill_zipcodes_rail_boundaries",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "36c588bafd18205b64ea8dffba798e765cc547f8f6cc71debe83c5996cd6baef",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "12c2888467d4e7aa67426fbec69229e3d2a4a9c6d83b3ab6966ef14d599d2089",
+      "completion_tokens": 500,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "railroads",
+        "zipcodes"
+      ],
+      "latency_s": 9.948013885001274,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 6094,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_zipcodes_rail_boundaries",
+          "distill_zipcodes_with_railroads"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6275,
+      "react_completion_tokens": 504,
+      "react_prompt_tokens": 7322,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.select",
+        "v.extract",
+        "r.to.vect",
+        "r.import",
+        "v.split"
+      ],
+      "seeded_layers": [
+        "railroads",
+        "zipcodes"
+      ],
+      "seeded_matched_layers": [
+        "railroads",
+        "zipcodes"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": false,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "args": {
+            "query": "extract boundary lines from polygon vector map"
+          },
+          "status": "ok",
+          "tokens": 379,
+          "tool": "search_modules",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T17:19:47+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": false,
+  "prompt": "Select the zipcodes vector polygons that are intersected by the railroads vector lines into distill_zipcodes_with_railroads, then extract the boundary lines of those selected polygons as distill_zipcodes_rail_boundaries.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_201",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

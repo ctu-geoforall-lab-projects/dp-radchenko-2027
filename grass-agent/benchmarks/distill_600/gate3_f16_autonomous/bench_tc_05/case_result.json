@@ -1,0 +1,186 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=2019304 (minimum 1)",
+          "expected": 1,
+          "observed": 2019304,
+          "output": "bench_slope_contours",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_slope_contours",
+          "tolerance": null
+        },
+        {
+          "check": "value_range",
+          "detail": "observed [0.0, 38.6893920898438], expected [0, 90]",
+          "expected": [
+            0,
+            90
+          ],
+          "observed": "0.0\u201338.6893920898438",
+          "output": "bench_slope_contours",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_slope_contours",
+          "tolerance": null
+        },
+        {
+          "check": "mean",
+          "detail": "within 5.00% relative tolerance",
+          "expected": 3.86452240667335,
+          "observed": 3.86452240667335,
+          "output": "bench_slope_contours",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_slope_contours",
+          "tolerance": 0.05
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=26 (minimum 1)",
+          "expected": 1,
+          "observed": 26,
+          "output": "bench_contours",
+          "passed": true,
+          "query": "v.info -t map=bench_contours",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=line, expected line",
+          "expected": "line",
+          "observed": "line",
+          "output": "bench_contours",
+          "passed": true,
+          "query": "v.info -t map=bench_contours",
+          "tolerance": null
+        },
+        {
+          "check": "required_columns",
+          "detail": "all required columns present",
+          "expected": [
+            "cat",
+            "level"
+          ],
+          "observed": [
+            "cat",
+            "level"
+          ],
+          "output": "bench_contours",
+          "passed": true,
+          "query": "v.info -c map=bench_contours",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "436def14383805f421f34c8b99b7cc95cda7bc06ff584584a8bf5631f7d8dc91",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "be8b6b6b26563c6593fa298b8a83001f1755eb66587d2330d843c7872ffe9486",
+      "completion_tokens": 161,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 28.094283191021532,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [
+          "bench_slope_contours"
+        ],
+        "vector": [
+          "bench_contours"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 1691,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T23:18:03+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Compute slope from the elevation raster and generate 10-meter contour lines. Write the slope to bench_slope_contours and the contours to bench_contours.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "qwen2.5-coder-grass:7b",
+    "num_ctx": 16384,
+    "pipeline": "autonomous",
+    "provider": "ollama",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_05",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

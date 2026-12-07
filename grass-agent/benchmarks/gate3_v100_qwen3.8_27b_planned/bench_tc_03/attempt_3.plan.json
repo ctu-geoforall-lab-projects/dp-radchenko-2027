@@ -1,0 +1,55 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The task references a 'roads shapefile'; the closest available inventory vector is 'roadsmajor', which is used as the input."
+    ],
+    "plan_repair_count": 1,
+    "planner_invocations": 2,
+    "replan_count": 0,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "roadsmajor"
+        ],
+        "intent": "Import the roads shapefile and write road lines to bench_imported_roads",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_imported_roads"
+        ],
+        "tool": "v.import"
+      }
+    ]
+  },
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 0,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 0,
+  "replan_count": 0,
+  "revision": 1,
+  "shortlist": [
+    "v.import",
+    "v.segment",
+    "v.to.lines",
+    "v.build.polylines",
+    "v.in.lines",
+    "v.in.geonames",
+    "v.in.e00",
+    "v.to.points",
+    "v.to.3d",
+    "v.external",
+    "v.external.out",
+    "v.db.select"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

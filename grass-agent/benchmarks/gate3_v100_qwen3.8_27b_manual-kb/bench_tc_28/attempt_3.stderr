@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/gate3_v100_qwen3.8_27b_manual-kb/bench_tc_28/attempt_3.py", line 5, in <module>
+    grass.script.run('v.copy', input='geology', output='bench_geology_metrics', flags='c')
+    ^^^^^^^^^^^^^^^^
+AttributeError: module 'grass.script' has no attribute 'run'

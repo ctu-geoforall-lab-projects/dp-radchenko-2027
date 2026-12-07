@@ -1,0 +1,68 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "lakes"
+        ],
+        "intent": "Identify connected components (clumps) of the lakes raster",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_lake_clumps"
+        ],
+        "tool": "r.clump"
+      },
+      {
+        "constraints": [],
+        "id": 2,
+        "inputs": [
+          "bench_lake_clumps"
+        ],
+        "intent": "Convert clump raster to vector polygons",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_lake_clump_polygons"
+        ],
+        "tool": "r.to.vect"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 149,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 1270,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.clump",
+    "r.to.vect",
+    "r.import",
+    "v.to.rast",
+    "v.neighbors",
+    "r.carve",
+    "r.composite",
+    "r.volume",
+    "r.to.rast3",
+    "r.neighbors",
+    "v.drape",
+    "r.plane"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

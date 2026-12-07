@@ -1,0 +1,444 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.delaunay* uses an existing vector points map (**input**) to create a\nDelaunay triangulation vector map (**output**).\n\nDelaunay triangulation example (red-yellow points are the data points\nfrom which the triangulation was generated):\n\n![v_delaunay](v_delaunay.png)",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-r  Use only points in current region",
+        "-l  Output triangulation as a graph (lines), not areas"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_delaunay(input,  layer=\"-1\",  output,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.delaunay.md;xml:interface-description",
+      "token_estimate": 230,
+      "tool": "v.delaunay"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.to.points* creates points along input 2D or 3D lines, boundaries and\nfaces. Point features including centroids and kernels are copied from\ninput vector map to the output. For details see notes about **type**\nparameter.\n\nThe output is a vector map with 2 layers. Layer 1 holds the category of\nthe input features; all points created along the same line have the same\ncategory, equal to the category of that line. In layer 2 each point has\nits unique category; other attributes stored in layer 2 are *lcat* - the\ncategory of the input line and *along* - the distance from line's start.\n\nBy default only features with category are processed, see **layer**\nparameter for details.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# The North Carolina data are metric.\n# 200m distance for points (maximum limit but not an exact distance)\nv.to.points input=railroads output=railroads_points dmax=200\n\n# verify the two layers in the resulting map\nv.category input=railroads_points option=report\n\n# vector info\nv.info map=railroads_points",
+        "v.to.points input=railroads output=railroads_nodes use=node"
+      ],
+      "flags": [
+        "-i  Interpolate points between line vertices (only for use=vertex)",
+        "-p  Use dmax as percentage of line length",
+        "-r  Start from the end node",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "The **dmax** parameter is the maximum limit but not an exact distance.\nTo place points with exact distance from the beginning of the vector\nline the user should use *[v.segment](v.segment.md)*.\n\nSet **layer** to -1 to process features from all layers including\nfeatures without category. Features will be assigned new unique\ncategories at layer 1. Option **layer=-1** should be used to convert\nboundaries, as in most of cases boundaries lack category values.\n\nThe **type** parameter is used to control which input vector geometry\ntypes to convert into points. Some caveats to consider about this\nparameter:\n\n- Points and centroids can be considered as \"lines\" with only one node.\n  Consequently, the result of selecting *point* or *centroid* as the\n  type parameter is that all points/centroids get written into the\n  output vector map. The original category numbers of the input\n  points/centroids get written to the '*lcat*' attribute in layer 2 of\n  the output vector map. All values for *along* are zero in the output\n  vector map, as only point geometry was used for input (there is no\n  linear distance to calculate *along*, as each point/centroid is the\n  start *and* end of its own \"line\").\n- Boundaries are treated as lines, with points getting interpolated\n  along the boundary perimeter according to **dmax**. If two adjoining\n  polygons share a topological boundary, the boundary only gets\n  converted to points once.\n- If the **type** parameter is set to *area*, the boundary of each area\n  is converted to points *regardless* of whether or not there is a\n  topological boundary between adjacent areas. In other words, the\n  common boundary of two adjoining areas, for example, gets converted to\n  points twice. The centroid is not converted to a point in the output\n  vector for *type=area*.\n\nThe **use=vertex** option is used to digitize points that fall on the\nline's vertices *only*. Parameter **dmax** is ignored in this case.\nSimilarly to **use=node** when only line's node are used. To filter only\nstarting/ending nodes use **use=start/end**.\n\nIf the **-i** flag is used in conjunction with the **use=vertex**\noption, *v.to.points* will digitize points on the line vertices, as well\nas interpolate points between line vertices using **dmax** as the\nmaximum allowable spacing.\n\nUse the **-p** flag to treat **dmax** as a percentage of each line\nlength. For example, to get points created for the beginning, middle and\nend only, use the **-p** flag and set **dmax** so that:\n\n```sh\n 50 < dmax <= 100\n```\n\nHence, if **dmax** is between 0.5x and 1.0x the line length, you will\nalways get points created at exactly the beginning, middle and end of\nthe input line.\n\nUse the **-r** flag to create points starting from the end node.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "100",
+          "description": "Maximum distance between points in map units or percentage with -p",
+          "name": "dmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Line layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "point,line,boundary,centroid,face",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area",
+            "face",
+            "kernel"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Use line nodes (start/end) or vertices only",
+          "name": "use",
+          "options": [
+            "node",
+            "start",
+            "end",
+            "vertex"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_points(input,  layer=\"1\",  type=\"point,line,boundary,centroid,face\",  output,  use=None,  dmax=100,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.points.md;xml:interface-description",
+      "token_estimate": 1510,
+      "tool": "v.to.points"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.decimate* reduces number of points in the input vector map and copies\nthem over to the output vector map. Different point decimation\ntechniques can be applied to reduce the number of points.\n\nTwo main decimation techniques are:\n\n- count-based decimation (**skip**, **preserve**, **offset** and\n  **limit** options)\n- grid-based decimation (**-g** flag)\n\nThe grid-based decimation will remove points based on:\n\n- similar z coordinates (**-z** flag and **zdiff** option)\n- same categories (**-c** flag)\n- count of points (**-f** flag and **cell_limit** option)\n\nThe grid-based decimation is currently using a 2D grid, so the points\nare placed and compared within this 2D grid. The comparison can happen\nusing z coordinates or categories. Note that although the grid is only\n2D, the module works with 3D points.\n\nThe grid-based decimation extent and resolution depend on the current\ncomputational region as set by *[g.region](g.region.md)*. As a\nconsequence, the output is limited only to computational region in this\ncase.\n\nTODO: Currently, any output is limited by the region.\n\nThe count-based decimation result highly depends on how the data are\nordered in the input. This applies especially to **offset** and\n**limit** options where the resulting shape and densities can be\nsurprising. The options **skip** and **preserve** are influenced by\norder of points in a similar way but they usually keep relative density\nof points (which may or may not be desired). On the other hand, the\ngrid-based decimation will generally result in more even density of\noutput points (see Figure 1).\n\nBesides decimation, point count can be reduced by applying different\nselections or filters, these are:\n\n- selection by category (**cats** option)\n- selection by z values (**zrange** option)",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.decimate input=points_all output=points_decimated_every_4 preserve=4",
+        "v.decimate input=points_all output=points_decimated_unique_cats layer=1 -g -c"
+      ],
+      "flags": [
+        "-g  Apply grid-based decimation",
+        "-f  Use only first point in grid cell during grid-based decimation",
+        "-c  Only one point per cat in grid cell",
+        "-z  Use z in grid decimation",
+        "-x  Do not story any categories even if they are present in input data",
+        "-b  Advantageous when handling a large number of points",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "The grid-based decimation requires all points which will be saved in\noutput to fit into the computer's memory (RAM). It is advantageous to\nhave the region only in the area with the points, otherwise unnecessary\nmemory is allocated. Higher (finer) resolutions and higher amount of\npreserved points per cell require more memory. The count-based\ndecimation has no limitation regarding the available memory.\n\nSignificant speed up can be gained using **-b** flag which disables\nbuilding of topology for the output vector map. This may limit the use\nof the vector map by some modules, but for example, this module works\nwithout topology as well.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Preserve only n points per grid cell",
+          "name": "cell_limit",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Copy only n points",
+          "name": "limit",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Skip first n points",
+          "name": "offset",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Preserve only every n-th point",
+          "name": "preserve",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Throw away every n-th point",
+          "name": "skip",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Minimal difference of z values",
+          "name": "zdiff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Filter range for z data (min,max)",
+          "name": "zrange",
+          "options": [],
+          "required": false,
+          "type": "min,max"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_decimate(input,  layer=\"-1\",  output,  zrange=None,  cats=None,  skip=None,  preserve=None,  offset=None,  limit=None,  zdiff=None,  cell_limit=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.decimate.md;xml:interface-description",
+      "token_estimate": 1211,
+      "tool": "v.decimate"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.voronoi* creates a Voronoi diagram (Thiessen polygons) from points or\ncentroids.\n\nThe bounds of the output map are limited by the current region (see\n*[g.region](g.region.md)*).\n\nThe *-a* flag can be used to create a Voronoi diagram for areas.\n\nThe *-s* flag can be used to extract the center line of areas or\nskeletons of areas with *thin* \\>= 0. Smaller values for the *thin*\noption will preserve more detail, while negative values will extract\nonly the center line.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-a  Create Voronoi diagram for input areas",
+        "-s  Extract skeletons for input areas",
+        "-l  Output tessellation as a graph (lines), not areas",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "*v.voronoi* suffers from numerical instability, results can sometimes\ncontain many artefacts. When creating Voronoi diagrams for areas or\nskeletons for areas, it is highly recommended to simplify the areas\nfirst with *[v.generalize](v.generalize.md)*.\n\nVoronoi diagrams may be used for nearest-neighbor flood filling. Give\nthe centroids attributes (start with\n*[v.db.addcolumn](v.db.addcolumn.md)*), then optionally convert the\nresult to a raster map with *[v.to.rast](v.to.rast.md)*.\n\nThe extraction of skeletons and center lines with the *-s* flag is a\nbrute force approach. Faster and more accurate algorithms to extract\nskeletons from areas exist but are not yet implemented. In the meantime,\nskeletons and center lines can be simplified with the Douglas-Peucker\nalgorithm: *[v.generalize method=douglas](v.generalize.md)*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "0.25",
+          "description": "Factor for output smoothness",
+          "name": "smoothness",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "-1",
+          "description": "Maximum dangle length of skeletons",
+          "name": "thin",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_voronoi(input,  layer=\"-1\",  output,  smoothness=0.25,  thin=-1,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.voronoi.md;xml:interface-description",
+      "token_estimate": 634,
+      "tool": "v.voronoi"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.drape* converts 2D/3D vector data into 3D vector format via sampling\nof an elevation surface. Three sampling algorithms adapted from\n*[v.sample](v.sample.md)* were incorporated into this module: nearest\nneighbor, bilinear, and cubic convultion.\n\n*v.drape* will skip vector features outside of current computational\nregion or where raster map has NULL value. It's possible to include all\nvector features by specifying height value that will be assigned to\nverticles whose values can not be determined from raster map.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.drape in=roads elevation=elevation.10m method=bilinear out=roads3d\nv.info roads3d",
+        "v.drape input=roads type=line elevation=elevation.dem output=roads_3d \\\n        method=nearest scale=1.0 where='cat=5' layer=1 null_value=1000"
+      ],
+      "flags": [],
+      "notes": "Additional vertices can be added to the input 2D vector map with\n*[v.split](v.split.md)*.\n\nThe module can be used in conjunction with *[v.out.pov](v.out.pov.md)*\nand *[r.out.pov](r.out.pov.md)* to export a complete set of vector and\nraster data for display in [POVRAY](http://www.povray.org/).",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Elevation raster map for height extraction",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "nearest",
+          "description": "Sampling interpolation method",
+          "name": "method",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Height for sampled raster NULL values",
+          "name": "null_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Scale factor sampled raster values",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "point,line,boundary,centroid",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_drape(input,  layer=\"-1\",  cats=None,  where=None,  type=\"point,line,boundary,centroid\",  output,  elevation,  method=\"nearest\",  scale=1.0,  null_value=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.drape.md;xml:interface-description",
+      "token_estimate": 676,
+      "tool": "v.drape"
+    }
+  ],
+  "omissions": [],
+  "tokens": 4262,
+  "tool": null
+}

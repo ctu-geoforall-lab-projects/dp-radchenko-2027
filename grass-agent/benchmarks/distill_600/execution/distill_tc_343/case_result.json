@@ -1,0 +1,158 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=2019304 (minimum 1)",
+          "expected": 1,
+          "observed": 2019304,
+          "output": "distill_slope_deg_for_cost",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_slope_deg_for_cost",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=2019304 (minimum 1)",
+          "expected": 1,
+          "observed": 2019304,
+          "output": "distill_hospitals_slope_cost",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_hospitals_slope_cost",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "bb44d88cdf12180699b8b3bf1767278a5c49797bc1e217d8a1e6c539f68b00e2",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "bbc208dc4cd7178626770c21a69ef14c0e1a7e33bcebd7421a58956511c0d004",
+      "completion_tokens": 754,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 10.96769666900218,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7027,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.cost: EXAMPLES",
+        "r.cost: DESCRIPTION (truncated)",
+        "r.slope.aspect: EXAMPLES",
+        "r.slope.aspect: DESCRIPTION (truncated)",
+        "v.surf.rst: DESCRIPTION (truncated)",
+        "v.surf.rst: NOTES (truncated)",
+        "r.walk: EXAMPLES",
+        "v.rast.stats: EXAMPLES",
+        "v.rast.stats: DESCRIPTION (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_hospitals_slope_cost",
+          "distill_slope_deg_for_cost"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7886,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.cost",
+        "r.slope.aspect",
+        "v.surf.rst",
+        "r.walk",
+        "v.rast.stats"
+      ],
+      "seeded_layers": [
+        "elevation",
+        "hospitals"
+      ],
+      "seeded_matched_layers": [
+        "elevation",
+        "hospitals"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T18:41:21+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Compute the terrain slope in degrees from the elevation raster on its native grid as distill_slope_deg_for_cost, then calculate the cumulative cost surface from the hospitals vector points across distill_slope_deg_for_cost to produce distill_hospitals_slope_cost.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_343",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

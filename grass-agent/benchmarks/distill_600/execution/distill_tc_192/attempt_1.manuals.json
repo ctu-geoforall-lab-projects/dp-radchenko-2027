@@ -1,0 +1,1061 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-c  Continue if upload column(s) already exist",
+        "-d  All cells touched by the line will be set, not only those on the render path"
+      ],
+      "notes": "*v.rast.stats* is only meaningful for lines or polygons.\n\nThe module may take a long time to run if the raster region contains a\nlarge number of cells. In this case the **--verbose** flag may be used\nto track progress.\n\nThe script stops if a (prefixed) upload column is already present in the\nvector map attribute table, unless otherwise instructed with the **-c**\ncontinue flag. The column prefix will be separated from the statistic\nname with an underscore. For example with a prefix of \"`elev`\" the sum\ncolumn will be named `elev_sum`.\n\nIf a DBF database is being used, note that column names are restricted\nby the DBF specification to 10 characters. Therefore it is advised to be\neconomical in the use of the column prefix when using DBF as any\nadditional characters will be chopped off.\n\nThe script internally aligns the raster grid cells to the grid of the\nfirst input raster map.\n\nIf an area has several categories in the selected layer (equivalent to\noverlapping polygons in Simple Features), only one category will be kept\nduring the rasterization process. Statistics for the skipped categories\nwill thus be partial.\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Column prefix for new attribute columns",
+          "name": "column_prefix",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "number,null_cells,minimum,maximum,range,average,stddev,variance,coeff_var,sum,first_quartile,median,third_quartile,percentile",
+          "description": "The methods to use",
+          "name": "method",
+          "options": [
+            "number",
+            "null_cells",
+            "minimum",
+            "maximum",
+            "range",
+            "average",
+            "stddev",
+            "variance",
+            "coeff_var",
+            "sum",
+            "first_quartile",
+            "median",
+            "third_quartile",
+            "percentile"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "90",
+          "description": "Percentile to calculate",
+          "name": "percentile",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map to calculate statistics from",
+          "name": "raster",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "point,line,boundary,centroid,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_rast_stats(map,  layer=\"1\",  type=\"point,line,boundary,centroid,area\",  where=None,  raster,  column_prefix,  method=\"number,null_cells,minimum,maximum,range,average,stddev,variance,coeff_var,sum,first_quartile,median,third_quartile,percentile\",  percentile=90,  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.rast.stats.md;xml:interface-description",
+      "token_estimate": 847,
+      "tool": "v.rast.stats"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.geomorphon* calculates terrain forms using machine-vison technique\ncalled geomorphons.\n\n### What is geomorphon\n\n![What is geomorphon](geomorphon.png)\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-m  Use meters to define search units (default is cells)",
+        "-e  Use extended form correction"
+      ],
+      "notes": "From computational point of view there are no limitations of input DEM\nand free parameters used in calculation. However, in practice there are\nsome issues on DEM resolution and search radius. Low resolution DEM\nespecially above 1 km per cell requires smaller than default flatness\nthreshold. On the other hand, only forms with high local elevation\ndifference will be detected correctly. It results from fact that on very\nhigh distance (of order of kilometers or higher) even relatively high\nelevation difference will be recognized as flat. For example at the\ndistance of 8 km (8 cells with 1 km resolution DEM) an relative\nelevation difference of at least 136 m is required to be noticed as\nnon-flat. Flatness distance threshold may be helpful to avoid this\nproblem.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Rasters containing local azimuth of the elongation",
+          "name": "azimuth",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "anglev1",
+          "description": "Comparison mode for zenith/nadir line-of-sight search",
+          "name": "comparison",
+          "options": [
+            "anglev1",
+            "anglev2",
+            "anglev2_distance"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates to profile",
+          "name": "coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "0",
+          "description": "Flatness distance, zero for none",
+          "name": "dist",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing local elongation",
+          "name": "elongation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing maximum difference between extend and central cell",
+          "name": "exposition",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing local extend (area) of the form",
+          "name": "extend",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1",
+          "description": "Flatness threshold (degrees)",
+          "name": "flat",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Most common geomorphic forms",
+          "name": "forms",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing mean relative elevation of the form",
+          "name": "intensity",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Code of binary negative patterns",
+          "name": "negative",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Code of binary positive patterns",
+          "name": "positive",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Profile output file name (\"-\" for stdout)",
+          "name": "profiledata",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Profile output format",
+          "name": "profileformat",
+          "options": [
+            "json",
+            "yaml",
+            "xml"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing difference between max and min elevation of the form extend",
+          "name": "range",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "3",
+          "description": "Outer search radius",
+          "name": "search",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0",
+          "description": "Inner search radius",
+          "name": "skip",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Code of ternary patterns",
+          "name": "ternary",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing variance of form boundary",
+          "name": "variance",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing local width of the form",
+          "name": "width",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_geomorphon(elevation,  forms=None,  ternary=None,  positive=None,  negative=None,  intensity=None,  exposition=None,  range=None,  variance=None,  elongation=None,  azimuth=None,  extend=None,  width=None,  search=3,  skip=0,  flat=1,  dist=0,  comparison=\"anglev1\",  coordinates=None,  profiledata=None,  profileformat=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.geomorphon.md;xml:interface-description",
+      "token_estimate": 1216,
+      "tool": "r.geomorphon"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-p  Do not incorporate the shadowing effect of terrain",
+        "-m  Use the low-memory version of the program"
+      ],
+      "notes": "Solar energy is an important input parameter in different models\nconcerning energy industry, landscape, vegetation, evapotranspiration,\nsnowmelt or remote sensing. Solar rays incidence angle maps can be\neffectively used in radiometric and topographic corrections in\nmountainous and hilly terrain where very accurate investigations should\nbe performed.\n\nThe clear-sky solar radiation model applied in the r.sun is based on the\nwork undertaken for development of European Solar Radiation Atlas\n(Scharmer and Greif 2000, Page et al. 2001, Rigollier 2001). The clear\nsky model estimates the global radiation from the sum of its beam,\ndiffuse and reflected components. The main difference between solar\nradiation models for inclined surfaces in Europe is the treatment of the\ndiffuse component. In the European climate this component is often the\nlargest source of estimation error. Taking into consideration the\nexisting models and their limitation the European Solar Radiation Atlas\nteam selected the Muneer (1990) model as it has a sound theoretical\nbasis and thus more potential for later improvement.\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of the ground albedo coefficient input raster map [-]",
+          "name": "albedo",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "0.2",
+          "description": "A single value of the ground albedo coefficient [-]",
+          "name": "albedo_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of the input aspect map (terrain aspect or azimuth of the solar panel) [decimal degrees]",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "270",
+          "description": "A single value of the orientation (aspect), 270 is south",
+          "name": "aspect_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Output beam irradiance [W.m-2] (mode 1) or irradiation raster map [Wh.m-2.day-1] (mode 2)",
+          "name": "beam_rad",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Civil time zone value, if none, the time will be local solar time",
+          "name": "civil_time",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of real-sky beam radiation coefficient (thick cloud) input raster map [0-1]",
+          "name": "coeff_bh",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of real-sky diffuse radiation coefficient (haze) input raster map [0-1]",
+          "name": "coeff_dh",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "No. of day of the year (1-365)",
+          "name": "day",
+          "options": [],
+          "required": true,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Declination value (overriding the internally computed value) [radians]",
+          "name": "declination",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Output diffuse irradiance [W.m-2] (mode 1) or irradiation raster map [Wh.m-2.day-1] (mode 2)",
+          "name": "diff_rad",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1.0",
+          "description": "Sampling distance step coefficient (0.5-1.5)",
+          "name": "distance_step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of the input elevation raster map [meters]",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Output global (total) irradiance/irradiation [W.m-2] (mode 1) or irradiance/irradiation raster map [Wh.m-2.day-1] (mode 2)",
+          "name": "glob_rad",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "The horizon information input map basename",
+          "name": "horizon_basename",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Angle step size for multidirectional horizon [degrees]",
+          "name": "horizon_step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Output incidence angle raster map (mode 1 only)",
+          "name": "incidout",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Output insolation time raster map [h] (mode 2 only)",
+          "name": "insol_time",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map containing latitudes [decimal degrees]",
+          "name": "lat",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of the Linke atmospheric turbidity coefficient input raster map [-]",
+          "name": "linke",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "3.0",
+          "description": "A single value of the Linke atmospheric turbidity coefficient [-]",
+          "name": "linke_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map containing longitudes [decimal degrees]",
+          "name": "long",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "1",
+          "description": "Read the input files in this number of chunks",
+          "name": "npartitions",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "1",
+          "description": "Number of threads which will be used for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Output ground reflected irradiance [W.m-2] (mode 1) or irradiation raster map [Wh.m-2.day-1] (mode 2)",
+          "name": "refl_rad",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of the input slope raster map (terrain slope or solar panel inclination) [decimal degrees]",
+          "name": "slope",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "0.0",
+          "description": "A single value of inclination (slope)",
+          "name": "slope_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "1367",
+          "description": "Solar constant [W/m^2]",
+          "name": "solar_constant",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0.5",
+          "description": "Time step when computing all-day radiation sums [decimal hours]",
+          "name": "step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Local (solar) time (to be set for mode 1 only) [decimal hours]",
+          "name": "time",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_sun(elevation,  aspect=None,  aspect_value=270,  slope=None,  slope_value=0.0,  linke=None,  linke_value=3.0,  albedo=None,  albedo_value=0.2,  lat=None,  long=None,  coeff_bh=None,  coeff_dh=None,  horizon_basename=None,  horizon_step=None,  incidout=None,  beam_rad=None,  diff_rad=None,  refl_rad=None,  glob_rad=None,  insol_time=None,  day,  step=0.5,  declination=None,  solar_constant=1367,  time=None,  nprocs=1,  distance_step=1.0,  npartitions=1,  civil_time=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.sun.md;xml:interface-description",
+      "token_estimate": 1674,
+      "tool": "r.sun"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-s  SFD: single flow direction, MFD: multiple flow direction",
+        "-4  Allow only horizontal and vertical flow of water",
+        "-m  Only needed if memory requirements exceed available RAM; see manual on how to calculate memory requirements",
+        "-a  See manual for a detailed description of flow accumulation output",
+        "-b  Flow direction in flat areas is modified to look prettier"
+      ],
+      "notes": "Without flag **-m** set, the entire analysis is run in memory maintained\nby the operating system. This can be limiting, but is very fast. Setting\nthis flag causes the program to manage memory on disk which allows very\nlarge maps to be processed but is slower.\n\nFlag **-s** force the module to use single flow direction (SFD, D8)\ninstead of multiple flow direction (MFD). MFD is enabled by default.\n\nBy **-4** flag the user allow only horizontal and vertical flow of\nwater. Stream and slope lengths are approximately the same as outputs\nfrom default surface flow (allows horizontal, vertical, and diagonal\nflow of water). This flag will also make the drainage basins look more\nhomogeneous.\n\nWhen **-a** flag is specified the module will use positive flow\naccumulation even for likely underestimates. When this flag is not set,\ncells with a flow accumulation value that is likely to be an\nunderestimate are converted to the negative. See below for a detailed\ndescription of flow accumulation output.\n\nOption **convergence** specifies convergence factor for MFD. Lower\nvalues result in higher divergence, flow is more widely distributed.\nHigher values result in higher convergence, flow is less widely\ndistributed, becoming more similar to SFD.\n\n[...]",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output accumulation raster map",
+          "name": "accumulation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output basins raster map",
+          "name": "basin",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map blocking overland surface flow",
+          "name": "blocking",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "5",
+          "description": "Convergence factor for MFD (1-10)",
+          "name": "convergence",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name of input depressions raster map",
+          "name": "depression",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map percent of disturbed land",
+          "name": "disturbed_land",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output drainage direction raster map",
+          "name": "drainage",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster representing amount of overland flow per cell",
+          "name": "flow",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output half basins raster map",
+          "name": "half_basin",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope length raster map",
+          "name": "length_slope",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Maximum length of surface flow in map units",
+          "name": "max_slope_length",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map with percentages for flow accumulation.",
+          "name": "retention",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope steepness raster map",
+          "name": "slope_steepness",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output stream power index a \\* tan(b)",
+          "name": "spi",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output stream segments raster map",
+          "name": "stream",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output topographic index ln(a / tan(b)) map",
+          "name": "tci",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Minimum size of exterior watershed basin",
+          "name": "threshold",
+          "options": [],
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_watershed(elevation,  depression=None,  flow=None,  disturbed_land=None,  blocking=None,  retention=None,  threshold=None,  max_slope_length=None,  accumulation=None,  tci=None,  spi=None,  drainage=None,  basin=None,  stream=None,  half_basin=None,  length_slope=None,  slope_steepness=None,  convergence=5,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.watershed.md;xml:interface-description",
+      "token_estimate": 1308,
+      "tool": "r.watershed"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.rast3elev* creates a 3D volume map based on 2D elevation and value\nraster maps. If the 2d and 3d region settings are different, the 2d\nresolution will be adjust to the 3d resolution.\n\n![How r.to.rast3elev works](r.to.rast3elev.png)  \n*How r.to.rast3elev works*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-u  Use the input map values to fill the upper cells",
+        "-l  Use the input map values to fill the lower cells",
+        "-m  Use 3D raster mask (if exists) with input map"
+      ],
+      "notes": "The height of the 2D elevation maps will be used to verify the position\nwithin the 3D region. If the cell value of the elevation raster maps is\nlocated within the 3D region, the cell value of the appropriate 2D input\nraster maps will be written to the associated 3D cell. There are flags\nand options to fill the upper and lower 3D cells with a specific value,\nor the input raster maps values.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map(s)",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the lower cells, default is null",
+          "name": "lower",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output 3D raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "32",
+          "description": "The maximum tile size in kilo bytes. Default is 32KB.",
+          "name": "tilesize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the upper cells, default is null",
+          "name": "upper",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_rast3elev(input,  elevation,  output,  upper=None,  lower=None,  tilesize=32,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.rast3elev.md;xml:interface-description",
+      "token_estimate": 483,
+      "tool": "r.to.rast3elev"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 641,
+      "tool": "r.to.vect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-d  All cells touched by the line will be set, not only those on the render path"
+      ],
+      "notes": "In order to avoid unexpected results, the type of vector features should\nalways be specified. The default is to convert all vector features, but\nif only e.g. areas should be converted use *type=area* rather than\n*type=point,line,area*.\n\n*v.to.rast* will only affect data in areas lying inside the boundaries\nof the current geographic region. A grid cell belongs to the area where\nthe grid cell center falls into.\n\nBefore running *v.to.rast*, the user should therefore ensure that the\ncurrent geographic region is correctly set and that the region\nresolution is at the desired level.\n\nEither the ***column*** parameter or the ***value*** parameter must be\nspecified. The ***use*** option may be specified alone when using the\n*dir* option.\n\n***use*** options are:\n\n- *attr* - read values from attribute table (default)\n- *cat* - read values from category\n- *value* - use value specified by ***value*** option\n- *z* - use z coordinate (points or contours only)\n- *dir* - line direction in degrees counterclockwise from east (lines\n  only)\n\nThe ***column*** parameter uses an existing column from the vector map\ndatabase table as the category value in the output raster map. Existing\ntable columns can be shown by using *[db.describe](db.describe.md)*.\n\n[...]",
+      "omissions": [
+        "ALTERNATIVES"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of column for 'attr' parameter (data type must be numeric)",
+          "name": "attribute_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of column used as raster category labels",
+          "name": "label_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of color definition column (with RRR:GGG:BBB entries)",
+          "name": "rgb_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Source of raster values",
+          "name": "use",
+          "options": [
+            "attr",
+            "cat",
+            "value",
+            "z",
+            "dir"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Raster value (for use=value)",
+          "name": "value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_rast(input,  layer=\"1\",  type=\"point,line,area\",  cats=None,  where=None,  output,  use,  attribute_column=None,  rgb_column=None,  label_column=None,  value=1,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.rast.md;xml:interface-description",
+      "token_estimate": 841,
+      "tool": "v.to.rast"
+    }
+  ],
+  "omissions": [
+    "v.rast.stats: EXAMPLES",
+    "v.rast.stats: DESCRIPTION (truncated)",
+    "v.rast.stats: NOTES (truncated)",
+    "r.geomorphon: EXAMPLES",
+    "r.geomorphon: DESCRIPTION (truncated)",
+    "r.sun: EXAMPLES",
+    "r.sun: DESCRIPTION (truncated)",
+    "r.sun: NOTES (truncated)",
+    "r.watershed: EXAMPLES",
+    "r.to.rast3elev: EXAMPLES",
+    "r.to.vect: EXAMPLES",
+    "r.to.vect: DESCRIPTION (truncated)",
+    "v.to.rast: ALTERNATIVES"
+  ],
+  "tokens": 7010,
+  "tool": null
+}

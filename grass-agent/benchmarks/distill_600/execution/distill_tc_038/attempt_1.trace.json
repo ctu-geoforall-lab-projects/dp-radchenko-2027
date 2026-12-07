@@ -1,0 +1,67 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "r.geomorphon: EXAMPLES",
+    "r.geomorphon: DESCRIPTION (truncated)",
+    "r.slope.aspect: EXAMPLES",
+    "r.slope.aspect: DESCRIPTION (truncated)",
+    "r.profile: EXAMPLES",
+    "r.sun: EXAMPLES",
+    "r.sun: DESCRIPTION (truncated)",
+    "r.sun: NOTES (truncated)"
+  ],
+  "manual_tokens": 6801,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.geomorphon",
+    "r.slope.aspect",
+    "r.profile",
+    "r.sun",
+    "r.relief"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.geomorphon",
+      "r.slope.aspect",
+      "r.profile",
+      "r.sun",
+      "r.relief"
+    ],
+    "layers": [
+      "elevation"
+    ],
+    "manual_tokens": 6801,
+    "matched_layers": [
+      "elevation"
+    ],
+    "omissions": [
+      "r.geomorphon: EXAMPLES",
+      "r.geomorphon: DESCRIPTION (truncated)",
+      "r.slope.aspect: EXAMPLES",
+      "r.slope.aspect: DESCRIPTION (truncated)",
+      "r.profile: EXAMPLES",
+      "r.sun: EXAMPLES",
+      "r.sun: DESCRIPTION (truncated)",
+      "r.sun: NOTES (truncated)"
+    ],
+    "retrieved_cards": [
+      "r.geomorphon",
+      "r.slope.aspect",
+      "r.profile",
+      "r.sun",
+      "r.relief"
+    ]
+  },
+  "synthesis_completion_tokens": 208,
+  "synthesis_prompt_tokens": 7760,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

@@ -1,0 +1,53 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Compute shaded relief from the elevation raster",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "elevation_shade"
+        ],
+        "tool": "r.relief"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 86,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 651,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.relief",
+    "r.import",
+    "r.sunhours",
+    "r.sun",
+    "r.shade",
+    "r.horizon",
+    "r.resamp.rst",
+    "r.his",
+    "r.sunmask",
+    "r.plane",
+    "r.geomorphon",
+    "r.slope.aspect"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

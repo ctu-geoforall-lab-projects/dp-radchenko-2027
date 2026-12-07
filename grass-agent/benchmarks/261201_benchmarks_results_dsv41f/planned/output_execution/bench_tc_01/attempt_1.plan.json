@@ -1,0 +1,58 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The available vector map 'streams' is the stream network referenced by the task."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "distance=200 meters",
+          "output geometry type=area"
+        ],
+        "id": 1,
+        "inputs": [
+          "streams"
+        ],
+        "intent": "Create a 200-meter buffer around the stream network and write buffered areas to a vector map.",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_streams_buffer"
+        ],
+        "tool": "v.buffer"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 319,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 585,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.buffer",
+    "v.to.db",
+    "v.net.path",
+    "v.net.distance",
+    "v.to.points",
+    "v.net.flow",
+    "v.net.allpairs",
+    "v.neighbors",
+    "v.voronoi",
+    "v.net.bridge",
+    "v.patch",
+    "v.distance"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

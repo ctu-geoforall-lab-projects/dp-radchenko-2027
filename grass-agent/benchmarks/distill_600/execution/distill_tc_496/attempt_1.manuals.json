@@ -1,0 +1,751 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-a  Do not align the current region to the raster elevation map",
+        "-e  Compute output at edges and near NULL values",
+        "-n  Default: degrees counter-clockwise from East, with flat = 0"
+      ],
+      "notes": "To ensure that the raster elevation map is not inappropriately\nresampled, the settings for the current region are modified slightly\n(for the execution of the program only): the resolution is set to match\nthe resolution of the elevation raster map and the edges of the region\n(i.e. the north, south, east and west) are shifted, if necessary, to\nline up along edges of the nearest cells in the elevation map. If the\nuser really wants the raster elevation map resampled to the current\nregion resolution, the **-a** flag should be specified.\n\nThe current mask is ignored.\n\nThe algorithm used to determine slope and aspect uses a 3x3 neighborhood\naround each cell in the raster elevation map. Thus, slope and aspect are\nnot determineed for cells adjacent to the edges and NULL cells in the\nelevation map layer. These cells are by default set to nodata in output\nraster maps. With the **-e** flag, output values are estimated for these\ncells, avoiding cropping along the edges.\n\nHorn's formula is used to find the first order derivatives in x and y\ndirections.\n\nOnly when using integer elevation models, the aspect is biased in 0, 45,\n90, 180, 225, 270, 315, and 360 directions; i.e., the distribution of\naspect categories is very uneven, with peaks at 0, 45,..., 360\ncategories. When working with floating point elevation models, no such\naspect bias occurs.\n\n### PERFORMANCE\n\nTo enable parallel processing, the user can specify the number of\nthreads to be used with the **nprocs** parameter (default 1). The\n**memory** parameter (default 300) can also be provided to determine the\nsize of the buffer for computation.\n\n![benchmark for number of cells](r_slope_aspect_benchmark_size.png)\n![benchmark for memory size](r_slope_aspect_benchmark_memory.png)  \n*Figure: Benchmark on the left shows execution time for different number\nof cells, benchmark on the right shows execution time for different\nmemory size for 5000x5000 raster. See benchmark scripts in source code.\n(Intel Core i9-10940X CPU @ 3.30GHz x 28)*\n\nTo reduce the memory requirements to minimum, set option **memory** to\nzero. To take advantage of the parallelization, GRASS needs to\ncompiled with OpenMP enabled.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output aspect raster map",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output first order partial derivative dx (E-W slope) raster map",
+          "name": "dx",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output second order partial derivative dxx raster map",
+          "name": "dxx",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output second order partial derivative dxy raster map",
+          "name": "dxy",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output first order partial derivative dy (N-S slope) raster map",
+          "name": "dy",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output second order partial derivative dyy raster map",
+          "name": "dyy",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "degrees",
+          "description": "Format for reporting the slope",
+          "name": "format",
+          "options": [
+            "degrees",
+            "percent"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0.0",
+          "description": "Minimum slope value (in percent) for which aspect is computed",
+          "name": "min_slope",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output profile curvature raster map",
+          "name": "pcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "FCELL",
+          "description": "Type of output aspect and slope maps",
+          "name": "precision",
+          "options": [
+            "CELL",
+            "FCELL",
+            "DCELL"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope raster map",
+          "name": "slope",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output tangential curvature raster map",
+          "name": "tcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1.0",
+          "description": "Multiplicative factor to convert elevation units to horizontal units",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_slope_aspect(elevation,  slope=None,  aspect=None,  format=\"degrees\",  precision=\"FCELL\",  pcurvature=None,  tcurvature=None,  dx=None,  dy=None,  dxx=None,  dyy=None,  dxy=None,  zscale=1.0,  min_slope=0.0,  nprocs=0,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.slope.aspect.md;xml:interface-description",
+      "token_estimate": 1480,
+      "tool": "r.slope.aspect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-i  Create inverse mask",
+        "-r  Remove existing mask (overrides other options)"
+      ],
+      "notes": "The above method for specifying a \"mask\" may seem counterintuitive.\nAreas inside the mask are not hidden; areas outside the mask will be\nignored until the mask is removed.\n\n*r.mask* uses *r.reclass* to create a reclassification of an existing\nraster map and names it `MASK` by default. A reclass map takes up less\nspace, but is affected by any changes to the underlying map from which\nit was created. The user can select category values from the input\nraster to use in the mask with the *maskcats* parameter; if *r.mask* is\nrun from the command line, the category values listed in *maskcats* must\nbe quoted (see example below). Note that the *maskcats* can only be used\nif the input map is an integer map.\n\n### Different ways to create a mask\n\nMask can be created using *r.mask* or by creating a mask raster map\ndirectly.\n\nThe *r.mask* tool creates a mask with values 1 and NULL. By default,\n*r.mask* converts all non-NULL cells to 1. If a raster with ones (1) and\nNULLs values is used with *r.mask*, all raster cells with value 1 will\nbe included in the computation, while those with NULL will be masked\nout.\n\n```sh\nr.mapcalc -s \"map1 = if(row() < col(), 1, null())\"\nr.mask raster=map1\n```\n\nIf a binary map with zeros and ones as values is used with *r.mask*, and\nboth NULLs and zeros should be masked out, the **maskcats** parameter\ncan be used to specify the values that should be masked out:\n\n```sh\nr.mapcalc -s \"map2 = if(row() < col(), 1, 0)\"\nr.mask raster=map2 maskcats=\"0\"\n```\n\nMask can also be created directly using any tools that have a raster as\noutput, by naming the output raster `MASK` (or whatever the `GRASS_MASK`\nenvironment variable is set to). Both NULLs and zeros will be masked out\nin the raster mask. This allows for creation of a simple binary raster\nwith only ones and zeros where cells with zeros in the mask raster are\nexcluded from the computation (behaving as if they were NULL). A raster\nwith zeros and ones can be created and used directly as a mask by naming\nthe output raster `MASK`, e.g., using raster algebra:\n\n```sh\nr.mapcalc -s \"MASK = if(row() < col(), 1, 0)\"\n```\n\n### Handling of floating-point maps\n\n*r.mask* treats floating-point maps the same as integer maps (except\nthat floating maps are not allowed in combination with the *maskcats*\nparameter); all non-NULL values of the input raster map are converted to\n1 and are thus part of the mask. In the example below, all raster cells\nare part of the mask, i.e., nothing is blocked out from analysis and/or\ndisplay.\n\n[...]",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values (vector)",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (vector)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "\\\"*",
+          "description": "Raster values to use for mask",
+          "name": "maskcats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of raster map to use as mask",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of vector map to use as mask",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword (vector)",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_mask(raster=None,  maskcats=\"\\\"*,  vector=None,  layer=\"1\",  cats=None,  where=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.mask.md;xml:interface-description",
+      "token_estimate": 1013,
+      "tool": "r.mask"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.relief* creates a raster shaded relief map based on current\nresolution settings and on sun altitude, azimuth, and z-exaggeration\nvalues entered by the user.\n\nThe parameters controlling the shading are:\n\n1. An **input** raster map to provide elevation values for the shaded\n    relief map. Typically, this would be a map layer of elevation;\n    however, any raster map layer can be named.\n2. The **altitude** of the sun in degrees above the horizon (a value\n    between 0 and 90 degrees).\n3. The **azimuth** of the sun in degrees to the east of north (a value\n    between 0 and 360 degrees; clockwise from north)\n4. The scaling parameter, which compensates for a different horizontal\n    **scale** than vertical scale. If **scale** is a number, then the\n    ewres and nsres are multiplied by that scale to calculate the\n    shading. (Default=1.0 for equivalent horizontal and vertical\n    scales.)\n5. The **zscale** exaggeration factor that changes the apparent relief\n    for the shaded relief map. This can be any positive (or negative)\n    floating point value. (default=1.0)\n6. Horizontal distances are calculated in meters, using geodesic\n    distances for a latitude-longitude projection. With an elevation map\n    measured in feet, the **units** option can be set to automatically\n    convert meters to international feet (0.3048 meters = 1 foot) or\n    survey feet (1200 / 3937 meters = 1 foot). The **units** parameter\n    overrides the **scale** parameter.\n\n*r.relief* assigns a grey-scale color table to the new shaded relief\nmap.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\nr.relief input=elevation output=elevation_shade",
+        "r.shade shade=elevation_shade color=elevation output=elevation_shaded"
+      ],
+      "flags": [],
+      "notes": "To visually improve the result of shade maps from low resolution\nelevation models, use *[r.resamp.interp](r.resamp.interp.md)* with\nbilinear or bicubic method to resample the DEM at higher resolution.\n*r.relief* is then run on the resampled DEM.\n\nThe current mask is ignored.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "30",
+          "description": "Altitude of the sun in degrees above the horizon",
+          "name": "altitude",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "270",
+          "description": "Azimuth of the sun in degrees to the east of north",
+          "name": "azimuth",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster (typically elevation) map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output shaded relief map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1",
+          "description": "Scale factor for converting meters to elevation units",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Elevation units (overrides scale factor)",
+          "name": "units",
+          "options": [
+            "intl",
+            "survey"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Factor for exaggerating relief",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_relief(input,  output,  altitude=30,  azimuth=270,  zscale=1,  scale=1,  units=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.relief.md;xml:interface-description",
+      "token_estimate": 892,
+      "tool": "r.relief"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-p  Do not incorporate the shadowing effect of terrain",
+        "-m  Use the low-memory version of the program"
+      ],
+      "notes": "Solar energy is an important input parameter in different models\nconcerning energy industry, landscape, vegetation, evapotranspiration,\nsnowmelt or remote sensing. Solar rays incidence angle maps can be\neffectively used in radiometric and topographic corrections in\nmountainous and hilly terrain where very accurate investigations should\nbe performed.\n\nThe clear-sky solar radiation model applied in the r.sun is based on the\nwork undertaken for development of European Solar Radiation Atlas\n(Scharmer and Greif 2000, Page et al. 2001, Rigollier 2001). The clear\nsky model estimates the global radiation from the sum of its beam,\ndiffuse and reflected components. The main difference between solar\nradiation models for inclined surfaces in Europe is the treatment of the\ndiffuse component. In the European climate this component is often the\nlargest source of estimation error. Taking into consideration the\nexisting models and their limitation the European Solar Radiation Atlas\nteam selected the Muneer (1990) model as it has a sound theoretical\nbasis and thus more potential for later improvement.\n\nDetails of underlying equations used in this program can be found in the\nreference literature cited below or book published by Neteler and\nMitasova: Open Source GIS: A GRASS GIS Approach (published in Kluwer\nAcademic Publishers in 2002).\n\nAverage monthly values of the Linke turbidity coefficient for a mild\nclimate in the northern hemisphere (see reference literature for your\nstudy area):\n\n| Month      | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec | annual |\n|------------|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|--------|\n| mountains  | 1.5 | 1.6 | 1.8 | 1.9 | 2.0 | 2.3 | 2.3 | 2.3 | 2.1 | 1.8 | 1.6 | 1.5 | 1.90   |\n| rural      | 2.1 | 2.2 | 2.5 | 2.9 | 3.2 | 3.4 | 3.5 | 3.3 | 2.9 | 2.6 | 2.3 | 2.2 | 2.75   |\n| city       | 3.1 | 3.2 | 3.5 | 4.0 | 4.2 | 4.3 | 4.4 | 4.3 | 4.0 | 3.6 | 3.3 | 3.1 | 3.75   |\n| industrial | 4.1 | 4.3 | 4.7 | 5.3 | 5.5 | 5.7 | 5.8 | 5.7 | 5.3 | 4.9 | 4.5 | 4.2 | 5.00   |\n\nPlanned improvements include the use of the SOLPOS algorithm for solar\ngeometry calculations and internal computation of aspect and slope.\n\n### Solar time\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of the ground albedo coefficient input raster map [-]",
+          "name": "albedo",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "0.2",
+          "description": "A single value of the ground albedo coefficient [-]",
+          "name": "albedo_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of the input aspect map (terrain aspect or azimuth of the solar panel) [decimal degrees]",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "270",
+          "description": "A single value of the orientation (aspect), 270 is south",
+          "name": "aspect_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Output beam irradiance [W.m-2] (mode 1) or irradiation raster map [Wh.m-2.day-1] (mode 2)",
+          "name": "beam_rad",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Civil time zone value, if none, the time will be local solar time",
+          "name": "civil_time",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of real-sky beam radiation coefficient (thick cloud) input raster map [0-1]",
+          "name": "coeff_bh",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of real-sky diffuse radiation coefficient (haze) input raster map [0-1]",
+          "name": "coeff_dh",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "No. of day of the year (1-365)",
+          "name": "day",
+          "options": [],
+          "required": true,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Declination value (overriding the internally computed value) [radians]",
+          "name": "declination",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Output diffuse irradiance [W.m-2] (mode 1) or irradiation raster map [Wh.m-2.day-1] (mode 2)",
+          "name": "diff_rad",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1.0",
+          "description": "Sampling distance step coefficient (0.5-1.5)",
+          "name": "distance_step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of the input elevation raster map [meters]",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Output global (total) irradiance/irradiation [W.m-2] (mode 1) or irradiance/irradiation raster map [Wh.m-2.day-1] (mode 2)",
+          "name": "glob_rad",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "The horizon information input map basename",
+          "name": "horizon_basename",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Angle step size for multidirectional horizon [degrees]",
+          "name": "horizon_step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Output incidence angle raster map (mode 1 only)",
+          "name": "incidout",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Output insolation time raster map [h] (mode 2 only)",
+          "name": "insol_time",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map containing latitudes [decimal degrees]",
+          "name": "lat",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of the Linke atmospheric turbidity coefficient input raster map [-]",
+          "name": "linke",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "3.0",
+          "description": "A single value of the Linke atmospheric turbidity coefficient [-]",
+          "name": "linke_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map containing longitudes [decimal degrees]",
+          "name": "long",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "1",
+          "description": "Read the input files in this number of chunks",
+          "name": "npartitions",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "1",
+          "description": "Number of threads which will be used for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Output ground reflected irradiance [W.m-2] (mode 1) or irradiation raster map [Wh.m-2.day-1] (mode 2)",
+          "name": "refl_rad",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of the input slope raster map (terrain slope or solar panel inclination) [decimal degrees]",
+          "name": "slope",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "0.0",
+          "description": "A single value of inclination (slope)",
+          "name": "slope_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "1367",
+          "description": "Solar constant [W/m^2]",
+          "name": "solar_constant",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0.5",
+          "description": "Time step when computing all-day radiation sums [decimal hours]",
+          "name": "step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Local (solar) time (to be set for mode 1 only) [decimal hours]",
+          "name": "time",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_sun(elevation,  aspect=None,  aspect_value=270,  slope=None,  slope_value=0.0,  linke=None,  linke_value=3.0,  albedo=None,  albedo_value=0.2,  lat=None,  long=None,  coeff_bh=None,  coeff_dh=None,  horizon_basename=None,  horizon_step=None,  incidout=None,  beam_rad=None,  diff_rad=None,  refl_rad=None,  glob_rad=None,  insol_time=None,  day,  step=0.5,  declination=None,  solar_constant=1367,  time=None,  nprocs=1,  distance_step=1.0,  npartitions=1,  civil_time=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.sun.md;xml:interface-description",
+      "token_estimate": 2027,
+      "tool": "r.sun"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.rast3elev* creates a 3D volume map based on 2D elevation and value\nraster maps. If the 2d and 3d region settings are different, the 2d\nresolution will be adjust to the 3d resolution.\n\n![How r.to.rast3elev works](r.to.rast3elev.png)  \n*How r.to.rast3elev works*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "Simple Spearfish sample data set example\n\n```sh\ng.region raster=elevation.10m -p\ng.region res=200 res3=200 t=2000 b=0 tbres=20 -p\n\n# Write the values of raster map soils based on the elevation of elevation.10m\n# to the 3D map volev\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_l and fill the lower cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_l -l\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_u and fill the upper cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_u -u\n\n# Example with multiple elevation maps."
+      ],
+      "flags": [
+        "-u  Use the input map values to fill the upper cells",
+        "-l  Use the input map values to fill the lower cells",
+        "-m  Use 3D raster mask (if exists) with input map"
+      ],
+      "notes": "The height of the 2D elevation maps will be used to verify the position\nwithin the 3D region. If the cell value of the elevation raster maps is\nlocated within the 3D region, the cell value of the appropriate 2D input\nraster maps will be written to the associated 3D cell. There are flags\nand options to fill the upper and lower 3D cells with a specific value,\nor the input raster maps values.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map(s)",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the lower cells, default is null",
+          "name": "lower",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output 3D raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "32",
+          "description": "The maximum tile size in kilo bytes. Default is 32KB.",
+          "name": "tilesize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the upper cells, default is null",
+          "name": "upper",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_rast3elev(input,  elevation,  output,  upper=None,  lower=None,  tilesize=32,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.rast3elev.md;xml:interface-description",
+      "token_estimate": 714,
+      "tool": "r.to.rast3elev"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-s  This flag is deprecated and will be removed in a future release. Seeding is automatic or use parameter seed.",
+        "-l  List input and output maps"
+      ],
+      "notes": "### Usage from command line\n\nExtra care must be taken if the expression is given on the command line.\nSome characters have special meaning to the UNIX shell. These include,\namong others:\n\n```sh\n* ( ) > & |\n```\n\nIt is advisable to put single quotes around the expression; e.g.:\n\n```sh\n'result = elevation * 2'\n```\n\nWithout the quotes, the `*`, which has special meaning to the UNIX\nshell, would be altered and *r.mapcalc* would see something other than\nthe `*`.\n\n### Multiple computations\n\nIn general, it's preferable to do as much as possible in each r.mapcalc\ncommand. E.g. rather than:\n\n```sh\n        r.mapcalc \"$GIS_OPT_OUTPUT.r = r#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * r#$GIS_OPT_SECOND\"\n        r.mapcalc \"$GIS_OPT_OUTPUT.g = g#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * g#$GIS_OPT_SECOND\"\n        r.mapcalc \"$GIS_OPT_OUTPUT.b = b#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * b#$GIS_OPT_SECOND\"\n```\n\nuse:\n\n```sh\n    r.mapcalc <<EOF\n        $GIS_OPT_OUTPUT.r = r#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * r#$GIS_OPT_SECOND\n        $GIS_OPT_OUTPUT.g = g#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * g#$GIS_OPT_SECOND\n        $GIS_OPT_OUTPUT.b = b#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * b#$GIS_OPT_SECOND\n        EOF\n```\n\nas the latter will read each input map only once.\n\n### Backwards compatibility\n\nFor the backwards compatibility with GRASS 6, if no options are given,\nit manufactures `file=-` (which reads from stdin), so you can continue\nto use e.g.:\n\n```sh\nr.mapcalc < file\n```\n\nor:\n\n```sh\nr.mapcalc <<EOF\nfoo = 1\nEOF\n```\n\nBut unless you need compatibility with previous GRASS versions, use\n`file=` explicitly, as stated above.\n\nWhen the map name contains uppercase letter(s) or a dot which are not\nallowed to be in module option names, the *r.mapcalc* command will be\nvalid also without quotes:\n\n```sh\nr.mapcalc elevation_A=1\nr.mapcalc elevation.1=1\n```\n\nHowever, this syntax is not recommended as quotes as stated above more\nsafe. Using quotes is both backwards compatible and valid in future.\n\n### Interactive input in command line\n\n[...]",
+      "omissions": [
+        "ALTERNATIVES",
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Expression to evaluate",
+          "name": "expression",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "File containing expression(s) to evaluate Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "current",
+          "description": "The computational region that should be used.",
+          "name": "region",
+          "options": [
+            "current",
+            "intersect",
+            "union"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Seed value for the random number generator",
+          "name": "seed",
+          "options": [],
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_mapcalc(expression=None,  region=\"current\",  file=None,  seed=None,  nprocs=0,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.mapcalc.md;xml:interface-description",
+      "token_estimate": 1008,
+      "tool": "r.mapcalc"
+    }
+  ],
+  "omissions": [
+    "r.slope.aspect: EXAMPLES",
+    "r.slope.aspect: DESCRIPTION (truncated)",
+    "r.sun: EXAMPLES",
+    "r.sun: DESCRIPTION (truncated)",
+    "r.sun: NOTES (truncated)",
+    "r.mapcalc: ALTERNATIVES",
+    "r.mapcalc: EXAMPLES",
+    "r.mapcalc: DESCRIPTION (truncated)",
+    "r.mapcalc: NOTES (truncated)"
+  ],
+  "tokens": 7135,
+  "tool": null
+}

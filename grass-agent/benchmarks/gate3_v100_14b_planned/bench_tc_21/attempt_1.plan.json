@@ -1,0 +1,53 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "lakes"
+        ],
+        "intent": "Convert the lakes raster cells into vector polygons",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_lakes_polygons"
+        ],
+        "tool": "r.to.vect"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 84,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 608,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.to.vect",
+    "r.import",
+    "v.to.rast",
+    "v.to.rast3",
+    "r.carve",
+    "v.neighbors",
+    "r.clump",
+    "r.to.rast3elev",
+    "r.neighbors",
+    "r.random",
+    "r.to.rast3",
+    "r.plane"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

@@ -1,0 +1,490 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.cross* creates an *output* raster map layer representing all unique\ncombinations of category values in the raster input layers\n(**input**=*name,name,name*, ...). At least two, but not more than 30,\n*input* map layers must be specified. The user must also specify a name\nto be assigned to the *output* raster map layer created by *r.cross*.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-z  Non-NULL data only"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Names of 2-30 input raster maps",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_cross(input,  output,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.cross.md;xml:interface-description",
+      "token_estimate": 226,
+      "tool": "r.cross"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.cost* determines the cumulative cost of moving to each cell on a\n*cost surface* (the **input** raster map) from other user-specified\ncell(s) whose locations are specified by their geographic coordinate(s).\nEach cell in the original cost surface map will contain a category value\nwhich represents the cost of traversing that cell. *r.cost* will\nproduce 1) an **output** raster map in which each cell contains the\nlowest total cost of traversing the space between each cell and the\nuser-specified points (diagonal costs are multiplied by a factor that\ndepends on the dimensions of the cell) and 2) a second raster map layer\nshowing the movement direction to the next cell on the path back to the\nstart point (see [Movement Direction](#movement-direction)). This module uses the\ncurrent geographic region settings. The **output** map will be of the\nsame data format as the **input** map, integer or floating point.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "Input:\n         COST SURFACE\n       . . . . . . . . . . . . . . .\n       . 2 . 2 . 1 . 1 . 5 . 5 . 5 .\n       . . . . . . . . . . . . . . .\n       . 2 . 2 . 8 . 8 . 5 . 2 . 1 .\n       . . . . . . . . . . . . . . .\n       . 7 . 1 . 1 . 8 . 2 . 2 . 2 .\n       . . . . . . . . . . . . . . .\n       . 8 . 7 . 8 . 8 . 8 . 8 . 5 .\n       . . . . . . . . . . _____ . .\n       . 8 . 8 . 1 . 1 . 5 | 3 | 9 .\n       . . . . . . . . . . |___| . .\n       . 8 . 1 . 1 . 2 . 5 . 3 . 9 .\n       . . . . . . . . . . . . . . .\n\n\nOutput (using -k):                Output (not using -k):\n   CUMULATIVE COST SURFACE           CUMULATIVE COST SURFACE\n . . . . . . . . . . . . . . .     . . . . * * * * * . . . . . .\n . 21. 21. 20. 19. 17. 15. 14.     . 22. 21* 21* 20* 17. 15. 14.\n . . . . . . . . . . . . . . .     . . . . * * * * * . . . . . .\n . 20. 19. 22. 19. 15. 12. 11.     . 20. 19. 22* 20* 15. 12. 11.\n . . . . . . . . . . . . . . .     . . . . . . * * * * * . . . .\n . 22. 18. 17. 17. 12. 11.  9.     . 22. 18. 17* 18* 13* 11.  9.\n . . . . . . . . . . . . . . .     . . . . . . * * * * * . . . .\n . 21. 14. 13. 12.  8.  6.  6.     . 21. 14. 13. 12.  8.  6.  6.\n . . . . . . . . . .  _____. .     . . . . . . . . . . . . . . .\n . 16. 13.  8.  7.  4 | 0 | 6.     . 16. 13.  8. 7 .  4.  0.  6.\n . . . . . . . . . .  |___|. .     . . . . . . . . . . . . . . .\n . 14.  9.  8.  9.  6.  3.  8.     . 14.  9.  8. 9 .  6.  3.  8.\n . . . . . . . . . . . . . . .     . . . . . . . . . . . . . . .",
+        "g.region raster=roads -p\n  r.mapcalc \"area.one = 1\"\n  r.cost -k input=area.one output=distance start_raster=roads\n  d.rast distance\n  d.rast.num distance\n\n  #transform to metric distance from cell distance using the raster resolution:\n  r.mapcalc \"dist_meters = distance * (ewres()+nsres())/2.\"\n  d.rast dist_meters"
+      ],
+      "flags": [
+        "-k  Use the 'Knight's move'; slower, but more accurate",
+        "-n  Keep null values in output raster map",
+        "-r  Start with values in raster map",
+        "-i  Print info about disk space and memory requirements and exit",
+        "-b  Create bitmask encoded directions"
+      ],
+      "notes": "Paths from any point to the nearest starting point of *r.cost* can be\nextracted with *[r.path](r.path.md)* by using the direction output map\nof *r.cost*.\n\n### Algorithm notes\n\nThe fundamental approach to calculating minimum travel cost is as\nfollows:\n\nThe user generates a raster map indicating the cost of traversing each\ncell in the north-south and east-west directions. This map, along with a\nset of starting points are submitted to *r.cost*. The starting points\nare put into a heap of cells from which costs to the adjacent cells are\nto be calculated. The cell on the heap with the lowest cumulative cost\nis selected for computing costs to the neighboring cells. Costs are\ncomputed and those cells are put on the heap and the originating cell is\nfinalized. This process of selecting the lowest cumulative cost cell,\ncomputing costs to the neighbors, putting the neighbors on the heap and\nremoving the originating cell from the heap continues until the heap is\nempty.\n\nThe most time consuming aspect of this algorithm is the management of\nthe heap of cells for which cumulative costs have been at least\ninitially computed. *r.cost* uses a minimum heap for efficiently\ntracking the next cell with the lowest cumulative costs.\n\n*r.cost*, like most all GRASS raster programs, is also made to be run on\nmaps larger that can fit in available computer memory. As the algorithm\nworks through the dynamic heap of cells it can move almost randomly\naround the entire area. *r.cost* divides the entire area into a number\nof pieces and swaps these pieces in and out of memory (to and from disk)\nas needed. This provides a virtual memory approach optimally designed\nfor 2-D raster maps. The amount of memory to be used by *r.cost* can be\ncontrolled with the **memory** option, default is 300 MB. For systems\nwith less memory this value will have to be set to a lower value.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map containing grid cell cost information",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "0",
+          "description": "Maximum cumulative cost",
+          "name": "max_cost",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map with nearest start point",
+          "name": "nearest",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Cost assigned to null cells. By default, null cells are excluded",
+          "name": "null_cost",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map to contain movement directions",
+          "name": "outdir",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map solving equal costs",
+          "name": "solver",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of starting point(s) (E,N)",
+          "name": "start_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting vector points map",
+          "name": "start_points",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting raster points map",
+          "name": "start_raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of stopping point(s) (E,N)",
+          "name": "stop_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of stopping vector points map",
+          "name": "stop_points",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_cost(input,  output,  solver=None,  nearest=None,  outdir=None,  start_points=None,  stop_points=None,  start_raster=None,  start_coordinates=None,  stop_coordinates=None,  max_cost=0,  null_cost=None,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.cost.md;xml:interface-description",
+      "token_estimate": 2010,
+      "tool": "r.cost"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.category* prints the category values and labels for the raster map\nlayer specified by **map**=*name* to standard output. You can also use\nit to set category labels for a raster map.\n\nThe user can specify all needed parameters on the command line, and run\nthe program non-interactively. If the user does not specify any\ncategories (e.g., using the optional **cats**=*range*\\[,*range*,...\\]\nargument), then all the category values and labels for the named raster\nmap layer that occur in the map are printed. The entire *map* is read\nusing *[r.describe](r.describe.md)*, to determine which categories occur\nin the *map*. If a listing of categories is specified, then the labels\nfor those categories only are printed. The *cats* may be specified as\nsingle category values, or as ranges of values. The user may also\n(optionally) specify that a field separator other than a space or tab be\nused to separate the category value from its corresponding category\nlabel in the output, by using the\n**separator**=*character*\\|*space*\\|*tab* option (see example below). If\nno field separator is specified by the user, a tab is used to separate\nthese fields in the output, by default.\n\nThe output is sent to standard output in the form of one category per\nline, with the category value first on the line, then an ASCII TAB\ncharacter (or whatever single character or space is specified using the\n**separator** parameter), then the label for the category.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "r.category map=landclass96\n1   developed\n2   agriculture\n3   herbaceous\n4   shrubland\n5   forest\n6   water\n7   sediment",
+        "r.category map=landclass96 cats=2,5-7\n2   agriculture\n5   forest\n6   water\n7   sediment"
+      ],
+      "flags": [],
+      "notes": "Any ASCII TAB characters which may be in the label are replaced by\nspaces.\n\nThe output from *r.category* can be redirected into a file, or piped\ninto another program.\n\n### Input from a file\n\nThe **rules** option allows the user to assign category labels from\nvalues found in a file (without header). The label can refer to a single\ncategory, range of categories, floating point value, or a range of\nfloating point values. The format is given as follows (when separator is\nset to colon; no white space must be used after the separator):\n\n```sh\ncat:Label\nval1:val2:Label\n```\n\nIf the filename is given as \"-\", the category labels are read from\n`stdin`\n\n### Default and dynamic category labels\n\nDefault and dynamic category labels can be created for categories that\nare not explicitly labeled. The coefficient line can be followed by\nexplicit category labels which override the format label generation.\n\n```sh\n   0:no data\n   2:   .\n   5:   .             ## explicit category labels\n   7:   .\n```\n\nexplicit labels can be also of the form:\n\n```sh\n   5.5:5:9 label description\n   or\n   15:30  label description\n```\n\nIn the format line\n\n- `$1` refers to the value `num*5.0+1000` (ie, using the first 2\n  coefficients)\n- `$2` refers to the value `num*5.0+1005` (ie, using the last 2\n  coefficients)\n\n`$1.2` will print `$1` with 2 decimal places.\n\nAlso, the form `$?xxx$yyy$` translates into `yyy` if the category is 1,\nxxx otherwise. The `$yyy$` is optional. Thus\n\n`$1 meter$?s`\n\nwill become:  \n`1 meter` (for category 1)  \n`2 meters` (for category 2), etc.\n\n`label_format='Elevation: $1.2 to $2.2 feet' ## Format Statement`  \n`coefficients=\"5.0,1000,5.0,1005\" ## Coefficients`\n\nThe format and coefficients above would be used to generate the\nfollowing statement in creation of the format appropriate category\nstring for category \"num\":\n\n`sprintf(buff,\"Elevation: %.2f to %.2f feet\", num*5.0+1000, num*5.0*1005)`\n\nNote: while both the format and coefficient lines must be present a\nblank line for the format string will effectively suppress automatic\nlabel generation.\n\nTo use a \"`$`\" in the label without triggering the plural test, put\n\"`$$`\" in the format string.\n\nUse 'single quotes' when using a \"`$`\" on the command line to avoid\nunwanted shell substitution.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Dynamic label coefficients",
+          "name": "coefficients",
+          "options": [],
+          "required": false,
+          "type": "mult1,offset1,mult2,offset2"
+        },
+        {
+          "default": "none",
+          "description": "Color format",
+          "name": "color_format",
+          "options": [
+            "none",
+            "rgb",
+            "hex",
+            "triplet",
+            "hsv"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Output format ('plain', 'json')",
+          "name": "format",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Default label or format string for dynamic labeling",
+          "name": "label_format",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of raster map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Raster map from which to copy category table",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "File containing category label rules (or \"-\" to read from stdin) Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "rules",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "tab",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Comma separated value list",
+          "name": "values",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_category(map,  cats=None,  values=None,  separator=\"tab\",  raster=None,  rules=None,  format=None,  label_format=None,  coefficients=None,  color_format=\"none\",  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.category.md;xml:interface-description",
+      "token_estimate": 1604,
+      "tool": "r.category"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.rast3elev* creates a 3D volume map based on 2D elevation and value\nraster maps. If the 2d and 3d region settings are different, the 2d\nresolution will be adjust to the 3d resolution.\n\n![How r.to.rast3elev works](r.to.rast3elev.png)  \n*How r.to.rast3elev works*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "Simple Spearfish sample data set example\n\n```sh\ng.region raster=elevation.10m -p\ng.region res=200 res3=200 t=2000 b=0 tbres=20 -p\n\n# Write the values of raster map soils based on the elevation of elevation.10m\n# to the 3D map volev\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_l and fill the lower cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_l -l\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_u and fill the upper cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_u -u\n\n# Example with multiple elevation maps."
+      ],
+      "flags": [
+        "-u  Use the input map values to fill the upper cells",
+        "-l  Use the input map values to fill the lower cells",
+        "-m  Use 3D raster mask (if exists) with input map"
+      ],
+      "notes": "The height of the 2D elevation maps will be used to verify the position\nwithin the 3D region. If the cell value of the elevation raster maps is\nlocated within the 3D region, the cell value of the appropriate 2D input\nraster maps will be written to the associated 3D cell. There are flags\nand options to fill the upper and lower 3D cells with a specific value,\nor the input raster maps values.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map(s)",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the lower cells, default is null",
+          "name": "lower",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output 3D raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "32",
+          "description": "The maximum tile size in kilo bytes. Default is 32KB.",
+          "name": "tilesize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the upper cells, default is null",
+          "name": "upper",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_rast3elev(input,  elevation,  output,  upper=None,  lower=None,  tilesize=32,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.rast3elev.md;xml:interface-description",
+      "token_estimate": 714,
+      "tool": "r.to.rast3elev"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "**r.support** allows the user to create and/or edit raster map support\ninformation. Editing of raster map color tables, category labels,\nheader, history, semantic label elements and title is supported.\nCategory labels can also be copied from another raster map.\n\n### Raster semantic labels and band management\n\nRaster semantic label concept is similar to dimension name in other GIS\nand remote sensing applications. Most common usage will be assigning a\nremote sensing platform sensor band identifier to the raster map\nmetadata, although any identifier is supported (see\n[i.band.library](i.band.library.md)). Raster semantic label is suggested\nto work with imagery classification tools.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.copy raster=landuse,my_landuse",
+        "r.support -s map=my_landuse"
+      ],
+      "flags": [
+        "-b  Delete the semantic label",
+        "-s  Update statistics (histogram, range)",
+        "-n  Create/reset the null file",
+        "-d  Delete the null file"
+      ],
+      "notes": "If metadata options such as **title** or **history** are given the\nmodule will run non-interactively. If only the map name is given\n*r.support* will run interactively within a terminal shell and the user\nwith be prompted for input.\n\nFreeform metadata information is stored in a \"`hist`\" file which may be\nappended to by using the **history** option. Currently this is limited\nto 50 lines of text with a maximum line length of 78 characters. Any\ninput larger than this will be wrapped to the next line. All other\nmetadata strings available as standard options are limited to 79\ncharacters.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Text to use for data description or keyword(s)",
+          "name": "description",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Text to append to the next line of the map's metadata file",
+          "name": "history",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Text file from which to load history Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "loadhistory",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name of raster map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Raster map from which to copy category table",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Text file in which to save history",
+          "name": "savehistory",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Semantic label e.g. S2_8A",
+          "name": "semantic_label",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Text to use for data source, line 1",
+          "name": "source1",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Text to use for data source, line 2",
+          "name": "source2",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Title for resultant raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Text to use for map data units",
+          "name": "units",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Text to use for map vertical datum",
+          "name": "vdatum",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_support(map,  title=None,  history=None,  units=None,  vdatum=None,  source1=None,  source2=None,  description=None,  raster=None,  loadhistory=None,  savehistory=None,  semantic_label=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.support.md;xml:interface-description",
+      "token_estimate": 878,
+      "tool": "r.support"
+    }
+  ],
+  "omissions": [],
+  "tokens": 5433,
+  "tool": null
+}

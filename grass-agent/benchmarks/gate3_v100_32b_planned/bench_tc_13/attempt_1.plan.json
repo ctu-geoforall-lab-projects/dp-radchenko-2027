@@ -1,0 +1,57 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "Using r.null to set null values where elevation is less than or equal to 150 meters, and keeping cells with elevation greater than 150 meters as they are. The resulting raster will implicitly be binary with non-null values representing elevation greater than 150 meters."
+    ],
+    "plan_repair_count": 1,
+    "planner_invocations": 2,
+    "replan_count": 0,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [
+          "setnull=elevation<=150"
+        ],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Create a binary raster where elevation is greater than 150 meters",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_high_elevation"
+        ],
+        "tool": "r.null"
+      }
+    ]
+  },
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 275,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1359,
+  "replan_count": 0,
+  "revision": 1,
+  "shortlist": [
+    "r.null",
+    "r.grow.distance",
+    "r.to.rast3elev",
+    "r.topidx",
+    "r.relief",
+    "r.buffer",
+    "r.plane",
+    "r.viewshed",
+    "r.surf.area",
+    "r.walk",
+    "r.cost",
+    "r.fill.stats"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

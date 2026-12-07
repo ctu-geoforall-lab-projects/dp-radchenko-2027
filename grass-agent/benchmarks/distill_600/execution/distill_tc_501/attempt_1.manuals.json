@@ -1,0 +1,739 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*i.vi* calculates vegetation indices based on biophysical parameters.\n\n- ARVI: Atmospherically Resistant Vegetation Index\n- CI: Crust Index\n- DVI: Difference Vegetation Index\n- EVI: Enhanced Vegetation Index\n- EVI2: Enhanced Vegetation Index 2\n- GARI: Green atmospherically resistant vegetation index\n- GEMI: Global Environmental Monitoring Index\n- GVI: Green Vegetation Index\n- IPVI: Infrared Percentage Vegetation Index\n- MSAVI2: second Modified Soil Adjusted Vegetation Index\n- MSAVI: Modified Soil Adjusted Vegetation Index\n- NDVI: Normalized Difference Vegetation Index\n- NDWI: Normalized Difference Water Index\n- PVI: Perpendicular Vegetation Index\n- RVI: ratio vegetation index\n- SAVI: Soil Adjusted Vegetation Index\n- SR: Simple Vegetation ratio\n- WDVI: Weighted Difference Vegetation Index\n\n### Background for users new to remote sensing\n\nVegetation Indices are often considered the entry point of remote\nsensing for Earth land monitoring. They are suffering from their\nsuccess, in terms that often people tend to harvest satellite images\nfrom online sources and use them directly in this module.\n\nFrom Digital number to Radiance:  \nSatellite imagery is commonly stored in Digital Number (DN) for storage\npurposes; e.g., Landsat5 data is stored in 8bit values (ranging from 0\nto 255), other satellites maybe stored in 10 or 16 bits. If the data is\nprovided in DN, this implies that this imagery is \"uncorrected\". What\nthis means is that the image is what the satellite sees at its position\nand altitude in space (stored in DN). This is not the signal at ground\nyet. We call this data at-satellite or at-sensor. Encoded in the 8bits\n(or more) is the amount of energy sensed by the sensor inside the\nsatellite platform. This energy is called radiance-at-sensor. Generally,\nsatellites image providers encode the radiance-at-sensor into 8bit (or\nmore) through an affine transform equation (y=ax+b). In case of using\nLandsat imagery, look at the *i.landsat.toar* for an easy way to\ntransform DN to radiance-at-sensor. If using Aster data, try the\n*i.aster.toar* module.\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "Originally from kepler.gps.caltech.edu\n([FAQ](https://web.archive.org/web/20150922165402/http://www.yale.edu/ceo/Documentation/rsvegfaq.html)):\n\nA FAQ on Vegetation in Remote Sensing  \nWritten by Terrill W. Ray, Div. of Geological and Planetary Sciences,\nCalifornia Institute of Technology, email: <terrill@mars1.gps.caltech.edu>\n\nSnail Mail: Terrill Ray  \nDivision of Geological and Planetary Sciences  \nCaltech, Mail Code 170-25  \nPasadena, CA 91125",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of input 5th channel surface reflectance map",
+          "name": "band5",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input 7th channel surface reflectance map",
+          "name": "band7",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input blue channel surface reflectance map",
+          "name": "blue",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input green channel surface reflectance map",
+          "name": "green",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input nir channel surface reflectance map",
+          "name": "nir",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of input red channel surface reflectance map",
+          "name": "red",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Value of the intercept of the soil line (MSAVI only)",
+          "name": "soil_line_intercept",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Value of the slope of the soil line (MSAVI and PVI only)",
+          "name": "soil_line_slope",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Value of the factor of reduction of soil noise (MSAVI only)",
+          "name": "soil_noise_reduction",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "8",
+          "description": "Maximum bits for digital numbers",
+          "name": "storage_bit",
+          "options": [
+            "7",
+            "8",
+            "10",
+            "16"
+          ],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "ndvi",
+          "description": "Type of vegetation index",
+          "name": "viname",
+          "options": [
+            "arvi",
+            "ci",
+            "dvi",
+            "evi",
+            "evi2",
+            "gvi",
+            "gari",
+            "gemi",
+            "ipvi",
+            "msavi",
+            "msavi2",
+            "ndvi",
+            "ndwi",
+            "pvi",
+            "savi",
+            "sr",
+            "vari",
+            "wdvi"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.i_vi(output,  viname=\"ndvi\",  red=None,  nir=None,  green=None,  blue=None,  band5=None,  band7=None,  soil_line_slope=None,  soil_line_intercept=None,  soil_noise_reduction=None,  storage_bit=8,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/i.vi.md;xml:interface-description",
+      "token_estimate": 1316,
+      "tool": "i.vi"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.db.addcolumn* adds one or more column(s) to the attribute table\nconnected to a given vector map. It automatically checks the connection\nfor the specified layer.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.copy vect=roadsmajor,myroads\nv.db.addcolumn myroads columns=\"slope double precision\"\nv.info -c myroads",
+        "g.copy vect=roadsmajor,myroads\nv.db.addcolumn myroads columns=\"slope double precision,myname varchar(15)\"\nv.info -c myroads"
+      ],
+      "flags": [],
+      "notes": "*v.db.addcolumn* is a front-end to *db.execute* to allow easier usage.\nThe supported types of columns depend on the database backend. However,\nall backends should support VARCHAR, INT, DOUBLE PRECISION and DATE.\n\nThe existing database connection(s) can be verified with *v.db.connect*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name and type of the new column(s) ('name type [,name type, ...]')",
+          "name": "columns",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Layer number where to add column(s)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_db_addcolumn(map,  layer=\"1\",  columns,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.db.addcolumn.md;xml:interface-description",
+      "token_estimate": 338,
+      "tool": "v.db.addcolumn"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.to.db* loads vector map features or metrics into a database table, or\nprints them (or the SQL queries used to obtain them) in a form of a\nhuman-readable report. For uploaded/printed category values '-1' is used\nfor 'no category' and 'null'/'-' if category cannot be found or multiple\ncategories were found. For line azimuths '-1' is used for closed lines\n(start equals end).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.to.db map=soils type=centroid option=cat",
+        "v.to.db map=soils type=centroid option=area columns=area_size unit=h"
+      ],
+      "flags": [
+        "-p  Print only",
+        "-h  Print header",
+        "-s  Only print SQL statements",
+        "-c  Print also totals for option length, area, or count"
+      ],
+      "notes": "Measures of lengths and areas are always reported in meters, unless the\n*unit* parameter is set. The units *miles*, *feet*, *meters* and\n*kilometers* are square for *option=area*.\n\nFeet and acre units are always reported in their common versions (i.e.\nthe International Foot, exactly 5280 feet in a mile), even when the\ncoordinate reference system's standard map unit is the US Survey foot.\n\nWhen calculating perimeters in Latitude-Longitude CRS, the geodesic\ndistance between the vertices is used.\n\nWhen using *option=coor* on a vector area map, only coordinates of\ncentroids with unique category will be reported.\n\nWhen using *option=bbox* on a vector area map with more than one feature\nper category value, the results corresponds to the bounding box of all\nfeatures of same category taken together.\n\nLine azimuth is calculated as angle from the North direction to the line\nendnode direction at the line statnode. By default it's reported in\ndecimal degrees (0-360, CW) but it also may be reported in radians with\n*unit=radians*. Azimuth value **-1** is used to report closed line with\nit's startnode and endnode being in same place. Azimuth values make\nsense only if every vector line has only one entry in database (unique\nCAT value).\n\nIf the module is apparently slow *and* the map attributes are stored in\nan external DBMS such as PostgreSQL, it is highly recommended to create\nan index on the key (category) column.\n\nUploading the vector map attributes to a database requires a table\nattached to a given input vector *layer*. The **print only** (**-p**)\nmode doesn't require a table. Use *[db.execute](db.execute.md)* or\n*[v.db.addtable](v.db.addtable.md)* to create a table if needed.\n\nUpdating the table has to be done column-wise. The *column* will be\ncreated in the table if it doesn't already exist, except when using the\n**print only** (**-p**) mode. If the *column* exists, the\n**--overwrite** flag is required to overwrite it.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of attribute column(s) to populate",
+          "name": "columns",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (write to)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Value to upload",
+          "name": "option",
+          "options": [
+            "cat",
+            "area",
+            "compact",
+            "fd",
+            "perimeter",
+            "length",
+            "count",
+            "coor",
+            "start",
+            "end",
+            "sides",
+            "query",
+            "slope",
+            "sinuous",
+            "azimuth",
+            "bbox"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column used for 'query' option",
+          "name": "query_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Query layer number or name (read from)",
+          "name": "query_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "pipe",
+          "description": "Field separator for print mode",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,boundary,centroid",
+          "description": "Feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Units",
+          "name": "units",
+          "options": [
+            "miles",
+            "feet",
+            "meters",
+            "kilometers",
+            "acres",
+            "hectares",
+            "radians",
+            "degrees"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_db(map,  layer=\"1\",  type=\"point,line,boundary,centroid\",  option,  columns,  units=None,  query_layer=\"1\",  query_column=None,  separator=\"pipe\",  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.db.md;xml:interface-description",
+      "token_estimate": 1218,
+      "tool": "v.to.db"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\nA true vector tracing of the area edges might appear blocky, since the\nvectors outline the edges of raster data that are stored in rectangular\ncells. To produce a better-looking vector map, *r.to.vect* smoothes the\ncorners of the vector data as they are being extracted. At each change\nin direction (i.e., each corner), the two midpoints of the corner cell\n(half the cell's height and width) are taken, and the line segment\nconnecting them is used to outline this corner in the resultant vector\nmap. (The cell's cornermost node is ignored.) Because vectors are\nsmoothed by this program, the resulting vector map will not be \"true\" to\nthe raster map from which it was created. The user should check the\nresolution of the geographic region (and the original data) to estimate\nthe possible error introduced by smoothing.\n\n*r.to.vect* extracts only area edges from the named raster input file.\nIf the raster map contains other data (i.e., line edges, or point data)\nthe output may be wrong.\n\nBy default, area centroids are often located close to boundaries and not\nin the middle of an area. Centroids can be more centrally located with\nthe *-c* flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\n# random sampling of points (note that r.random also writes vector points)\nr.random elevation raster_output=elevrand1000 n=1000\nr.to.vect input=elevrand1000 output=elevrand1000 type=point\n# univariate statistics of sample points\nv.univar elevrand1000 column=value type=point\n# compare to univariate statistics on original full raster map\nr.univar elevation"
+      ],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [
+        "secondary EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 1117,
+      "tool": "r.to.vect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.rast.stats* calculates basic univariate statistics from a raster map\nonly for the parts covered by the specified vector map. The vector map\nwill be rasterized according to the raster map resolution. Then\nunivariate statistics are calculated per vector category (cat) from the\nraster map and the results uploaded to the vector map attribute table. A\nnew column is generated in the attribute table for each statistic\nrequested in **method** (if not already present).\n\nThe univariate statistics include the number of raster cells counted,\nthe number of raster NULL cells counted, minimum and maximum cell\nvalues, range, average, standard deviation, variance, coefficient of\nvariation, sum, first quartile, median, third quartile, and percentile.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-c  Continue if upload column(s) already exist",
+        "-d  All cells touched by the line will be set, not only those on the render path"
+      ],
+      "notes": "*v.rast.stats* is only meaningful for lines or polygons.\n\nThe module may take a long time to run if the raster region contains a\nlarge number of cells. In this case the **--verbose** flag may be used\nto track progress.\n\nThe script stops if a (prefixed) upload column is already present in the\nvector map attribute table, unless otherwise instructed with the **-c**\ncontinue flag. The column prefix will be separated from the statistic\nname with an underscore. For example with a prefix of \"`elev`\" the sum\ncolumn will be named `elev_sum`.\n\nIf a DBF database is being used, note that column names are restricted\nby the DBF specification to 10 characters. Therefore it is advised to be\neconomical in the use of the column prefix when using DBF as any\nadditional characters will be chopped off.\n\nThe script internally aligns the raster grid cells to the grid of the\nfirst input raster map.\n\nIf an area has several categories in the selected layer (equivalent to\noverlapping polygons in Simple Features), only one category will be kept\nduring the rasterization process. Statistics for the skipped categories\nwill thus be partial.\n\nFor example, if there are three areas: area 1 with cat 1, area 2 with\ncat 2, area 3 with cats 1, 2. Only one category value of area 3 will be\nused for rasterization, the other category value will be skipped. Thus\nstatistics for the used category value will be complete, while\nstatistics for the skipped category value will be incomplete.\n\nLarge amounts of system memory can be used when extended statistics\n(*first_quartile,median,third_quartile,percentile* ) are being requested\nwith a very large region setting. If the region is too large the module\nshould display memory allocation errors. Basic statistics can be\ncalculated using any size input region.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Column prefix for new attribute columns",
+          "name": "column_prefix",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "number,null_cells,minimum,maximum,range,average,stddev,variance,coeff_var,sum,first_quartile,median,third_quartile,percentile",
+          "description": "The methods to use",
+          "name": "method",
+          "options": [
+            "number",
+            "null_cells",
+            "minimum",
+            "maximum",
+            "range",
+            "average",
+            "stddev",
+            "variance",
+            "coeff_var",
+            "sum",
+            "first_quartile",
+            "median",
+            "third_quartile",
+            "percentile"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "90",
+          "description": "Percentile to calculate",
+          "name": "percentile",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map to calculate statistics from",
+          "name": "raster",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "point,line,boundary,centroid,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_rast_stats(map,  layer=\"1\",  type=\"point,line,boundary,centroid,area\",  where=None,  raster,  column_prefix,  method=\"number,null_cells,minimum,maximum,range,average,stddev,variance,coeff_var,sum,first_quartile,median,third_quartile,percentile\",  percentile=90,  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.rast.stats.md;xml:interface-description",
+      "token_estimate": 1270,
+      "tool": "v.rast.stats"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.db.update* assigns a new value to a column in the attribute table\nconnected to a given map. The *value* parameter allows updating with a\nliteral value. Alternatively, with the *qcol* parameter values can be\ncopied from another column in the table or be the result of a\ncombination or transformation of other columns.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.copy vect=lakes,mylakes\nv.db.select mylakes\nv.db.select mylakes where=\"FTYPE IS NULL\"\n\n# display the lakes, show undefined FTYPE lakes in red\ng.region vector=mylakes\nd.mon wx0\nd.vect mylakes where=\"FTYPE NOT NULL\" type=area col=blue\nd.vect mylakes where=\"FTYPE IS NULL\" type=area col=red\n\n# replace NULL with FTYPE WETLAND\nv.db.update mylakes col=FTYPE value=WETLAND \\\n            where=\"FTYPE IS NULL\"\nv.db.select mylakes",
+        "g.copy vect=fields,myfields\nv.db.addcolumn myfields col=\"polynum integer\"\nv.db.update myfields col=polynum qcol=\"cat*2\"\nv.db.select myfields"
+      ],
+      "flags": [],
+      "notes": "*v.db.update* is just a front-end to *db.execute* to allow easier usage.\n\nFor complex SQL UPDATE statements, *db.execute* should be used.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of attribute column to update",
+          "name": "column",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of other attribute column to query, can be combination of columns (e.g. co1+col2)",
+          "name": "query_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of SQLite extension file for extra functions (SQLite backend only)",
+          "name": "sqliteextra",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Literal value to update the column with",
+          "name": "value",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_db_update(map,  layer=\"1\",  column,  value=None,  query_column=None,  where=None,  sqliteextra=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.db.update.md;xml:interface-description",
+      "token_estimate": 564,
+      "tool": "v.db.update"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The *g.copy* module creates a copy of existing raster maps, vector maps,\nor other elements. The copy is always created in the current mapset. The\nsource data can be in the current mapset, in an explicitly specified\nmapset, or in a mapset which is in the current mapset search path\n(typically the PERMANENT mapset).\n\nThe maps and other elements to copy are specified in pairs\n**from**,**to** according to their types. Although typically only one\nmap is copied in one module call, multiple pairs can be provided for\neach type and multiple types can be provided at the same time.\n\n### Relation to mapsets\n\nA user may access data stored under the other mapsets listed in their\nmapset search path. However, the user may only modify data stored under\ntheir own current mapset. *g.copy* allows the user to copy existing data\nfiles **from** other mapsets **to** the user's current mapset\n(`g.mapset -p`). The files to be copied must exist in the user's current\nmapset search path (`g.mapsets -p`) and project; output is sent to the\nrelevant data element directory(ies) under the user's current mapset.\n\n### Behavior on error\n\nErrors typically occur when a map or other element does not exist,\n**from** and **to** are the same, **to** element already exists and\noverwriting (e.g., by **--overwrite**) is not enabled, or the **to**\nelement has an illegal name. When only one map or other element is\nrequested to be copied and the copying is not possible or fails, an\nerror is reported.\n\nIf multiple maps or other elements are copied in one command, *g.copy*\nattempts to copy as much as possible even when problems occur with one\nof the elements. In that case, copying of the element causing problems\nis skipped, and *g.copy* proceeds with copying the remaining elements.\nIf nothing can be copied or an error occurred during one of the copy\noperations, an error message is reported after other possible copy\noperations were performed.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.copy raster=soils,soils.ph\ng.copy vector=roads,rds.old\n\n# or even combined:\ng.copy raster=soils,soils.ph vector=roads,rds.old",
+        "g.copy raster=soils@wilson,soils"
+      ],
+      "flags": [],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "imagery group(s) to be copied",
+          "name": "group",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "paint label file(s) to be copied",
+          "name": "label",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "raster map(s) to be copied",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "3D raster map(s) to be copied",
+          "name": "raster_3d",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "region definition(s) to be copied",
+          "name": "region",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "vector map(s) to be copied",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        }
+      ],
+      "signature": "grass.tools.Tools.g_copy(raster=None,  raster_3d=None,  vector=None,  label=None,  region=None,  group=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/g.copy.md;xml:interface-description",
+      "token_estimate": 844,
+      "tool": "g.copy"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.db.addtable* creates and adds a new attribute table to a given vector\nmap. It links the table to the specified layer of the vector map. If the\nvector map is not yet linked to any table, new a database link is\nestablished based on the MAPSET database settings (see *db.connect*).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "*v.db.addtable* is a front-end to *db.execute* to allow easier usage.\n\n*v.db.addtable* will only insert category values into the table for\nthose features which actually have a category value in the relevant\nlayer. The user can add category values automatically by using\n*v.category* or manually with *[wxGUI vector\ndigitizer](wxGUI.vdigit.md)* before running v.db.addtable. Or one can\nrun v.db.addtable first and then use either a combinatino of\n*v.category* + *v.to.db* or *[wxGUI vector digitizer](wxGUI.vdigit.md)*\nto add the relevant lines to the table.\n\nThe supported types of columns depend on the database backend. However,\nall backends should support VARCHAR, INT, DOUBLE PRECISION and DATE.\n\nThe existing database connection(s) can be verified with *v.db.connect*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name and type of the new column(s) ('name type [,name type, ...]')",
+          "name": "columns",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "cat",
+          "description": "Name of key column",
+          "name": "key",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number where to add new attribute table",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of new attribute table (default: vector map name)",
+          "name": "table",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_db_addtable(map,  table=None,  layer=1,  key=\"cat\",  columns=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.db.addtable.md;xml:interface-description",
+      "token_estimate": 505,
+      "tool": "v.db.addtable"
+    }
+  ],
+  "omissions": [
+    "i.vi: EXAMPLES",
+    "i.vi: DESCRIPTION (truncated)",
+    "r.to.vect: secondary EXAMPLES",
+    "v.rast.stats: EXAMPLES"
+  ],
+  "tokens": 7173,
+  "tool": null
+}

@@ -1,0 +1,165 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=13 (minimum 1)",
+          "expected": 1,
+          "observed": 13,
+          "output": "bench_geology_clipped",
+          "passed": true,
+          "query": "v.info -t map=bench_geology_clipped",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "bench_geology_clipped",
+          "passed": true,
+          "query": "v.info -t map=bench_geology_clipped",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "55f12d8d50fdaf5a70f1f09f84fca6f1e9554b1a78f46511167434a8ba5d9af9",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "f777a4099625c74aa9528b9c75a6c97fde4662341fc08acc50c4488324e513b3",
+      "completion_tokens": 137,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "geology"
+      ],
+      "latency_s": 11.102960005868226,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 1160,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "bench_geology_clipped"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 3111,
+      "react_completion_tokens": 155,
+      "react_prompt_tokens": 1839,
+      "react_turns": 2,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 3,
+      "tool_calls": [
+        {
+          "args": {
+            "map_name": "geology"
+          },
+          "status": "ok",
+          "tokens": 116,
+          "tool": "describe_vector",
+          "turn": 1
+        },
+        {
+          "args": {
+            "map_name": "boundary_region"
+          },
+          "status": "ok",
+          "tokens": 61,
+          "tool": "describe_vector",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "v.overlay"
+          },
+          "status": "ok",
+          "tokens": 1160,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T15:12:06+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Overlay the geology polygons with the boundary_region polygon and write the intersected areas to bench_geology_clipped.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "qwen3.8:27b",
+    "num_ctx": 16384,
+    "pipeline": "autonomous",
+    "provider": "ollama",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_10",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

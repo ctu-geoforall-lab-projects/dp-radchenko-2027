@@ -1,0 +1,82 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/gate3_v100_qwen3.8_27b_autonomous_nothink/bench_tc_27/attempt_2.py", line 6, in <module>
+    tools.r_watershed(
+    ~~~~~~~~~~~~~~~~~^
+        elevation="elevation",
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        flags="s"
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/tools/support.py", line 188, in wrapper
+    return self._run_function(tool_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 415, in run
+    result = self._run_cmd(
+        args,
+    ...<3 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 505, in _run_cmd
+    result = self.call_cmd(
+        command,
+    ...<2 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 591, in call_cmd
+    return gs.handle_errors(
+           ~~~~~~~~~~~~~~~~^
+        returncode,
+        ^^^^^^^^^^^
+    ...<6 lines>...
+        env=popen_options["env"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.tools.session_tools.ToolError: Run `r.watershed -s elevation=elevation drainage=bench_drainage basin=bench_basin_all` ended with an error (return code 1):
+Calculates hydrological parameters and RUSLE factors.
+
+Usage:
+ r.watershed [-s4mab] elevation=name [depression=name] [flow=name]
+   [disturbed_land=name] [blocking=name] [retention=name]
+   [threshold=value] [max_slope_length=value] [accumulation=name]
+   [tci=name] [spi=name] [drainage=name] [basin=name] [stream=name]
+   [half_basin=name] [length_slope=name] [slope_steepness=name]
+   [convergence=value] [memory=memory in MB] [--overwrite] [--help]
+   [--verbose] [--quiet] [--ui]
+
+Flags:
+  -s   SFD (D8) flow (default is MFD)
+  -4   Allow only horizontal and vertical flow of water
+  -m   Enable disk swap memory option: Operation is slow
+  -a   Use positive flow accumulation even for likely underestimates
+  -b   Beautify flat areas
+
+Parameters:
+         elevation   Name of input elevation raster map
+        depression   Name of input depressions raster map
+              flow   Name of input raster representing amount of overland flow per cell
+    disturbed_land   Name of input raster map percent of disturbed land
+          blocking   Name of input raster map blocking overland surface flow
+         retention   Name of input raster map with percentages for flow accumulation.
+         threshold   Minimum size of exterior watershed basin
+  max_slope_length   Maximum length of surface flow in map units
+      accumulation   Name for output accumulation raster map
+               tci   Name for output topographic index ln(a / tan(b)) map
+               spi   Name for output stream power index a * tan(b)
+          drainage   Name for output drainage direction raster map
+             basin   Name for output basins raster map
+            stream   Name for output stream segments raster map
+        half_basin   Name for output half basins raster map
+      length_slope   Name for output slope length raster map
+   slope_steepness   Name for output slope steepness raster map
+       convergence   Convergence factor for MFD (1-10)
+                     default: 5
+            memory   Maximum memory to be used (in MB)
+                     default: 300
+
+ERROR: Option <basin> requires <threshold>
+

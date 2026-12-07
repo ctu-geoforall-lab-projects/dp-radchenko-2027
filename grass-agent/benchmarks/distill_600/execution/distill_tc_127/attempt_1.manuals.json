@@ -1,0 +1,555 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The function of *r.null* is to explicitly create the NULL-value bitmap\nfile. The intended usage is to update maps that do not have a NULL-value\nbitmap file (i.e. to indicate for each pixel if zero is a valid value or\nis to be considered as NULL, i.e. no data value). The module does not\nwork with reclassified or external maps.\n\nThe design is flexible. Ranges of values can be set to NULL and/or the\nNULL value can be eliminated and replace with a specified value.\n\nThe **setnull** parameter is used to specify values in the ranges to be\nset to NULL. A range is either a single value (e.g., 5.3), or a pair of\nvalues (e.g., 4.76-34.56). Existing NULL-values are left NULL, unless\nthe null argument is requested.\n\nThe **null** parameter eliminates the NULL value and replaces it with\nvalue. This argument is applied only to existing NULL values, and not to\nthe NULLs created by the setnull argument.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "r.null map=landcover.30m setnull=21,22",
+        "r.null map=fields null=99"
+      ],
+      "flags": [
+        "-f  Only do the work if the map is floating-point",
+        "-i  Only do the work if the map is integer",
+        "-n  Only do the work if the map doesn't have a NULL-value bitmap file",
+        "-c  Create NULL-value bitmap file validating all data cells",
+        "-r  Remove NULL-value bitmap file",
+        "-z  Re-create NULL-value bitmap file (to compress or uncompress)"
+      ],
+      "notes": "Note that the value is restricted to integer if the map is an integer\nmap.\n\n### r.null and reclassified maps\n\n*r.null* does not support reclassified maps because, if *r.null* was run\non the reclass raster it would alter the original and any other reclass\nrasters of the original. Therefore *r.null* does not allow recoding\nreclassified maps (products of *r.reclass*).  \nAs a workaround, the way to recode such a map is: The user creates a\nraster map out of the reclassified map by copying it:  \n\n```sh\nr.mapcalc \"newmap = reclass\"\n```\n\n### NULL data compression\n\nBy default no data files (i.e., NULL files) are not compressed unless a\nspecific environment variable is set. The NULL file compression must be\nexplicitly turned on with `export GRASS_COMPRESS_NULLS=1`.  \nWarning: such raster maps can then only be opened with GRASS GIS 7.2.0\nor later. NULL file compression can be managed with **r.null -z**.\n\n### External maps\n\nFrom the [r.external](r.external.md) documentation: GDAL-linked\n(*r.external*) maps do not have or use a NULL bitmap, hence *r.null*\ncannot manipulate them directly. Here NULL cells are those whose value\nmatches the value reported by the GDALGetRasterNoDataValue() function.\nTo introduce additional NULL values to a computation based on a\nGDAL-linked raster, the user needs to either create a mask with with\n*r.mask* and then \"apply\" it using e.g. *r.resample* or *r.mapcalc*, or\nuse *r.mapcalc* to create a copy with the appropriate categories changed\nto NULL (`if()` condition).",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of raster map for which to edit null values",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "The value to replace the null value by",
+          "name": "null",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "List of cell values to be set to NULL",
+          "name": "setnull",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_null(map,  setnull=None,  null=None,  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.null.md;xml:interface-description",
+      "token_estimate": 1013,
+      "tool": "r.null"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.mask* facilitates the creation and management of a raster mask to\ncontrol raster operations. While the computational region specifies the\nextent (rectangular bounding box) and resolution, the mask specifies the\narea that should be considered for the operations and area which should\nbe ignored. The mask is represented as a raster map called `MASK` by\ndefault.\n\nThe mask is applied when *reading* an existing GRASS raster map, for\nexample when used as an input map in a module. The mask will block out\ncertain areas of a raster map from analysis and/or display, by \"hiding\"\nthem from sight of other GRASS modules. Data falling within the\nboundaries of the mask can be modified and operated upon by other GRASS\nraster modules; data falling outside the mask is treated as if it were\nNULL.\n\nBy default, *r.mask* converts any non-NULL value in the input map,\nincluding zero, to 1. All these areas will be part of the mask (see the\nnotes for more details). To only convert specific values (or range of\nvalues) to 1 and the rest to NULL, use the *maskcats* parameter.\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-i  Create inverse mask",
+        "-r  Remove existing mask (overrides other options)"
+      ],
+      "notes": "The above method for specifying a \"mask\" may seem counterintuitive.\nAreas inside the mask are not hidden; areas outside the mask will be\nignored until the mask is removed.\n\n*r.mask* uses *r.reclass* to create a reclassification of an existing\nraster map and names it `MASK` by default. A reclass map takes up less\nspace, but is affected by any changes to the underlying map from which\nit was created. The user can select category values from the input\nraster to use in the mask with the *maskcats* parameter; if *r.mask* is\nrun from the command line, the category values listed in *maskcats* must\nbe quoted (see example below). Note that the *maskcats* can only be used\nif the input map is an integer map.\n\n### Different ways to create a mask\n\nMask can be created using *r.mask* or by creating a mask raster map\ndirectly.\n\nThe *r.mask* tool creates a mask with values 1 and NULL. By default,\n*r.mask* converts all non-NULL cells to 1. If a raster with ones (1) and\nNULLs values is used with *r.mask*, all raster cells with value 1 will\nbe included in the computation, while those with NULL will be masked\nout.\n\n```sh\nr.mapcalc -s \"map1 = if(row() < col(), 1, null())\"\nr.mask raster=map1\n```\n\nIf a binary map with zeros and ones as values is used with *r.mask*, and\nboth NULLs and zeros should be masked out, the **maskcats** parameter\ncan be used to specify the values that should be masked out:\n\n```sh\nr.mapcalc -s \"map2 = if(row() < col(), 1, 0)\"\nr.mask raster=map2 maskcats=\"0\"\n```\n\nMask can also be created directly using any tools that have a raster as\noutput, by naming the output raster `MASK` (or whatever the `GRASS_MASK`\nenvironment variable is set to). Both NULLs and zeros will be masked out\nin the raster mask. This allows for creation of a simple binary raster\nwith only ones and zeros where cells with zeros in the mask raster are\nexcluded from the computation (behaving as if they were NULL). A raster\nwith zeros and ones can be created and used directly as a mask by naming\nthe output raster `MASK`, e.g., using raster algebra:\n\n```sh\nr.mapcalc -s \"MASK = if(row() < col(), 1, 0)\"\n```\n\n### Handling of floating-point maps\n\n*r.mask* treats floating-point maps the same as integer maps (except\nthat floating maps are not allowed in combination with the *maskcats*\nparameter); all non-NULL values of the input raster map are converted to\n1 and are thus part of the mask. In the example below, all raster cells\nare part of the mask, i.e., nothing is blocked out from analysis and/or\ndisplay.\n\n```sh\nr.mapcalc \"map3 = rand(0.0,1.0)\"\nr.mask raster=map3\n```\n\nHowever, when using another method than *r.mask* to create a mask, the\nuser should be aware that the mask is read as an integer map. If mask is\na floating-point map, the values will be converted to integers using the\nmap's quantisation rules (this defaults to round-to-nearest, but can be\nchanged with r.quant).\n\n```sh\nr.mapcalc \"map4 = rand(0.0,1.0)\"\ng.copy raster=map4,MASK\n```\n\nIn the example above, raster cells with a rounded value of 1 are part of\nthe mask, while raster cells with a rounded value of 0 are converted to\nNULL and consequently blocked out from analysis and/or display.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values (vector)",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (vector)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "\\\"*",
+          "description": "Raster values to use for mask",
+          "name": "maskcats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of raster map to use as mask",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of vector map to use as mask",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword (vector)",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_mask(raster=None,  maskcats=\"\\\"*,  vector=None,  layer=\"1\",  cats=None,  where=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.mask.md;xml:interface-description",
+      "token_estimate": 1575,
+      "tool": "r.mask"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.slope.aspect* generates raster maps of slope, aspect, curvatures and\nfirst and second order partial derivatives from a raster map of true\nelevation values. The user must specify the input **elevation** raster\nmap and at least one output raster maps. The user can also specify the\n**format** for slope (degrees, percent; default=degrees), and the\n**zscale**: multiplicative factor to convert elevation units to\nhorizontal units; (default 1.0).\n\nThe **elevation** input raster map specified by the user must contain\ntrue elevation values, *not* rescaled or categorized data. If the\nelevation values are in other units than in the horizontal units, they\nmust be converted to horizontal units using the parameter **zscale**.\n*In GRASS, vertical units are not assumed to be meters any more.\nFor example, if both your vertical and horizontal units are feet,\nparameter **zscale** must not be used*.\n\nThe **aspect** output raster map indicates the direction that slopes are\nfacing counterclockwise from East: 90 degrees is North, 180 is West, 270\nis South, 360 is East. Zero aspect indicates flat areas with zero slope.\nCategory and color table files are also generated for the aspect raster\nmap.  \nNote: These values can be transformed to azimuth values (90 is East, 180\nis South, 270 is West, 360 is North) using [r.mapcalc](r.mapcalc.md):\n\n```sh\n# convert angles from CCW from East to CW from North\n# modulus (%) can not be used with floating point aspect values\nr.mapcalc \"azimuth_aspect = if(ccw_aspect == 0, 0, \\\n                            if(ccw_aspect < 90, 90 - ccw_aspect, \\\n                            450 - ccw_aspect)))\"\n```\n\nAlternatively, the **-n** flag can be used to produce aspect as degrees\nCW from North. Aspect for flat areas is then set to -9999 (default: 0).\nNote: The reason for using -9999 is to be compliant with **gdaldem**\nwhich uses -9999 by default as the nodata value.\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-a  Do not align the current region to the raster elevation map",
+        "-e  Compute output at edges and near NULL values",
+        "-n  Default: degrees counter-clockwise from East, with flat = 0"
+      ],
+      "notes": "To ensure that the raster elevation map is not inappropriately\nresampled, the settings for the current region are modified slightly\n(for the execution of the program only): the resolution is set to match\nthe resolution of the elevation raster map and the edges of the region\n(i.e. the north, south, east and west) are shifted, if necessary, to\nline up along edges of the nearest cells in the elevation map. If the\nuser really wants the raster elevation map resampled to the current\nregion resolution, the **-a** flag should be specified.\n\nThe current mask is ignored.\n\nThe algorithm used to determine slope and aspect uses a 3x3 neighborhood\naround each cell in the raster elevation map. Thus, slope and aspect are\nnot determineed for cells adjacent to the edges and NULL cells in the\nelevation map layer. These cells are by default set to nodata in output\nraster maps. With the **-e** flag, output values are estimated for these\ncells, avoiding cropping along the edges.\n\nHorn's formula is used to find the first order derivatives in x and y\ndirections.\n\nOnly when using integer elevation models, the aspect is biased in 0, 45,\n90, 180, 225, 270, 315, and 360 directions; i.e., the distribution of\naspect categories is very uneven, with peaks at 0, 45,..., 360\ncategories. When working with floating point elevation models, no such\naspect bias occurs.\n\n### PERFORMANCE\n\nTo enable parallel processing, the user can specify the number of\nthreads to be used with the **nprocs** parameter (default 1). The\n**memory** parameter (default 300) can also be provided to determine the\nsize of the buffer for computation.\n\n![benchmark for number of cells](r_slope_aspect_benchmark_size.png)\n![benchmark for memory size](r_slope_aspect_benchmark_memory.png)  \n*Figure: Benchmark on the left shows execution time for different number\nof cells, benchmark on the right shows execution time for different\nmemory size for 5000x5000 raster. See benchmark scripts in source code.\n(Intel Core i9-10940X CPU @ 3.30GHz x 28)*\n\nTo reduce the memory requirements to minimum, set option **memory** to\nzero. To take advantage of the parallelization, GRASS needs to\ncompiled with OpenMP enabled.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output aspect raster map",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output first order partial derivative dx (E-W slope) raster map",
+          "name": "dx",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output second order partial derivative dxx raster map",
+          "name": "dxx",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output second order partial derivative dxy raster map",
+          "name": "dxy",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output first order partial derivative dy (N-S slope) raster map",
+          "name": "dy",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output second order partial derivative dyy raster map",
+          "name": "dyy",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "degrees",
+          "description": "Format for reporting the slope",
+          "name": "format",
+          "options": [
+            "degrees",
+            "percent"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0.0",
+          "description": "Minimum slope value (in percent) for which aspect is computed",
+          "name": "min_slope",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output profile curvature raster map",
+          "name": "pcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "FCELL",
+          "description": "Type of output aspect and slope maps",
+          "name": "precision",
+          "options": [
+            "CELL",
+            "FCELL",
+            "DCELL"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope raster map",
+          "name": "slope",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output tangential curvature raster map",
+          "name": "tcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1.0",
+          "description": "Multiplicative factor to convert elevation units to horizontal units",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_slope_aspect(elevation,  slope=None,  aspect=None,  format=\"degrees\",  precision=\"FCELL\",  pcurvature=None,  tcurvature=None,  dx=None,  dy=None,  dxx=None,  dyy=None,  dxy=None,  zscale=1.0,  min_slope=0.0,  nprocs=0,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.slope.aspect.md;xml:interface-description",
+      "token_estimate": 2083,
+      "tool": "r.slope.aspect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.plane* creates a tilted plane raster map given user-specified\nparameters for inclination, azimuth, and the geographic location of a\npoint on the plane.  \nThe angle orientations of the *azimuth* parameter increase\ncounter-clockwise, i.e., 0 degree = N, 45 degree = NW, 90 degree = W\netc.\n\nIncreasing values of the *dip* parameter progressively lower (or dip)\nthe northern half of the plane, and incline the southern half, assuming\nthe *azimuth* parameter is held constant at 0 degrees.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "`g.region -c` provides the easting and northing coordinates for the\ncenter of the current region.\n\n*CELL* (integer) maps take less disk space than *FCELL*s (floating\npoint), which in turn take up less space than *DCELL*s (double precision\nfloating point).",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "0.0",
+          "description": "Azimuth of the plane in degrees",
+          "name": "azimuth",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0.0",
+          "description": "Dip of plane in degrees",
+          "name": "dip",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Easting coordinate of a point on the plane",
+          "name": "easting",
+          "options": [],
+          "required": true,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Elevation coordinate of a point on the plane",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Northing coordinate of a point on the plane",
+          "name": "northing",
+          "options": [],
+          "required": true,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "FCELL",
+          "description": "Type of raster map to be created",
+          "name": "type",
+          "options": [
+            "CELL",
+            "FCELL",
+            "DCELL"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_plane(output,  dip=0.0,  azimuth=0.0,  easting,  northing,  elevation,  type=\"FCELL\",  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.plane.md;xml:interface-description",
+      "token_estimate": 485,
+      "tool": "r.plane"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "**r.horizon** computes the angular height of terrain horizon in radians.\nIt reads a raster of elevation data and outputs the horizon outline in\none of two modes:\n\n- point: as a series of horizon heights in the specified directions from\n  the given point(s). The results are written to the stdout.\n- raster: in this case the output is one or more raster maps, with each\n  point in a raster giving the horizon height in a specific direction.\n  One raster is created for each direction.\n\nThe directions are given as azimuthal angles (in degrees), with the\nangle starting with 0 towards East and moving counterclockwise (North is\n90, etc.). The calculation takes into account the actual projection, so\nthe angles are corrected for direction distortions imposed by it. The\ndirections are thus aligned to those of the geographic projection and\nnot the coordinate system given by the rows and columns of the raster\nmap. This correction implies that the resulting cardinal directions\nrepresent true orientation towards the East, North, West and South. The\nonly exception of this feature is x,y coordinate system, where this\ncorrection is not applied.\n\nUsing the **-c** flag, the azimuthal angles will be printed in compass\norientation (North=0, clockwise).\n\nActivating the **-l** flag allows additionally printing the distance to\neach horizon angle.\n\n### Input parameters\n\nThe *elevation* parameter is an input elevation raster map. If the\nbuffer options are used (see below), this raster should extend over the\narea that accommodate the presently defined region plus defined buffer\nzones.\n\nThe *step* parameter gives the angle step (in degrees) between\nsuccessive azimuthal directions for the calculation of the horizon.\nThus, a value of 5 for the *step* will give a total of 360/5=72\ndirections (72 raster maps if used in the raster map mode).\n\nThe *start* parameter gives the angle start (in degrees) for the\ncalculation of the horizon. The default value is 0 (East with North\nbeing 90 etc.).\n\nThe *end* parameter gives the angle end (in degrees) for the calculation\nof the horizon. The end point is omitted! So for example if we run\nr.horizon with step=10, start=30 and end=70 the raster maps generated by\nr.horizon will be only for angles: 30, 40, 50, 60. The default value is\n360.\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-l  Include horizon distance in the plain output",
+        "-d  Write output in degrees (default is radians)",
+        "-c  Write output in compass orientation (default is CCW, East=0)"
+      ],
+      "notes": "### Method\n\nThe calculation method is based on the method used in **r.sun** to\ncalculate shadows. It starts at a very shallow angle and walks along the\nline of sight and asks at each step whether the line of sight \"hits\" the\nterrain. If so, the angle is increased to allow the line of sight to\npass just above the terrain at that point. This is continued until the\nline of sight reaches a height that is higher than any point in the\nregion or until it reaches the border of the region (see also the\n*bufferzone,e_buff*, *n_buff*, *s_buff*, and *w_buff*). The number of\nlines of sight (azimuth directions) is determined from the *direction*\nand *step* parameters. The method takes into account the curvature of\nthe Earth whereby remote features will seem to be lower than they\nactually are. It also accounts for the changes of angles towards\ncardinal directions caused by the projection (see above).\n\nThe output with the **-d** flag is azimuth degree (-90 to 90, where 0 is\nparallel with the focal cell).\n\nAll horizon values are positive (or zero). While negative values are in\ntheory possible, **r.horizon** currently does not support them.\n\n### Performance\n\nParallel processing is implemented for the raster mode. To enable\nparallel processing, the user can specify the number of threads to be\nused with the **nprocs** parameter. Figures below show benchmark results\nrunning on Intel\u00ae Core\u2122 i5-13600K CPU @ 3.5GHz. See benchmark scripts in\nthe source code for more details.\n\nThe iterations of the algorithm used in **r.horizon** depends on the\ntopography. As a result, the benchmark results may vary depending on the\ntopography of the study area.\n\n![time for r.horizon with different map sizes](rhorizon_raster_time.png)\n![speedup for r.horizon with different map sizes](rhorizon_raster_speedup.png)\n![efficiency for r.horizon with different map sizes](rhorizon_raster_efficiency.png)  \n*Figure: Benchmark shows execution time, parallel speedup and efficiency\nfor different numbers of cells (1M, 2M, 4M, and 8M).*",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer around the present region",
+          "name": "bufferzone",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Coordinate(s) for which you want to calculate the horizon",
+          "name": "coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Direction in which you want to know the horizon height",
+          "name": "direction",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "1.0",
+          "description": "Sampling distance step coefficient (0.5-1.5)",
+          "name": "distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer eastward the present region",
+          "name": "e_buff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "360.0",
+          "description": "End angle for multidirectional horizon [degrees]",
+          "name": "end",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "-",
+          "description": "Name of file for output (use output=- for stdout)",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "The maximum distance to consider when finding the horizon height",
+          "name": "maxdistance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer northward the present region",
+          "name": "n_buff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output basename raster map(s)",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer southward the present region",
+          "name": "s_buff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0.0",
+          "description": "Start angle for multidirectional horizon [degrees]",
+          "name": "start",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Angle step size for multidirectional horizon [degrees]",
+          "name": "step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer westward the present region",
+          "name": "w_buff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_horizon(elevation,  direction=None,  step=None,  start=0.0,  end=360.0,  bufferzone=None,  e_buff=None,  w_buff=None,  n_buff=None,  s_buff=None,  maxdistance=None,  output=None,  coordinates=None,  distance=1.0,  format=\"plain\",  file=\"-\",  nprocs=0,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.horizon.md;xml:interface-description",
+      "token_estimate": 2063,
+      "tool": "r.horizon"
+    }
+  ],
+  "omissions": [
+    "r.mask: EXAMPLES",
+    "r.mask: DESCRIPTION (truncated)",
+    "r.slope.aspect: EXAMPLES",
+    "r.slope.aspect: DESCRIPTION (truncated)",
+    "r.horizon: EXAMPLES",
+    "r.horizon: DESCRIPTION (truncated)"
+  ],
+  "tokens": 7219,
+  "tool": null
+}

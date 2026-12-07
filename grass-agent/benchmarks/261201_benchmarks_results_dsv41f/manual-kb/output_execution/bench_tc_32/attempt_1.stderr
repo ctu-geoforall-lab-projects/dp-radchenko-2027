@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/rhea/Downloads/grass-agent-opencode/benchmarks/261201_benchmarks_results_dsv41f/manual-kb/output_execution/bench_tc_32/attempt_1.py", line 30, in <module>
+    tools.r_to_ve
+  File "/usr/lib64/grass85/etc/python/grass/tools/session_tools.py", line 616, in __getattr__
+    return self._name_resolver.get_function(name, exception_type=AttributeError)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/grass85/etc/python/grass/tools/support.py", line 185, in get_function
+    tool_name = self.get_tool_name(name, exception_type)
+  File "/usr/lib64/grass85/etc/python/grass/tools/support.py", line 175, in get_tool_name
+    raise exception_type(msg)
+AttributeError: Tool or attribute r_to_ve (r.to.ve) not found (check session setup and documentation for tool and attribute names). Did you mean: 'r_to_vect'?

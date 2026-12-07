@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/distill_600/gate3_qwen3_5_9b_planned/bench_tc_32/attempt_2.py", line 4, in <module>
+    with tempfile.TemporaryDirectory() as tmpdir:
+         ^^^^^^^^
+NameError: name 'tempfile' is not defined. Did you mean: 'compile'? Or did you forget to import 'tempfile'?

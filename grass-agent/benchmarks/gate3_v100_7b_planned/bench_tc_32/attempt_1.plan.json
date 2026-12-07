@@ -1,0 +1,132 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The elevation map is in a format compatible with GRASS GIS.",
+      "The boundary_region vector map contains the region of interest for the analysis."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "aspect",
+          "slope"
+        ],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Calculate slope from elevation",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "slope"
+        ],
+        "tool": "r.slope.aspect"
+      },
+      {
+        "constraints": [
+          "slope > 15",
+          "steep"
+        ],
+        "id": 2,
+        "inputs": [
+          "slope"
+        ],
+        "intent": "Reclassify slopes greater than 15 degrees into steep areas",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "steep_areas"
+        ],
+        "tool": "r.reclass"
+      },
+      {
+        "constraints": [
+          "polygons",
+          "steep"
+        ],
+        "id": 3,
+        "inputs": [
+          "steep_areas"
+        ],
+        "intent": "Convert the steep areas to vector polygons",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "steep_polygons"
+        ],
+        "tool": "r.to.vect"
+      },
+      {
+        "constraints": [
+          "attributes",
+          "slope"
+        ],
+        "id": 4,
+        "inputs": [
+          "boundary_region",
+          "slope"
+        ],
+        "intent": "Write slope to bench_steep_slope",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_steep_slope"
+        ],
+        "tool": "v.to.db"
+      },
+      {
+        "constraints": [
+          "polygons",
+          "steep"
+        ],
+        "id": 5,
+        "inputs": [
+          "steep_areas"
+        ],
+        "intent": "Convert the steep polygons to vector polygons",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_steep"
+        ],
+        "tool": "r.to.vect"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 409,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 582,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.slope.aspect",
+    "r.reclass",
+    "v.to.db",
+    "r.to.vect",
+    "r.import",
+    "r.geomorphon",
+    "v.extrude",
+    "v.vect.stats",
+    "v.rast.stats",
+    "v.drape",
+    "r.contour",
+    "r.watershed"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

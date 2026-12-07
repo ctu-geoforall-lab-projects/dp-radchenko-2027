@@ -1,0 +1,5 @@
+Import error (may be due to map existing or CRS): Run `v.import input=points.geojson layer=1 output=points_imported` ended with an error (return code 1):
+ERROR: Layer <1> not available
+ERROR: Layer <1> not available
+ERROR: Unable to create project from OGR datasource <points.geojson>
+

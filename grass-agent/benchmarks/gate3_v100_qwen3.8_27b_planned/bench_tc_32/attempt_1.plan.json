@@ -1,0 +1,95 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "elevation raster is in a projected coordinate system suitable for slope calculation",
+      "r.slope.aspect produces slope in degrees by default"
+    ],
+    "plan_repair_count": 1,
+    "planner_invocations": 2,
+    "replan_count": 0,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [
+          "slope units must be degrees",
+          "aspect output is not needed"
+        ],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Calculate slope in degrees from the elevation raster",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_steep_slope"
+        ],
+        "tool": "r.slope.aspect"
+      },
+      {
+        "constraints": [
+          "rule: >15 => 1; <=15 => 0",
+          "intermediate map used only by step 3"
+        ],
+        "id": 2,
+        "inputs": [
+          "bench_steep_slope"
+        ],
+        "intent": "Reclassify slope raster so that values greater than 15 degrees become category 1 (steep) and all others become category 0",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_steep_reclass"
+        ],
+        "tool": "r.reclass"
+      },
+      {
+        "constraints": [
+          "type=area",
+          "retain only category 1 (steep) features"
+        ],
+        "id": 3,
+        "inputs": [
+          "bench_steep_reclass"
+        ],
+        "intent": "Convert the reclassified steep-area raster into vector polygons",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_steep"
+        ],
+        "tool": "r.to.vect"
+      }
+    ]
+  },
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 1583,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1559,
+  "replan_count": 0,
+  "revision": 1,
+  "shortlist": [
+    "r.slope.aspect",
+    "r.reclass",
+    "v.to.db",
+    "r.to.vect",
+    "r.import",
+    "r.geomorphon",
+    "v.extrude",
+    "v.vect.stats",
+    "v.rast.stats",
+    "v.drape",
+    "r.contour",
+    "r.watershed"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

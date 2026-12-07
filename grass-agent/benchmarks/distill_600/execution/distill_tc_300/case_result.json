@@ -1,0 +1,187 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "r.univar returned n=0",
+          "expected": 1,
+          "observed": null,
+          "output": "distill_extracted_streams_rast",
+          "passed": false,
+          "query": "r.univar -g -r map=distill_extracted_streams_rast",
+          "tolerance": null
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=0 (minimum 1)",
+          "expected": 1,
+          "observed": 0,
+          "output": "distill_extracted_streams_vect",
+          "passed": false,
+          "query": "v.info -t map=distill_extracted_streams_vect",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=empty, expected line",
+          "expected": "line",
+          "observed": "empty",
+          "output": "distill_extracted_streams_vect",
+          "passed": false,
+          "query": "v.info -t map=distill_extracted_streams_vect",
+          "tolerance": null
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=0 (minimum 1)",
+          "expected": 1,
+          "observed": 0,
+          "output": "distill_extracted_streams_buf50m",
+          "passed": false,
+          "query": "v.info -t map=distill_extracted_streams_buf50m",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=empty, expected area",
+          "expected": "area",
+          "observed": "empty",
+          "output": "distill_extracted_streams_buf50m",
+          "passed": false,
+          "query": "v.info -t map=distill_extracted_streams_buf50m",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "b7e92d03312f57db43e239d7de1a78fb3c540c6fd3479f00b8383e4191fd1495",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "f7074a59b82933a257e214e1fe3f69c2249b20fad1418a376e4589c2a13b583d",
+      "completion_tokens": 212,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 4.934964928001136,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7225,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.import: ALTERNATIVES",
+        "r.import: secondary EXAMPLES",
+        "r.stream.extract: DESCRIPTION (truncated)",
+        "r.stream.extract: NOTES (truncated)",
+        "r.flow: DESCRIPTION (truncated)",
+        "r.flow: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_extracted_streams_rast"
+        ],
+        "vector": [
+          "distill_extracted_streams_buf50m",
+          "distill_extracted_streams_vect"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7917,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.buffer",
+        "v.extract",
+        "r.import",
+        "r.stream.extract",
+        "r.flow"
+      ],
+      "seeded_layers": [
+        "elevation",
+        "streams"
+      ],
+      "seeded_matched_layers": [
+        "elevation",
+        "streams"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": false,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T18:14:06+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": false,
+  "prompt": "Extract a stream network from the elevation raster using a minimum flow accumulation threshold of 1000 cells, saving both the raster stream segments as distill_extracted_streams_rast and the vector stream network as distill_extracted_streams_vect, then buffer the vector streams by 50 meters into distill_extracted_streams_buf50m.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_300",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

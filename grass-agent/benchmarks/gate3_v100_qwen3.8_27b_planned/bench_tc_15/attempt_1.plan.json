@@ -1,0 +1,30 @@
+{
+  "fallback": true,
+  "pipeline": "planned",
+  "plan": null,
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 2048,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1231,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.to.db",
+    "r.to.vect",
+    "r.import",
+    "v.vect.stats",
+    "v.in.region",
+    "v.rast.stats",
+    "v.neighbors",
+    "v.what.rast",
+    "v.mkgrid",
+    "v.vol.rst",
+    "v.db.addcolumn",
+    "v.db.dropcolumn"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": false
+  }
+}

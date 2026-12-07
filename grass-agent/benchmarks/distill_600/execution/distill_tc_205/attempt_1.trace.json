@@ -1,0 +1,71 @@
+{
+  "autonomous_fallback": true,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "no_progress_stall",
+  "inspected_maps": [
+    "streams",
+    "streets",
+    "roadsmajor"
+  ],
+  "manual_omissions": [],
+  "manual_tokens": 5093,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 109,
+  "react_prompt_tokens": 6818,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "v.buffer",
+    "v.to.points",
+    "v.segment",
+    "v.parallel",
+    "v.split"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "v.buffer",
+      "v.to.points",
+      "v.segment",
+      "v.parallel",
+      "v.split"
+    ],
+    "layers": [
+      "streams",
+      "streets",
+      "roadsmajor"
+    ],
+    "manual_tokens": 5093,
+    "matched_layers": [
+      "streams",
+      "streets",
+      "roadsmajor"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "v.buffer",
+      "v.to.points",
+      "v.segment",
+      "v.parallel",
+      "v.split"
+    ]
+  },
+  "synthesis_completion_tokens": 1526,
+  "synthesis_prompt_tokens": 5768,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 5,
+        "query": "intersect two vector polygon maps overlap"
+      },
+      "cached": null,
+      "canonical_key": "search_modules:{\"limit\": 5, \"query\": \"intersect two vector polygon maps overlap\"}",
+      "observation": "Found 5 matching GRASS modules for query \"intersect two vector polygon maps overlap\":\n1. r.to.vect (tools.r_to_vect) \u2014 Converts a raster map into a vector map.\n2. v.overlay (tools.v_overlay) \u2014 Overlays two vector maps offering clip, intersection, difference, symmetrical difference, union operators.\n3. v.patch (tools.v_patch) \u2014 Creates a new vector map by combining other vector maps.\n4. v.select (tools.v_select) \u2014 Selects features from vector map (A) by features from other vector map (B).\n5. v.in.region (tools.v_in_region) \u2014 Creates a vector polygon from the current region extent.\nUse get_manual_card(module_name=\"...\") to inspect full parameters, flags, closed enums, and NOTES constraints before calling a tool.",
+      "status": "ok",
+      "tokens": 226,
+      "tool": "search_modules",
+      "turn": 1
+    }
+  ]
+}

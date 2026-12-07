@@ -1,0 +1,333 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\nA true vector tracing of the area edges might appear blocky, since the\nvectors outline the edges of raster data that are stored in rectangular\ncells. To produce a better-looking vector map, *r.to.vect* smoothes the\ncorners of the vector data as they are being extracted. At each change\nin direction (i.e., each corner), the two midpoints of the corner cell\n(half the cell's height and width) are taken, and the line segment\nconnecting them is used to outline this corner in the resultant vector\nmap. (The cell's cornermost node is ignored.) Because vectors are\nsmoothed by this program, the resulting vector map will not be \"true\" to\nthe raster map from which it was created. The user should check the\nresolution of the geographic region (and the original data) to estimate\nthe possible error introduced by smoothing.\n\n*r.to.vect* extracts only area edges from the named raster input file.\nIf the raster map contains other data (i.e., line edges, or point data)\nthe output may be wrong.\n\nBy default, area centroids are often located close to boundaries and not\nin the middle of an area. Centroids can be more centrally located with\nthe *-c* flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\n# random sampling of points (note that r.random also writes vector points)\nr.random elevation raster_output=elevrand1000 n=1000\nr.to.vect input=elevrand1000 output=elevrand1000 type=point\n# univariate statistics of sample points\nv.univar elevrand1000 column=value type=point\n# compare to univariate statistics on original full raster map\nr.univar elevation",
+        "g.region raster=elevation -p\nr.watershed elev=elevation stream=elev.streams thresh=50000\nr.to.vect -s input=elev.streams output=elev_streams type=line\n# drop \"label\" column which is superfluous in this example\nv.db.dropcolumn map=elev_streams column=label\nv.db.renamecolumn map=elev_streams column=value,basin_id\n# report length per basin ID\nv.report map=elev_streams option=length units=meters sort=asc"
+      ],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 1235,
+      "tool": "r.to.vect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.hull* computes the convex hull of a vector map and outputs the convex\nhull polygon as a vector area map. The convex hull, or convex envelope,\nfor an object or a set of objects is the minimal convex set containing\nthe given objects. This module creates a vector polygon containing all\nvector points or lines of the input map.\n\nIn the case of 3D input points, the hull will be a 3D hull as well,\nunless the user specifies the **-f** flag. The 3D hull will be composed\nof triangular faces.\n\n![Convex hull polygon](v_hull.png)  \n*Fig: Convex hull polygon created with v.hull*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-r  Limit to current region",
+        "-f  Create a 'flat' 2D hull even if the input is 3D points"
+      ],
+      "notes": "In order to use the **where** option the **layer** option must be set to\na positive number (the default is '-1' for 'all layers'), otherwise all\npoints from all layers will be used and the **cats** and **where**\noptions will be ignored.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_hull(input,  layer=\"-1\",  output,  cats=None,  where=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.hull.md;xml:interface-description",
+      "token_estimate": 447,
+      "tool": "v.hull"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "This module makes each cell value a function of the attribute values\nassigned to the vector points or centroids in an area around the cell\nwith a diameter of *size* around it, and stores the new cell values in\nthe *output* raster map layer. By default, the module just counts the\nnumber of points. The user can also choose amongst a variety of\naggregate statistics using the parameter *method*. These statistics are\ncalculated on the attributes in the *point_column*. Using the usual\n*cats* and *where* parameters the user can chose to take only a subset\nof the points into account.\n\nNote that *size* is defined as the diameter, and so has to be twice the\nwanted search radius, and that the module works within the current\ncomputational region which can be adjusted using\n[g.region](g.region.md). If the vector map falls completely outside the\ncurrent region, the module will stop with an error.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "count",
+          "description": "Method for aggregate statistics (count if non given)",
+          "name": "method",
+          "options": [
+            "count",
+            "sum",
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "maximum",
+            "range",
+            "stddev",
+            "variance",
+            "diversity"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Column name of points map to use for statistics",
+          "name": "points_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Neighborhood diameter in map units",
+          "name": "size",
+          "options": [],
+          "required": true,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_neighbors(input,  layer=\"1\",  output,  method=\"count\",  size,  points_column=None,  cats=None,  where=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.neighbors.md;xml:interface-description",
+      "token_estimate": 579,
+      "tool": "v.neighbors"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.to.lines* converts vector polygons (boundaries) to lines as well as\nvector points to lines via triangulations.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.to.lines input=boundary_municp output=boundary_municp_lines",
+        "v.to.lines input=geodetic_pts output=geodetic_pts_lines"
+      ],
+      "flags": [],
+      "notes": "*v.to.lines* is able to convert point data (via triangulation) and areas\nto lines (via boundary to line conversion). This script is a wrapper\nscript to *v.category*, *v.delaunay*, and *v.edit*.\n\nIn order to convert an ordered list of coordinates (ASCII table with\nx,y\\[,z\\] coordinates) into vector lines, use *v.in.lines*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "delaunay",
+          "description": "Method used for point interpolation",
+          "name": "method",
+          "options": [
+            "delaunay"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_lines(input,  output,  method=\"delaunay\",  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.lines.md;xml:interface-description",
+      "token_estimate": 303,
+      "tool": "v.to.lines"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.delaunay* uses an existing vector points map (**input**) to create a\nDelaunay triangulation vector map (**output**).\n\nDelaunay triangulation example (red-yellow points are the data points\nfrom which the triangulation was generated):\n\n![v_delaunay](v_delaunay.png)",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-r  Use only points in current region",
+        "-l  Output triangulation as a graph (lines), not areas"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_delaunay(input,  layer=\"-1\",  output,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.delaunay.md;xml:interface-description",
+      "token_estimate": 230,
+      "tool": "v.delaunay"
+    }
+  ],
+  "omissions": [],
+  "tokens": 2794,
+  "tool": null
+}

@@ -1,0 +1,237 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [],
+      "ast_sha256": "f9a99d70a624d4ea5481554d49182156b9c1aabcb2f631de08f0332b760fd927",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "dca1f760920ca4db96373839e28a9a9171a3ca182686294f8b670140882410e6",
+      "completion_tokens": 338,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": "grass.tools.session_tools.ToolError: Column <line_azim> exists. To overwrite, use the --overwrite flag",
+      "exit_code": 1,
+      "failing_tool": "v.to.db",
+      "failure_mode": "general_exception",
+      "inspected_maps": [
+        "railroads"
+      ],
+      "latency_s": 14.218725360999088,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 6711,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "runtime_failed",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6709,
+      "react_completion_tokens": 287,
+      "react_prompt_tokens": 13082,
+      "react_turns": 2,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.db.addcolumn",
+        "v.to.points",
+        "v.segment",
+        "v.split",
+        "v.lrs.where"
+      ],
+      "seeded_layers": [
+        "railroads"
+      ],
+      "seeded_matched_layers": [
+        "railroads"
+      ],
+      "semantic_evaluated": false,
+      "semantic_passed": null,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "runtime",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 3,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "v.to.db"
+          },
+          "status": "ok",
+          "tokens": 1218,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "g.copy"
+          },
+          "status": "ok",
+          "tokens": 844,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "v.db.addtable"
+          },
+          "status": "ok",
+          "tokens": 505,
+          "tool": "get_manual_card",
+          "turn": 2
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    },
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=10837 (minimum 1)",
+          "expected": 1,
+          "observed": 10837,
+          "output": "distill_railroads_azimuth_len",
+          "passed": true,
+          "query": "v.info -t map=distill_railroads_azimuth_len",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=line, expected line",
+          "expected": "line",
+          "observed": "line",
+          "output": "distill_railroads_azimuth_len",
+          "passed": true,
+          "query": "v.info -t map=distill_railroads_azimuth_len",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "1dd88264a1c289461818ec4c4b85ef400c878710739083b39a7edd98edc0a87d",
+      "autonomous_fallback": false,
+      "budget_tier": "runtime",
+      "code_sha256": "6a06c6bf910674b3cb8ee51eadd0fae0ee0fbdbf1e88777154425b96350d9d2e",
+      "completion_tokens": 471,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 9.276349932000812,
+      "log_path": "attempt_2.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_railroads_azimuth_len"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 2,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7191,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_2.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_2.stderr",
+      "stdout_path": "attempt_2.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 1,
+    "runtime_used": 1,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T16:42:44+00:00",
+  "failure_mode_transitions": [
+    "general_exception",
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": false,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Copy the railroads vector lines to distill_railroads_azimuth_len, add double-precision columns line_azim and len_meters, and populate them with the line azimuth and length in meters.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_121",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

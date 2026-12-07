@@ -1,0 +1,91 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The 'dist' parameter in r.buffer is used for distance, not 'distance'.",
+      "The 'attrcol' parameter in v.to.rast is used to specify the attribute column, and 'cat' is a valid column for polygons."
+    ],
+    "plan_repair_count": 1,
+    "planner_invocations": 2,
+    "replan_count": 0,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "lakes"
+        ],
+        "intent": "Convert lakes raster to polygons",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "lakes_polygon"
+        ],
+        "tool": "r.to.vect"
+      },
+      {
+        "constraints": [
+          "dist=100"
+        ],
+        "id": 2,
+        "inputs": [
+          "lakes_polygon"
+        ],
+        "intent": "Create a 100-meter buffer around the lakes polygons",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_lake_buffer"
+        ],
+        "tool": "r.buffer"
+      },
+      {
+        "constraints": [
+          "use=attr",
+          "attrcol=cat"
+        ],
+        "id": 3,
+        "inputs": [
+          "bench_lake_buffer"
+        ],
+        "intent": "Rasterize the buffered polygons",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_lake_buffer_raster"
+        ],
+        "tool": "v.to.rast"
+      }
+    ]
+  },
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 0,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 0,
+  "replan_count": 0,
+  "revision": 1,
+  "shortlist": [
+    "r.buffer",
+    "v.to.rast",
+    "r.to.vect",
+    "d.rast",
+    "r.import",
+    "r.circle",
+    "r.horizon",
+    "r.grow.distance",
+    "r.mask",
+    "r.neighbors",
+    "r.plane",
+    "r.lake"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

@@ -1,0 +1,9 @@
+from grass.tools import Tools
+tools = Tools()
+import grass.script
+
+# Calculate flow direction and accumulation from elevation
+tools.r_flow(elevation="elevation", flowaccumulation="bench_accumulation")
+
+# Extract stream cells where accumulation exceeds 20
+tools.r_stream_extract(elevation="elevation", accumulation="bench_accumulation", threshold=20, stream_raster="bench_streams_raster")

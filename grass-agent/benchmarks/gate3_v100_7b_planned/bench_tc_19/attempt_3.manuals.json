@@ -1,0 +1,137 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The function of *r.null* is to explicitly create the NULL-value bitmap\nfile. The intended usage is to update maps that do not have a NULL-value\nbitmap file (i.e. to indicate for each pixel if zero is a valid value or\nis to be considered as NULL, i.e. no data value). The module does not\nwork with reclassified or external maps.\n\nThe design is flexible. Ranges of values can be set to NULL and/or the\nNULL value can be eliminated and replace with a specified value.\n\nThe **setnull** parameter is used to specify values in the ranges to be\nset to NULL. A range is either a single value (e.g., 5.3), or a pair of\nvalues (e.g., 4.76-34.56). Existing NULL-values are left NULL, unless\nthe null argument is requested.\n\nThe **null** parameter eliminates the NULL value and replaces it with\nvalue. This argument is applied only to existing NULL values, and not to\nthe NULLs created by the setnull argument.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "r.null map=landcover.30m setnull=21,22",
+        "r.null map=fields null=99"
+      ],
+      "flags": [
+        "-f  Only do the work if the map is floating-point",
+        "-i  Only do the work if the map is integer",
+        "-n  Only do the work if the map doesn't have a NULL-value bitmap file",
+        "-c  Create NULL-value bitmap file validating all data cells",
+        "-r  Remove NULL-value bitmap file",
+        "-z  Re-create NULL-value bitmap file (to compress or uncompress)"
+      ],
+      "notes": "Note that the value is restricted to integer if the map is an integer\nmap.\n\n### r.null and reclassified maps\n\n*r.null* does not support reclassified maps because, if *r.null* was run\non the reclass raster it would alter the original and any other reclass\nrasters of the original. Therefore *r.null* does not allow recoding\nreclassified maps (products of *r.reclass*).  \nAs a workaround, the way to recode such a map is: The user creates a\nraster map out of the reclassified map by copying it:  \n\n```sh\nr.mapcalc \"newmap = reclass\"\n```\n\n### NULL data compression\n\nBy default no data files (i.e., NULL files) are not compressed unless a\nspecific environment variable is set. The NULL file compression must be\nexplicitly turned on with `export GRASS_COMPRESS_NULLS=1`.  \nWarning: such raster maps can then only be opened with GRASS GIS 7.2.0\nor later. NULL file compression can be managed with **r.null -z**.\n\n### External maps\n\nFrom the [r.external](r.external.md) documentation: GDAL-linked\n(*r.external*) maps do not have or use a NULL bitmap, hence *r.null*\ncannot manipulate them directly. Here NULL cells are those whose value\nmatches the value reported by the GDALGetRasterNoDataValue() function.\nTo introduce additional NULL values to a computation based on a\nGDAL-linked raster, the user needs to either create a mask with with\n*r.mask* and then \"apply\" it using e.g. *r.resample* or *r.mapcalc*, or\nuse *r.mapcalc* to create a copy with the appropriate categories changed\nto NULL (`if()` condition).",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of raster map for which to edit null values",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "The value to replace the null value by",
+          "name": "null",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "List of cell values to be set to NULL",
+          "name": "setnull",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_null(map,  setnull=None,  null=None,  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.null.md;xml:interface-description",
+      "token_estimate": 1013,
+      "tool": "r.null"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.rast3elev* creates a 3D volume map based on 2D elevation and value\nraster maps. If the 2d and 3d region settings are different, the 2d\nresolution will be adjust to the 3d resolution.\n\n![How r.to.rast3elev works](r.to.rast3elev.png)  \n*How r.to.rast3elev works*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "Simple Spearfish sample data set example\n\n```sh\ng.region raster=elevation.10m -p\ng.region res=200 res3=200 t=2000 b=0 tbres=20 -p\n\n# Write the values of raster map soils based on the elevation of elevation.10m\n# to the 3D map volev\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_l and fill the lower cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_l -l\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_u and fill the upper cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_u -u\n\n# Example with multiple elevation maps."
+      ],
+      "flags": [
+        "-u  Use the input map values to fill the upper cells",
+        "-l  Use the input map values to fill the lower cells",
+        "-m  Use 3D raster mask (if exists) with input map"
+      ],
+      "notes": "The height of the 2D elevation maps will be used to verify the position\nwithin the 3D region. If the cell value of the elevation raster maps is\nlocated within the 3D region, the cell value of the appropriate 2D input\nraster maps will be written to the associated 3D cell. There are flags\nand options to fill the upper and lower 3D cells with a specific value,\nor the input raster maps values.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map(s)",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the lower cells, default is null",
+          "name": "lower",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output 3D raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "32",
+          "description": "The maximum tile size in kilo bytes. Default is 32KB.",
+          "name": "tilesize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the upper cells, default is null",
+          "name": "upper",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_rast3elev(input,  elevation,  output,  upper=None,  lower=None,  tilesize=32,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.rast3elev.md;xml:interface-description",
+      "token_estimate": 714,
+      "tool": "r.to.rast3elev"
+    }
+  ],
+  "omissions": [],
+  "tokens": 1727,
+  "tool": null
+}

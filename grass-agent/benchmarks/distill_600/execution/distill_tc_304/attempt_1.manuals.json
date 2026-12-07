@@ -1,0 +1,663 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.relief* creates a raster shaded relief map based on current\nresolution settings and on sun altitude, azimuth, and z-exaggeration\nvalues entered by the user.\n\nThe parameters controlling the shading are:\n\n1. An **input** raster map to provide elevation values for the shaded\n    relief map. Typically, this would be a map layer of elevation;\n    however, any raster map layer can be named.\n2. The **altitude** of the sun in degrees above the horizon (a value\n    between 0 and 90 degrees).\n3. The **azimuth** of the sun in degrees to the east of north (a value\n    between 0 and 360 degrees; clockwise from north)\n4. The scaling parameter, which compensates for a different horizontal\n    **scale** than vertical scale. If **scale** is a number, then the\n    ewres and nsres are multiplied by that scale to calculate the\n    shading. (Default=1.0 for equivalent horizontal and vertical\n    scales.)\n5. The **zscale** exaggeration factor that changes the apparent relief\n    for the shaded relief map. This can be any positive (or negative)\n    floating point value. (default=1.0)\n6. Horizontal distances are calculated in meters, using geodesic\n    distances for a latitude-longitude projection. With an elevation map\n    measured in feet, the **units** option can be set to automatically\n    convert meters to international feet (0.3048 meters = 1 foot) or\n    survey feet (1200 / 3937 meters = 1 foot). The **units** parameter\n    overrides the **scale** parameter.\n\n*r.relief* assigns a grey-scale color table to the new shaded relief\nmap.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\nr.relief input=elevation output=elevation_shade",
+        "r.shade shade=elevation_shade color=elevation output=elevation_shaded"
+      ],
+      "flags": [],
+      "notes": "To visually improve the result of shade maps from low resolution\nelevation models, use *[r.resamp.interp](r.resamp.interp.md)* with\nbilinear or bicubic method to resample the DEM at higher resolution.\n*r.relief* is then run on the resampled DEM.\n\nThe current mask is ignored.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "30",
+          "description": "Altitude of the sun in degrees above the horizon",
+          "name": "altitude",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "270",
+          "description": "Azimuth of the sun in degrees to the east of north",
+          "name": "azimuth",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster (typically elevation) map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output shaded relief map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1",
+          "description": "Scale factor for converting meters to elevation units",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Elevation units (overrides scale factor)",
+          "name": "units",
+          "options": [
+            "intl",
+            "survey"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Factor for exaggerating relief",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_relief(input,  output,  altitude=30,  azimuth=270,  zscale=1,  scale=1,  units=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.relief.md;xml:interface-description",
+      "token_estimate": 892,
+      "tool": "r.relief"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.import* imports a map or selected bands from a GDAL raster datasource\ninto the current project (previously called location) and mapset. If the\ncoordinate reference system (CRS) of the input does not match the CRS of\nthe project, the input is reprojected into the current project. If the\nCRS of the input does match the CRS of the project, the input is\nimported directly with [r.in.gdal](r.in.gdal.md).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-e  Estimate resolution only",
+        "-n  Do not perform region cropping optimization",
+        "-l  Force Lat/Lon maps to fit into geographic coordinates (90N,S; 180E,W)",
+        "-o  Assume that the dataset has the same coordinate reference system (CRS) as the current project"
+      ],
+      "notes": "*r.import* checks the CRS metadata of the dataset to be imported against\nthe current project's CRS. If not identical a related error message is\nshown.  \nTo override this projection check (i.e. to use current project's CRS) by\nassuming that the dataset has the same CRS as the current project the\n**-o** flag can be used. This is also useful when geodata to be imported\ndo not contain any CRS metadata at all. The user must be sure that the\nCRS is identical in order to avoid introducing data errors.\n\n### Resolution\n\n*r.import* reports the estimated target resolution for each input band.\nThe estimated resolution will usually be some floating point number,\ne.g. 271.301. In case option **resolution** is set to *estimated*\n(default), this floating point number will be used as target resolution.\nSince the target resolution should be typically the rounded estimated\nresolution, e.g. 250 or 300 instead of 271.301, flag **-e** can be used\nfirst to obtain the estimate without importing the raster bands. Then\nthe desired resolution is set with option **resolution_value** and\noption **resolution**=*value*. For latlong projects, the resolution\nmight be set to arc seconds, e.g. 1, 3, 7.5, 15, and 30 arc seconds are\ncommonly used resolutions.\n\n### Resampling methods\n\nWhen reprojecting a map to a new spatial reference system, the projected\ndata is resampled with one of four different methods: nearest neighbor,\nbilinear, bicubic interpolation or lanczos.\n\nIn the following, common use cases are:\n\n**nearest** is the simplest method and the only possible method for\ncategorical data.\n\n**bilinear** does linear interpolation and provides smoother output than\n**nearest**. **bilinear** is recommended when reprojecting a DEM for\nhydrological analysis or for surfaces where overshoots must be avoided,\ne.g. precipitation should not become negative.\n\n**bicubic** produces smoother output than **bilinear**, at the cost of\novershoots. Here, valid pixels that are adjacent to NULL pixels or edge\npixels are set to NULL.\n\n**lanczos** produces the smoothest output of all methods and preserves\ncontrast best. **lanczos** is recommended for imagery. Both **bicubic**\nand **lanczos** preserve linear features. With **nearest** or\n**bilinear**, linear features can become zigzag features after\nreprojection.\n\nIn the bilinear, bicubic and lanczos methods, if any of the surrounding\ncells used to interpolate the new cell value are NULL, the resulting\ncell will be NULL, even if the nearest cell is not NULL. This will cause\nsome thinning along NULL borders, such as the coasts of land areas in a\nDEM. The bilinear_f, bicubic_f and lanczos_f interpolation methods can\nbe used if thinning along NULL edges is not desired. These methods \"fall\nback\" to simpler interpolation methods along NULL borders. That is, from\nlanczos to bicubic to bilinear to nearest.\n\nFor explanation of the **-l** flag, please refer to the\n[r.in.gdal](r.in.gdal.md) manual.\n\nWhen importing whole-world maps the user should disable map-trimming\nwith the **-n** flag. For further explanations of **-n** flag, please\nrefer the to [r.proj](r.proj.md) manual.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Input band(s) to select (default is all bands)",
+          "name": "band",
+          "options": [],
+          "required": false,
+          "type": "int | list[int] | str"
+        },
+        {
+          "default": "input",
+          "description": "Output raster map extent",
+          "name": "extent",
+          "options": [
+            "input",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of GDAL dataset to be imported",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "nearest",
+          "description": "Resampling method to use for reprojection",
+          "name": "resample",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic",
+            "lanczos",
+            "bilinear_f",
+            "bicubic_f",
+            "lanczos_f"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "estimated",
+          "description": "Resolution of output raster map (default: estimated)",
+          "name": "resolution",
+          "options": [
+            "estimated",
+            "value",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Resolution of output raster map (use with option resolution=value)",
+          "name": "resolution_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Title for resultant raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_import(input,  band=None,  memory=300,  output=None,  resample=\"nearest\",  extent=\"input\",  resolution=\"estimated\",  resolution_value=None,  title=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.import.md;xml:interface-description",
+      "token_estimate": 1577,
+      "tool": "r.import"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "**r.horizon** computes the angular height of terrain horizon in radians.\nIt reads a raster of elevation data and outputs the horizon outline in\none of two modes:\n\n- point: as a series of horizon heights in the specified directions from\n  the given point(s). The results are written to the stdout.\n- raster: in this case the output is one or more raster maps, with each\n  point in a raster giving the horizon height in a specific direction.\n  One raster is created for each direction.\n\nThe directions are given as azimuthal angles (in degrees), with the\nangle starting with 0 towards East and moving counterclockwise (North is\n90, etc.). The calculation takes into account the actual projection, so\nthe angles are corrected for direction distortions imposed by it. The\ndirections are thus aligned to those of the geographic projection and\nnot the coordinate system given by the rows and columns of the raster\nmap. This correction implies that the resulting cardinal directions\nrepresent true orientation towards the East, North, West and South. The\nonly exception of this feature is x,y coordinate system, where this\ncorrection is not applied.\n\nUsing the **-c** flag, the azimuthal angles will be printed in compass\norientation (North=0, clockwise).\n\nActivating the **-l** flag allows additionally printing the distance to\neach horizon angle.\n\n### Input parameters\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-l  Include horizon distance in the plain output",
+        "-d  Write output in degrees (default is radians)",
+        "-c  Write output in compass orientation (default is CCW, East=0)"
+      ],
+      "notes": "### Method\n\nThe calculation method is based on the method used in **r.sun** to\ncalculate shadows. It starts at a very shallow angle and walks along the\nline of sight and asks at each step whether the line of sight \"hits\" the\nterrain. If so, the angle is increased to allow the line of sight to\npass just above the terrain at that point. This is continued until the\nline of sight reaches a height that is higher than any point in the\nregion or until it reaches the border of the region (see also the\n*bufferzone,e_buff*, *n_buff*, *s_buff*, and *w_buff*). The number of\nlines of sight (azimuth directions) is determined from the *direction*\nand *step* parameters. The method takes into account the curvature of\nthe Earth whereby remote features will seem to be lower than they\nactually are. It also accounts for the changes of angles towards\ncardinal directions caused by the projection (see above).\n\nThe output with the **-d** flag is azimuth degree (-90 to 90, where 0 is\nparallel with the focal cell).\n\nAll horizon values are positive (or zero). While negative values are in\ntheory possible, **r.horizon** currently does not support them.\n\n### Performance\n\nParallel processing is implemented for the raster mode. To enable\nparallel processing, the user can specify the number of threads to be\nused with the **nprocs** parameter. Figures below show benchmark results\nrunning on Intel\u00ae Core\u2122 i5-13600K CPU @ 3.5GHz. See benchmark scripts in\nthe source code for more details.\n\nThe iterations of the algorithm used in **r.horizon** depends on the\ntopography. As a result, the benchmark results may vary depending on the\ntopography of the study area.\n\n![time for r.horizon with different map sizes](rhorizon_raster_time.png)\n![speedup for r.horizon with different map sizes](rhorizon_raster_speedup.png)\n![efficiency for r.horizon with different map sizes](rhorizon_raster_efficiency.png)  \n*Figure: Benchmark shows execution time, parallel speedup and efficiency\nfor different numbers of cells (1M, 2M, 4M, and 8M).*",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer around the present region",
+          "name": "bufferzone",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Coordinate(s) for which you want to calculate the horizon",
+          "name": "coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Direction in which you want to know the horizon height",
+          "name": "direction",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "1.0",
+          "description": "Sampling distance step coefficient (0.5-1.5)",
+          "name": "distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer eastward the present region",
+          "name": "e_buff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "360.0",
+          "description": "End angle for multidirectional horizon [degrees]",
+          "name": "end",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "-",
+          "description": "Name of file for output (use output=- for stdout)",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "The maximum distance to consider when finding the horizon height",
+          "name": "maxdistance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer northward the present region",
+          "name": "n_buff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output basename raster map(s)",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer southward the present region",
+          "name": "s_buff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0.0",
+          "description": "Start angle for multidirectional horizon [degrees]",
+          "name": "start",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Angle step size for multidirectional horizon [degrees]",
+          "name": "step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer westward the present region",
+          "name": "w_buff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_horizon(elevation,  direction=None,  step=None,  start=0.0,  end=360.0,  bufferzone=None,  e_buff=None,  w_buff=None,  n_buff=None,  s_buff=None,  maxdistance=None,  output=None,  coordinates=None,  distance=1.0,  format=\"plain\",  file=\"-\",  nprocs=0,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.horizon.md;xml:interface-description",
+      "token_estimate": 1776,
+      "tool": "r.horizon"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.extrude* creates faces, kernels or 3D lines based on input 2D vector\nfeatures. Points are converted to 3D vertical lines, lines to faces and\nareas to volumes (composition of closed set of faces and kernel).\n\nIf **elevation** parameter is used then 3D vector features follow the\nelevation model by using individual elevation values for the vertices.\nHeight for vertices is interpolated from elevation raster map using\ngiven interpolation **method**.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.extrude input=houses output=houses3D height=5 type=area",
+        "v.extrude input=houses output=houses3D elevation=dem height_column=height type=area"
+      ],
+      "flags": [
+        "-t  Trace elevation"
+      ],
+      "notes": "*v.extrude* extrudes vector features which means that points are\nconverted to vertical lines. Lines and area boundaries are extruded to a\nset of faces, each segment defines one face. Area centroids are written\nas kernels. Area as a composition of boundaries and centroid is stored\nas a closed set of faces and kernel which define a volume.\n\nFor conversion of 2D points or lines to 3D can be used\n*[v.to.3d](v.to.3d.md)* or *[v.drape](v.drape.md)*. In opposite to\n*v.extrude*, these modules do not extrude vector features, they defines\nz-coordinate for the features from given parameters or by sampling\nelevation raster map values. It means that no feature type conversion is\napplied, points remain still points in the output vector map. Same\napplies for the lines.\n\n*v.extrude* modifies only features geometry. Feature categories remain\nuntouched and attribute data is copied from input vector map to the\noutput.\n\nBy default, all features (including features without category) from\ninput vector map are processed (**layer=-1**). Feature selection can be\napplied by **layer**, **cats** or **where** parameter.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Elevation raster map for height extraction",
+          "name": "elevation",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Fixed height for 3D vector features",
+          "name": "height",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column with feature height",
+          "name": "height_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "nearest",
+          "description": "Sampling interpolation method",
+          "name": "method",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Height for sampled raster NULL values",
+          "name": "null_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Scale factor sampled raster values",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "0",
+          "description": "Shifting value for z coordinates",
+          "name": "zshift",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_extrude(input,  layer=\"-1\",  cats=None,  where=None,  type=\"point,line,area\",  output,  zshift=0,  height=None,  height_column=None,  elevation=None,  method=\"nearest\",  scale=1.0,  null_value=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.extrude.md;xml:interface-description",
+      "token_estimate": 969,
+      "tool": "v.extrude"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.rast3elev* creates a 3D volume map based on 2D elevation and value\nraster maps. If the 2d and 3d region settings are different, the 2d\nresolution will be adjust to the 3d resolution.\n\n![How r.to.rast3elev works](r.to.rast3elev.png)  \n*How r.to.rast3elev works*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "Simple Spearfish sample data set example\n\n```sh\ng.region raster=elevation.10m -p\ng.region res=200 res3=200 t=2000 b=0 tbres=20 -p\n\n# Write the values of raster map soils based on the elevation of elevation.10m\n# to the 3D map volev\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_l and fill the lower cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_l -l\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_u and fill the upper cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_u -u\n\n# Example with multiple elevation maps."
+      ],
+      "flags": [
+        "-u  Use the input map values to fill the upper cells",
+        "-l  Use the input map values to fill the lower cells",
+        "-m  Use 3D raster mask (if exists) with input map"
+      ],
+      "notes": "The height of the 2D elevation maps will be used to verify the position\nwithin the 3D region. If the cell value of the elevation raster maps is\nlocated within the 3D region, the cell value of the appropriate 2D input\nraster maps will be written to the associated 3D cell. There are flags\nand options to fill the upper and lower 3D cells with a specific value,\nor the input raster maps values.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map(s)",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the lower cells, default is null",
+          "name": "lower",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output 3D raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "32",
+          "description": "The maximum tile size in kilo bytes. Default is 32KB.",
+          "name": "tilesize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the upper cells, default is null",
+          "name": "upper",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_rast3elev(input,  elevation,  output,  upper=None,  lower=None,  tilesize=32,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.rast3elev.md;xml:interface-description",
+      "token_estimate": 714,
+      "tool": "r.to.rast3elev"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-s  This flag is deprecated and will be removed in a future release. Seeding is automatic or use parameter seed.",
+        "-l  List input and output maps"
+      ],
+      "notes": "### Usage from command line\n\nExtra care must be taken if the expression is given on the command line.\nSome characters have special meaning to the UNIX shell. These include,\namong others:\n\n```sh\n* ( ) > & |\n```\n\nIt is advisable to put single quotes around the expression; e.g.:\n\n```sh\n'result = elevation * 2'\n```\n\nWithout the quotes, the `*`, which has special meaning to the UNIX\nshell, would be altered and *r.mapcalc* would see something other than\nthe `*`.\n\n### Multiple computations\n\nIn general, it's preferable to do as much as possible in each r.mapcalc\ncommand. E.g. rather than:\n\n```sh\n        r.mapcalc \"$GIS_OPT_OUTPUT.r = r#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * r#$GIS_OPT_SECOND\"\n        r.mapcalc \"$GIS_OPT_OUTPUT.g = g#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * g#$GIS_OPT_SECOND\"\n        r.mapcalc \"$GIS_OPT_OUTPUT.b = b#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * b#$GIS_OPT_SECOND\"\n```\n\nuse:\n\n```sh\n    r.mapcalc <<EOF\n        $GIS_OPT_OUTPUT.r = r#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * r#$GIS_OPT_SECOND\n        $GIS_OPT_OUTPUT.g = g#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * g#$GIS_OPT_SECOND\n        $GIS_OPT_OUTPUT.b = b#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * b#$GIS_OPT_SECOND\n        EOF\n```\n\nas the latter will read each input map only once.\n\n### Backwards compatibility\n\nFor the backwards compatibility with GRASS 6, if no options are given,\nit manufactures `file=-` (which reads from stdin), so you can continue\nto use e.g.:\n\n```sh\nr.mapcalc < file\n```\n\nor:\n\n```sh\nr.mapcalc <<EOF\nfoo = 1\nEOF\n```\n\nBut unless you need compatibility with previous GRASS versions, use\n`file=` explicitly, as stated above.\n\nWhen the map name contains uppercase letter(s) or a dot which are not\nallowed to be in module option names, the *r.mapcalc* command will be\nvalid also without quotes:\n\n```sh\nr.mapcalc elevation_A=1\nr.mapcalc elevation.1=1\n```\n\nHowever, this syntax is not recommended as quotes as stated above more\nsafe. Using quotes is both backwards compatible and valid in future.\n\n### Interactive input in command line\n\nFor formulas that the user enters from standard input (rather than from\nthe command line), a line continuation feature now exists. If the user\nadds a backslash to the end of an input line, *r.mapcalc* assumes that\nthe formula being entered by the user continues on to the next input\nline. There is no limit to the possible number of input lines or to the\nlength of a formula.\n\nIf the *r.mapcalc* formula entered by the user is very long, the map\ntitle will contain only some of it, but most (if not all) of the formula\nwill be placed into the history file for the *result* map.\n\n### Raster mask handling\n\n*r.mapcalc* follows the common GRASS behavior of raster mask handling,\nso the mask is only applied when reading an existing GRASS raster map.\nThis implies that, for example, the command:\n\n```sh\nr.mapcalc \"elevation_exaggerated = elevation * 3\"\n```\n\ncreate a map with NULL cells for the masked-out cells if raster mask is\nactive.\n\nHowever, when creating a map which is not based on any map, e.g. a map\nfrom a constant:\n\n```sh\nr.mapcalc \"base_height = 200.0\"\n```\n\n[...]",
+      "omissions": [
+        "ALTERNATIVES",
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Expression to evaluate",
+          "name": "expression",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "File containing expression(s) to evaluate Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "current",
+          "description": "The computational region that should be used.",
+          "name": "region",
+          "options": [
+            "current",
+            "intersect",
+            "union"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Seed value for the random number generator",
+          "name": "seed",
+          "options": [],
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_mapcalc(expression=None,  region=\"current\",  file=None,  seed=None,  nprocs=0,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.mapcalc.md;xml:interface-description",
+      "token_estimate": 1344,
+      "tool": "r.mapcalc"
+    }
+  ],
+  "omissions": [
+    "r.horizon: EXAMPLES",
+    "r.horizon: DESCRIPTION (truncated)",
+    "r.mapcalc: ALTERNATIVES",
+    "r.mapcalc: EXAMPLES",
+    "r.mapcalc: DESCRIPTION (truncated)",
+    "r.mapcalc: NOTES (truncated)"
+  ],
+  "tokens": 7271,
+  "tool": null
+}

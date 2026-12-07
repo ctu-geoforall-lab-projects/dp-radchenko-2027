@@ -1,0 +1,40 @@
+Traceback (most recent call last):
+  File "/home/rhea/Downloads/grass-agent-opencode/benchmarks/261201_benchmarks_results_dsv41f/no-rag/output_execution/bench_tc_38/attempt_1.py", line 7, in <module>
+    tools.v_distance(
+    ~~~~~~~~~~~~~~~~^
+        **{
+        ^^^
+    ...<5 lines>...
+        }
+        ^
+    )
+    ^
+  File "/usr/lib64/grass85/etc/python/grass/tools/support.py", line 188, in wrapper
+    return self._run_function(tool_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/grass85/etc/python/grass/tools/session_tools.py", line 415, in run
+    result = self._run_cmd(
+        args,
+    ...<3 lines>...
+        **popen_options,
+    )
+  File "/usr/lib64/grass85/etc/python/grass/tools/session_tools.py", line 505, in _run_cmd
+    result = self.call_cmd(
+        command,
+    ...<2 lines>...
+        **popen_options,
+    )
+  File "/usr/lib64/grass85/etc/python/grass/tools/session_tools.py", line 591, in call_cmd
+    return gs.handle_errors(
+           ~~~~~~~~~~~~~~~~^
+        returncode,
+        ^^^^^^^^^^^
+    ...<6 lines>...
+        env=popen_options["env"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib64/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.tools.session_tools.ToolError: Column <dist> not found in table <schools>
+Run `v.distance from=schools to=hospitals upload=dist column=dist output=bench_schools_distance` ended with an error (return code 1)

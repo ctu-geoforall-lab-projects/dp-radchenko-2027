@@ -1,0 +1,570 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-c  Perform cross-validation procedure without raster approximation",
+        "-t  Use scale dependent tension",
+        "-d  Output partial derivatives instead of topographic parameters"
+      ],
+      "notes": "*v.surf.rst* uses regularized spline with tension for approximation from\nvector data. The module does not require input data with topology,\ntherefore both level1 (no topology) and level2 (with topology) vector\npoint data are supported. Additional points are used for approximation\nbetween each 2 points on a line if the distance between them is greater\nthan specified **dmax**. If **dmax** is small (less than cell size) the\nnumber of added data points can be vary large and slow down\napproximation significantly. The implementation has a segmentation\nprocedure based on quadtrees which enhances the efficiency for large\ndata sets. Special color tables are created by the program for output\nraster maps.\n\nTopographic parameters are computed directly from the approximation\nfunction so that the important relationships between these parameters\nare preserved. The equations for computation of these parameters and\ntheir interpretation is described in [Mitasova and Hofierka,\n1993](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/hmg.rev1.ps) or\nNeteler and Mitasova, 2004. Slopes and aspect are computed in degrees\n(0-90 and 1-360 respectively). The aspect raster map has value 0\nassigned to flat areas (with slope less than 0.1%) and to singular\npoints with undefined aspect. Aspect points downslope and is 90 to the\nNorth, 180 to the West, 270 to the South and 360 to the East, the values\nincrease counterclockwise. Curvatures are positive for convex and\nnegative for concave areas. Singular points with undefined curvatures\nhave assigned zero values.\n\nTension and smoothing allow user to tune the surface character. For most\nlandscape scale applications the default values should provide adequate\nresults. The program gives warning when significant overshoots appear in\nthe resulting surface and higher tension or smoothing should be used.\n\nTo select parameters that will produce a surface with desired\nproperties, it is useful to know that the method is scale dependent and\nthe tension works as a rescaling parameter (high tension \"increases the\ndistances between the points\" and reduces the range of impact of each\npoint, low tension \"decreases the distance\" and the points influence\neach other over longer range). Surface with tension set too high behaves\nlike a membrane (rubber sheet stretched over the data points) with peak\nor pit (\"crater\") in each given point and everywhere else the surface\ngoes rapidly to trend. If digitized contours are used as input data,\nhigh tension can cause artificial waves along contours. Lower tension\nand higher smoothing is suggested for such a case.\n\nSurface with **tension** set too low behaves like a stiff steel plate\nand overshoots can appear in areas with rapid change of gradient and\nsegmentation can be visible. Increase in tension should solve the\nproblems.\n\nThere are two options how **tension** can be applied in relation to\n**dnorm** (dnorm rescales the coordinates depending on the average data\ndensity so that the size of segments with **segmax=**40 points is around\n1 - this ensures the numerical stability of the computation):\n\n[...]",
+      "omissions": [
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output aspect raster map",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output cross-validation errors vector point map",
+          "name": "cvdev",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output deviations vector point map",
+          "name": "deviations",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Maximum distance between points on isoline (to insert additional points)",
+          "name": "dmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Minimum distance between points (to remove almost identical points). Default value is half of the smaller resolution of the current region",
+          "name": "dmin",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output surface elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of raster map used as mask",
+          "name": "mask",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output mean curvature raster map",
+          "name": "mcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "300",
+          "description": "Minimum number of points for approximation in a segment (>segmax)",
+          "name": "npmin",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "1",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map showing overlapping windows",
+          "name": "overwin",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output profile curvature raster map",
+          "name": "pcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Anisotropy scaling factor",
+          "name": "scalex",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "40",
+          "description": "Maximum number of points in a segment",
+          "name": "segmax",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope raster map",
+          "name": "slope",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Smoothing parameter",
+          "name": "smooth",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of the attribute column with smoothing parameters",
+          "name": "smooth_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output tangential curvature raster map",
+          "name": "tcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "40.",
+          "description": "Tension parameter",
+          "name": "tension",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Anisotropy angle (in degrees counterclockwise from East)",
+          "name": "theta",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map showing quadtree segmentation",
+          "name": "treeseg",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of the attribute column with values to be used for approximation",
+          "name": "zcolumn",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Conversion factor for values used for approximation",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_surf_rst(input,  layer=\"1\",  zcolumn=None,  where=None,  elevation=None,  slope=None,  aspect=None,  pcurvature=None,  tcurvature=None,  mcurvature=None,  deviations=None,  cvdev=None,  treeseg=None,  overwin=None,  nprocs=1,  mask=None,  tension=40.,  smooth=None,  smooth_column=None,  segmax=40,  npmin=300,  dmin=None,  dmax=None,  zscale=1.0,  theta=None,  scalex=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.surf.rst.md;xml:interface-description",
+      "token_estimate": 1965,
+      "tool": "v.surf.rst"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.fill.dir* filters and generates a depressionless elevation map and a\nflow direction map from a given raster elevation map. The method adopted\nto filter the elevation map and rectify it is based on the paper titled\n\"Extracting topographic structure from digital elevation model data for\ngeographic information system analysis\" by S.K. Jenson and J.O. Domingue\n(1988).\n\nThe procedure takes an elevation layer as input and initially fills all\nthe depressions with one pass across the layer. Next, the flow direction\nalgorithm tries to find a unique direction for each cell. If the\nwatershed program detects areas with pothholes, it delineates this area\nfrom the rest of the area and once again the depressions are filled\nusing the neighborhood technique used by the flow direction routine. The\nfinal output will be a depressionless elevation layer and a unique flow\ndirection layer.\n\nThis (D8) flow algorithm performs as follows: At each raster cell the\ncode determines the slope to each of the 8 surrounding cells and assigns\nthe flow direction to the highest slope out of the cell. If there is\nmore than one equal, non-zero slope then the code picks one direction\nbased on preferences that are hard-coded into the program. If the\nhighest slope is flat and in more than one direction then the code first\ntries to select an alternative based on flow directions in the adjacent\ncells. *r.fill.dir* iterates that process, effectively propagating flow\ndirections from areas where the directions are known into the area where\nthe flow direction cannot otherwise be resolved.\n\nThe **format** parameter is the type of format at which the user wishes\nto create the flow **direction** map. The flow direction map can be\nencoded in GRASS aspect format, ANSWERS (Beasley et.al, 1982), or\nAGNPS (Young et.al, 1985) format, so that it can be readily used as\ninput to other GRASS modules or the aforementioned hydrological\nmodels. The *grass* format gives the same category values as\n*[r.slope.aspect](r.slope.aspect.md)* gives for aspect, i.e. angles in\ndegrees counter-clockwise from east in 45 degree increments. The *agnps*\nformat gives category values from 1-8, with 1 facing north and\nincreasing values in the clockwise direction. The *answers* format gives\ncategory values from 0-360 degrees, with 0 (represented as 360) facing\neast and values increasing in the counter-clockwise direction at 45\ndegree increments. In all cases, NULL (no data) values are used for\ncells where direction cannot be determined.\n\nIn case of local problems, those unfilled areas can be stored\noptionally. Each unfilled area in this maps is numbered. The **-f** flag\ninstructs the program to fill single-cell pits but otherwise to just\nfind the undrained areas and exit. With the **-f** flag set the program\nwrites an elevation map with just single-cell pits filled, a direction\nmap with unresolved problems and a map of the undrained areas that were\nfound but not filled. This option was included because filling DEMs was\noften not the best way to solve a drainage problem. These options let\nthe user get a partially-fixed elevation map, identify the remaining\nproblems and fix the problems appropriately.\n\nIn some cases it may be necessary to run *r.fill.dir* repeatedly (using\noutput from one run as input to the next run) before all of problem\nareas are filled.\n\nThe resulting depressionless elevation raster map can further be\nprocessed to derive slopes and other attributes required by other\nhydrological models.\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-f  Find unresolved areas only"
+      ],
+      "notes": "- The *r.fill.dir* module can be used not only to fill depression, but\n  also to detect water bodies or potential water bodies based on the\n  nature of the terrain and the digital elevation model used.\n- Not all depressions are errors in digital elevation models. In fact,\n  many are wetlands and as Jenkins and McCauley (2006) note careless use\n  of depression filling may lead to unintended consequences such as loss\n  of wetlands.\n- Although many hydrological algorithms require depression filling,\n  advanced algorithms such as those implemented in\n  *[r.watershed](r.watershed.md)* and *[r.sim.water](r.sim.water.md)* do\n  not require depressionless digital elevation model to work.\n- The flow direction map can be visualized with\n  *[d.rast.arrow](d.rast.arrow.md)*.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output raster map of problem areas",
+          "name": "areas",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name for output flow direction map for depressionless elevation raster map",
+          "name": "direction",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "grass",
+          "description": "Aspect direction format",
+          "name": "format",
+          "options": [
+            "agnps",
+            "answers",
+            "grass"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output depressionless elevation raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_fill_dir(input,  output,  direction,  areas=None,  format=\"grass\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.fill.dir.md;xml:interface-description",
+      "token_estimate": 1633,
+      "tool": "r.fill.dir"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-u  Compute upslope flowlines instead of default downhill flowlines",
+        "-3  3D lengths instead of 2D",
+        "-m  Use less memory, at a performance penalty"
+      ],
+      "notes": "Aspect used for input must follow the same rules as aspect computed in\nother modules (see *[v.surf.rst](v.surf.rst.md)* or\n*[r.slope.aspect](r.slope.aspect.md)*).\n\nOutput **flowline** is generated downhill. The line segments of flowline\nvectors have endpoints on edges of a grid formed by drawing imaginary\nlines through the centers of the cells in the elevation map. Flowlines\nare generated from each cell downhill by default; they can be generated\nuphill using the flag **-u**. A flowline stops if its next segment would\nreverse the direction of flow (from up to down or vice-versa), cross a\nbarrier, or arrive at a cell with undefined elevation or aspect. Another\noption, **skip**, indicates that only the flowlines from every val-th\ncell are to be included in **flowline**. The default **skip** is\n`max(1,\u00a0<rows in elevation>/50,\u00a0<cols in elevation>/50)`. A high\n**skip** usually speeds up processing time and often improves the\nreadability of a visualization of **flowline**.\n\nFlowpath length output is given in a raster map **flowlength**. The\nvalue in each grid cell is the sum of the planar lengths of all segments\nof the flowline generated from that cell. If the flag **-3** is given,\nelevation is taken into account in calculating the length of each\nsegment.\n\nFlowline density downhill or uphill output is given in a raster map\n**flowaccumulation.** The value in each grid cell is the number of\nflowlines which pass through that grid cell, that means the number of\nflowlines from the entire map which have segment endpoints within that\ncell. With the **-m** flag less memory is used as aspect at each cell is\ncomputed on the fly. This option incurs a severe performance penalty. If\nthis flag is given, the **aspect** input map (if any) will be ignored.\nThe **barrier** parameter is a raster map name with non-zero values\nrepresenting barriers as input.\n\nFor best results, use input elevation maps with high precision units\n(e.g., centimeters) so that flowlines do not terminate prematurely in\nflat areas. To prevent the creation of tiny flowline segments with\nimperceivable changes in elevation, an endpoint which would land very\nclose to the center of a grid cell is quantized to the exact center of\nthat cell. The maximum distance between the intercepts along each axis\nof a single diagonal segment and another segment of 1/2 degree different\naspect is taken to be \"very close\" for that axis. Note that this\ndistance (the so-called \"quantization error\") is about 1-2% of the\nresolution on maps with square cells.\n\nThe values in length maps computed using the **-u** flag represent the\ndistances from each cell to an upland flat or singular point. Such\ndistances are useful in water erosion modeling for computation of the LS\nfactor in the standard form of USLE. Uphill flowlines merge on ridge\nlines; by redirecting the order of the flowline points in the output\nvector map, dispersed waterflow can be simulated. The density map can be\nused for the extraction of ridge lines.\n\nComputing the flowlines downhill simulates the actual flow (also known\nas the raindrop method). These flowlines tend to merge in valleys; they\ncan be used for localization of areas with waterflow accumulation and\nfor the extraction of channels. The downslope flowline density\nmultiplied by the resolution can be used as an approximation of the\nupslope contributing area per unit contour width. This area is a measure\nof potential water flux for the steady state conditions and can be used\nin the modeling of water erosion for the computation of the unit stream\npower based LS factor or sediment transport capacity.\n\n*r.flow* has been designed for modeling erosion on hillslopes and has\nrather strict conditions for ending flowlines. It is therefore not very\nsuitable for the extraction of stream networks or delineation of\nwatersheds unless a DEM without pits or flat areas is available\n(*[r.fill.dir](r.fill.dir.md)* can be used to fill pits).\n\nTo label the vector flowlines automatically, the user can use\n*[v.category](v.category.md)* (add categories).\n\n### Algorithm background\n\n[...]",
+      "omissions": [
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of input aspect raster map",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input barrier raster map",
+          "name": "barrier",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Maximum number of segments per flowline",
+          "name": "bound",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow accumulation raster map",
+          "name": "flowaccumulation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow path length raster map",
+          "name": "flowlength",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow line vector map",
+          "name": "flowline",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of cells between flowlines",
+          "name": "skip",
+          "options": [],
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_flow(elevation,  aspect=None,  barrier=None,  skip=None,  bound=None,  flowline=None,  flowlength=None,  flowaccumulation=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.flow.md;xml:interface-description",
+      "token_estimate": 1652,
+      "tool": "r.flow"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.rast3elev* creates a 3D volume map based on 2D elevation and value\nraster maps. If the 2d and 3d region settings are different, the 2d\nresolution will be adjust to the 3d resolution.\n\n![How r.to.rast3elev works](r.to.rast3elev.png)  \n*How r.to.rast3elev works*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "Simple Spearfish sample data set example\n\n```sh\ng.region raster=elevation.10m -p\ng.region res=200 res3=200 t=2000 b=0 tbres=20 -p\n\n# Write the values of raster map soils based on the elevation of elevation.10m\n# to the 3D map volev\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_l and fill the lower cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_l -l\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_u and fill the upper cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_u -u\n\n# Example with multiple elevation maps."
+      ],
+      "flags": [
+        "-u  Use the input map values to fill the upper cells",
+        "-l  Use the input map values to fill the lower cells",
+        "-m  Use 3D raster mask (if exists) with input map"
+      ],
+      "notes": "The height of the 2D elevation maps will be used to verify the position\nwithin the 3D region. If the cell value of the elevation raster maps is\nlocated within the 3D region, the cell value of the appropriate 2D input\nraster maps will be written to the associated 3D cell. There are flags\nand options to fill the upper and lower 3D cells with a specific value,\nor the input raster maps values.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map(s)",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the lower cells, default is null",
+          "name": "lower",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output 3D raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "32",
+          "description": "The maximum tile size in kilo bytes. Default is 32KB.",
+          "name": "tilesize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the upper cells, default is null",
+          "name": "upper",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_rast3elev(input,  elevation,  output,  upper=None,  lower=None,  tilesize=32,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.rast3elev.md;xml:interface-description",
+      "token_estimate": 714,
+      "tool": "r.to.rast3elev"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.relief* creates a raster shaded relief map based on current\nresolution settings and on sun altitude, azimuth, and z-exaggeration\nvalues entered by the user.\n\nThe parameters controlling the shading are:\n\n1. An **input** raster map to provide elevation values for the shaded\n    relief map. Typically, this would be a map layer of elevation;\n    however, any raster map layer can be named.\n2. The **altitude** of the sun in degrees above the horizon (a value\n    between 0 and 90 degrees).\n3. The **azimuth** of the sun in degrees to the east of north (a value\n    between 0 and 360 degrees; clockwise from north)\n4. The scaling parameter, which compensates for a different horizontal\n    **scale** than vertical scale. If **scale** is a number, then the\n    ewres and nsres are multiplied by that scale to calculate the\n    shading. (Default=1.0 for equivalent horizontal and vertical\n    scales.)\n5. The **zscale** exaggeration factor that changes the apparent relief\n    for the shaded relief map. This can be any positive (or negative)\n    floating point value. (default=1.0)\n6. Horizontal distances are calculated in meters, using geodesic\n    distances for a latitude-longitude projection. With an elevation map\n    measured in feet, the **units** option can be set to automatically\n    convert meters to international feet (0.3048 meters = 1 foot) or\n    survey feet (1200 / 3937 meters = 1 foot). The **units** parameter\n    overrides the **scale** parameter.\n\n*r.relief* assigns a grey-scale color table to the new shaded relief\nmap.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\nr.relief input=elevation output=elevation_shade",
+        "r.shade shade=elevation_shade color=elevation output=elevation_shaded"
+      ],
+      "flags": [],
+      "notes": "To visually improve the result of shade maps from low resolution\nelevation models, use *[r.resamp.interp](r.resamp.interp.md)* with\nbilinear or bicubic method to resample the DEM at higher resolution.\n*r.relief* is then run on the resampled DEM.\n\nThe current mask is ignored.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "30",
+          "description": "Altitude of the sun in degrees above the horizon",
+          "name": "altitude",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "270",
+          "description": "Azimuth of the sun in degrees to the east of north",
+          "name": "azimuth",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster (typically elevation) map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output shaded relief map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1",
+          "description": "Scale factor for converting meters to elevation units",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Elevation units (overrides scale factor)",
+          "name": "units",
+          "options": [
+            "intl",
+            "survey"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Factor for exaggerating relief",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_relief(input,  output,  altitude=30,  azimuth=270,  zscale=1,  scale=1,  units=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.relief.md;xml:interface-description",
+      "token_estimate": 892,
+      "tool": "r.relief"
+    }
+  ],
+  "omissions": [
+    "v.surf.rst: DESCRIPTION (truncated)",
+    "v.surf.rst: NOTES (truncated)",
+    "r.fill.dir: EXAMPLES",
+    "r.fill.dir: DESCRIPTION (truncated)",
+    "r.flow: DESCRIPTION (truncated)",
+    "r.flow: NOTES (truncated)"
+  ],
+  "tokens": 6856,
+  "tool": null
+}

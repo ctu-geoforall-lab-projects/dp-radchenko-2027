@@ -1,0 +1,72 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Compute flow direction and depressionless elevation map",
+        "output_types": [
+          "raster",
+          "raster"
+        ],
+        "outputs": [
+          "flow_direction",
+          "elevation_clean"
+        ],
+        "tool": "r.fill.dir"
+      },
+      {
+        "constraints": [
+          "coordinates=640000,220000"
+        ],
+        "id": 2,
+        "inputs": [
+          "flow_direction"
+        ],
+        "intent": "Create watershed basins from the flow direction map",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_basin"
+        ],
+        "tool": "r.water.outlet"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 173,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 615,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.drain",
+    "r.watershed",
+    "r.water.outlet",
+    "r.horizon",
+    "r.basins.fill",
+    "r.flow",
+    "r.sunhours",
+    "r.sun",
+    "r.fill.dir",
+    "r.surf.area",
+    "r.region",
+    "r.grow.distance"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

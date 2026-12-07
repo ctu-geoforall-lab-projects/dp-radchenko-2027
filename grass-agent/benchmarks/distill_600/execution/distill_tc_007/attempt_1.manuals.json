@@ -1,0 +1,659 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.relief* creates a raster shaded relief map based on current\nresolution settings and on sun altitude, azimuth, and z-exaggeration\nvalues entered by the user.\n\nThe parameters controlling the shading are:\n\n1. An **input** raster map to provide elevation values for the shaded\n    relief map. Typically, this would be a map layer of elevation;\n    however, any raster map layer can be named.\n2. The **altitude** of the sun in degrees above the horizon (a value\n    between 0 and 90 degrees).\n3. The **azimuth** of the sun in degrees to the east of north (a value\n    between 0 and 360 degrees; clockwise from north)\n4. The scaling parameter, which compensates for a different horizontal\n    **scale** than vertical scale. If **scale** is a number, then the\n    ewres and nsres are multiplied by that scale to calculate the\n    shading. (Default=1.0 for equivalent horizontal and vertical\n    scales.)\n5. The **zscale** exaggeration factor that changes the apparent relief\n    for the shaded relief map. This can be any positive (or negative)\n    floating point value. (default=1.0)\n6. Horizontal distances are calculated in meters, using geodesic\n    distances for a latitude-longitude projection. With an elevation map\n    measured in feet, the **units** option can be set to automatically\n    convert meters to international feet (0.3048 meters = 1 foot) or\n    survey feet (1200 / 3937 meters = 1 foot). The **units** parameter\n    overrides the **scale** parameter.\n\n*r.relief* assigns a grey-scale color table to the new shaded relief\nmap.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\nr.relief input=elevation output=elevation_shade",
+        "r.shade shade=elevation_shade color=elevation output=elevation_shaded"
+      ],
+      "flags": [],
+      "notes": "To visually improve the result of shade maps from low resolution\nelevation models, use *[r.resamp.interp](r.resamp.interp.md)* with\nbilinear or bicubic method to resample the DEM at higher resolution.\n*r.relief* is then run on the resampled DEM.\n\nThe current mask is ignored.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "30",
+          "description": "Altitude of the sun in degrees above the horizon",
+          "name": "altitude",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "270",
+          "description": "Azimuth of the sun in degrees to the east of north",
+          "name": "azimuth",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster (typically elevation) map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output shaded relief map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1",
+          "description": "Scale factor for converting meters to elevation units",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Elevation units (overrides scale factor)",
+          "name": "units",
+          "options": [
+            "intl",
+            "survey"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Factor for exaggerating relief",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_relief(input,  output,  altitude=30,  azimuth=270,  zscale=1,  scale=1,  units=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.relief.md;xml:interface-description",
+      "token_estimate": 892,
+      "tool": "r.relief"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.import* imports a map or selected bands from a GDAL raster datasource\ninto the current project (previously called location) and mapset. If the\ncoordinate reference system (CRS) of the input does not match the CRS of\nthe project, the input is reprojected into the current project. If the\nCRS of the input does match the CRS of the project, the input is\nimported directly with [r.in.gdal](r.in.gdal.md).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-e  Estimate resolution only",
+        "-n  Do not perform region cropping optimization",
+        "-l  Force Lat/Lon maps to fit into geographic coordinates (90N,S; 180E,W)",
+        "-o  Assume that the dataset has the same coordinate reference system (CRS) as the current project"
+      ],
+      "notes": "*r.import* checks the CRS metadata of the dataset to be imported against\nthe current project's CRS. If not identical a related error message is\nshown.  \nTo override this projection check (i.e. to use current project's CRS) by\nassuming that the dataset has the same CRS as the current project the\n**-o** flag can be used. This is also useful when geodata to be imported\ndo not contain any CRS metadata at all. The user must be sure that the\nCRS is identical in order to avoid introducing data errors.\n\n### Resolution\n\n*r.import* reports the estimated target resolution for each input band.\nThe estimated resolution will usually be some floating point number,\ne.g. 271.301. In case option **resolution** is set to *estimated*\n(default), this floating point number will be used as target resolution.\nSince the target resolution should be typically the rounded estimated\nresolution, e.g. 250 or 300 instead of 271.301, flag **-e** can be used\nfirst to obtain the estimate without importing the raster bands. Then\nthe desired resolution is set with option **resolution_value** and\noption **resolution**=*value*. For latlong projects, the resolution\nmight be set to arc seconds, e.g. 1, 3, 7.5, 15, and 30 arc seconds are\ncommonly used resolutions.\n\n### Resampling methods\n\nWhen reprojecting a map to a new spatial reference system, the projected\ndata is resampled with one of four different methods: nearest neighbor,\nbilinear, bicubic interpolation or lanczos.\n\nIn the following, common use cases are:\n\n**nearest** is the simplest method and the only possible method for\ncategorical data.\n\n**bilinear** does linear interpolation and provides smoother output than\n**nearest**. **bilinear** is recommended when reprojecting a DEM for\nhydrological analysis or for surfaces where overshoots must be avoided,\ne.g. precipitation should not become negative.\n\n**bicubic** produces smoother output than **bilinear**, at the cost of\novershoots. Here, valid pixels that are adjacent to NULL pixels or edge\npixels are set to NULL.\n\n**lanczos** produces the smoothest output of all methods and preserves\ncontrast best. **lanczos** is recommended for imagery. Both **bicubic**\nand **lanczos** preserve linear features. With **nearest** or\n**bilinear**, linear features can become zigzag features after\nreprojection.\n\nIn the bilinear, bicubic and lanczos methods, if any of the surrounding\ncells used to interpolate the new cell value are NULL, the resulting\ncell will be NULL, even if the nearest cell is not NULL. This will cause\nsome thinning along NULL borders, such as the coasts of land areas in a\nDEM. The bilinear_f, bicubic_f and lanczos_f interpolation methods can\nbe used if thinning along NULL edges is not desired. These methods \"fall\nback\" to simpler interpolation methods along NULL borders. That is, from\nlanczos to bicubic to bilinear to nearest.\n\nFor explanation of the **-l** flag, please refer to the\n[r.in.gdal](r.in.gdal.md) manual.\n\nWhen importing whole-world maps the user should disable map-trimming\nwith the **-n** flag. For further explanations of **-n** flag, please\nrefer the to [r.proj](r.proj.md) manual.",
+      "omissions": [
+        "ALTERNATIVES",
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Input band(s) to select (default is all bands)",
+          "name": "band",
+          "options": [],
+          "required": false,
+          "type": "int | list[int] | str"
+        },
+        {
+          "default": "input",
+          "description": "Output raster map extent",
+          "name": "extent",
+          "options": [
+            "input",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of GDAL dataset to be imported",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "nearest",
+          "description": "Resampling method to use for reprojection",
+          "name": "resample",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic",
+            "lanczos",
+            "bilinear_f",
+            "bicubic_f",
+            "lanczos_f"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "estimated",
+          "description": "Resolution of output raster map (default: estimated)",
+          "name": "resolution",
+          "options": [
+            "estimated",
+            "value",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Resolution of output raster map (use with option resolution=value)",
+          "name": "resolution_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Title for resultant raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_import(input,  band=None,  memory=300,  output=None,  resample=\"nearest\",  extent=\"input\",  resolution=\"estimated\",  resolution_value=None,  title=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.import.md;xml:interface-description",
+      "token_estimate": 1590,
+      "tool": "r.import"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.sunhours* calculates sun elevation and sun azimuth angles for the\ngiven time of day and each grid cell in the current region.\nAdditionally, the photoperiod (sunshine hours on flat terrain) can be\ncalculated.\n\nSun elevation, height, height angle, or solar altitude angle is the\nangle in degrees between the horizon and a line that points from the\nsite towards the centre of the sun.\n\nThe sun azimuth angle is here defined as the azimuth angle in degrees of\nthe sun from due north in a clockwise direction.\n\nThe time used here is defined such that 12:00 (high noon) is the time\nwhen the sun has reached its highest point in the sky at the current\nsite, unless the *-t* flag is used in which case time is interpreted as\nGreenwich standard time.\n\nIf a *sunhour* output map is specified, the module calculates sunshine\nhours for the given day. This option requires both Greenwhich standard\ntime and the use of the SOLPOS algorithm by NREL.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# set computational region to North Carolina state extent\ng.region n=318500 s=-16000 w=124000 e=963000 res=500 -p\nr.sunhours elevation=sun_elev year=2010 month=10 day=11 hour=14 minute=00\n\n# visualize\nd.mon wx0\nd.rast sun_elev\nd.vect nc_state type=boundary\nd.legend sun_elev -s",
+        "g.region -p\nr.sunhours sunhour=photoperiod_doy_001 year=2012 day=1"
+      ],
+      "flags": [
+        "-t  Time is local sidereal time, not Greenwich standard time",
+        "-s  Do not use SOLPOS algorithm of NREL"
+      ],
+      "notes": "To consider also cast shadow effects of the terrain, *r.sun* has to be\nused.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Output raster map with solar azimuth angle",
+          "name": "azimuth",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Day",
+          "name": "day",
+          "options": [],
+          "required": true,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Output raster map with solar elevation angle",
+          "name": "elevation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "12",
+          "description": "Hour",
+          "name": "hour",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0",
+          "description": "Minutes",
+          "name": "minute",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Month",
+          "name": "month",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0",
+          "description": "Seconds",
+          "name": "second",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Output raster map with sunshine hours",
+          "name": "sunhour",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Year",
+          "name": "year",
+          "options": [],
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_sunhours(elevation=None,  azimuth=None,  sunhour=None,  year,  month=None,  day,  hour=12,  minute=0,  second=0,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.sunhours.md;xml:interface-description",
+      "token_estimate": 738,
+      "tool": "r.sunhours"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-p  Do not incorporate the shadowing effect of terrain",
+        "-m  Use the low-memory version of the program"
+      ],
+      "notes": "Solar energy is an important input parameter in different models\nconcerning energy industry, landscape, vegetation, evapotranspiration,\nsnowmelt or remote sensing. Solar rays incidence angle maps can be\neffectively used in radiometric and topographic corrections in\nmountainous and hilly terrain where very accurate investigations should\nbe performed.\n\nThe clear-sky solar radiation model applied in the r.sun is based on the\nwork undertaken for development of European Solar Radiation Atlas\n(Scharmer and Greif 2000, Page et al. 2001, Rigollier 2001). The clear\nsky model estimates the global radiation from the sum of its beam,\ndiffuse and reflected components. The main difference between solar\nradiation models for inclined surfaces in Europe is the treatment of the\ndiffuse component. In the European climate this component is often the\nlargest source of estimation error. Taking into consideration the\nexisting models and their limitation the European Solar Radiation Atlas\nteam selected the Muneer (1990) model as it has a sound theoretical\nbasis and thus more potential for later improvement.\n\nDetails of underlying equations used in this program can be found in the\nreference literature cited below or book published by Neteler and\nMitasova: Open Source GIS: A GRASS GIS Approach (published in Kluwer\nAcademic Publishers in 2002).\n\nAverage monthly values of the Linke turbidity coefficient for a mild\nclimate in the northern hemisphere (see reference literature for your\nstudy area):\n\n| Month      | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec | annual |\n|------------|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|--------|\n| mountains  | 1.5 | 1.6 | 1.8 | 1.9 | 2.0 | 2.3 | 2.3 | 2.3 | 2.1 | 1.8 | 1.6 | 1.5 | 1.90   |\n| rural      | 2.1 | 2.2 | 2.5 | 2.9 | 3.2 | 3.4 | 3.5 | 3.3 | 2.9 | 2.6 | 2.3 | 2.2 | 2.75   |\n| city       | 3.1 | 3.2 | 3.5 | 4.0 | 4.2 | 4.3 | 4.4 | 4.3 | 4.0 | 3.6 | 3.3 | 3.1 | 3.75   |\n| industrial | 4.1 | 4.3 | 4.7 | 5.3 | 5.5 | 5.7 | 5.8 | 5.7 | 5.3 | 4.9 | 4.5 | 4.2 | 5.00   |\n\nPlanned improvements include the use of the SOLPOS algorithm for solar\ngeometry calculations and internal computation of aspect and slope.\n\n### Solar time\n\nBy default r.sun calculates times as true solar time, whereby solar noon\nis always exactly 12 o'clock everywhere in the current region. Depending\non where the zone of interest is located in the related time zone, this\nmay cause differences of up to an hour, in some cases (like Western\nSpain) even more. On top of this, the offset varies during the year\naccording to the Equation of Time.\n\nTo overcome this problem, the user can use the option\n*civil_time=\\<timezone_offset\\>* in r.sun to make it use real-world\n(wall clock) time. For example, for Central Europe the timezone offset\nis +1, +2 when daylight saving time is in effect.\n\n### Extraction of shadow maps\n\nA map of shadows can be extracted from the solar incidence angle map\n(incidout). Areas with NULL values are shadowed. This will not work if\nthe *-p* flag has been used.\n\n### Large maps and out of memory problems\n\nWith a large number or columns and rows, **r.sun** can consume\nsignificant amount of memory. While output raster maps are not\npartitionable, the input raster maps are using the *npartitions*\nparameter. In case of out of memory error\n(`ERROR: G_malloc: out of memory`), the *npartitions* parameter can be\nused to run a segmented calculation which consumes less memory during\nthe computations. The amount of memory by **r.sun** is estimated as\nfollows:\n\n```sh\n# without input raster map partitioning:\n#  memory requirements: 4 bytes per raster cell\n#  rows,cols: rows and columns of current region (find out with g.region)\n#  IR: number of input raster maps without horizon maps\n#  OR: number of output raster maps\nmemory_bytes = rows*cols*(IR*4 + horizon_steps + OR*4)\n\n# with input raster map partitioning:\nmemory_bytes = rows*cols*((IR*4+horizon_steps)/npartitions  + OR*4)\n```",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of the ground albedo coefficient input raster map [-]",
+          "name": "albedo",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "0.2",
+          "description": "A single value of the ground albedo coefficient [-]",
+          "name": "albedo_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of the input aspect map (terrain aspect or azimuth of the solar panel) [decimal degrees]",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "270",
+          "description": "A single value of the orientation (aspect), 270 is south",
+          "name": "aspect_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Output beam irradiance [W.m-2] (mode 1) or irradiation raster map [Wh.m-2.day-1] (mode 2)",
+          "name": "beam_rad",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Civil time zone value, if none, the time will be local solar time",
+          "name": "civil_time",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of real-sky beam radiation coefficient (thick cloud) input raster map [0-1]",
+          "name": "coeff_bh",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of real-sky diffuse radiation coefficient (haze) input raster map [0-1]",
+          "name": "coeff_dh",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "No. of day of the year (1-365)",
+          "name": "day",
+          "options": [],
+          "required": true,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Declination value (overriding the internally computed value) [radians]",
+          "name": "declination",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Output diffuse irradiance [W.m-2] (mode 1) or irradiation raster map [Wh.m-2.day-1] (mode 2)",
+          "name": "diff_rad",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1.0",
+          "description": "Sampling distance step coefficient (0.5-1.5)",
+          "name": "distance_step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of the input elevation raster map [meters]",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Output global (total) irradiance/irradiation [W.m-2] (mode 1) or irradiance/irradiation raster map [Wh.m-2.day-1] (mode 2)",
+          "name": "glob_rad",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "The horizon information input map basename",
+          "name": "horizon_basename",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Angle step size for multidirectional horizon [degrees]",
+          "name": "horizon_step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Output incidence angle raster map (mode 1 only)",
+          "name": "incidout",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Output insolation time raster map [h] (mode 2 only)",
+          "name": "insol_time",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map containing latitudes [decimal degrees]",
+          "name": "lat",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of the Linke atmospheric turbidity coefficient input raster map [-]",
+          "name": "linke",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "3.0",
+          "description": "A single value of the Linke atmospheric turbidity coefficient [-]",
+          "name": "linke_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map containing longitudes [decimal degrees]",
+          "name": "long",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "1",
+          "description": "Read the input files in this number of chunks",
+          "name": "npartitions",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "1",
+          "description": "Number of threads which will be used for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Output ground reflected irradiance [W.m-2] (mode 1) or irradiation raster map [Wh.m-2.day-1] (mode 2)",
+          "name": "refl_rad",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of the input slope raster map (terrain slope or solar panel inclination) [decimal degrees]",
+          "name": "slope",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "0.0",
+          "description": "A single value of inclination (slope)",
+          "name": "slope_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "1367",
+          "description": "Solar constant [W/m^2]",
+          "name": "solar_constant",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0.5",
+          "description": "Time step when computing all-day radiation sums [decimal hours]",
+          "name": "step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Local (solar) time (to be set for mode 1 only) [decimal hours]",
+          "name": "time",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_sun(elevation,  aspect=None,  aspect_value=270,  slope=None,  slope_value=0.0,  linke=None,  linke_value=3.0,  albedo=None,  albedo_value=0.2,  lat=None,  long=None,  coeff_bh=None,  coeff_dh=None,  horizon_basename=None,  horizon_step=None,  incidout=None,  beam_rad=None,  diff_rad=None,  refl_rad=None,  glob_rad=None,  insol_time=None,  day,  step=0.5,  declination=None,  solar_constant=1367,  time=None,  nprocs=1,  distance_step=1.0,  npartitions=1,  civil_time=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.sun.md;xml:interface-description",
+      "token_estimate": 2569,
+      "tool": "r.sun"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*HIS* stands for hue, intensity, and saturation. *r.his* produces red,\ngreen and blue raster map layers providing a visually pleasing\ncombination of hue, intensity, and saturation values from two or three\nuser-specified raster map layers.\n\nThe human brain automatically interprets the vast amount of visual\ninformation available according to basic rules. Color, or *hue*, is used\nto categorize objects. Shading, or *intensity*, is interpreted as\nthree-dimensional texturing. Finally, the degree of haziness, or\n*saturation*, is associated with distance or depth. This program allows\ndata from up to three raster map layers to be combined into a color\nimage (in the form of separate red, green and blue raster map layers)\nwhich retains the original information in terms of *hue*, *intensity*,\nand *saturation*.\n\nWhile any raster map layer can be used to represent the hue information,\nmap layers with a few very distinct colors work best. Only raster map\nlayers representing continuously varying data like elevation, aspect,\nweights, intensities, or amounts can suitably be used to provide\nintensity and saturation information.\n\nFor example, a visually pleasing image can be made by using a watershed\nmap for the *hue* factor, an aspect map for the *intensity* factor, and\nan elevation map for *saturation*. (The user may wish to leave out the\nelevation information for a first try.) Ideally, the resulting image\nshould resemble the view from an aircraft looking at a terrain on a\nsunny day with a bit of haze in the valleys.\n\n### The Process\n\nEach map cell is processed individually. First, the working color is set\nto the color of the corresponding cell in the map layer chosen to\nrepresent *hue*. Second, this color is multiplied by the *red* intensity\nof that cell in the *intensity* map layer. This map layer should have an\nappropriate gray-scale color table associated with it. You can ensure\nthis by using the color manipulation capabilities of\n*[r.colors](r.colors.md)*. Finally, the color is made somewhat\ngray-based on the *red* intensity of that cell in the *saturation* map\nlayer. Again, this map layer should have a gray-scale color table\nassociated with it.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation\nr.relief input=elevation output=elevation_shaded_relief\n\nd.mon wx0\nd.his hue=elevation intensity=elevation_shaded_relief brighten=50",
+        "r.mapcalc \"elevation_shaded_relief_bright_50 = #elevation_shaded_relief * 1.5\"\nr.colors elevation_shaded_relief_bright_50 color=grey255\nr.his hue=elevation intensity=elevation_shaded_relief_bright_50 \\\n      red=shadedmap_r green=shadedmap_g blue=shadedmap_b\n\nd.mon wx1\nd.rgb red=shadedmap_r green=shadedmap_g blue=shadedmap_b"
+      ],
+      "flags": [
+        "-c  Use colors from color tables for NULL values"
+      ],
+      "notes": "The name is misleading. The actual conversion used is\n\n```sh\n  H.i.s + G.(1-s)\n\nwhere\n\n  H   is the R,G,B color from the hue map\n  i   is the red value from the intensity map\n  s   is the red value from the saturation map\n  G   is 50% gray (R = G = B = 0.5)\n\n```\n\nEither (but not both) of the intensity or the saturation map layers may\nbe omitted. This means that it is possible to produce output images that\nrepresent combinations of *his, hi,* or *hs*. The separate *red*,\n*green* and *blue* maps can be displayed on the graphics monitor using\n*[d.rgb](d.rgb.md)*, or combined into a composite RGB layer using\n*[r.composite](r.composite.md)*. Users wishing to simply display an\n*his* composite image without actually generating any layers should use\nthe program *[d.his](d.his.md)*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Color to use instead of NULL values",
+          "name": "bgcolor",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of output layer to be used for blue",
+          "name": "blue",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of output layer to be used for green",
+          "name": "green",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of layer to be used for hue",
+          "name": "hue",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of layer to be used for intensity",
+          "name": "intensity",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name of output layer to be used for red",
+          "name": "red",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of layer to be used for saturation",
+          "name": "saturation",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_his(hue,  intensity=None,  saturation=None,  red,  green,  blue,  bgcolor=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.his.md;xml:interface-description",
+      "token_estimate": 1389,
+      "tool": "r.his"
+    }
+  ],
+  "omissions": [
+    "r.import: ALTERNATIVES",
+    "r.import: EXAMPLES",
+    "r.sun: EXAMPLES",
+    "r.sun: DESCRIPTION (truncated)"
+  ],
+  "tokens": 7178,
+  "tool": null
+}

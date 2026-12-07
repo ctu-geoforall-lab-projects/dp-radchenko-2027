@@ -1,0 +1,60 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "boundary_region is the closest and correct available vector map for the requested boundary_region polygons.",
+      "No g.region tool is in the candidate list, so the 30-meter resolution must be set in the GRASS session before executing v.to.rast."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "Set computational region resolution to 30 m before running",
+          "Use polygon values as raster cell values",
+          "Output raster name must be bench_region_raster"
+        ],
+        "id": 1,
+        "inputs": [
+          "boundary_region"
+        ],
+        "intent": "Rasterize boundary_region vector polygons to a 30-meter raster named bench_region_raster",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_region_raster"
+        ],
+        "tool": "v.to.rast"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 846,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 610,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.to.rast",
+    "r.to.vect",
+    "r.import",
+    "r.region",
+    "r.to.rast3",
+    "r.grow.distance",
+    "r.carve",
+    "v.in.region",
+    "v.what.rast",
+    "v.neighbors",
+    "r.walk",
+    "r.cost"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

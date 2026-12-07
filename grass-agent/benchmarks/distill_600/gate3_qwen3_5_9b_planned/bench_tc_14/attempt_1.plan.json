@@ -1,0 +1,93 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "Duplicate removal and node snapping are performed within v.clean using type=line options.",
+      "The output name bench_roads_clean is used as requested.",
+      "No intermediate maps from the available list were needed for this topology task."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "duplicate=remove,type=line,threshold=1"
+        ],
+        "id": 1,
+        "inputs": [
+          "roadsmajor"
+        ],
+        "intent": "Clean road network by removing duplicate lines and snapping nodes",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_roads_clean"
+        ],
+        "tool": "v.clean"
+      },
+      {
+        "constraints": [
+          "clean=None,duplicate=remove,type=line,threshold=0.0"
+        ],
+        "id": 2,
+        "inputs": [
+          "bench_roads_clean"
+        ],
+        "intent": "Verify output topology",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_roads_check"
+        ],
+        "tool": "v.clean"
+      },
+      {
+        "constraints": [
+          "node1=bench_roads_check,node2=bench_roads_final"
+        ],
+        "id": 3,
+        "inputs": [
+          "bench_roads_check"
+        ],
+        "intent": "Export final cleaned roads",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_roads_final"
+        ],
+        "tool": "v.net.connectivity"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 210,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 539,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.clean",
+    "v.net.path",
+    "v.net",
+    "v.net.flow",
+    "v.net.allpairs",
+    "v.net.centrality",
+    "v.net.components",
+    "v.segment",
+    "v.net.connectivity",
+    "v.net.bridge",
+    "v.split",
+    "v.net.spanningtree"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

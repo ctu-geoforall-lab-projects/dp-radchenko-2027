@@ -1,0 +1,290 @@
+{
+  "cards": [
+    {
+      "alternatives": [
+        "r.mapcalc \u2014 expression-based classification"
+      ],
+      "constraints": [],
+      "description": "*v.to.rast* transforms GRASS vector map layers into GRASS raster map\nlayer format. Optionally, attributes can be converted to raster category\nlabels.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "db.describe -c table=vect_map\n\nncols:3\nColumn 1: CAT\nColumn 2: SPEED\nColumn 3: WIDTH",
+        "v.to.rast input=vect_map output=raster_map attribute_column=SPEED type=line"
+      ],
+      "flags": [
+        "-d  All cells touched by the line will be set, not only those on the render path"
+      ],
+      "notes": "In order to avoid unexpected results, the type of vector features should\nalways be specified. The default is to convert all vector features, but\nif only e.g. areas should be converted use *type=area* rather than\n*type=point,line,area*.\n\n*v.to.rast* will only affect data in areas lying inside the boundaries\nof the current geographic region. A grid cell belongs to the area where\nthe grid cell center falls into.\n\nBefore running *v.to.rast*, the user should therefore ensure that the\ncurrent geographic region is correctly set and that the region\nresolution is at the desired level.\n\nEither the ***column*** parameter or the ***value*** parameter must be\nspecified. The ***use*** option may be specified alone when using the\n*dir* option.\n\n***use*** options are:\n\n- *attr* - read values from attribute table (default)\n- *cat* - read values from category\n- *value* - use value specified by ***value*** option\n- *z* - use z coordinate (points or contours only)\n- *dir* - line direction in degrees counterclockwise from east (lines\n  only)\n\nThe ***column*** parameter uses an existing column from the vector map\ndatabase table as the category value in the output raster map. Existing\ntable columns can be shown by using *[db.describe](db.describe.md)*.\n\nAn empty raster map layer will be created if the vector map layer has\nnot been assigned category/attribute labels (e.g., through use of\n[v.category option=add](v.category.md)).\n\nOtherwise:\n\n- Labeled areas and/or centroids will produce filled raster coverages\n  with edges that straddle the original area boundary **as long as the\n  boundary is NOT labeled**.  \n  (Use `v.category option=del type=boundary` to remove.)\n- Labeled lines and boundaries will produce lines of raster cells which\n  touch the original vector line. This tends to be more aggressive than\n  area-only conversions.\n- Points and orphaned centroids will be converted into single cells on\n  the resultant raster map.\n\n**Line directions** are given in degrees counterclockwise from east.\n\nRaster category labels are supported for all of *use=* except *use=z*.\n\nThe **-d** flag applies only to lines and boundaries, the default is to\nset only those cells on the render path (thin line).\n\nBoundaries (usually without categories) can be rasterized with\n\n```sh\nv.to.rast type=boundary layer=-1 use=value\n```",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of column for 'attr' parameter (data type must be numeric)",
+          "name": "attribute_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of column used as raster category labels",
+          "name": "label_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of color definition column (with RRR:GGG:BBB entries)",
+          "name": "rgb_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Source of raster values",
+          "name": "use",
+          "options": [
+            "attr",
+            "cat",
+            "value",
+            "z",
+            "dir"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Raster value (for use=value)",
+          "name": "value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_rast(input,  layer=\"1\",  type=\"point,line,area\",  cats=None,  where=None,  output,  use,  attribute_column=None,  rgb_column=None,  label_column=None,  value=1,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.rast.md;xml:interface-description",
+      "token_estimate": 1294,
+      "tool": "v.to.rast"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.distance* locates the closest points between \"objects\" in two raster\nmaps. An \"object\" is defined as all the grid cells that have the same\ncategory number, and closest means having the shortest \"straight-line\"\ndistance. The cell centers are considered for the distance calculation\n(two adjacent grid cells have the distance between their cell centers).\n\nThe output is an ascii list, one line per pair of objects, in the\nfollowing form:\n\n```sh\nfrom_category:to_category:distance:from_easting:from_northing:to_easting:to_northing\n```\n\n**from_category**  \nCategory number from map1\n\n**to_category**  \nCategory number from map2\n\n**distance**  \nThe distance in meters between \"from_category\" and \"to_category\"\n\n**from_easting,from_northing**  \nThe coordinates of the grid cell \"from_category\" which is closest to \"to_category\"\n\n**to_easting,to_northing**  \nThe coordinates of the grid cell \"to_category\" which is closest to \"from_category\"\n\n### Flags\n\n**-l** The -l flag outputs the category labels of the matched raster\nobjects at the beginning of the line, if they exist.\n\n**-o** The -o flag reports zero distance if the input rasters are\noverlapping.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "import pandas as pd\nimport grass.script as gs\n\nresult = gs.parse_command(\n    \"r.distance\", map=[\"zipcodes\", \"lakes\"], flags=\"l\", format=\"json\"\n)\ndf = pd.json_normalize(result)\nprint(df)"
+      ],
+      "flags": [
+        "-l  Include category labels in the output",
+        "-o  Report zero distance if rasters are overlapping",
+        "-n  Report null objects as *"
+      ],
+      "notes": "The output format lends itself to filtering. For example, to \"see\" lines\nconnecting each of the category pairs in two maps, filter the output\nusing awk and then into *d.graph*:\n\n```sh\nr.distance map=map1,map2 | \\\n  awk -F: '{print \"move\",$4,$5,\"\\ndraw\",$6,$7}' | d.graph -m\n```\n\nTo create a vector map of all the \"map1\" coordinates, filter the output\ninto awk and then into *v.in.ascii*:\n\n```sh\nr.distance map=map1,map2 | \\\n  awk -F: '{print $4,$5}' | v.in.ascii format=point output=name separator=space\n```",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "csv",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of two input raster maps for computing inter-class distances",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "name1,name2"
+        },
+        {
+          "default": "None",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Sort output by distance",
+          "name": "sort",
+          "options": [
+            "asc",
+            "desc"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_distance(map,  separator=None,  sort=None,  format=\"plain\",  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.distance.md;xml:interface-description",
+      "token_estimate": 788,
+      "tool": "r.distance"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.grow.distance* generates raster maps representing the distance to the\nnearest non-null cell in the input map and/or the value of the nearest\nnon-null cell.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=streams_derived -p\nr.grow.distance input=streams_derived distance=dist_from_streams\nr.colors map=dist_from_streams color=rainbow",
+        "g.region raster=sea -p\nr.grow.distance -m input=sea distance=dist_from_sea_geodetic metric=geodesic\nr.colors map=dist_from_sea_geodetic color=rainbow"
+      ],
+      "flags": [
+        "-m  Output distances in meters instead of map units",
+        "-n  Calculate distance to nearest NULL cell"
+      ],
+      "notes": "The flag **-n** calculates the respective pixel distances to the nearest\nNULL cell.\n\nThe user has the option of specifying five different metrics which\ncontrol the geometry in which grown cells are created, (controlled by\nthe **metric** parameter): *Euclidean*, *Squared*, *Manhattan*,\n*Maximum*, and *Geodesic*.\n\nThe *Euclidean distance* or *Euclidean metric* is the \"ordinary\"\ndistance between two points that one would measure with a ruler, which\ncan be proven by repeated application of the Pythagorean theorem. The\nformula is given by:\n\n```sh\nd(dx,dy) = sqrt(dx^2 + dy^2)\n```\n\nCells grown using this metric would form isolines of distance that are\ncircular from a given point, with the distance given by the **radius**.\n\nThe *Squared* metric is the *Euclidean* distance squared, i.e. it simply\nomits the square-root calculation. This may be faster, and is sufficient\nif only relative values are required.\n\nThe *Manhattan metric*, or *Taxicab geometry*, is a form of geometry in\nwhich the usual metric of Euclidean geometry is replaced by a new metric\nin which the distance between two points is the sum of the (absolute)\ndifferences of their coordinates. The name alludes to the grid layout of\nmost streets on the island of Manhattan, which causes the shortest path\na car could take between two points in the city to have length equal to\nthe points' distance in taxicab geometry. The formula is given by:\n\n```sh\nd(dx,dy) = abs(dx) + abs(dy)\n```\n\nwhere cells grown using this metric would form isolines of distance that\nare rhombus-shaped from a given point.\n\nThe *Maximum metric* is given by the formula\n\n```sh\nd(dx,dy) = max(abs(dx),abs(dy))\n```\n\nwhere the isolines of distance from a point are squares.\n\nThe *Geodesic metric* is calculated as geodesic distance, to be used\nonly in latitude-longitude coordinate reference system. It is\nrecommended to use it along with the *-m* flag in order to output\ndistances in meters instead of map units.\n\nIf **minimum_distance** is given, all cells with a distance smaller than\n**minimum_distance** will be set to NULL.\n\nIf **maximum_distance** is given, all cells with a distance larger than\n**maximum_distance** will be set to NULL. The resultant output is\nequivalent to a buffer.\n\nIf both **minimum_distance** and **maximum_distance** are given, the\nresult will be similar to a doughnut, a restricted belt for a given\ndistance range. All cells outside this distance range will be set to\nNULL.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for distance output raster map",
+          "name": "distance",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Maximum distance threshold",
+          "name": "maximum_distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "euclidean",
+          "description": "Metric",
+          "name": "metric",
+          "options": [
+            "euclidean",
+            "squared",
+            "maximum",
+            "manhattan",
+            "geodesic"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Minimum distance threshold",
+          "name": "minimum_distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for value output raster map",
+          "name": "value",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_grow_distance(input,  distance=None,  value=None,  metric=\"euclidean\",  minimum_distance=None,  maximum_distance=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.grow.distance.md;xml:interface-description",
+      "token_estimate": 1212,
+      "tool": "r.grow.distance"
+    }
+  ],
+  "omissions": [],
+  "tokens": 3295,
+  "tool": null
+}

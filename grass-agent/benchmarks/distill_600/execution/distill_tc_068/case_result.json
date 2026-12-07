@@ -1,0 +1,175 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=209 (minimum 1)",
+          "expected": 1,
+          "observed": 209,
+          "output": "distill_census_on_major_roads",
+          "passed": true,
+          "query": "v.info -t map=distill_census_on_major_roads",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "distill_census_on_major_roads",
+          "passed": true,
+          "query": "v.info -t map=distill_census_on_major_roads",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "b3d069a45459ec5dc3ae5b58602a280a8a946eafe72883a8f4b2e206b6a99a0c",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "70f32ac06caf8ba8f19dc523bb88df6c06623f120ccbd6f4bf3ef83e824d1ec2",
+      "completion_tokens": 800,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 21.227194704000794,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7102,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.to.vect: EXAMPLES",
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.import: DESCRIPTION (truncated)",
+        "r.import: NOTES (truncated)",
+        "v.what.rast: EXAMPLES"
+      ],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_census_on_major_roads"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7553,
+      "react_completion_tokens": 649,
+      "react_prompt_tokens": 7890,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.db.addcolumn",
+        "v.select",
+        "r.to.vect",
+        "r.import",
+        "v.rast.stats"
+      ],
+      "seeded_layers": [
+        "elevation",
+        "census",
+        "roadsmajor"
+      ],
+      "seeded_matched_layers": [
+        "elevation",
+        "census",
+        "roadsmajor"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "v.to.db"
+          },
+          "status": "ok",
+          "tokens": 1218,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "v.what.rast"
+          },
+          "status": "ok",
+          "tokens": 987,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "edge_case",
+  "completed_at": "2026-12-02T16:20:32+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Select the census polygons that are intersected by the roadsmajor vector lines as distill_census_on_major_roads, add a double-precision column perim_m to distill_census_on_major_roads and populate it with each polygon's perimeter in meters, and then sample the elevation raster at the centroids of distill_census_on_major_roads into a new double-precision column named centroid_elev.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_068",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

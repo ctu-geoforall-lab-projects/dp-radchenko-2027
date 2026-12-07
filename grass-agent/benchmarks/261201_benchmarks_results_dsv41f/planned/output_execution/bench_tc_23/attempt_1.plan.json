@@ -1,0 +1,60 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The available elevation raster is the DEM to use for flow direction computation.",
+      "bench_depressionless is an intermediate depressionless elevation output required by r.fill.dir."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "bench_flow_direction is the drainage direction output"
+        ],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Generate a depressionless elevation raster and a flow direction raster from the elevation DEM",
+        "output_types": [
+          "raster",
+          "raster"
+        ],
+        "outputs": [
+          "bench_depressionless",
+          "bench_flow_direction"
+        ],
+        "tool": "r.fill.dir"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 705,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 617,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.drain",
+    "r.flow",
+    "r.fill.dir",
+    "r.sunhours",
+    "r.water.outlet",
+    "r.horizon",
+    "r.watershed",
+    "r.terraflow",
+    "r.walk",
+    "r.sun",
+    "r.relief",
+    "r.to.rast3elev"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The second step uses r.slope.aspect creatively to binarize the aspect map, but this is unconventional and may not work directly as intended. An alternative would be to use r.mapcalc if it were available, but since it's not, this is a workaround."
+    ],
+    "plan_repair_count": 1,
+    "planner_invocations": 2,
+    "replan_count": 0,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Calculate aspect from elevation",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "aspect"
+        ],
+        "tool": "r.slope.aspect"
+      },
+      {
+        "constraints": [
+          "format=elevation",
+          "method=drainage",
+          "zscale=1",
+          "memory=300",
+          "range=315,45,0,1"
+        ],
+        "id": 2,
+        "inputs": [
+          "aspect"
+        ],
+        "intent": "Create raster named bench_north_facing with 1 for north-facing cells (aspect between 315 and 45 degrees) and 0 otherwise",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_north_facing"
+        ],
+        "tool": "r.slope.aspect"
+      }
+    ]
+  },
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 455,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1528,
+  "replan_count": 0,
+  "revision": 1,
+  "shortlist": [
+    "r.import",
+    "r.horizon",
+    "r.slope.aspect",
+    "r.sunhours",
+    "r.plane",
+    "r.sun",
+    "r.relief",
+    "r.flow",
+    "r.walk",
+    "r.cost",
+    "r.geomorphon",
+    "r.in.xyz"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

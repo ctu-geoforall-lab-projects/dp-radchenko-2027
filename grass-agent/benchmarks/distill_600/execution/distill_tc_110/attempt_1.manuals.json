@@ -1,0 +1,1016 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.geomorphon* calculates terrain forms using machine-vison technique\ncalled geomorphons.\n\n### What is geomorphon\n\n![What is geomorphon](geomorphon.png)\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-m  Use meters to define search units (default is cells)",
+        "-e  Use extended form correction"
+      ],
+      "notes": "From computational point of view there are no limitations of input DEM\nand free parameters used in calculation. However, in practice there are\nsome issues on DEM resolution and search radius. Low resolution DEM\nespecially above 1 km per cell requires smaller than default flatness\nthreshold. On the other hand, only forms with high local elevation\ndifference will be detected correctly. It results from fact that on very\nhigh distance (of order of kilometers or higher) even relatively high\nelevation difference will be recognized as flat. For example at the\ndistance of 8 km (8 cells with 1 km resolution DEM) an relative\nelevation difference of at least 136 m is required to be noticed as\nnon-flat. Flatness distance threshold may be helpful to avoid this\nproblem.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Rasters containing local azimuth of the elongation",
+          "name": "azimuth",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "anglev1",
+          "description": "Comparison mode for zenith/nadir line-of-sight search",
+          "name": "comparison",
+          "options": [
+            "anglev1",
+            "anglev2",
+            "anglev2_distance"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates to profile",
+          "name": "coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "0",
+          "description": "Flatness distance, zero for none",
+          "name": "dist",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing local elongation",
+          "name": "elongation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing maximum difference between extend and central cell",
+          "name": "exposition",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing local extend (area) of the form",
+          "name": "extend",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1",
+          "description": "Flatness threshold (degrees)",
+          "name": "flat",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Most common geomorphic forms",
+          "name": "forms",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing mean relative elevation of the form",
+          "name": "intensity",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Code of binary negative patterns",
+          "name": "negative",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Code of binary positive patterns",
+          "name": "positive",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Profile output file name (\"-\" for stdout)",
+          "name": "profiledata",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Profile output format",
+          "name": "profileformat",
+          "options": [
+            "json",
+            "yaml",
+            "xml"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing difference between max and min elevation of the form extend",
+          "name": "range",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "3",
+          "description": "Outer search radius",
+          "name": "search",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0",
+          "description": "Inner search radius",
+          "name": "skip",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Code of ternary patterns",
+          "name": "ternary",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing variance of form boundary",
+          "name": "variance",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing local width of the form",
+          "name": "width",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_geomorphon(elevation,  forms=None,  ternary=None,  positive=None,  negative=None,  intensity=None,  exposition=None,  range=None,  variance=None,  elongation=None,  azimuth=None,  extend=None,  width=None,  search=3,  skip=0,  flat=1,  dist=0,  comparison=\"anglev1\",  coordinates=None,  profiledata=None,  profileformat=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.geomorphon.md;xml:interface-description",
+      "token_estimate": 1216,
+      "tool": "r.geomorphon"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-a  Do not align the current region to the raster elevation map",
+        "-e  Compute output at edges and near NULL values",
+        "-n  Default: degrees counter-clockwise from East, with flat = 0"
+      ],
+      "notes": "To ensure that the raster elevation map is not inappropriately\nresampled, the settings for the current region are modified slightly\n(for the execution of the program only): the resolution is set to match\nthe resolution of the elevation raster map and the edges of the region\n(i.e. the north, south, east and west) are shifted, if necessary, to\nline up along edges of the nearest cells in the elevation map. If the\nuser really wants the raster elevation map resampled to the current\nregion resolution, the **-a** flag should be specified.\n\nThe current mask is ignored.\n\nThe algorithm used to determine slope and aspect uses a 3x3 neighborhood\naround each cell in the raster elevation map. Thus, slope and aspect are\nnot determineed for cells adjacent to the edges and NULL cells in the\nelevation map layer. These cells are by default set to nodata in output\nraster maps. With the **-e** flag, output values are estimated for these\ncells, avoiding cropping along the edges.\n\nHorn's formula is used to find the first order derivatives in x and y\ndirections.\n\nOnly when using integer elevation models, the aspect is biased in 0, 45,\n90, 180, 225, 270, 315, and 360 directions; i.e., the distribution of\naspect categories is very uneven, with peaks at 0, 45,..., 360\ncategories. When working with floating point elevation models, no such\naspect bias occurs.\n\n### PERFORMANCE\n\nTo enable parallel processing, the user can specify the number of\nthreads to be used with the **nprocs** parameter (default 1). The\n**memory** parameter (default 300) can also be provided to determine the\nsize of the buffer for computation.\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output aspect raster map",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output first order partial derivative dx (E-W slope) raster map",
+          "name": "dx",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output second order partial derivative dxx raster map",
+          "name": "dxx",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output second order partial derivative dxy raster map",
+          "name": "dxy",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output first order partial derivative dy (N-S slope) raster map",
+          "name": "dy",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output second order partial derivative dyy raster map",
+          "name": "dyy",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "degrees",
+          "description": "Format for reporting the slope",
+          "name": "format",
+          "options": [
+            "degrees",
+            "percent"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0.0",
+          "description": "Minimum slope value (in percent) for which aspect is computed",
+          "name": "min_slope",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output profile curvature raster map",
+          "name": "pcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "FCELL",
+          "description": "Type of output aspect and slope maps",
+          "name": "precision",
+          "options": [
+            "CELL",
+            "FCELL",
+            "DCELL"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope raster map",
+          "name": "slope",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output tangential curvature raster map",
+          "name": "tcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1.0",
+          "description": "Multiplicative factor to convert elevation units to horizontal units",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_slope_aspect(elevation,  slope=None,  aspect=None,  format=\"degrees\",  precision=\"FCELL\",  pcurvature=None,  tcurvature=None,  dx=None,  dy=None,  dxx=None,  dyy=None,  dxy=None,  zscale=1.0,  min_slope=0.0,  nprocs=0,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.slope.aspect.md;xml:interface-description",
+      "token_estimate": 1305,
+      "tool": "r.slope.aspect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.li.mps* (mean patch size) calculates the mean size of the patches in\nthe sampling area as:  \n\n```sh\nMPS = A / Npatch\n```\n\nwith:\n\n- **A**:sampling area size without null cells\n- **Npatch**: number of patches\n\nThe unit of the mean size is hectare.\n\nThis index is calculated using a 4 neighbour algorithm, diagonal cells\nare ignored when tracing a patch.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "r.li.mps input=my_map conf=my_conf output=my_out",
+        "g.region raster=landcover.30m -p\nr.mapcalc \"forests = if(landcover.30m >= 41 && landcover.30m <= 43,1,null())\"\nr.li.mps input=forests conf=movwindow7 out=forests_mps_mov7\nr.univar forests_mps_mov7"
+      ],
+      "flags": [],
+      "notes": "Do not use absolute path names for the **config** and **output**\nfile/map parameters. If the \"moving window\" method was selected in\n**g.gui.rlisetup**, then the output will be a raster map, otherwise an\nASCII file will be generated in the folder\n`C:\\Users\\userxy\\AppData\\Roaming\\GRASS8\\r.li\\output\\` (MS-Windows) or\n`$HOME/.grass8/r.li/output/` (GNU/Linux).\n\nIf the sample area contains only NULL value cells, *r.li.mps* returns 0\n(zero).",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Configuration file Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "config",
+          "options": [],
+          "required": true,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_li_mps(input,  config,  output,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.li.mps.md;xml:interface-description",
+      "token_estimate": 499,
+      "tool": "r.li.mps"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-p  Do not incorporate the shadowing effect of terrain",
+        "-m  Use the low-memory version of the program"
+      ],
+      "notes": "Solar energy is an important input parameter in different models\nconcerning energy industry, landscape, vegetation, evapotranspiration,\nsnowmelt or remote sensing. Solar rays incidence angle maps can be\neffectively used in radiometric and topographic corrections in\nmountainous and hilly terrain where very accurate investigations should\nbe performed.\n\nThe clear-sky solar radiation model applied in the r.sun is based on the\nwork undertaken for development of European Solar Radiation Atlas\n(Scharmer and Greif 2000, Page et al. 2001, Rigollier 2001). The clear\nsky model estimates the global radiation from the sum of its beam,\ndiffuse and reflected components. The main difference between solar\nradiation models for inclined surfaces in Europe is the treatment of the\ndiffuse component. In the European climate this component is often the\nlargest source of estimation error. Taking into consideration the\nexisting models and their limitation the European Solar Radiation Atlas\nteam selected the Muneer (1990) model as it has a sound theoretical\nbasis and thus more potential for later improvement.\n\nDetails of underlying equations used in this program can be found in the\nreference literature cited below or book published by Neteler and\nMitasova: Open Source GIS: A GRASS GIS Approach (published in Kluwer\nAcademic Publishers in 2002).\n\nAverage monthly values of the Linke turbidity coefficient for a mild\nclimate in the northern hemisphere (see reference literature for your\nstudy area):\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of the ground albedo coefficient input raster map [-]",
+          "name": "albedo",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "0.2",
+          "description": "A single value of the ground albedo coefficient [-]",
+          "name": "albedo_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of the input aspect map (terrain aspect or azimuth of the solar panel) [decimal degrees]",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "270",
+          "description": "A single value of the orientation (aspect), 270 is south",
+          "name": "aspect_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Output beam irradiance [W.m-2] (mode 1) or irradiation raster map [Wh.m-2.day-1] (mode 2)",
+          "name": "beam_rad",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Civil time zone value, if none, the time will be local solar time",
+          "name": "civil_time",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of real-sky beam radiation coefficient (thick cloud) input raster map [0-1]",
+          "name": "coeff_bh",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of real-sky diffuse radiation coefficient (haze) input raster map [0-1]",
+          "name": "coeff_dh",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "No. of day of the year (1-365)",
+          "name": "day",
+          "options": [],
+          "required": true,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Declination value (overriding the internally computed value) [radians]",
+          "name": "declination",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Output diffuse irradiance [W.m-2] (mode 1) or irradiation raster map [Wh.m-2.day-1] (mode 2)",
+          "name": "diff_rad",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1.0",
+          "description": "Sampling distance step coefficient (0.5-1.5)",
+          "name": "distance_step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of the input elevation raster map [meters]",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Output global (total) irradiance/irradiation [W.m-2] (mode 1) or irradiance/irradiation raster map [Wh.m-2.day-1] (mode 2)",
+          "name": "glob_rad",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "The horizon information input map basename",
+          "name": "horizon_basename",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Angle step size for multidirectional horizon [degrees]",
+          "name": "horizon_step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Output incidence angle raster map (mode 1 only)",
+          "name": "incidout",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Output insolation time raster map [h] (mode 2 only)",
+          "name": "insol_time",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map containing latitudes [decimal degrees]",
+          "name": "lat",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of the Linke atmospheric turbidity coefficient input raster map [-]",
+          "name": "linke",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "3.0",
+          "description": "A single value of the Linke atmospheric turbidity coefficient [-]",
+          "name": "linke_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map containing longitudes [decimal degrees]",
+          "name": "long",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "1",
+          "description": "Read the input files in this number of chunks",
+          "name": "npartitions",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "1",
+          "description": "Number of threads which will be used for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Output ground reflected irradiance [W.m-2] (mode 1) or irradiation raster map [Wh.m-2.day-1] (mode 2)",
+          "name": "refl_rad",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of the input slope raster map (terrain slope or solar panel inclination) [decimal degrees]",
+          "name": "slope",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "0.0",
+          "description": "A single value of inclination (slope)",
+          "name": "slope_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "1367",
+          "description": "Solar constant [W/m^2]",
+          "name": "solar_constant",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0.5",
+          "description": "Time step when computing all-day radiation sums [decimal hours]",
+          "name": "step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Local (solar) time (to be set for mode 1 only) [decimal hours]",
+          "name": "time",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_sun(elevation,  aspect=None,  aspect_value=270,  slope=None,  slope_value=0.0,  linke=None,  linke_value=3.0,  albedo=None,  albedo_value=0.2,  lat=None,  long=None,  coeff_bh=None,  coeff_dh=None,  horizon_basename=None,  horizon_step=None,  incidout=None,  beam_rad=None,  diff_rad=None,  refl_rad=None,  glob_rad=None,  insol_time=None,  day,  step=0.5,  declination=None,  solar_constant=1367,  time=None,  nprocs=1,  distance_step=1.0,  npartitions=1,  civil_time=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.sun.md;xml:interface-description",
+      "token_estimate": 1797,
+      "tool": "r.sun"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-k  Use the 'Knight's move'; slower, but more accurate",
+        "-n  Keep null values in output raster map",
+        "-r  Start with values in raster map",
+        "-i  Print info about disk space and memory requirements and exit",
+        "-b  Create bitmask encoded directions"
+      ],
+      "notes": "The formula from Aitken 1977/Langmuir 1984 (based on Naismith's rule for\nwalking times) has been used to estimate the cost parameters of specific\nslope intervals:\n\n```sh\nT = a*delta_S + b*delta_H_uphill + c*delta_H_moderate_downhill + d*delta_H_steep_downhill\n```\n\nwhere:\n\n- `T` is time of movement in seconds,\n- `delta S` is the horizontal distance covered in meters,\n- `delta H` is the altitude difference in meters.\n\nThe a, b, c, d **walk_coeff** parameters take in account movement speed\nin the different conditions and are linked to:\n\n- a: time in seconds it takes to walk for 1 meter a flat surface\n  (1/walking speed)\n- b: additional walking time in seconds, per meter of elevation gain on\n  uphill slopes\n- c: additional walking time in seconds, per meter of elevation loss on\n  moderate downhill slopes (use positive value for decreasing cost)\n- d: additional walking time in seconds, per meter of elevation loss on\n  steep downhill slopes (use negative value for increasing cost)\n\nIt has been proved that moving downhill is favourable up to a specific\nslope value threshold, after that it becomes unfavourable. The default\nslope value threshold (**slope_factor**) is -0.2125, corresponding to\ntan(-12), calibrated on human behaviour (\\>5 and \\<12 degrees: moderate\ndownhill; \\>12 degrees: steep downhill). The default values for a, b, c,\nd **walk_coeff** parameters are those proposed by Langmuir (0.72, 6.0,\n1.9998, -1.9998), based on man walking effort in standard conditions.\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map containing friction costs",
+          "name": "friction",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "1.0",
+          "description": "Lambda coefficients for combining walking energy and friction cost",
+          "name": "lambda",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0",
+          "description": "Maximum cumulative cost",
+          "name": "max_cost",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map with nearest start point",
+          "name": "nearest",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Cost assigned to null cells. By default, null cells are excluded",
+          "name": "null_cost",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map to contain movement directions",
+          "name": "outdir",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map to contain walking costs",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "-0.2125",
+          "description": "Slope factor determines travel energy cost per height step",
+          "name": "slope_factor",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map solving equal costs",
+          "name": "solver",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of starting point(s) (E,N)",
+          "name": "start_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting vector points map",
+          "name": "start_points",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting raster points map",
+          "name": "start_raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of stopping point(s) (E,N)",
+          "name": "stop_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of stopping vector points map",
+          "name": "stop_points",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "0.72,6.0,1.9998,-1.9998",
+          "description": "Coefficients for walking energy formula parameters a,b,c,d",
+          "name": "walk_coeff",
+          "options": [],
+          "required": false,
+          "type": "a,b,c,d"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_walk(elevation,  friction,  output,  solver=None,  nearest=None,  outdir=None,  start_points=None,  stop_points=None,  start_raster=None,  start_coordinates=None,  stop_coordinates=None,  max_cost=0,  null_cost=None,  memory=300,  walk_coeff=\"0.72,6.0,1.9998,-1.9998\",  lambda=1.0,  slope_factor=-0.2125,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.walk.md;xml:interface-description",
+      "token_estimate": 1224,
+      "tool": "r.walk"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-a  Do not align output with the input",
+        "-c  Use circular neighborhood"
+      ],
+      "notes": "The ***r.neighbors*** program works in the current geographic region\nwith the current mask, if any. It is recommended, but not required, that\nthe resolution of the geographic region be the same as that of the\nraster map layer. By default, ***r.neighbors*** will align these\ngeographic region settings. However, the user can select to keep\noriginal input and output resolutions which are not aligned by\nspecifying this (e.g., using the **-a** option).\n\n***r.neighbors*** doesn't propagate NULLs, but computes the aggregate\nover the non-NULL cells in the neighborhood.\n\nThe **-c** flag and the **weights** parameter are mutually exclusive.\nAny use of the two together will produce an error. Differently-shaped\nneighborhood analysis windows may be achieved by using the **weight=**\nparameter to specify a weights file where all values are equal. The user\ncan also vary the weights at the edge of the neighborhood according to\nthe proportion of the cell that lies inside the neighborhood circle,\neffectively anti-aliasing the analysis mask.\n\nFor aggregates where a weighted calculation isn't meaningful\n(specifically: minimum, maximum, diversity and interspersion), the\nweights are used to create a binary mask, where zero causes the cell to\nbe ignored and any non-zero value causes the cell to be used.\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "average",
+          "description": "Neighborhood operation",
+          "name": "method",
+          "options": [
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "maximum",
+            "range",
+            "stddev",
+            "sum",
+            "count",
+            "variance",
+            "diversity",
+            "interspersion",
+            "quart1",
+            "quart3",
+            "perc90",
+            "quantile"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Quantile to calculate for method=quantile",
+          "name": "quantile",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": "None",
+          "description": "Name of an input raster map to select the cells which should be processed",
+          "name": "selection",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "3",
+          "description": "Neighborhood size",
+          "name": "size",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Title for output raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Text file containing weights Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "weight",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "None",
+          "description": "Factor used in the selected weighting function (ignored for none and file)",
+          "name": "weighting_factor",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "none",
+          "description": "Weighting function",
+          "name": "weighting_function",
+          "options": [
+            "none",
+            "gaussian",
+            "exponential",
+            "file"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_neighbors(input,  selection=None,  output,  size=3,  method=\"average\",  weighting_function=\"none\",  weighting_factor=None,  weight=None,  quantile=None,  title=None,  nprocs=0,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.neighbors.md;xml:interface-description",
+      "token_estimate": 970,
+      "tool": "r.neighbors"
+    }
+  ],
+  "omissions": [
+    "r.geomorphon: EXAMPLES",
+    "r.geomorphon: DESCRIPTION (truncated)",
+    "r.slope.aspect: EXAMPLES",
+    "r.slope.aspect: NOTES (truncated)",
+    "r.sun: EXAMPLES",
+    "r.sun: DESCRIPTION (truncated)",
+    "r.sun: NOTES (truncated)",
+    "r.walk: EXAMPLES",
+    "r.walk: DESCRIPTION (truncated)",
+    "r.walk: NOTES (truncated)",
+    "r.neighbors: EXAMPLES",
+    "r.neighbors: DESCRIPTION (truncated)",
+    "r.neighbors: NOTES (truncated)"
+  ],
+  "tokens": 7012,
+  "tool": null
+}

@@ -1,0 +1,418 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The *v.dissolve* module is used to merge adjacent or overlapping\nfeatures in a vector map that share the same category value. The\nresulting merged feature(s) retain this category value.\n\n![Areas with the same attribute value (first image) are merged\ninto one (second image)](v_dissolve_zipcodes.png)\n![Areas with the same attribute value (first image) are merged\ninto one (second image)](v_dissolve_towns.png)  \n*Figure: Areas with the same attribute value (first image) are merged\ninto one (second image).*\n\nInstead of dissolving features based on the category values, the user\ncan define an integer or string column using the **column** parameter.\nIn that case, features that share the same value in that column are\ndissolved. Note, the newly created layer does not retain the category\n(cat) values from the input layer.\n\nNote that multiple areas with the same category or the same attribute\nvalue that are not adjacent are merged into one entity, which consists\nof multiple features, i.e., a multipart feature.\n\n### Attribute aggregation\n\nThe attributes of merged areas can be aggregated using various\naggregation methods. The specific methods available depend on the\nbackend used for aggregation. Two aggregate backends (specified with the\n**aggregate_backend** parameter) are available, *univar* and *sql*. The\nbackend is determined automatically based on the requested methods. When\nthe function is one of the *SQL* build-in aggregate functions, the *sql*\nbackend is used. Otherwise, the *univar* backend is used.\n\nThe default behavior is intended for interactive use and testing. For\nscripting and other automated usage, explicitly specifying the backend\nwith the **aggregate_backend** parameter is strongly recommended. When\nchoosing, note that the *sql* aggregate backend, regardless of the\nunderlying database, will typically perform significantly better than\nthe *univar* backend.\n\n#### Aggregation using univar backend\n\nWhen *univar* is used, the methods available are the ones which\n*v.db.univar* uses by default, i.e., *n*, *min*, *max*, *range*, *mean*,\n*mean_abs*, *variance*, *stddev*, *coef_var*, and *sum*.\n\n#### Aggregation using sql backend\n\nWhen the *sql* backend is used, the methods depend on the SQL database\nbackend used for the attribute table of the input vector. For SQLite,\nthere are at least the following [built-in aggregate\nfunctions](https://www.sqlite.org/lang_aggfunc.html): *count*, *min*,\n*max*, *avg*, *sum*, and *total*. For PostgreSQL, the list of [aggregate\nfunctions](https://www.postgresql.org/docs/current/functions-aggregate.html)\nis much longer and includes, e.g., *count*, *min*, *max*, *avg*, *sum*,\n*stddev*, and *variance*.\n\n#### Defining the aggregation method\n\nIf only the parameter **aggregate_columns** is provided, all the\nfollowing aggregation statistics are calculated: *n*, *min*, *max*,\n*mean*, and *sum*. If the *univar* backend is specified, all the\navailable methods for the *univar* backend are used.\n\nThe **aggregate_methods** parameter can be used to specify which\naggregation statistics should be computed. Alternatively, the parameter\n**aggregate_columns** can be used to specify the method using SQL\nsyntax. This provides the highest flexibility, and it is suitable for\nscripting. The SQL statement should specify both the column and the\nfunctions applied, e.g.,\n\n```sh\naggregate_columns=\"sum(cows) / sum(animals)\".\n```\n\nNote that when the **aggregate_columns** parameter is used, the *sql*\nbackend should be used. In addition, the **aggregate_columns** and\n**aggregate_methods** cannot be used together.\n\nFor convenience, certain methods, namely *n*, *count*, *mean*, and\n*avg*, are automatically converted to the appropriate name for the\nselected backend. However, for scripting, it is recommended to specify\nthe appropriate method (function) name for the backend, as the\nconversion is a heuristic that may change in the future.\n\nIf the **result_columns** is not provided, each method is applied to\neach column specified by **aggregate_columns**. This results in a column\nfor each of the combinations. These result columns have auto-generated\nnames based on the aggregate column and method. For example, setting the\nfollowing parameters:\n\n```sh\naggregate_columns=A,B\naggregate_methods=sum,n\n```\n\nresults in the following columns: A_sum, A_n, B_sum, B_n. See the\nExamples section.\n\nIf the **result_column** is provided, each method is applied only once\nto the matching column in the aggregate column list, and the result will\nbe available under the name of the matching result column. For example,\nsetting the following parameter:\n\n```sh\naggregate_columns=A,B\naggregate_methods=sum,max\nresult_column=sum_a, n_b\n```\n\nresults in the column *sum_a* with the sum of the values of *A* and the\ncolumn *n_b* with the max of *B*. Note that the number of items in\n**aggregate_columns**, **aggregate_methods** (unless omitted), and\n**result_column** needs to match, and no combinations are created on the\nfly. See the Examples section.\n\nFor scripting, it is recommended to specify all resulting column names,\nwhile for interactive use, automatically created combinations are\nexpected to be beneficial, especially for exploratory analysis.\n\nThe type of the result column is determined based on the method\nselected. For *n* and *count*, the type is INTEGER and for all other\nmethods, it is DOUBLE. Aggregate methods that produce other types\nrequire the type to be specified as part of the **result_columns**. A\ntype can be provided in **result_columns** using the SQL syntax\n`name type`, e.g., `sum_of_values double precision`. Type specification\nis mandatory when SQL syntax is used in **aggregate_columns** (and\n**aggregate_methods** is omitted).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.dissolve input=undissolved output=dissolved",
+        "g.copy vect=soils_general,mysoils_general\nv.dissolve mysoils_general output=mysoils_general_families column=GSL_NAME"
+      ],
+      "flags": [],
+      "notes": "GRASS defines a vector area as a composite entity consisting of a set of\nclosed boundaries and a centroid. The centroids must contain a category\nnumber (see *v.centroids*), this number is linked to area attributes and\ndatabase links.\n\nMultiple attributes may be linked to a single vector entity through\nnumbered fields referred to as layers. Refer to *v.category* for more\ndetails.\n\nMerging of areas can also be accomplished using `v.extract -d` which\nprovides some additional options. In fact, *v.dissolve* is simply a\nfront-end to that module. The use of the *column* parameter adds a call\nto *v.reclass* before.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Backend for attribute aggregation",
+          "name": "aggregate_backend",
+          "options": [
+            "sql",
+            "univar"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Names of attribute columns to get aggregate statistics for",
+          "name": "aggregate_columns",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Aggregate statistics method (e.g., sum)",
+          "name": "aggregate_methods",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column used to dissolve features",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name.",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "New attribute column names for aggregate statistics results",
+          "name": "result_columns",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_dissolve(input,  layer=\"1\",  column=None,  output,  aggregate_columns=None,  aggregate_methods=None,  result_columns=None,  aggregate_backend=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.dissolve.md;xml:interface-description",
+      "token_estimate": 2338,
+      "tool": "v.dissolve"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\nA true vector tracing of the area edges might appear blocky, since the\nvectors outline the edges of raster data that are stored in rectangular\ncells. To produce a better-looking vector map, *r.to.vect* smoothes the\ncorners of the vector data as they are being extracted. At each change\nin direction (i.e., each corner), the two midpoints of the corner cell\n(half the cell's height and width) are taken, and the line segment\nconnecting them is used to outline this corner in the resultant vector\nmap. (The cell's cornermost node is ignored.) Because vectors are\nsmoothed by this program, the resulting vector map will not be \"true\" to\nthe raster map from which it was created. The user should check the\nresolution of the geographic region (and the original data) to estimate\nthe possible error introduced by smoothing.\n\n*r.to.vect* extracts only area edges from the named raster input file.\nIf the raster map contains other data (i.e., line edges, or point data)\nthe output may be wrong.\n\nBy default, area centroids are often located close to boundaries and not\nin the middle of an area. Centroids can be more centrally located with\nthe *-c* flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\n# random sampling of points (note that r.random also writes vector points)\nr.random elevation raster_output=elevrand1000 n=1000\nr.to.vect input=elevrand1000 output=elevrand1000 type=point\n# univariate statistics of sample points\nv.univar elevrand1000 column=value type=point\n# compare to univariate statistics on original full raster map\nr.univar elevation",
+        "g.region raster=elevation -p\nr.watershed elev=elevation stream=elev.streams thresh=50000\nr.to.vect -s input=elev.streams output=elev_streams type=line\n# drop \"label\" column which is superfluous in this example\nv.db.dropcolumn map=elev_streams column=label\nv.db.renamecolumn map=elev_streams column=value,basin_id\n# report length per basin ID\nv.report map=elev_streams option=length units=meters sort=asc"
+      ],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 1235,
+      "tool": "r.to.vect"
+    },
+    {
+      "alternatives": [
+        "v.import \u2014 modern vector import wrapper",
+        "v.in.ogr \u2014 low-level vector OGR import"
+      ],
+      "constraints": [],
+      "description": "*r.import* imports a map or selected bands from a GDAL raster datasource\ninto the current project (previously called location) and mapset. If the\ncoordinate reference system (CRS) of the input does not match the CRS of\nthe project, the input is reprojected into the current project. If the\nCRS of the input does match the CRS of the project, the input is\nimported directly with [r.in.gdal](r.in.gdal.md).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# set computational region to e.g. 10m elevation model:\ng.region raster=elevation -p\n\n# Import with reprojection on the fly. Recommended parameters:\n# resample   Resampling method to use for reprojection - bilinear\n# extent     Output raster map extent - region: extent of current region\n# resolution Resolution of output raster map\n#  - region: current region resolution - limit to g.region setting from above\nr.import input=n35_w079_1arc_v3.tif output=srtmv3_resamp10m resample=bilinear \\\n  extent=region resolution=region title=\"SRTM V3 resampled to 10m resolution\"\n\n# beautify colors:\nr.colors srtmv3_resamp10m color=elevation",
+        "# download selected Bioclim data (2.5 arc-minutes resolution)\n# optionally tiles are available for the 30 arc-sec resolution\nwget https://geodata.ucdavis.edu/climate/worldclim/1_4/grid/cur/bio_2-5m_bil.zip\n\n# extract BIO1 from package (BIO1 = Annual Mean Temperature):\nunzip bio_2-5m_bil.zip bio1.bil bio1.hdr\n\n# prior to import, fix broken WorldClim extent using GDAL tool\ngdal_translate -a_ullr -180 90 180 -60 bio1.bil bio1_fixed.tif\n\n# set computational region to North Carolina, 4000 m target pixel resolution\ng.region -d res=4000 -ap\n\n# subset to current region and reproject on the fly to current project CRS,\n# using -n since whole-world map is imported:\nr.import input=bio1_fixed.tif output=bioclim01 resample=bilinear \\\n         extent=region resolution=region -n\n\n# temperature data are in \u00b0C * 10\nr.info bioclim01\nr.univar -e bioclim01"
+      ],
+      "flags": [
+        "-e  Estimate resolution only",
+        "-n  Do not perform region cropping optimization",
+        "-l  Force Lat/Lon maps to fit into geographic coordinates (90N,S; 180E,W)",
+        "-o  Assume that the dataset has the same coordinate reference system (CRS) as the current project"
+      ],
+      "notes": "*r.import* checks the CRS metadata of the dataset to be imported against\nthe current project's CRS. If not identical a related error message is\nshown.  \nTo override this projection check (i.e. to use current project's CRS) by\nassuming that the dataset has the same CRS as the current project the\n**-o** flag can be used. This is also useful when geodata to be imported\ndo not contain any CRS metadata at all. The user must be sure that the\nCRS is identical in order to avoid introducing data errors.\n\n### Resolution\n\n*r.import* reports the estimated target resolution for each input band.\nThe estimated resolution will usually be some floating point number,\ne.g. 271.301. In case option **resolution** is set to *estimated*\n(default), this floating point number will be used as target resolution.\nSince the target resolution should be typically the rounded estimated\nresolution, e.g. 250 or 300 instead of 271.301, flag **-e** can be used\nfirst to obtain the estimate without importing the raster bands. Then\nthe desired resolution is set with option **resolution_value** and\noption **resolution**=*value*. For latlong projects, the resolution\nmight be set to arc seconds, e.g. 1, 3, 7.5, 15, and 30 arc seconds are\ncommonly used resolutions.\n\n### Resampling methods\n\nWhen reprojecting a map to a new spatial reference system, the projected\ndata is resampled with one of four different methods: nearest neighbor,\nbilinear, bicubic interpolation or lanczos.\n\nIn the following, common use cases are:\n\n**nearest** is the simplest method and the only possible method for\ncategorical data.\n\n**bilinear** does linear interpolation and provides smoother output than\n**nearest**. **bilinear** is recommended when reprojecting a DEM for\nhydrological analysis or for surfaces where overshoots must be avoided,\ne.g. precipitation should not become negative.\n\n**bicubic** produces smoother output than **bilinear**, at the cost of\novershoots. Here, valid pixels that are adjacent to NULL pixels or edge\npixels are set to NULL.\n\n**lanczos** produces the smoothest output of all methods and preserves\ncontrast best. **lanczos** is recommended for imagery. Both **bicubic**\nand **lanczos** preserve linear features. With **nearest** or\n**bilinear**, linear features can become zigzag features after\nreprojection.\n\nIn the bilinear, bicubic and lanczos methods, if any of the surrounding\ncells used to interpolate the new cell value are NULL, the resulting\ncell will be NULL, even if the nearest cell is not NULL. This will cause\nsome thinning along NULL borders, such as the coasts of land areas in a\nDEM. The bilinear_f, bicubic_f and lanczos_f interpolation methods can\nbe used if thinning along NULL edges is not desired. These methods \"fall\nback\" to simpler interpolation methods along NULL borders. That is, from\nlanczos to bicubic to bilinear to nearest.\n\nFor explanation of the **-l** flag, please refer to the\n[r.in.gdal](r.in.gdal.md) manual.\n\nWhen importing whole-world maps the user should disable map-trimming\nwith the **-n** flag. For further explanations of **-n** flag, please\nrefer the to [r.proj](r.proj.md) manual.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Input band(s) to select (default is all bands)",
+          "name": "band",
+          "options": [],
+          "required": false,
+          "type": "int | list[int] | str"
+        },
+        {
+          "default": "input",
+          "description": "Output raster map extent",
+          "name": "extent",
+          "options": [
+            "input",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of GDAL dataset to be imported",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "nearest",
+          "description": "Resampling method to use for reprojection",
+          "name": "resample",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic",
+            "lanczos",
+            "bilinear_f",
+            "bicubic_f",
+            "lanczos_f"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "estimated",
+          "description": "Resolution of output raster map (default: estimated)",
+          "name": "resolution",
+          "options": [
+            "estimated",
+            "value",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Resolution of output raster map (use with option resolution=value)",
+          "name": "resolution_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Title for resultant raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_import(input,  band=None,  memory=300,  output=None,  resample=\"nearest\",  extent=\"input\",  resolution=\"estimated\",  resolution_value=None,  title=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.import.md;xml:interface-description",
+      "token_estimate": 2076,
+      "tool": "r.import"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.db.join* joins the content of another table into the connected\nattribute table of a vector map.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# check original map attributes\nv.db.select geology column=GEO_NAME,SHAPE_area\n\n# import of CSV table\ndb.in.ogr input=nc_geology.csv output=nc_geology\n\n# work on copy of geology map in current mapset\ng.copy vector=geology,mygeology\n\n# check column names of vector map attributes\nv.info -c mygeology\n\n# check column names of legend table\ndb.describe -c nc_geology\n\n# join table using key columns (map: \"GEO_NAME\"; table: \"geol_id\")\nv.db.join map=mygeology column=GEO_NAME other_table=nc_geology other_column=geol_id\n\n# verify result (here abbreviated)\nv.db.select mygeology | head -3\ncat|onemap_pro|PERIMETER|GEOL250_|GEOL250_ID|GEO_NAME|SHAPE_area|SHAPE_len|geol_id|longname|comment\n1|963738.75|4083.97998|2|1|Zml|963738.608571|4083.979839|Zml|Metagraywacke|Interlayered with metaconglomerate, ...\n2|22189124|26628.261719|3|2|Zmf|22189123.2296|26628.261112|Zmf|Metafelsite|Light-colored porphyritic extrusive rock\n...",
+        "g.copy vect=soils,mysoils\n\n# import legend table\ndb.in.ogr soils_legend.csv out=soils_legend\n\n# get join column names\nv.info -c mysoils\ndb.describe -c soils_legend\n\n# look at original table\nv.db.select mysoils\ncat|label\n1|Aab\n2|Ba\n3|Bb\n4|BcB\n5|BcC\n...\n\n# look at legend\ndb.select table=soils_legend\ndb.select table=soils_legend | head -7\nid|shortname|longname\n0|no data|no data\n0|AaB|Alice fine sandy loam, 0 to 6\n0|Ba|Barnum silt loam\n0|Bb|Barnum silt loam, channeled\n0|BcB|Boneek silt loam, 2 to 6\n0|BcC|Boneek silt loam, 6 to 9\n...\n\n# join soils_legend into mysoils attribute table\nv.db.join mysoils col=label other_table=soils_legend ocol=shortname\n\n# verification of join\nv.db.select mysoils\ncat|label|id|shortname|longname\n1|Aab|||\n2|Ba|2|Ba|Barnum silt loam\n3|Bb|3|Bb|Barnum silt loam, channeled\n4|BcB|4|BcB|Boneek silt loam, 2 to 6\n5|BcC|5|BcC|Boneek silt loam, 6 to 9\n..."
+      ],
+      "flags": [],
+      "notes": "*v.db.join* is a front-end to *db.execute* to allow easier usage. The\nvector attribute table must be stored in a SQL database (SQLite,\nPostgreSQL, MySQL, ODBC, ...). The DBF backend is not supported. Tables\ncan be imported with *db.in.ogr*.\n\nThe vector map-database connection(s) can be verified with\n*v.db.connect*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Identifier column (e.g.: cat) in the vector table to be used for join",
+          "name": "column",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Columns to exclude from the other table",
+          "name": "exclude_columns",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Identifier column (e.g.: id) in the other table used for join",
+          "name": "other_column",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Other table name",
+          "name": "other_table",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Subset of columns from the other table",
+          "name": "subset_columns",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_db_join(map,  layer=\"1\",  column,  other_table,  other_column,  subset_columns=None,  exclude_columns=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.db.join.md;xml:interface-description",
+      "token_estimate": 934,
+      "tool": "v.db.join"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.patch* allows the user to combine any number of vector maps together\nto create one composite vector map. If the table structures are\nidentical, attributes are transferred to the new table.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.patch input=geology,streams out=geol_streams",
+        "g.copy vect=roads,transport\n   v.patch -a input=railroads output=transport --overwrite"
+      ],
+      "flags": [
+        "-n  Applicable when input is points without topology",
+        "-z  Applicable when input is points with z coordinate but without topology",
+        "-e  Only the table of layer 1 is currently supported",
+        "-a  Append files to existing file (overwriting existing files must be activated)",
+        "-b  Advantageous when handling a large number of points"
+      ],
+      "notes": "Any vectors that are duplicated among the maps being patched together\n(e.g., border lines) will have to be edited or removed after *v.patch*\nis run. Such editing can be done automatically using\n*[v.clean](v.clean.md)*.\n\nLines may need to be snapped with *[v.clean](v.clean.md)\ntool=snap,break,rmdupl*.\n\nBoundaries may need to be cleaned with *[v.clean](v.clean.md)\ntool=break,rmdupl,rmsa* repeatedly until the *rmsa* tool (Remove small\nangles at nodes) no longer modifies any boundaries. If vector topology\nis still not clean, boundaries may also need to be snapped with\n*[v.clean](v.clean.md) tool=snap,break,rmdupl*.\n\nWhen using the *-e* flag, *v.patch* shifts category (cat) values in the\noutput so that category numbers from the different input maps do not\noverlap. This shift is applied to both the category values of the\nfeatures and the category values in the attribute tables. Hence, there\nis no need to run *[v.category](v.category.md)* and\n*[v.db.update](v.db.update.md)* beforehand.\n\nWhen using the *-a* flag, the user has to make sure that the features in\nthe different maps added to the output map do not have overlapping\ncategory numbers, unless identical category numbers reflect identical\nattributes, otherwise the attributes of the added maps are lost. To\navoid this, the user can use *v.category option=sum* to change category\nvalues of some of the maps before patching.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output vector map where bounding boxes of input vector maps are written to",
+          "name": "bbox",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_patch(input,  output,  bbox=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.patch.md;xml:interface-description",
+      "token_estimate": 778,
+      "tool": "v.patch"
+    }
+  ],
+  "omissions": [],
+  "tokens": 7361,
+  "tool": null
+}

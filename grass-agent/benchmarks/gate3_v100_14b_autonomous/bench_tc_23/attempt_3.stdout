@@ -1,0 +1,12 @@
+ToolResult(returncode=0, stdout='north=228500
+south=215000
+east=645000
+west=630000
+nsres=10
+ewres=10
+rows=1350
+cols=1500
+cells=2025000
+datatype=FCELL
+ncats=255
+', stderr='')

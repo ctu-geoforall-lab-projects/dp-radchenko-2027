@@ -57,16 +57,22 @@ def test_every_contracted_flag_is_accepted():
 
 
 def test_removed_flags_are_gone():
-    """`--keep-scratch` and `--fail-fast` were deliberately pruned.
+    """Obsolete Gate 1/2 flags are deliberately pruned.
 
     Keeping scratch directories would weaken SC-004's zero-leftover guarantee,
-    and stopping early would leave a partial report. See contracts/cli.md
+    stopping early would leave a partial report, and ``--strict-options``
+    belonged to the retired legacy pipeline. See contracts/cli.md
     Non-requirements.
     """
     parser = run_gate2.build_parser()
-    for removed in ("--keep-scratch", "--fail-fast"):
+    for removed in ("--keep-scratch", "--fail-fast", "--strict-options"):
         with pytest.raises(SystemExit):
             parser.parse_args([removed])
+
+
+def test_deprecated_runner_aliases_are_gone():
+    assert not (REPO_ROOT / "benchmarks" / "run_eval.py").exists()
+    assert not (REPO_ROOT / "benchmarks" / "run_execution.py").exists()
 
 
 # --------------------------------------------------------------------------
@@ -84,9 +90,31 @@ def test_contract_defaults():
 def test_resolved_defaults_match_the_contract():
     config = run_gate2.resolve_config(run_gate2.build_parser().parse_args([]))
     assert config.max_retries == 2
-    assert config.timeout_s == 120
+    assert config.timeout_s == 180
+    assert config.num_ctx == 16384
+    assert config.resolve_manual_budget() == 7372
+    assert config.doc_sections == "schema,description,notes,examples"
     assert config.resume is True
     assert config.attempt1_source == "fresh"
+
+
+def test_doc_sections_flag_canonicalises_and_validates():
+    parser = run_gate2.build_parser()
+    args = parser.parse_args(["--doc-sections", "schema,description,notes"])
+    assert run_gate2.resolve_config(args).doc_sections == (
+        "schema,description,notes"
+    )
+    # schema is always retained; 'all' expands to the canonical full set.
+    args = parser.parse_args(["--doc-sections", "examples"])
+    assert run_gate2.resolve_config(args).doc_sections == "schema,examples"
+    args = parser.parse_args(["--doc-sections", "all"])
+    assert run_gate2.resolve_config(args).doc_sections == (
+        "schema,description,notes,examples"
+    )
+    bad = run_gate2.resolve_config(
+        parser.parse_args(["--doc-sections", "schema,bogus"])
+    )
+    assert any("doc_sections" in error for error in bad.config_errors())
 
 
 def test_reuse_artifacts_flips_attempt1_source():

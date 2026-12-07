@@ -1,0 +1,172 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=81000 (minimum 1)",
+          "expected": 1,
+          "observed": 81000,
+          "output": "distill_zip_elev_norm_50m_float",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_zip_elev_norm_50m_float",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "f5c82f4fec441834a505da46d815efed934bc7e1536dcd4e30778518a424740c",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "36a96a968fe1514376a14ff59f4189f3559a1167800c0450e393d3811b854f3c",
+      "completion_tokens": 299,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "elevation",
+        "zipcodes"
+      ],
+      "latency_s": 11.330676047000452,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7239,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.import: DESCRIPTION (truncated)",
+        "v.rast.stats: EXAMPLES",
+        "v.rast.stats: DESCRIPTION (truncated)",
+        "v.rast.stats: NOTES (truncated)",
+        "v.extrude: secondary EXAMPLES",
+        "v.surf.rst: DESCRIPTION (truncated)",
+        "v.surf.rst: NOTES (truncated)",
+        "g.region: EXAMPLES",
+        "g.region: DESCRIPTION (truncated)",
+        "g.region: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_zip_elev_norm_50m_float"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7224,
+      "react_completion_tokens": 270,
+      "react_prompt_tokens": 7942,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.import",
+        "v.rast.stats",
+        "v.extrude",
+        "v.surf.rst",
+        "r.rescale.eq"
+      ],
+      "seeded_layers": [
+        "elevation",
+        "zipcodes"
+      ],
+      "seeded_matched_layers": [
+        "elevation",
+        "zipcodes"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "g.region"
+          },
+          "status": "ok",
+          "tokens": 1692,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "r.mapcalc"
+          },
+          "status": "ok",
+          "tokens": 813,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "edge_case",
+  "completed_at": "2026-12-02T17:53:08+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Set the working grid to the spatial extent of the zipcodes vector layer at a 50 m cell size, then compute a floating-point normalized elevation index from the elevation raster using (elevation - 55.0) / (156.0 - 55.0) and save it as distill_zip_elev_norm_50m_float.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_282",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

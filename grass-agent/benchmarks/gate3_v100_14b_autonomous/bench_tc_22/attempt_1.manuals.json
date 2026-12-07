@@ -1,0 +1,122 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.extract* allows a user to select vector objects from an existing\nvector map and creates a new map containing only the selected objects.\nDatabase tables can be queried with SQL statements, if a connection is\nestablished. Dissolving (optional) is based on the output categories. If\n2 adjacent areas have the same output category, the boundary is removed.\n\nIf **cats**, **file**, **random** or **where** options are not\nspecified, all features of given type and layer are extracted.\nCategories are not changed in that case.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.extract -d cats=1,2,3,4 input=soils_wake output=soil_groupa type=area new=0",
+        "v.extract -d cats=1-4 input=soils_wake output=soil_groupa type=area new=-1"
+      ],
+      "flags": [
+        "-d  Dissolve common boundaries (default is no)",
+        "-t  Do not copy attributes (see also 'new' parameter)",
+        "-r  Reverse selection"
+      ],
+      "notes": "Only features with a category number in the selected layer will be\nextracted. So if you want to extract boundaries (which are usually\nwithout category, as that information is normally held in the area's\ncentroid) you must first use *[v.category](v.category.md)* to add them,\nor use **layer=-1**.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column for dissolving areas",
+          "name": "dissolve_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Input text file with category numbers/number ranges to be extracted Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Desired new category value (enter -1 to keep original categories)",
+          "name": "new",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of random categories matching vector objects to extract",
+          "name": "random",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "point,line,boundary,centroid,area,face",
+          "description": "Types to be extracted",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area",
+            "face"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_extract(input,  layer=\"1\",  type=\"point,line,boundary,centroid,area,face\",  cats=None,  where=None,  output,  file=None,  random=None,  new=-1,  dissolve_column=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.extract.md;xml:interface-description",
+      "token_estimate": 763,
+      "tool": "v.extract"
+    }
+  ],
+  "omissions": [],
+  "tokens": 763,
+  "tool": null
+}

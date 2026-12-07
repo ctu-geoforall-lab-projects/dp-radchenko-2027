@@ -1,0 +1,685 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "g.region raster=elev_lid792_1m -p\nr.viewshed input=elev_lid792_1m output=elev_lid792_1m_viewshed coordinates=638728,220609 observer_elevation=5.0",
+        "g.region raster=elevation.10m\nr.viewshed input=elevation.10m output=viewshed coordinates=598869,4916642 memory=800"
+      ],
+      "flags": [
+        "-c  Consider the curvature of the earth (current ellipsoid)",
+        "-r  Consider the effect of atmospheric refraction",
+        "-b  Output format is invisible = 0, visible = 1",
+        "-e  Output format is invisible = NULL, else current elev - viewpoint_elev"
+      ],
+      "notes": "To run *r.viewshed*, the user must specify an input elevation map name,\nan output raster map name, and the location of the viewpoint.\n\nFor the time being the viewpoint (**coordinates** parameter) is assumed\nto be located inside the terrain. The viewpoint location is given in map\ncoordinates.\n\nThe output raster map may have one of three possible formats, based on\nwhich flags are set.\n\nBy default, if no flag is set, the output is in angle-mode, and each\npoint in the output map is marked as NULL if the point is not visible or\nthe respective point in the elevation map is NULL. Otherwise, a value in\n\\[0, 180\\] representing the vertical angle with regard to the viewpoint,\nin degrees, if the point is visible. A value of 0 is directly below the\nspecified viewing position, 90 is due horizontal. The angle to the cell\ncontaining the viewing position is undefined and set to 180.\n\nIf the **-b** flag is set, the output is in boolean-mode, and each point\nin the output map is marked as:\n\n- 0 if the point is no-data/null or not visible\n- 1 if the point is visible.\n\nIf the **-e** flag is set, the output is in elevation-mode, and each\npoint in the output map is marked as:\n\n- no-data (null), if the respective point in the elevation map is\n  no-data (null)\n- -1, if the point is not visible\n- the difference in elevation between the point and the viewpoint, if\n  the point is visible.\n\nIf you wish to identify the area of the map which is within the search\nradius but not visible, a combination of *[r.buffer](r.buffer.md)* and\n*[r.mapcalc](r.mapcalc.md)* can be used to create a negative of the\nviewshed map.\n\nBy default the elevations are not adjusted for the curvature of the\nearth. The user can turn this on with flag **-c**.\n\nBy default the observer is assumed to have height 1.75 map units above\nthe terrain. The user can change this using option\n**observer_elevation**. The value entered is in the same units as the\nelevation.\n\nBy default the target is assumed to have height of 0 map units above the\nterrain. The user can change this using option **target_elevation** to\ndetermine if objects of a given height would be visible. The value\nentered is in the same units as the elevation.\n\nBy default there is no restriction on the maximum distance to which the\nobserver can see. The user can set a maximum distance of visibility\nusing option **max_distance**. The value entered is in the same units as\nthe cell size of the raster.\n\nThe user can limit view horizontally by specifying a minimum and maximum\ndirections using option **direction_range**. The angles are in degrees,\nCCW, East is 0. The angles should be between 0 and 360, e.g.\ndirection_range=0,180 (north view), or direction_range=270,90 (east\nview).\n\nMain memory usage: By default *r.viewshed* assumes it has 500MB of main\nmemory, and sets up its internal data structures so that it does not\nrequire more than this amount of RAM. The user can set the amount of\nmemory used by the program by setting the **memory** to the number of MB\nof memory they would like to be used.\n\n### Memory mode\n\nThe algorithm can run in two modes: in internal memory, which means that\nit keeps all necessary data structures in memory during the computation.\nAnd in external memory, which means that the data structures are\nexternal, i.e. on disk. *r.viewshed* decides which mode to run in using\nthe amount of main memory specified by the user. The internal mode is\n(much) faster than the external mode.\n\nIdeally, the user should specify on the command line the amount of\nphysical memory that is free for the program to use. Underestimating the\nmemory may result in *r.viewshed* running in external mode instead of\ninternal, which is slower. Overestimating the amount of free memory may\nresult in *r.viewshed* running in internal mode and using virtual\nmemory, which is slower than the external mode.\n\n### The algorithm\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Coordinates of viewing position",
+          "name": "coordinates",
+          "options": [],
+          "required": true,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Minimum and maximum horizontal angle limiting viewshed (0 is East, counterclockwise)",
+          "name": "direction_range",
+          "options": [],
+          "required": false,
+          "type": "min,max"
+        },
+        {
+          "default": "None",
+          "description": "Directory to hold temporary files (they can be large)",
+          "name": "directory",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "-1",
+          "description": "Maximum visibility radius. By default infinity (-1)",
+          "name": "max_distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "500",
+          "description": "Amount of memory to use in MB",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "1.75",
+          "description": "Viewing elevation above the ground",
+          "name": "observer_elevation",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "0.14286",
+          "description": "Refraction coefficient",
+          "name": "refraction_coeff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0.0",
+          "description": "Offset for target elevation above the ground",
+          "name": "target_elevation",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_viewshed(input,  output,  coordinates,  observer_elevation=1.75,  target_elevation=0.0,  max_distance=-1,  direction_range=None,  refraction_coeff=0.14286,  memory=500,  directory=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.viewshed.md;xml:interface-description",
+      "token_estimate": 1697,
+      "tool": "r.viewshed"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "**r.horizon** computes the angular height of terrain horizon in radians.\nIt reads a raster of elevation data and outputs the horizon outline in\none of two modes:\n\n- point: as a series of horizon heights in the specified directions from\n  the given point(s). The results are written to the stdout.\n- raster: in this case the output is one or more raster maps, with each\n  point in a raster giving the horizon height in a specific direction.\n  One raster is created for each direction.\n\nThe directions are given as azimuthal angles (in degrees), with the\nangle starting with 0 towards East and moving counterclockwise (North is\n90, etc.). The calculation takes into account the actual projection, so\nthe angles are corrected for direction distortions imposed by it. The\ndirections are thus aligned to those of the geographic projection and\nnot the coordinate system given by the rows and columns of the raster\nmap. This correction implies that the resulting cardinal directions\nrepresent true orientation towards the East, North, West and South. The\nonly exception of this feature is x,y coordinate system, where this\ncorrection is not applied.\n\nUsing the **-c** flag, the azimuthal angles will be printed in compass\norientation (North=0, clockwise).\n\nActivating the **-l** flag allows additionally printing the distance to\neach horizon angle.\n\n### Input parameters\n\nThe *elevation* parameter is an input elevation raster map. If the\nbuffer options are used (see below), this raster should extend over the\narea that accommodate the presently defined region plus defined buffer\nzones.\n\nThe *step* parameter gives the angle step (in degrees) between\nsuccessive azimuthal directions for the calculation of the horizon.\nThus, a value of 5 for the *step* will give a total of 360/5=72\ndirections (72 raster maps if used in the raster map mode).\n\nThe *start* parameter gives the angle start (in degrees) for the\ncalculation of the horizon. The default value is 0 (East with North\nbeing 90 etc.).\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\nr.horizon elevation=elevation direction=215 step=0 bufferzone=200 \\\n    coordinates=638871.6,223384.4 maxdistance=5000",
+        "r.horizon elevation=elevation direction=90 step=5 bufferzone=200 \\\n    coordinates=638871.6,223384.4 maxdistance=5000 file=horizon.csv"
+      ],
+      "flags": [
+        "-l  Include horizon distance in the plain output",
+        "-d  Write output in degrees (default is radians)",
+        "-c  Write output in compass orientation (default is CCW, East=0)"
+      ],
+      "notes": "### Method\n\nThe calculation method is based on the method used in **r.sun** to\ncalculate shadows. It starts at a very shallow angle and walks along the\nline of sight and asks at each step whether the line of sight \"hits\" the\nterrain. If so, the angle is increased to allow the line of sight to\npass just above the terrain at that point. This is continued until the\nline of sight reaches a height that is higher than any point in the\nregion or until it reaches the border of the region (see also the\n*bufferzone,e_buff*, *n_buff*, *s_buff*, and *w_buff*). The number of\nlines of sight (azimuth directions) is determined from the *direction*\nand *step* parameters. The method takes into account the curvature of\nthe Earth whereby remote features will seem to be lower than they\nactually are. It also accounts for the changes of angles towards\ncardinal directions caused by the projection (see above).\n\nThe output with the **-d** flag is azimuth degree (-90 to 90, where 0 is\nparallel with the focal cell).\n\nAll horizon values are positive (or zero). While negative values are in\ntheory possible, **r.horizon** currently does not support them.\n\n### Performance\n\nParallel processing is implemented for the raster mode. To enable\nparallel processing, the user can specify the number of threads to be\nused with the **nprocs** parameter. Figures below show benchmark results\nrunning on Intel\u00ae Core\u2122 i5-13600K CPU @ 3.5GHz. See benchmark scripts in\nthe source code for more details.\n\nThe iterations of the algorithm used in **r.horizon** depends on the\ntopography. As a result, the benchmark results may vary depending on the\ntopography of the study area.\n\n![time for r.horizon with different map sizes](rhorizon_raster_time.png)\n![speedup for r.horizon with different map sizes](rhorizon_raster_speedup.png)\n![efficiency for r.horizon with different map sizes](rhorizon_raster_efficiency.png)  \n*Figure: Benchmark shows execution time, parallel speedup and efficiency\nfor different numbers of cells (1M, 2M, 4M, and 8M).*",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer around the present region",
+          "name": "bufferzone",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Coordinate(s) for which you want to calculate the horizon",
+          "name": "coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Direction in which you want to know the horizon height",
+          "name": "direction",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "1.0",
+          "description": "Sampling distance step coefficient (0.5-1.5)",
+          "name": "distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer eastward the present region",
+          "name": "e_buff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "360.0",
+          "description": "End angle for multidirectional horizon [degrees]",
+          "name": "end",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "-",
+          "description": "Name of file for output (use output=- for stdout)",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "The maximum distance to consider when finding the horizon height",
+          "name": "maxdistance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer northward the present region",
+          "name": "n_buff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output basename raster map(s)",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer southward the present region",
+          "name": "s_buff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0.0",
+          "description": "Start angle for multidirectional horizon [degrees]",
+          "name": "start",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Angle step size for multidirectional horizon [degrees]",
+          "name": "step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer westward the present region",
+          "name": "w_buff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_horizon(elevation,  direction=None,  step=None,  start=0.0,  end=360.0,  bufferzone=None,  e_buff=None,  w_buff=None,  n_buff=None,  s_buff=None,  maxdistance=None,  output=None,  coordinates=None,  distance=1.0,  format=\"plain\",  file=\"-\",  nprocs=0,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.horizon.md;xml:interface-description",
+      "token_estimate": 1972,
+      "tool": "r.horizon"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.sunhours* calculates sun elevation and sun azimuth angles for the\ngiven time of day and each grid cell in the current region.\nAdditionally, the photoperiod (sunshine hours on flat terrain) can be\ncalculated.\n\nSun elevation, height, height angle, or solar altitude angle is the\nangle in degrees between the horizon and a line that points from the\nsite towards the centre of the sun.\n\nThe sun azimuth angle is here defined as the azimuth angle in degrees of\nthe sun from due north in a clockwise direction.\n\nThe time used here is defined such that 12:00 (high noon) is the time\nwhen the sun has reached its highest point in the sky at the current\nsite, unless the *-t* flag is used in which case time is interpreted as\nGreenwich standard time.\n\nIf a *sunhour* output map is specified, the module calculates sunshine\nhours for the given day. This option requires both Greenwhich standard\ntime and the use of the SOLPOS algorithm by NREL.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "# set computational region to North Carolina state extent\ng.region n=318500 s=-16000 w=124000 e=963000 res=500 -p\nr.sunhours elevation=sun_elev year=2010 month=10 day=11 hour=14 minute=00\n\n# visualize\nd.mon wx0\nd.rast sun_elev\nd.vect nc_state type=boundary\nd.legend sun_elev -s",
+        "g.region -p\nr.sunhours sunhour=photoperiod_doy_001 year=2012 day=1"
+      ],
+      "flags": [
+        "-t  Time is local sidereal time, not Greenwich standard time",
+        "-s  Do not use SOLPOS algorithm of NREL"
+      ],
+      "notes": "To consider also cast shadow effects of the terrain, *r.sun* has to be\nused.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Output raster map with solar azimuth angle",
+          "name": "azimuth",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Day",
+          "name": "day",
+          "options": [],
+          "required": true,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Output raster map with solar elevation angle",
+          "name": "elevation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "12",
+          "description": "Hour",
+          "name": "hour",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0",
+          "description": "Minutes",
+          "name": "minute",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Month",
+          "name": "month",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0",
+          "description": "Seconds",
+          "name": "second",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Output raster map with sunshine hours",
+          "name": "sunhour",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Year",
+          "name": "year",
+          "options": [],
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_sunhours(elevation=None,  azimuth=None,  sunhour=None,  year,  month=None,  day,  hour=12,  minute=0,  second=0,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.sunhours.md;xml:interface-description",
+      "token_estimate": 632,
+      "tool": "r.sunhours"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.geomorphon* calculates terrain forms using machine-vison technique\ncalled geomorphons.\n\n### What is geomorphon\n\n![What is geomorphon](geomorphon.png)\n\nGeomorphon is a new concept of presentation and analysis of terrain\nforms. This concept utilises 8-tuple pattern of the visibility\nneighbourhood and breaks well known limitation of standard calculus\napproach where all terrain forms cannot be detected in a single window\nsize. The pattern arises from a comparison of a focus pixel with its\neight neighbors starting from the one located to the east and continuing\ncounterclockwise producing ternary operator. For example, a tuple\n{+,-,-,-,0,+,+,+} describes one possible pattern of relative measures\n{higher, lower, lower, lower, equal, higher, higher, higher} for pixels\nsurrounding the focus pixel. It is important to stress that the\nvisibility neighbors are **not necessarily an immediate neighbors** of\nthe focus pixel in the grid, but the pixels determined from **the\nline-of-sight** principle along the eight principal directions. This\nprinciple relates surface relief and horizontal distance by means of\nso-called zenith and nadir angles along the eight principal compass\ndirections. The ternary operator converts the information contained in\nall the pairs of zenith and nadir angles into the ternary pattern\n(8-tuple). The result depends on the values of two parameters: search\nradius (L) and relief threshold (d). The search radius is the maximum\nallowable distance for calculation of zenith and nadir angles. The\nrelief threshold is a minimum value of difference between LOSs angle\n(zenith and nadir) that is considered significantly different from the\nhorizon. Two lines-of-sight are necessary due to zenith LOS only, does\nnot detect positive forms correctly.\n\nThere are 3\\*\\*8 = 6561 possible ternary patterns (8-tuples). By\nremoving all patterns that are the result of either rotation or\nreflection of other patterns, a set of 498 patterns remains, referred to\nas geomorphons. This is a comprehensive and exhaustive set of idealized\nlandforms that are independent of the size, relief, and orientation of\nthe actual landform.\n\nForm recognition depends on two free parameters: **Search radius** and\n**flatness threshold**. Using larger values of L and is tantamount to\nterrain classification from a higher and wider perspective, whereas\nusing smaller values of L and is tantamount to terrain classification\nfrom a local point of view. A character of the map depends on the value\nof L. Using small value of L results in the map that correctly\nidentifies landforms if their size is smaller than L; landforms having\nlarger sizes are broken down into components. Using larger values of L\nallows simultaneous identification of landforms on variety of sizes in\nexpense of recognition smaller, second-order forms. There are two\nadditional parameters: **skip radius** used to eliminate impact of small\nirregularities. On the contrary **flatness distance** eliminates the\nimpact of very high distance (in meters) of search radius which may not\ndetect elevation difference if this is at very far distance. Important\nespecially with low resolution DEMS.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "g.region raster=eu_dem_25m -p\nr.geomorphon elevation=eu_dem_25m forms=eu_dem_25m_geomorph\n\n# verify terrestrial landforms found in DEM\nr.category eu_dem_25m_geomorph\n 1  flat\n 2  peak\n 3  ridge\n 4  shoulder\n 5  spur\n 6  slope\n 7  hollow\n 8  footslope\n 9  valley\n 10 pit",
+        "r.mapcalc expression=\"eu_dem_25m_peaks = if(eu_dem_25m_geomorph == 2, 1, null())\"\nr.thin input=eu_dem_25m_peaks output=eu_dem_25m_peaks_thinned\nr.to.vect input=eu_dem_25m_peaks_thinned output=eu_dem_25m_peaks type=point\nv.info input=eu_dem_25m_peaks"
+      ],
+      "flags": [
+        "-m  Use meters to define search units (default is cells)",
+        "-e  Use extended form correction"
+      ],
+      "notes": "From computational point of view there are no limitations of input DEM\nand free parameters used in calculation. However, in practice there are\nsome issues on DEM resolution and search radius. Low resolution DEM\nespecially above 1 km per cell requires smaller than default flatness\nthreshold. On the other hand, only forms with high local elevation\ndifference will be detected correctly. It results from fact that on very\nhigh distance (of order of kilometers or higher) even relatively high\nelevation difference will be recognized as flat. For example at the\ndistance of 8 km (8 cells with 1 km resolution DEM) an relative\nelevation difference of at least 136 m is required to be noticed as\nnon-flat. Flatness distance threshold may be helpful to avoid this\nproblem.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Rasters containing local azimuth of the elongation",
+          "name": "azimuth",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "anglev1",
+          "description": "Comparison mode for zenith/nadir line-of-sight search",
+          "name": "comparison",
+          "options": [
+            "anglev1",
+            "anglev2",
+            "anglev2_distance"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates to profile",
+          "name": "coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "0",
+          "description": "Flatness distance, zero for none",
+          "name": "dist",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing local elongation",
+          "name": "elongation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing maximum difference between extend and central cell",
+          "name": "exposition",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing local extend (area) of the form",
+          "name": "extend",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1",
+          "description": "Flatness threshold (degrees)",
+          "name": "flat",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Most common geomorphic forms",
+          "name": "forms",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing mean relative elevation of the form",
+          "name": "intensity",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Code of binary negative patterns",
+          "name": "negative",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Code of binary positive patterns",
+          "name": "positive",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Profile output file name (\"-\" for stdout)",
+          "name": "profiledata",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Profile output format",
+          "name": "profileformat",
+          "options": [
+            "json",
+            "yaml",
+            "xml"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing difference between max and min elevation of the form extend",
+          "name": "range",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "3",
+          "description": "Outer search radius",
+          "name": "search",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0",
+          "description": "Inner search radius",
+          "name": "skip",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Code of ternary patterns",
+          "name": "ternary",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing variance of form boundary",
+          "name": "variance",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing local width of the form",
+          "name": "width",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_geomorphon(elevation,  forms=None,  ternary=None,  positive=None,  negative=None,  intensity=None,  exposition=None,  range=None,  variance=None,  elongation=None,  azimuth=None,  extend=None,  width=None,  search=3,  skip=0,  flat=1,  dist=0,  comparison=\"anglev1\",  coordinates=None,  profiledata=None,  profileformat=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.geomorphon.md;xml:interface-description",
+      "token_estimate": 2146,
+      "tool": "r.geomorphon"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.relief* creates a raster shaded relief map based on current\nresolution settings and on sun altitude, azimuth, and z-exaggeration\nvalues entered by the user.\n\nThe parameters controlling the shading are:\n\n1. An **input** raster map to provide elevation values for the shaded\n    relief map. Typically, this would be a map layer of elevation;\n    however, any raster map layer can be named.\n2. The **altitude** of the sun in degrees above the horizon (a value\n    between 0 and 90 degrees).\n3. The **azimuth** of the sun in degrees to the east of north (a value\n    between 0 and 360 degrees; clockwise from north)\n4. The scaling parameter, which compensates for a different horizontal\n    **scale** than vertical scale. If **scale** is a number, then the\n    ewres and nsres are multiplied by that scale to calculate the\n    shading. (Default=1.0 for equivalent horizontal and vertical\n    scales.)\n5. The **zscale** exaggeration factor that changes the apparent relief\n    for the shaded relief map. This can be any positive (or negative)\n    floating point value. (default=1.0)\n6. Horizontal distances are calculated in meters, using geodesic\n    distances for a latitude-longitude projection. With an elevation map\n    measured in feet, the **units** option can be set to automatically\n    convert meters to international feet (0.3048 meters = 1 foot) or\n    survey feet (1200 / 3937 meters = 1 foot). The **units** parameter\n    overrides the **scale** parameter.\n\n*r.relief* assigns a grey-scale color table to the new shaded relief\nmap.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\nr.relief input=elevation output=elevation_shade",
+        "r.shade shade=elevation_shade color=elevation output=elevation_shaded"
+      ],
+      "flags": [],
+      "notes": "To visually improve the result of shade maps from low resolution\nelevation models, use *[r.resamp.interp](r.resamp.interp.md)* with\nbilinear or bicubic method to resample the DEM at higher resolution.\n*r.relief* is then run on the resampled DEM.\n\nThe current mask is ignored.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "30",
+          "description": "Altitude of the sun in degrees above the horizon",
+          "name": "altitude",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "270",
+          "description": "Azimuth of the sun in degrees to the east of north",
+          "name": "azimuth",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster (typically elevation) map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output shaded relief map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1",
+          "description": "Scale factor for converting meters to elevation units",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Elevation units (overrides scale factor)",
+          "name": "units",
+          "options": [
+            "intl",
+            "survey"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Factor for exaggerating relief",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_relief(input,  output,  altitude=30,  azimuth=270,  zscale=1,  scale=1,  units=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.relief.md;xml:interface-description",
+      "token_estimate": 848,
+      "tool": "r.relief"
+    }
+  ],
+  "omissions": [
+    "r.viewshed: EXAMPLES",
+    "r.viewshed: DESCRIPTION (truncated)",
+    "r.viewshed: NOTES (truncated)",
+    "r.horizon: EXAMPLES",
+    "r.horizon: DESCRIPTION (truncated)",
+    "r.sunhours: EXAMPLES",
+    "r.geomorphon: EXAMPLES",
+    "r.relief: EXAMPLES"
+  ],
+  "tokens": 7295,
+  "tool": null
+}

@@ -1,0 +1,57 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The 'lakes' raster has non-NULL category values for lake cells and NULL elsewhere, so r.buffer with width=0 yields 1 for lake cells and 0 for all other cells."
+    ],
+    "plan_repair_count": 1,
+    "planner_invocations": 2,
+    "replan_count": 0,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [
+          "width=0"
+        ],
+        "id": 1,
+        "inputs": [
+          "lakes"
+        ],
+        "intent": "Create a binary raster (1 where lakes map is non-NULL, 0 elsewhere) from the lakes map",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_lakes_mask"
+        ],
+        "tool": "r.buffer"
+      }
+    ]
+  },
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 1670,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1241,
+  "replan_count": 0,
+  "revision": 1,
+  "shortlist": [
+    "r.lake",
+    "r.mask",
+    "r.random",
+    "r.buffer",
+    "r.clump",
+    "r.plane",
+    "r.neighbors",
+    "r.fill.stats",
+    "r.category",
+    "r.region",
+    "r.in.pdal",
+    "r.patch"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

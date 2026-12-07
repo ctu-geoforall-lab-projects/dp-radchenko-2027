@@ -1,0 +1,549 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.hull* computes the convex hull of a vector map and outputs the convex\nhull polygon as a vector area map. The convex hull, or convex envelope,\nfor an object or a set of objects is the minimal convex set containing\nthe given objects. This module creates a vector polygon containing all\nvector points or lines of the input map.\n\nIn the case of 3D input points, the hull will be a 3D hull as well,\nunless the user specifies the **-f** flag. The 3D hull will be composed\nof triangular faces.\n\n![Convex hull polygon](v_hull.png)  \n*Fig: Convex hull polygon created with v.hull*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-r  Limit to current region",
+        "-f  Create a 'flat' 2D hull even if the input is 3D points"
+      ],
+      "notes": "In order to use the **where** option the **layer** option must be set to\na positive number (the default is '-1' for 'all layers'), otherwise all\npoints from all layers will be used and the **cats** and **where**\noptions will be ignored.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_hull(input,  layer=\"-1\",  output,  cats=None,  where=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.hull.md;xml:interface-description",
+      "token_estimate": 447,
+      "tool": "v.hull"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.kernel* generates a raster density map from vector points data using\na moving kernel. Available [kernel density\nfunctions](https://en.wikipedia.org/wiki/Kernel_(statistics)#Kernel_functions_in_common_use)\nare *uniform, triangular, epanechnikov, quartic, triweight, gaussian,\ncosine*. The default function is *gaussian*.\n\nThe module can also generate a vector density map on a vector network.\nConventional kernel functions produce biased estimates by overestimating\nthe densities around network nodes, whereas the equal split method of\nOkabe et al. (2009) produces unbiased density estimates. The equal split\nmethod uses the kernel function selected with the **kernel** option and\ncan be enabled with **node=split**.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region region=wake_30m\nv.kernel input=schools_wake output=schools_density radius=5000 multiplier=1000000\nr.colors map=schools_density color=bcyr"
+      ],
+      "flags": [
+        "-o  Try to calculate an optimal radius with given 'radius' taken as maximum (experimental)",
+        "-q  Only calculate optimal radius and exit (no map is written)",
+        "-n  In network mode, normalize values by sum of density multiplied by length of each segment. Integral over the output map then gives 1.0 * multiplier",
+        "-m  In network mode, multiply the result by number of input points"
+      ],
+      "notes": "The **multiplier** option is needed to overcome the limitation that the\nresulting density in case of a vector map output is stored as category\n(integer). The density result stored as category may be multiplied by\nthis number.\n\nFor the *gaussian* kernel, standard deviation for the [gaussian\nfunction](https://en.wikipedia.org/wiki/Kernel_(statistics)#Kernel_functions_in_common_use)\nis set to 1/4 of the radius.\n\nWith the **-o** flag (experimental) the command tries to calculate an\noptimal radius. The value of *radius* is taken as maximum value. The\nradius is calculated based on the gaussian function, using ALL points,\nnot just those in the current region.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "100.",
+          "description": "Maximum distance from point to network",
+          "name": "distmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0.",
+          "description": "Discretization error in map units",
+          "name": "dsize",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map with training points",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "gaussian",
+          "description": "Kernel function",
+          "name": "kernel",
+          "options": [
+            "uniform",
+            "triangular",
+            "epanechnikov",
+            "quartic",
+            "triweight",
+            "gaussian",
+            "cosine"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1.",
+          "description": "Multiply the density result by this number",
+          "name": "multiplier",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of input network vector map",
+          "name": "net",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector density map",
+          "name": "net_output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "none",
+          "description": "Node method",
+          "name": "node",
+          "options": [
+            "none",
+            "split"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Kernel radius in map units",
+          "name": "radius",
+          "options": [],
+          "required": true,
+          "type": "float"
+        },
+        {
+          "default": "100.",
+          "description": "Maximum length of segment on network",
+          "name": "segmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_kernel(input,  net=None,  output=None,  net_output=None,  radius,  dsize=0.,  segmax=100.,  distmax=100.,  multiplier=1.,  node=\"none\",  kernel=\"gaussian\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.kernel.md;xml:interface-description",
+      "token_estimate": 986,
+      "tool": "v.kernel"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.extract* allows a user to select vector objects from an existing\nvector map and creates a new map containing only the selected objects.\nDatabase tables can be queried with SQL statements, if a connection is\nestablished. Dissolving (optional) is based on the output categories. If\n2 adjacent areas have the same output category, the boundary is removed.\n\nIf **cats**, **file**, **random** or **where** options are not\nspecified, all features of given type and layer are extracted.\nCategories are not changed in that case.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.extract -d cats=1,2,3,4 input=soils_wake output=soil_groupa type=area new=0",
+        "v.extract -d cats=1-4 input=soils_wake output=soil_groupa type=area new=-1"
+      ],
+      "flags": [
+        "-d  Dissolve common boundaries (default is no)",
+        "-t  Do not copy attributes (see also 'new' parameter)",
+        "-r  Reverse selection"
+      ],
+      "notes": "Only features with a category number in the selected layer will be\nextracted. So if you want to extract boundaries (which are usually\nwithout category, as that information is normally held in the area's\ncentroid) you must first use *[v.category](v.category.md)* to add them,\nor use **layer=-1**.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column for dissolving areas",
+          "name": "dissolve_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Input text file with category numbers/number ranges to be extracted Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Desired new category value (enter -1 to keep original categories)",
+          "name": "new",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of random categories matching vector objects to extract",
+          "name": "random",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "point,line,boundary,centroid,area,face",
+          "description": "Types to be extracted",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area",
+            "face"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_extract(input,  layer=\"1\",  type=\"point,line,boundary,centroid,area,face\",  cats=None,  where=None,  output,  file=None,  random=None,  new=-1,  dissolve_column=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.extract.md;xml:interface-description",
+      "token_estimate": 763,
+      "tool": "v.extract"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.select* allows the user to select features from a vector map by\nfeatures from another one.\n\nSupported operators (without GEOS; using GRASS' own algorithm):\n\n- **overlap** - features partially or completely overlap (GEOS\n  equivalent: intersects)\n\nSupported operators (internally using\n[GEOS](https://trac.osgeo.org/geos/) - Geometry Engine, Open Source):\n\n- **equals** - features are spatially equals\n- **disjoint** - features do not spatially intersect\n- **intersects** - features spatially intersect (equivalent to native\n  'overlap')\n- **touches** - features spatially touches\n- **crosses** - features spatially crosses\n- **within** - feature A is completely inside feature B\n- **contains** - feature B is completely inside feature A\n- **overlaps** - features spatially overlap\n- **relate** - feature A is spatially related to feature B",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# Create an grid for overlaying to ZIP code vector map\nv.mkgrid map=boxgrid grid=10,10 position=coor \\\n         coordinates=583600,201500 box=5000,5000\n\n# set region to ZIP codes and boxgrid vector maps\ng.region vector=zipcodes_wake,boxgrid -p res=100 -a\n# enlarge region a bit for \"white border\" around map in monitor\ng.region n=n+1000 s=s-1000 w=w-1000 e=e+1000 -p\nd.mon wx0",
+        "d.vect map=zipcodes_wake fill_color=0:128:0\nd.vect map=boxgrid fill_color=85:130:176\nv.select ainput=boxgrid binput=zipcodes_wake output=v_select_OVERLAP operator=overlap\nd.vect map=v_select_OVERLAP\nd.vect map=zipcodes_wake type=boundary color=255:255:50"
+      ],
+      "flags": [
+        "-t  Do not create attribute table",
+        "-c  Do not skip features without category",
+        "-r  Reverse selection"
+      ],
+      "notes": "Only features with category numbers will be considered. If required the\n*[v.category](v.category.md)* module can be used to add them. Typically\nboundaries do not need to be given a category number, as an area's\nattributes are inherited from the centroid. Typically points, lines, and\ncentroids will always want to have a cat number. E.g. take a road which\nseparates two farms. It is ambiguous as to which farm an attribute that\nis attached to the road belongs to. The boundary only needs a cat number\nif it will hold its own attributes, such as road name or pavement form.\nA centroid in each paddock holds the information with respect to\nownership, area, etc.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "ainput",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number (vector map A)",
+          "name": "alayer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Feature type (vector map A)",
+          "name": "atype",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "binput",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number (vector map B)",
+          "name": "blayer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Feature type (vector map B)",
+          "name": "btype",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "overlap",
+          "description": "Operator defines required relation between features",
+          "name": "operator",
+          "options": [
+            "overlap",
+            "equals",
+            "disjoint",
+            "intersects",
+            "touches",
+            "crosses",
+            "within",
+            "contains",
+            "overlaps",
+            "relate"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Intersection Matrix Pattern used for 'relate' operator",
+          "name": "relate",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_select(ainput,  alayer=\"1\",  atype=\"point,line,area\",  binput,  blayer=\"1\",  btype=\"point,line,area\",  output,  operator=\"overlap\",  relate=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.select.md;xml:interface-description",
+      "token_estimate": 1082,
+      "tool": "v.select"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.drape* converts 2D/3D vector data into 3D vector format via sampling\nof an elevation surface. Three sampling algorithms adapted from\n*[v.sample](v.sample.md)* were incorporated into this module: nearest\nneighbor, bilinear, and cubic convultion.\n\n*v.drape* will skip vector features outside of current computational\nregion or where raster map has NULL value. It's possible to include all\nvector features by specifying height value that will be assigned to\nverticles whose values can not be determined from raster map.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.drape in=roads elevation=elevation.10m method=bilinear out=roads3d\nv.info roads3d",
+        "v.drape input=roads type=line elevation=elevation.dem output=roads_3d \\\n        method=nearest scale=1.0 where='cat=5' layer=1 null_value=1000"
+      ],
+      "flags": [],
+      "notes": "Additional vertices can be added to the input 2D vector map with\n*[v.split](v.split.md)*.\n\nThe module can be used in conjunction with *[v.out.pov](v.out.pov.md)*\nand *[r.out.pov](r.out.pov.md)* to export a complete set of vector and\nraster data for display in [POVRAY](http://www.povray.org/).",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Elevation raster map for height extraction",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "nearest",
+          "description": "Sampling interpolation method",
+          "name": "method",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Height for sampled raster NULL values",
+          "name": "null_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Scale factor sampled raster values",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "point,line,boundary,centroid",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_drape(input,  layer=\"-1\",  cats=None,  where=None,  type=\"point,line,boundary,centroid\",  output,  elevation,  method=\"nearest\",  scale=1.0,  null_value=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.drape.md;xml:interface-description",
+      "token_estimate": 676,
+      "tool": "v.drape"
+    }
+  ],
+  "omissions": [],
+  "tokens": 3955,
+  "tool": null
+}

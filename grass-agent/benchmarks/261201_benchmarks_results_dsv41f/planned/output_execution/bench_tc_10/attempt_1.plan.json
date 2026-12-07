@@ -1,0 +1,60 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "Use the vector geology map from the available vectors, not the raster geology map, because the task specifies geology polygons."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "atype=area",
+          "btype=area",
+          "operator=and"
+        ],
+        "id": 1,
+        "inputs": [
+          "geology",
+          "boundary_region"
+        ],
+        "intent": "Intersect geology polygons with boundary_region to create clipped geology areas",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_geology_clipped"
+        ],
+        "tool": "v.overlay"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 409,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 570,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.overlay",
+    "v.to.db",
+    "r.to.vect",
+    "r.import",
+    "v.in.region",
+    "v.to.lines",
+    "v.lidar.growing",
+    "v.vol.rst",
+    "v.vect.stats",
+    "v.select",
+    "v.clip",
+    "v.mkgrid"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

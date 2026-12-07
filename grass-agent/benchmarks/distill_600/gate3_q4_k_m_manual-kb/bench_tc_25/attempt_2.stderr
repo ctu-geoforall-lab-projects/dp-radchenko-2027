@@ -1,0 +1,52 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/distill_600/gate3_q4_k_m_manual-kb/bench_tc_25/attempt_2.py", line 6, in <module>
+    tools.t_copy(input="geology", output="bench_geology_copy")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/support.py", line 188, in wrapper
+    return self._run_function(tool_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 415, in run
+    result = self._run_cmd(
+        args,
+    ...<3 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 505, in _run_cmd
+    result = self.call_cmd(
+        command,
+    ...<2 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 591, in call_cmd
+    return gs.handle_errors(
+           ~~~~~~~~~~~~~~~~^
+        returncode,
+        ^^^^^^^^^^^
+    ...<6 lines>...
+        env=popen_options["env"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.tools.session_tools.ToolError: Run `t.copy input=geology output=bench_geology_copy` ended with an error (return code 1):
+Traceback (most recent call last):
+  File "/usr/lib/grass85/scripts/t.copy", line 213, in <module>
+    main()
+    ~~~~^^
+  File "/usr/lib/grass85/scripts/t.copy", line 56, in main
+    import grass.temporal as tgis
+  File "/usr/lib/grass85/etc/python/grass/temporal/__init__.py", line 1, in <module>
+    from .abstract_dataset import (
+    ...<3 lines>...
+    )
+  File "/usr/lib/grass85/etc/python/grass/temporal/abstract_dataset.py", line 17, in <module>
+    from .core import get_current_mapset, get_tgis_message_interface, init_dbif
+  File "/usr/lib/grass85/etc/python/grass/temporal/core.py", line 46, in <module>
+    from .c_libraries_interface import CLibrariesInterface
+  File "/usr/lib/grass85/etc/python/grass/temporal/c_libraries_interface.py", line 29, in <module>
+    from grass.pygrass.raster import RasterRow
+  File "/usr/lib/grass85/etc/python/grass/pygrass/raster/__init__.py", line 2, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+

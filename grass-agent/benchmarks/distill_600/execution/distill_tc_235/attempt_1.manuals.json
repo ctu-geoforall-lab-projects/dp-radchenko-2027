@@ -1,0 +1,559 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.contour* produces a vector map of specified contours from input\nraster map. Contours can be produced using a comma-separated list of\nvalues in **levels**, or at some regular increment using the **step**\nparameter, using **minlevel** and **maxlevel** as minimum and maximum\ncontour values, respectively. If no **minlevel** or **maxlevel** is\nspecified, the minimum and maximum cell values in the **input** raster\nmap will be used.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "r.contour input=elevation.dem output=elevation_dem_contours \\\n          minlevel=1000 maxlevel=2000 step=100 cut=200",
+        "g.region raster=elevation\nr.contour in=elevation out=contours levels=60,90,120,150 --o\nd.mon wx0\nd.rast elevation_shade\nd.vect contours color=red"
+      ],
+      "flags": [
+        "-t  Do not create attribute table"
+      ],
+      "notes": "*r.contour* will either step through incremental contours or produce\ncontours from a list of levels, not both. If both a list of levels and a\nstep are specified, the list will be produced and the step will be\nignored.\n\nZero is treated as a valid data value by *r.contour*.\n\nIf a contour level exactly matches a category value in the raster map,\nthe contour line may backtrack on itself, causing illegal arcs to be\nproduced in the output vector map.\n\nThe optional **cut** parameter allows the user to specify a minimum\nnumber of raster cells eligilble to be included in a contour line\nwritten to the **output** vector map. It acts like a filter, omitting\nspurs, single points, etc., making the output more generalized.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "2",
+          "description": "Minimum number of points for a contour line (0 -> no limit)",
+          "name": "cut",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "List of contour levels",
+          "name": "levels",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": "None",
+          "description": "Maximum contour level",
+          "name": "maxlevel",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Minimum contour level",
+          "name": "minlevel",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Increment between contour levels",
+          "name": "step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_contour(input,  output,  step=None,  levels=None,  minlevel=None,  maxlevel=None,  cut=2,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.contour.md;xml:interface-description",
+      "token_estimate": 679,
+      "tool": "r.contour"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-c  Perform cross-validation procedure without raster approximation",
+        "-t  Use scale dependent tension",
+        "-d  Output partial derivatives instead of topographic parameters"
+      ],
+      "notes": "*v.surf.rst* uses regularized spline with tension for approximation from\nvector data. The module does not require input data with topology,\ntherefore both level1 (no topology) and level2 (with topology) vector\npoint data are supported. Additional points are used for approximation\nbetween each 2 points on a line if the distance between them is greater\nthan specified **dmax**. If **dmax** is small (less than cell size) the\nnumber of added data points can be vary large and slow down\napproximation significantly. The implementation has a segmentation\nprocedure based on quadtrees which enhances the efficiency for large\ndata sets. Special color tables are created by the program for output\nraster maps.\n\nTopographic parameters are computed directly from the approximation\nfunction so that the important relationships between these parameters\nare preserved. The equations for computation of these parameters and\ntheir interpretation is described in [Mitasova and Hofierka,\n1993](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/hmg.rev1.ps) or\nNeteler and Mitasova, 2004. Slopes and aspect are computed in degrees\n(0-90 and 1-360 respectively). The aspect raster map has value 0\nassigned to flat areas (with slope less than 0.1%) and to singular\npoints with undefined aspect. Aspect points downslope and is 90 to the\nNorth, 180 to the West, 270 to the South and 360 to the East, the values\nincrease counterclockwise. Curvatures are positive for convex and\nnegative for concave areas. Singular points with undefined curvatures\nhave assigned zero values.\n\nTension and smoothing allow user to tune the surface character. For most\nlandscape scale applications the default values should provide adequate\nresults. The program gives warning when significant overshoots appear in\nthe resulting surface and higher tension or smoothing should be used.\n\nTo select parameters that will produce a surface with desired\nproperties, it is useful to know that the method is scale dependent and\nthe tension works as a rescaling parameter (high tension \"increases the\ndistances between the points\" and reduces the range of impact of each\npoint, low tension \"decreases the distance\" and the points influence\neach other over longer range). Surface with tension set too high behaves\nlike a membrane (rubber sheet stretched over the data points) with peak\nor pit (\"crater\") in each given point and everywhere else the surface\ngoes rapidly to trend. If digitized contours are used as input data,\nhigh tension can cause artificial waves along contours. Lower tension\nand higher smoothing is suggested for such a case.\n\nSurface with **tension** set too low behaves like a stiff steel plate\nand overshoots can appear in areas with rapid change of gradient and\nsegmentation can be visible. Increase in tension should solve the\nproblems.\n\nThere are two options how **tension** can be applied in relation to\n**dnorm** (dnorm rescales the coordinates depending on the average data\ndensity so that the size of segments with **segmax=**40 points is around\n1 - this ensures the numerical stability of the computation):\n\n1. Default: the given **tension** is applied to normalized data\n    (*x/dnorm*), that means that the distances are multiplied (rescaled)\n    by *tension/dnorm*. If density of points is changed, e.g., by using\n    higher **dmin**, the **dnorm** changes and **tension** needs to be\n    changed too to get the same result. Because the **tension** is\n    applied to normalized data its suitable value is usually within the\n    10-100 range and does not depend on the actual scale (distances) of\n    the original data (which can be km for regional applications or cm\n    for field experiments).\n2. Flag**-t**: The given **tension** is applied to un-normalized data\n    (rescaled *tension = tension\\*dnorm/1000* is applied to normalized\n    data (*x/dnorm*) and therefore **dnorm** cancels out) so here\n    **tension** truly works as a rescaling parameter. For regional\n    applications with distances between points in km the suitable\n    tension can be 500 or higher, for detailed field scale analysis it\n    can be 0.1. To help select how much the data need to be rescaled the\n    program writes **dnorm** and rescaled tension\n    *fi=tension\\*dnorm/1000* at the beginning of the program run. This\n    rescaled **tension** should be around 20-30. If it is lower or\n    higher, the given **tension** parameter should be changed\n    accordingly.\n\nThe default is a recommended choice, however for the applications where\nthe user needs to change density of data and preserve the approximation\ncharacter the **-t** flag can be helpful.\n\nAnisotropic data (e.g. geologic phenomena) can be interpolated using\n**theta** and **scalex** defining orientation and ratio of the\nperpendicular axes put on the longest/shortest side of the feature,\nrespectively. **Theta** is measured in degrees from East,\ncounterclockwise. **Scalex** is a ratio of axes sizes. Setting\n**scalex** in the range 0-1, results in a pattern prolonged in the\ndirection defined by **theta**. **Scalex** value 0.5 means that modeled\nfeature is approximately 2 times longer in the direction of **theta**\nthan in the perpendicular direction. **Scalex** value 2 means that axes\nratio is reverse resulting in a pattern perpendicular to the previous\nexample. Please note that anisotropy option has not been extensively\ntested and may include bugs (for example, topographic parameters may not\nbe computed correctly) - if there are problems, please report to GRASS\nbugtracker (accessible from <https://grass.osgeo.org/>).\n\nFor data with values changing over several magnitudes (sometimes the\nconcentration or density data) it is suggested to interpolate the log of\nthe values rather than the original ones.\n\n*v.surf.rst* checks the numerical stability of the algorithm by\ncomputing the values in given points, and prints the root mean square\ndeviation (rms) found into the history file of raster map **elevation**.\nFor computation with smoothing set to 0, rms should be 0. Significant\nincrease in **tension** is suggested if the rms is unexpectedly high for\nthis case. With smoothing parameter greater than zero the surface will\nnot pass exactly through the data points and the higher the parameter\nthe closer the surface will be to the trend. The rms then represents a\nmeasure of smoothing effect on data. More detailed analysis of smoothing\neffects can be performed using the output deviations option.\n\n*v.surf.rst* also writes the values of parameters used in computation\ninto the comment part of history file **elevation** as well as the\nfollowing values which help to evaluate the results and choose the\nsuitable parameters: minimum and maximum z values in the data file\n(zmin_data, zmax_data) and in the interpolated raster map (zmin_int,\nzmax_int), rescaling parameter used for normalization (dnorm), which\ninfluences the tension.\n\nIf visible connection of segments appears, the program should be rerun\nwith higher **npmin** to get more points from the neighborhood of given\nsegment and/or with higher tension.\n\nWhen the number of points in a vector map is not too large (less than\n800), the user can skip segmentation by setting **segmax** to the number\nof data points or **segmax=700**.\n\n*v.surf.rst* gives warning when user wants to interpolate outside the\nrectangle given by minimum and maximum coordinates in the vector map,\nzoom into the area where the given data are is suggested in this case.\n\nWhen a **mask** is used, the program takes all points in the given\nregion for approximation, including those in the area which is masked\nout, to ensure proper approximation along the border of the mask. It\ntherefore does not mask out the data points, if this is desirable, it\nmust be done outside *v.surf.rst*.\n\n### Cross validation procedure\n\n[...]",
+      "omissions": [
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output aspect raster map",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output cross-validation errors vector point map",
+          "name": "cvdev",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output deviations vector point map",
+          "name": "deviations",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Maximum distance between points on isoline (to insert additional points)",
+          "name": "dmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Minimum distance between points (to remove almost identical points). Default value is half of the smaller resolution of the current region",
+          "name": "dmin",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output surface elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of raster map used as mask",
+          "name": "mask",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output mean curvature raster map",
+          "name": "mcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "300",
+          "description": "Minimum number of points for approximation in a segment (>segmax)",
+          "name": "npmin",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "1",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map showing overlapping windows",
+          "name": "overwin",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output profile curvature raster map",
+          "name": "pcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Anisotropy scaling factor",
+          "name": "scalex",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "40",
+          "description": "Maximum number of points in a segment",
+          "name": "segmax",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope raster map",
+          "name": "slope",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Smoothing parameter",
+          "name": "smooth",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of the attribute column with smoothing parameters",
+          "name": "smooth_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output tangential curvature raster map",
+          "name": "tcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "40.",
+          "description": "Tension parameter",
+          "name": "tension",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Anisotropy angle (in degrees counterclockwise from East)",
+          "name": "theta",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map showing quadtree segmentation",
+          "name": "treeseg",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of the attribute column with values to be used for approximation",
+          "name": "zcolumn",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Conversion factor for values used for approximation",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_surf_rst(input,  layer=\"1\",  zcolumn=None,  where=None,  elevation=None,  slope=None,  aspect=None,  pcurvature=None,  tcurvature=None,  mcurvature=None,  deviations=None,  cvdev=None,  treeseg=None,  overwin=None,  nprocs=1,  mask=None,  tension=40.,  smooth=None,  smooth_column=None,  segmax=40,  npmin=300,  dmin=None,  dmax=None,  zscale=1.0,  theta=None,  scalex=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.surf.rst.md;xml:interface-description",
+      "token_estimate": 3443,
+      "tool": "v.surf.rst"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.surf.contour* creates a raster elevation map from a rasterized\ncontour map. Elevation values are determined using procedures similar to\na manual methods. To determine the elevation of a point on a contour\nmap, an individual might interpolate its value from those of the two\nnearest contour lines (uphill and downhill).\n\n*r.surf.contour* works in a similar way. Initially, a vector map of the\ncontour lines is made with the elevation of each line as an attribute.\nWhen the program *[v.to.rast](v.to.rast.md)* is run on the vector map,\ncontinuous \"lines\" of rasters containing the contour line values will be\nthe input for *r.surf.contour*. For each cell in the input map, either\nthe cell is a contour line cell (which is given that value), or a flood\nfill is generated from that spot until the fill comes to two unique\nvalues. So the *r.surf.contour* algorithm **linearly interpolates**\nbetween contour lines. The flood fill is not allowed to cross over the\nrasterized contour lines, thus ensuring that an uphill and downhill\ncontour value will be the two values chosen. *r.surf.contour*\ninterpolates from the uphill and downhill values by the true distance.\n\n### Parameters\n\n**input**=*name*  \nName of an existing raster map that contains a set of initial category\nvalues (i.e., some cells contain known elevation values (denoting\ncontours) while the rest contain NULL values).\n\n**output**=*name*  \nName to be assigned to new output raster map that represents a smooth\n(e.g., elevation) surface generated from the known category values in\nthe input raster map layer.\n\nAn existing mask raster map is respected for both reading *input* and\nwriting *output*.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "*r.surf.contour* works well under the following circumstances: 1) the\ncontour lines extend to the edge of the current region, 2) the\nprogram is run at the same resolution as that of the input map, 3) there\nare no disjointed contour lines, and 4) no spot elevation data BETWEEN\ncontour lines exist. Spot elevations at the tops of hills and the\nbottoms of depressions, on the other hand, improve the output greatly.\nViolating these constraints will cause non-intuitive anomalies to appear\nin the output map. Run *[r.slope.aspect](r.slope.aspect.md)* on\n*r.surf.contour* results to locate potential anomalies.\n\nThe running of *r.surf.contour* is very sensitive to the resolution of\nrasterized vector map. If multiple contour lines go through the same\nraster, slight anomalies may occur. The speed of *r.surf.contour* is\ndependent on how far \"apart\" the contour lines are from each other (as\nmeasured in raster cells). Since a flood fill algorithm is used, the\nprogram's running time will grow exponentially with the distance between\ncontour lines.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map containing contours",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_surf_contour(input,  output,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.surf.contour.md;xml:interface-description",
+      "token_estimate": 965,
+      "tool": "r.surf.contour"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.segment* generates segments or points from input lines and from\npositions read from a text file or '`stdin`'. It includes the creation\nof parallel lines or points in given destination from the line.\n\nThe format is:\n\n```sh\nP <point id>   <line cat> <offset> [<side offset>]\nL <segment id> <line cat> <start offset> <end offset> [<side offset>]\n```\n\nThe offsets can be percent values of the line length. If the offsets are\nnegative, they start from the end node of the line. -0 means the end of\nthe line.\n\nThe user could send to `stdin` something like:\n\n```sh\nP 1 356 24.56\nP 2 495 12.31\nP 3 500 -12.31\nP 4 510 -20%\n...\n```\n\n(pipe or redirect from file into the command).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# extract lines from railroad map:\nv.extract input=railroads output=myrr cats=1\n\n# join segments into polyline and reassign category numbers\nv.build.polylines myrr out=myrr_pol\nv.category input=myrr_pol output=myrailroads option=add\n\n# zoom to an area of interest\ng.region vector=myrailroads -p\n\n# show line, category, direction (to find the beginning)\nd.mon wx0\nd.vect map=myrailroads display=shape,cat,dir lsize=12\n\n# extract line segment from 400m to 5000m from beginning of line 1\necho \"L 1 1 400 5000\" | v.segment input=myrailroads output=myrailroads_segl\nd.erase\nd.vect map=myrailroads\nd.vect map=myrailroads_segl col=green width=2\n\n# set node at 5000m from beginning of line 1\necho \"P 1 1 5000\" | v.segment input=myrailroads output=myrailroads_segp\nd.vect map=myrailroads_segp icon=basic/circle color=red fcolor=red size=5",
+        "v.segment input=myrailroads output=myrailroads_segl_side << EOF\nL 1 1 1000 2000 -500\nL 2 1 3000 4000 -500\nL 3 1 5000 6000 -500\nL 4 1 7000 8000 -500\nEOF\nd.erase\nd.vect map=myrailroads display=shape,dir\nd.vect -c map=myrailroads_segl_side width=2"
+      ],
+      "flags": [],
+      "notes": "A segment is only created for the first line found of the specified\ncategory.\n\nPoints are generated along the lines at the given distance(s) or\npercent(s) of the line length from the beginning or end, if offsets are\nnegative, of the vector line.\n\nThe side offset is the orthogonal distance from the line. Positive side\noffsets are to the right side of the line going forward, negative\noffsets are to the left (*d.vect* with *display=shape,dir* shows the\ndirection of vector lines). As the segment distance is measured along\nthe original line, side-offset lines will be longer than the start-end\nsegment distance for outside corners of curving lines, and shorter for\ninside corners.\n\nAll offsets are measured in map units (see \"*g.proj -p*\") or percents of\nthe line length, if followed by a % character.\n\nTo place a point in the middle of a line, 50% offset can be used or the\n*v.to.db* module may be used to find the line's length. Then half of\nthat distance can be used as the along-line offset.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector lines map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of file containing segment rules Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "rules",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_segment(input,  layer=\"1\",  output,  rules=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.segment.md;xml:interface-description",
+      "token_estimate": 1042,
+      "tool": "v.segment"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.extrude* creates faces, kernels or 3D lines based on input 2D vector\nfeatures. Points are converted to 3D vertical lines, lines to faces and\nareas to volumes (composition of closed set of faces and kernel).\n\nIf **elevation** parameter is used then 3D vector features follow the\nelevation model by using individual elevation values for the vertices.\nHeight for vertices is interpolated from elevation raster map using\ngiven interpolation **method**.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.extrude input=houses output=houses3D height=5 type=area",
+        "v.extrude input=houses output=houses3D elevation=dem height_column=height type=area"
+      ],
+      "flags": [
+        "-t  Trace elevation"
+      ],
+      "notes": "*v.extrude* extrudes vector features which means that points are\nconverted to vertical lines. Lines and area boundaries are extruded to a\nset of faces, each segment defines one face. Area centroids are written\nas kernels. Area as a composition of boundaries and centroid is stored\nas a closed set of faces and kernel which define a volume.\n\nFor conversion of 2D points or lines to 3D can be used\n*[v.to.3d](v.to.3d.md)* or *[v.drape](v.drape.md)*. In opposite to\n*v.extrude*, these modules do not extrude vector features, they defines\nz-coordinate for the features from given parameters or by sampling\nelevation raster map values. It means that no feature type conversion is\napplied, points remain still points in the output vector map. Same\napplies for the lines.\n\n*v.extrude* modifies only features geometry. Feature categories remain\nuntouched and attribute data is copied from input vector map to the\noutput.\n\nBy default, all features (including features without category) from\ninput vector map are processed (**layer=-1**). Feature selection can be\napplied by **layer**, **cats** or **where** parameter.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Elevation raster map for height extraction",
+          "name": "elevation",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Fixed height for 3D vector features",
+          "name": "height",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column with feature height",
+          "name": "height_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "nearest",
+          "description": "Sampling interpolation method",
+          "name": "method",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Height for sampled raster NULL values",
+          "name": "null_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Scale factor sampled raster values",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "0",
+          "description": "Shifting value for z coordinates",
+          "name": "zshift",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_extrude(input,  layer=\"-1\",  cats=None,  where=None,  type=\"point,line,area\",  output,  zshift=0,  height=None,  height_column=None,  elevation=None,  method=\"nearest\",  scale=1.0,  null_value=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.extrude.md;xml:interface-description",
+      "token_estimate": 969,
+      "tool": "v.extrude"
+    }
+  ],
+  "omissions": [
+    "v.surf.rst: DESCRIPTION (truncated)",
+    "v.surf.rst: NOTES (truncated)"
+  ],
+  "tokens": 7098,
+  "tool": null
+}

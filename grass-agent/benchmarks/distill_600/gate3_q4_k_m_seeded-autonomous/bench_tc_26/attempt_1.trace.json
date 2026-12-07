@@ -1,0 +1,69 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "r.drain: EXAMPLES",
+    "r.drain: DESCRIPTION (truncated)",
+    "r.stream.extract: DESCRIPTION (truncated)",
+    "r.stream.extract: NOTES (truncated)",
+    "r.watershed: EXAMPLES",
+    "r.watershed: DESCRIPTION (truncated)",
+    "r.watershed: NOTES (truncated)",
+    "r.flow: DESCRIPTION (truncated)"
+  ],
+  "manual_tokens": 7141,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.drain",
+    "v.extract",
+    "r.stream.extract",
+    "r.watershed",
+    "r.flow"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.drain",
+      "v.extract",
+      "r.stream.extract",
+      "r.watershed",
+      "r.flow"
+    ],
+    "layers": [
+      "elevation",
+      "streams"
+    ],
+    "manual_tokens": 7141,
+    "matched_layers": [
+      "elevation",
+      "streams"
+    ],
+    "omissions": [
+      "r.drain: EXAMPLES",
+      "r.drain: DESCRIPTION (truncated)",
+      "r.stream.extract: DESCRIPTION (truncated)",
+      "r.stream.extract: NOTES (truncated)",
+      "r.watershed: EXAMPLES",
+      "r.watershed: DESCRIPTION (truncated)",
+      "r.watershed: NOTES (truncated)",
+      "r.flow: DESCRIPTION (truncated)"
+    ],
+    "retrieved_cards": [
+      "r.drain",
+      "v.extract",
+      "r.stream.extract",
+      "r.watershed",
+      "r.flow"
+    ]
+  },
+  "synthesis_completion_tokens": 80,
+  "synthesis_prompt_tokens": 7542,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

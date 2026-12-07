@@ -1,0 +1,68 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Compute slope from the elevation raster",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_slope_contours"
+        ],
+        "tool": "r.slope.aspect"
+      },
+      {
+        "constraints": [],
+        "id": 2,
+        "inputs": [
+          "bench_slope_contours"
+        ],
+        "intent": "Generate 10-meter contour lines from the slope raster",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_contours"
+        ],
+        "tool": "r.contour"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 141,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 1258,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.contour",
+    "r.slope.aspect",
+    "r.surf.contour",
+    "r.flow",
+    "v.extrude",
+    "r.walk",
+    "v.lidar.growing",
+    "r.relief",
+    "r.sun",
+    "r.resamp.rst",
+    "r.carve",
+    "r.grow.distance"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

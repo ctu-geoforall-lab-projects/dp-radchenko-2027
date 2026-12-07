@@ -1,0 +1,178 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.resamp.filter* resamples an input raster, filtering the input with an\nanalytic kernel. Each output cell is typically calculated based upon a\nsmall subset of the input cells, not the entire input. *r.resamp.filter*\nperforms convolution (i.e. a weighted sum is calculated for every raster\ncell).\n\nThe radii must be given in map units. In order to consider more than one\ninput cell, at least one finite radius must be larger than half the\nresolution of the input map, otherwise the selected kernels will have no\neffect.\n\nThe module maps the input range to the width of the window function, so\nwider windows will be \"sharper\" (have a higher cut-off frequency), e.g.\nlanczos3 will be sharper than lanczos2.\n\n*r.resamp.filter* implements FIR (finite impulse response) filtering.\nAll of the functions are low-pass filters, as they are symmetric. See\n[Wikipedia: Window\nfunction](https://en.wikipedia.org/wiki/Window_function) for examples of\ncommon window functions and their frequency responses.\n\nA piecewise-continuous function defined by sampled data can be\nconsidered a mixture (sum) of the underlying signal and quantisation\nnoise. The intent of a low pass filter is to discard the quantisation\nnoise while retaining the signal. The cut-off frequency is normally\nchosen according to the sampling frequency, as the quantisation noise is\ndominated by the sampling frequency and its harmonics. In general, the\ncut-off frequency is inversely proportional to the width of the central\n\"lobe\" of the window function.\n\nWhen using *r.resamp.filter* with a specific radius, a specific cut-off\nfrequency regardless of the method is chosen. So while lanczos3 uses 3\ntimes as large a window as lanczos1, the cut-off frequency remains the\nsame. Effectively, the radius is \"normalised\".\n\nAll of the kernels specified by the **filter** parameter are multiplied\ntogether. Typical usage will use either a single finitie window or an\ninfinite kernel along with a finite window.\n\n### Usage hints\n\nTo smooth a map, keeping its resolution, a good starting point is to use\nthe filters **gauss,box** with the radii *0.5 \\* input resolution*, *2\n\\* input resolution*. See also [r.neighbors](r.neighbors.md)\n\nWhen resampling a map to a higher resolution (alternative to\ninterpolation, e.g. [r.resamp.interp](r.resamp.interp.md)), a good\nstarting point is to use the filters **gauss,box** with the radii *1.5\n\\* input resolution*, *3 \\* input resolution*.\n\nWhen resampling a map to a lower resolution (alternative to aggregation,\ne.g. [r.resamp.stats](r.resamp.stats.md)), a good starting point is to\nuse the filters **gauss,box** with the radii *0.25 \\* output\nresolution*, *1 \\* output resolution*.\n\nThese are recommendations for initial settings. The selection of filters\nand radii might need adjustment according to the actual purpose.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-n  Propagate NULLs"
+      ],
+      "notes": "Resampling modules (*r.resample, r.resamp.stats, r.resamp.interp,\nr.resamp.rst, r.resamp.filter*) resample the map to match the current\nregion settings.\n\nWhen using a kernel which can have negative values (sinc, Lanczos), the\n*-n* flag should be used. Otherwise, extreme values can arise due to the\ntotal weight being close (or even equal) to zero.\n\nKernels with infinite extent (Gauss, normal, sinc, Hann, Hamming,\nBlackman) must be used in conjunction with a finite windowing function\n(box, Bartlett, Hermite, Lanczos).\n\nThe way that Lanczos filters are defined, the number of samples is\nsupposed to be proportional to the order (\"a\" parameter), so lanczos3\nshould use 3 times as many samples (at the same sampling frequency, i.e.\ncover 3 times as large a time interval) as lanczos1 in order to get a\nsimilar frequency response (higher-order filters will fall off faster,\nbut the frequency at which the fall-off starts should be the same). See\n[Wikipedia:\nLanczos-kernel.svg](https://en.wikipedia.org/wiki/File:Lanczos-kernel.svg)\nfor an illustration. If both graphs were drawn on the same axes, they\nwould have roughly the same shape, but the a=3 window would have a\nlonger tail. By scaling the axes to the same width, the a=3 window has a\nnarrower central lobe.\n\nFor longitude-latitude coordinate reference systems, the interpolation\nalgorithm is based on degree fractions, not on the absolute distances\nbetween cell centers. Any attempt to implement the latter would violate\nthe integrity of the interpolation method.\n\n### PERFORMANCE\n\nBy specifying the number of parallel processes with **nprocs** option,\n*r.resamp.filter* can run faster, see benchmarks below.\n\n![benchmark for number of cells](r_resamp_filter_benchmark_size.png)  \n*Figure: Benchmark shows execution time for different number of cells.\nSee benchmark script in the source code.*\n\nTo reduce the memory requirements to minimum, set option **memory** to\nzero. To take advantage of the parallelization, GRASS needs to\ncompiled with OpenMP enabled.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Filter kernel(s)",
+          "name": "filter",
+          "options": [
+            "box",
+            "bartlett",
+            "gauss",
+            "normal",
+            "hermite",
+            "sinc",
+            "lanczos1",
+            "lanczos2",
+            "lanczos3",
+            "hann",
+            "hamming",
+            "blackman"
+          ],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Filter radius",
+          "name": "radius",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": "None",
+          "description": "Filter radius (horizontal)",
+          "name": "x_radius",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": "None",
+          "description": "Filter radius (vertical)",
+          "name": "y_radius",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_resamp_filter(input,  output,  filter,  radius=None,  x_radius=None,  y_radius=None,  memory=300,  nprocs=0,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.resamp.filter.md;xml:interface-description",
+      "token_estimate": 1843,
+      "tool": "r.resamp.filter"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.mfilter* filters the raster *input* to produce the raster *output*\naccording to the matrix *filter* designed by the user (see *FILTERS*\nbelow).\n\n![Illustration for a custom 3x3 filter](r_mfilter.png)  \n*Figure: Illustration for a custom 3x3 filter*\n\nThe filter is applied *repeat* times (default *value* is 1). The\n*output* raster map layer can be given a *TITLE* if desired. (This TITLE\nshould be put in quotes if it contains more than one word.)\n\nWith **-z** flag the filter is applied only to null values in the input\nraster map layer. The non-null category values are not changed. Note\nthat if there is more than one filter step, this rule is applied to the\nintermediate raster map layer -- only null category values which result\nfrom the first filter will be changed. In most cases this will NOT be\nthe desired result. Hence -z should be used only with single step\nfilters.\n\nThe **filter** parameter defines the name of an existing, user-created\nUNIX ASCII file whose contents is a matrix defining the way in which the\n*input* file will be filtered. The format of this file is described\nbelow, under FILTERS.\n\nThe **repeat** parameter defines the number of times the *filter* is to\nbe applied to the *input* data.\n\n### FILTERS\n\nThe *filter* file is a normal UNIX ASCII file designed by the user. It\nhas the following format:\n\n```sh\n     TITLE      TITLE\n     MATRIX     n\n                  .\n     n lines of n values\n                  .\n     DIVISOR    d\n     TYPE        S/P\n```\n\nTITLE  \nA one-line TITLE for the filter. If a TITLE was not specified on the\ncommand line, it can be specified here. This TITLE would be used to\nconstruct a TITLE for the resulting raster map layer. It should be a\none-line description of the filter.\n\nMATRIX  \nThe matrix (n x n) follows on the next n lines. *n* must be an odd\ninteger greater than or equal to 3. The matrix itself consists of n rows\nof n values. The values must be separated from each other by at least 1\nblank.\n\nDIVISOR  \nThe filter divisor is *d*. If not specified, the default is 1. If the\ndivisor is zero (0), then the divisor is dependent on the category\nvalues in the neighborhood (see HOW THE FILTER WORKS below).\n\nTYPE  \nThe filter type. *S* means sequential, while *P* mean parallel. If not\nspecified, the default is S.\n\nSequential filtering happens in place. As the filter is applied to the\nraster map layer, the category values that were changed in neighboring\ncells affect the resulting category value of the current cell being\nfiltered.\n\nParallel filtering happens in such a way that the original raster map\nlayer category values are used to produce the new category value.\n\nMore than one filter may be specified in the filter file. The additional\nfilter(s) are described just like the first. For example, the following\ndescribes two filters:\n\n### EXAMPLE FILTER FILE\n\n```sh\n      TITLE     3x3 average, non-null data only, followed by 5x5 average\n     MATRIX    3\n     1 1 1\n     1 1 1\n     1 1 1\n     DIVISOR   0\n     TYPE      P\n\n     MATRIX    5\n     1 1 1 1 1\n     1 1 1 1 1\n     1 1 1 1 1\n     1 1 1 1 1\n     1 1 1 1 1\n     DIVISOR   25\n     TYPE      P\n```\n\n### HOW THE FILTER WORKS\n\nThe filter process produces a new category value for each cell in the\ninput raster map layer by multiplying the category values of the cells\nin the n x n neighborhood around the center cell by the corresponding\nmatrix value and adding them together. If a divisor is specified, the\nsum is divided by this divisor. (If a zero divisor was specified, then\nthe divisor is computed for each cell as the sum of the MATRIX values\nwhere the corresponding input cell is non-null.)\n\nIf more than one filter step is specified, either because the repeat\nvalue was greater than one or because the filter file contained more\nthan one matrix, these steps are performed sequentially. This means that\nfirst one filter is applied to the entire input raster map layer to\nproduce an intermediate result; then the next filter is applied to the\nintermediate result to produce another intermediate result; and so on,\nuntil the final filter is applied. Then the output cell is written.\n\n### PERFORMANCE\n\nBy specifying the number of parallel processes with **nprocs** option,\n*r.mfilter* can run significantly faster, see benchmarks below.\n\n![benchmark for number of cells](r_mfilter_benchmark_1.png)\n![benchmark for window size](r_mfilter_benchmark_2.png)  \n*Figure: Benchmark on the left shows execution time for different number\nof cells for 9x9 matrix, benchmark on the right shows execution time for\n16 billion cells for different matrix sizes. (Intel Core i9-10940X CPU @\n3.30GHz x 28)*\n\nNote that parallelization is implemented only for the parallel filter,\nnot the sequential one. To take advantage of the parallelization, GRASS\nneeds to compiled with OpenMP enabled.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-z  Apply filter only to null data values"
+      ],
+      "notes": "If the resolution of the geographic region does not agree with the\nresolution of the raster map layer, unintended resampling of the\noriginal data may occur. The user should be sure that the geographic\nregion is set properly.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Path to filter file Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "filter",
+          "options": [],
+          "required": true,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1",
+          "description": "Number of times to repeat the filter",
+          "name": "repeat",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Output raster map title",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_mfilter(input,  output,  filter,  repeat=1,  title=None,  nprocs=0,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.mfilter.md;xml:interface-description",
+      "token_estimate": 1843,
+      "tool": "r.mfilter"
+    }
+  ],
+  "omissions": [],
+  "tokens": 3686,
+  "tool": null
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/gate3_v100_32b_autonomous/bench_tc_36/attempt_1.py", line 6, in <module>
+    describe_raster(map_name="elevation")
+    ^^^^^^^^^^^^^^^
+NameError: name 'describe_raster' is not defined

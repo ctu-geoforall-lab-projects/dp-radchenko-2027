@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/usr/lib/grass85/etc/python/grass/tools/support.py", line 349, in _json_or_error
+    self._cached_json = json.loads(self._stdout)
+                        ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/gate3_v100_14b_manual-kb/bench_tc_38/attempt_3.py", line 5, in <module>
+    if not tools.g_list(type="vector", pattern="schools"):
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/support.py", line 381, in __len__
+    return len(self._json_or_error())
+               ~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/grass85/etc/python/grass/tools/support.py", line 364, in _json_or_error
+    raise ValueError(msg) from error
+ValueError: Output of g.list cannot be parsed as JSON. Did you use format="json"?

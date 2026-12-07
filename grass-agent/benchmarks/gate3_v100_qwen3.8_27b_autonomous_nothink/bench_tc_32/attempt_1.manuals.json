@@ -1,0 +1,376 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.slope.aspect* generates raster maps of slope, aspect, curvatures and\nfirst and second order partial derivatives from a raster map of true\nelevation values. The user must specify the input **elevation** raster\nmap and at least one output raster maps. The user can also specify the\n**format** for slope (degrees, percent; default=degrees), and the\n**zscale**: multiplicative factor to convert elevation units to\nhorizontal units; (default 1.0).\n\nThe **elevation** input raster map specified by the user must contain\ntrue elevation values, *not* rescaled or categorized data. If the\nelevation values are in other units than in the horizontal units, they\nmust be converted to horizontal units using the parameter **zscale**.\n*In GRASS, vertical units are not assumed to be meters any more.\nFor example, if both your vertical and horizontal units are feet,\nparameter **zscale** must not be used*.\n\nThe **aspect** output raster map indicates the direction that slopes are\nfacing counterclockwise from East: 90 degrees is North, 180 is West, 270\nis South, 360 is East. Zero aspect indicates flat areas with zero slope.\nCategory and color table files are also generated for the aspect raster\nmap.  \nNote: These values can be transformed to azimuth values (90 is East, 180\nis South, 270 is West, 360 is North) using [r.mapcalc](r.mapcalc.md):\n\n```sh\n# convert angles from CCW from East to CW from North\n# modulus (%) can not be used with floating point aspect values\nr.mapcalc \"azimuth_aspect = if(ccw_aspect == 0, 0, \\\n                            if(ccw_aspect < 90, 90 - ccw_aspect, \\\n                            450 - ccw_aspect)))\"\n```\n\nAlternatively, the **-n** flag can be used to produce aspect as degrees\nCW from North. Aspect for flat areas is then set to -9999 (default: 0).\nNote: The reason for using -9999 is to be compliant with **gdaldem**\nwhich uses -9999 by default as the nodata value.\n\nThe aspect for slope equal to zero (flat areas) is set to zero (-9999\nwith **-n** flag). Thus, most cells with a very small slope end up\nhaving category 0, 45, ..., 360 in **aspect** output. It is possible to\nreduce the bias in these directions by filtering out the aspect in areas\nwhere the terrain is almost flat. A option **min_slope** can be used to\nspecify the minimum slope for which aspect is computed. For all cells\nwith slope\u00a0\\<\u00a0**min_slope**, both slope and aspect are set to zero.\n\n![aspect_diagram](aspect_diagram.png)\n\nThe **slope** output raster map contains slope values, stated in degrees\nof inclination from the horizontal if **format**=degrees option (the\ndefault) is chosen, and in percent rise if **format**=percent option is\nchosen. Category and color table files are generated.\n\nProfile and tangential curvatures are the curvatures in the direction of\nsteepest slope and in the direction of the contour tangent respectively.\nThe curvatures are expressed as 1/metres, e.g. a curvature of 0.05\ncorresponds to a radius of curvature of 20m. Convex form values are\npositive and concave form values are negative.\n\n![dem](dem.png)  \n*Example DEM*\n\n![slope](slope.png)  \n*Slope (degree) from example DEM*\n\n![aspect](aspect.png)  \n*Aspect (degree) from example DEM*\n\n![tcurv](tcurv.png)  \n*Tangential curvature (1/m) from example DEM*\n\n![pcurv](pcurv.png)  \n*Profile curvature (1/m) from example DEM*\n\nFor some applications, the user will wish to use a reclassified raster\nmap of slope that groups slope values into ranges of slope. This can be\ndone using *[r.reclass](r.reclass.md)*. An example of a useful\nreclassification is given below:\n\n```sh\n          category      range   category labels\n                     (in degrees)    (in percent)\n\n             1         0-  1             0-  2%\n             2         2-  3             3-  5%\n             3         4-  5             6- 10%\n             4         6-  8            11- 15%\n             5         9- 11            16- 20%\n             6        12- 14            21- 25%\n             7        15- 90            26% and higher\n```\n\nThe following color table works well with the above reclassification.\n\n```sh\n          category   red   green   blue\n\n             0       179    179     179\n             1         0    102       0\n             2         0    153       0\n             3       128    153       0\n             4       204    179       0\n             5       128     51      51\n             6       255      0       0\n             7         0      0       0\n```",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation\nr.slope.aspect elevation=elevation slope=slope aspect=aspect pcurvature=pcurv tcurvature=tcurv\n\n# set nice color tables for output raster maps\nr.colors -n map=slope color=sepia\nr.colors map=aspect color=aspectcolr\nr.colors map=pcurv color=curvature\nr.colors map=tcurv color=curvature",
+        "g.region raster=elevation -p\n\n# generate integer aspect map with degrees CCW from East\nr.slope.aspect elevation=elevation aspect=myaspect precision=CELL\n\n# generate compass orientation and classify four major directions (N, E, S, W)\nr.mapcalc \"aspect_4_directions = eval( \\\\\n   compass=(450 - myaspect ) % 360, \\\\\n     if(compass >=0. && compass < 45., 1)  \\\\\n   + if(compass >=45. && compass < 135., 2) \\\\\n   + if(compass >=135. && compass < 225., 3) \\\\\n   + if(compass >=225. && compass < 315., 4) \\\\\n   + if(compass >=315., 1) \\\\\n)\"\n\n# assign text labels\nr.category aspect_4_directions separator=comma rules=- << EOF\n1,north\n2,east\n3,south\n4,west\nEOF\n\n# assign color table\nr.colors aspect_4_directions rules=- << EOF\n1 253,184,99\n2 178,171,210\n3 230,97,1\n4 94,60,153\nEOF"
+      ],
+      "flags": [
+        "-a  Do not align the current region to the raster elevation map",
+        "-e  Compute output at edges and near NULL values",
+        "-n  Default: degrees counter-clockwise from East, with flat = 0"
+      ],
+      "notes": "To ensure that the raster elevation map is not inappropriately\nresampled, the settings for the current region are modified slightly\n(for the execution of the program only): the resolution is set to match\nthe resolution of the elevation raster map and the edges of the region\n(i.e. the north, south, east and west) are shifted, if necessary, to\nline up along edges of the nearest cells in the elevation map. If the\nuser really wants the raster elevation map resampled to the current\nregion resolution, the **-a** flag should be specified.\n\nThe current mask is ignored.\n\nThe algorithm used to determine slope and aspect uses a 3x3 neighborhood\naround each cell in the raster elevation map. Thus, slope and aspect are\nnot determineed for cells adjacent to the edges and NULL cells in the\nelevation map layer. These cells are by default set to nodata in output\nraster maps. With the **-e** flag, output values are estimated for these\ncells, avoiding cropping along the edges.\n\nHorn's formula is used to find the first order derivatives in x and y\ndirections.\n\nOnly when using integer elevation models, the aspect is biased in 0, 45,\n90, 180, 225, 270, 315, and 360 directions; i.e., the distribution of\naspect categories is very uneven, with peaks at 0, 45,..., 360\ncategories. When working with floating point elevation models, no such\naspect bias occurs.\n\n### PERFORMANCE\n\nTo enable parallel processing, the user can specify the number of\nthreads to be used with the **nprocs** parameter (default 1). The\n**memory** parameter (default 300) can also be provided to determine the\nsize of the buffer for computation.\n\n![benchmark for number of cells](r_slope_aspect_benchmark_size.png)\n![benchmark for memory size](r_slope_aspect_benchmark_memory.png)  \n*Figure: Benchmark on the left shows execution time for different number\nof cells, benchmark on the right shows execution time for different\nmemory size for 5000x5000 raster. See benchmark scripts in source code.\n(Intel Core i9-10940X CPU @ 3.30GHz x 28)*\n\nTo reduce the memory requirements to minimum, set option **memory** to\nzero. To take advantage of the parallelization, GRASS needs to\ncompiled with OpenMP enabled.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output aspect raster map",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output first order partial derivative dx (E-W slope) raster map",
+          "name": "dx",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output second order partial derivative dxx raster map",
+          "name": "dxx",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output second order partial derivative dxy raster map",
+          "name": "dxy",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output first order partial derivative dy (N-S slope) raster map",
+          "name": "dy",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output second order partial derivative dyy raster map",
+          "name": "dyy",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "degrees",
+          "description": "Format for reporting the slope",
+          "name": "format",
+          "options": [
+            "degrees",
+            "percent"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0.0",
+          "description": "Minimum slope value (in percent) for which aspect is computed",
+          "name": "min_slope",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output profile curvature raster map",
+          "name": "pcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "FCELL",
+          "description": "Type of output aspect and slope maps",
+          "name": "precision",
+          "options": [
+            "CELL",
+            "FCELL",
+            "DCELL"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope raster map",
+          "name": "slope",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output tangential curvature raster map",
+          "name": "tcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1.0",
+          "description": "Multiplicative factor to convert elevation units to horizontal units",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_slope_aspect(elevation,  slope=None,  aspect=None,  format=\"degrees\",  precision=\"FCELL\",  pcurvature=None,  tcurvature=None,  dx=None,  dy=None,  dxx=None,  dyy=None,  dxy=None,  zscale=1.0,  min_slope=0.0,  nprocs=0,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.slope.aspect.md;xml:interface-description",
+      "token_estimate": 3210,
+      "tool": "r.slope.aspect"
+    },
+    {
+      "alternatives": [
+        "r.reclass \u2014 integer input only; rules file or stream",
+        "r.mapcalc \u2014 expression-based classification"
+      ],
+      "constraints": [],
+      "description": "*r.recode* creates an output raster map by recoding input raster map\nbased on recode **rules**. A **title** for the output raster map may be\n(optionally) specified by the user.\n\nThe recode rules can be read from standard input (i.e., from the\nkeyboard, redirected from a file, or piped through another program) by\nentering **rules=-**.\n\nRules are defined in one of these formats:\n\n```sh\nold_low:old_high:new_low:new_high\nold_low:old_high:new_val  (i.e. new_high == new_low)\n*:old_val:new_val         (interval [inf, old_val])\nold_val:*:new_val         (interval [old_val, inf])\n```\n\n*r.recode* is loosely based on *[r.reclass](r.reclass.md)* and uses the\nGRASS Reclass Library to convert the rasters. It has routines for\nconverting to every possible combination of raster (eg. CELL to DCELL,\nDCELL to FCELL, etc). Standard floating point raster precision is float\n(FCELL), with **-d** double precision (DCELL) will be written.\n\nThere are four basic routines that it accepts:\n\n1. old-low to old-high is reclassed to new-low to new high , where the\n    user provides all four values. The program figures on the fly what\n    type of raster should be created.\n2. old-low to old-high is reclassed to a single new value. Anything\n    outside the range is null.\n3. \\* to old-high will reclass everything less than old-high to a\n    single new value.\n4. old-low to \\* will reclass everything greater than old-low to a\n    single new value.\n\nThese four sets of arguments can be given on the command line, or piped\nvia stdin or a file. More than one set of arguments is accepted.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "10:1500:0.1:15.0",
+        "r.recode input=oldmap output=newmap rules=- << EOF\n1:1:1.1:1.1\n2:2:7.5:7.5\n3:3:0.4:0.4\nEOF"
+      ],
+      "flags": [
+        "-a  Align the current region to the input raster map",
+        "-d  Force output to 'double' raster map type (DCELL)"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of raster map to be recoded",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "File containing recode rules Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "rules",
+          "options": [],
+          "required": true,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "None",
+          "description": "Title for output raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_recode(input,  output,  rules,  title=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.recode.md;xml:interface-description",
+      "token_estimate": 801,
+      "tool": "r.recode"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\nA true vector tracing of the area edges might appear blocky, since the\nvectors outline the edges of raster data that are stored in rectangular\ncells. To produce a better-looking vector map, *r.to.vect* smoothes the\ncorners of the vector data as they are being extracted. At each change\nin direction (i.e., each corner), the two midpoints of the corner cell\n(half the cell's height and width) are taken, and the line segment\nconnecting them is used to outline this corner in the resultant vector\nmap. (The cell's cornermost node is ignored.) Because vectors are\nsmoothed by this program, the resulting vector map will not be \"true\" to\nthe raster map from which it was created. The user should check the\nresolution of the geographic region (and the original data) to estimate\nthe possible error introduced by smoothing.\n\n*r.to.vect* extracts only area edges from the named raster input file.\nIf the raster map contains other data (i.e., line edges, or point data)\nthe output may be wrong.\n\nBy default, area centroids are often located close to boundaries and not\nin the middle of an area. Centroids can be more centrally located with\nthe *-c* flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\n# random sampling of points (note that r.random also writes vector points)\nr.random elevation raster_output=elevrand1000 n=1000\nr.to.vect input=elevrand1000 output=elevrand1000 type=point\n# univariate statistics of sample points\nv.univar elevrand1000 column=value type=point\n# compare to univariate statistics on original full raster map\nr.univar elevation",
+        "g.region raster=elevation -p\nr.watershed elev=elevation stream=elev.streams thresh=50000\nr.to.vect -s input=elev.streams output=elev_streams type=line\n# drop \"label\" column which is superfluous in this example\nv.db.dropcolumn map=elev_streams column=label\nv.db.renamecolumn map=elev_streams column=value,basin_id\n# report length per basin ID\nv.report map=elev_streams option=length units=meters sort=asc"
+      ],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 1235,
+      "tool": "r.to.vect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.mapcalc* performs arithmetic on raster map layers. New raster map\nlayers can be created which are arithmetic expressions involving\nexisting raster map layers, integer or floating point constants, and\nfunctions.\n\n### Program use\n\n*r.mapcalc* expression have the form:\n\n**result =** *expression*\n\nwhere *result* is the name of a raster map layer to contain the result\nof the calculation and **expression** is any legal arithmetic expression\ninvolving existing raster map layers (except *result* itself), integer\nor floating point constants, and functions known to the calculator.\nParentheses are allowed in the expression and may be nested to any\ndepth. *result* will be created in the user's current mapset.\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-s  This flag is deprecated and will be removed in a future release. Seeding is automatic or use parameter seed.",
+        "-l  List input and output maps"
+      ],
+      "notes": "### Usage from command line\n\nExtra care must be taken if the expression is given on the command line.\nSome characters have special meaning to the UNIX shell. These include,\namong others:\n\n```sh\n* ( ) > & |\n```\n\nIt is advisable to put single quotes around the expression; e.g.:\n\n```sh\n'result = elevation * 2'\n```\n\nWithout the quotes, the `*`, which has special meaning to the UNIX\nshell, would be altered and *r.mapcalc* would see something other than\nthe `*`.\n\n### Multiple computations\n\nIn general, it's preferable to do as much as possible in each r.mapcalc\ncommand. E.g. rather than:\n\n```sh\n        r.mapcalc \"$GIS_OPT_OUTPUT.r = r#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * r#$GIS_OPT_SECOND\"\n        r.mapcalc \"$GIS_OPT_OUTPUT.g = g#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * g#$GIS_OPT_SECOND\"\n        r.mapcalc \"$GIS_OPT_OUTPUT.b = b#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * b#$GIS_OPT_SECOND\"\n```\n\nuse:\n\n```sh\n    r.mapcalc <<EOF\n        $GIS_OPT_OUTPUT.r = r#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * r#$GIS_OPT_SECOND\n        $GIS_OPT_OUTPUT.g = g#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * g#$GIS_OPT_SECOND\n        $GIS_OPT_OUTPUT.b = b#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * b#$GIS_OPT_SECOND\n        EOF\n```\n\nas the latter will read each input map only once.\n\n### Backwards compatibility\n\nFor the backwards compatibility with GRASS 6, if no options are given,\nit manufactures `file=-` (which reads from stdin), so you can continue\nto use e.g.:\n\n```sh\nr.mapcalc < file\n```\n\nor:\n\n```sh\nr.mapcalc <<EOF\nfoo = 1\nEOF\n```\n\nBut unless you need compatibility with previous GRASS versions, use\n`file=` explicitly, as stated above.\n\nWhen the map name contains uppercase letter(s) or a dot which are not\nallowed to be in module option names, the *r.mapcalc* command will be\nvalid also without quotes:\n\n```sh\nr.mapcalc elevation_A=1\nr.mapcalc elevation.1=1\n```\n\nHowever, this syntax is not recommended as quotes as stated above more\nsafe. Using quotes is both backwards compatible and valid in future.\n\n### Interactive input in command line\n\nFor formulas that the user enters from standard input (rather than from\nthe command line), a line continuation feature now exists. If the user\nadds a backslash to the end of an input line, *r.mapcalc* assumes that\nthe formula being entered by the user continues on to the next input\nline. There is no limit to the possible number of input lines or to the\nlength of a formula.\n\nIf the *r.mapcalc* formula entered by the user is very long, the map\ntitle will contain only some of it, but most (if not all) of the formula\nwill be placed into the history file for the *result* map.\n\n### Raster mask handling\n\n*r.mapcalc* follows the common GRASS behavior of raster mask handling,\nso the mask is only applied when reading an existing GRASS raster map.\nThis implies that, for example, the command:\n\n```sh\nr.mapcalc \"elevation_exaggerated = elevation * 3\"\n```\n\ncreate a map with NULL cells for the masked-out cells if raster mask is\nactive.\n\nHowever, when creating a map which is not based on any map, e.g. a map\nfrom a constant:\n\n```sh\nr.mapcalc \"base_height = 200.0\"\n```\n\nthe created raster map is limited only by a computation region but it is\nnot affected by an active raster mask. This is expected because, as\nmentioned above, the mask is only applied when reading, not when writing\na raster map. If the raster mask should be applied in this case, an\n`if()` function including the mask raster should be used, e.g. (assuming\nthe mask is called `MASK`):\n\n```sh\nr.mapcalc \"base_height = if(MASK, 200.0, null())\"\n```\n\nWhen testing expressions related to mask handling keep in mind that when\nthe raster mask is active, you don't see data in masked areas even if\nthey are not NULL. See *[r.mask](r.mask.md)* for details.\n\n### eval function\n\nIf the output of the computation should be only one map but the\nexpression is so complex that it is better to split it to several\nexpressions, the `eval` function can be used:\n\n```sh\nr.mapcalc << EOF\neval(elev_200 = elevation - 200, \\\n     elev_5 = 5 * elevation, \\\n     elev_p = pow(elev_5, 2))\nelevation_result = (0.5 * elev_200) + 0.8 * elev_p\nEOF\n```\n\nThis example uses unix-like `<< EOF` syntax to provide input to\n*r.mapcalc*.\n\nNote that the temporary variables (maps) are not created and thus it\ndoes not matter whether they exists or not. In the example above, if map\n`elev_200` exists it will not be overwritten and no error will be\ngenerated. The reason is that the name `elev_200` now denotes the\ntemporary variable (map) and not the existing map. The following parts\nof the expression will use the temporary `elev_200` and the existing\n`elev_200` will be left intact and will not be used. If a user want to\nuse the existing map, the name of the temporary variable (map) must be\nchanged.\n\n### Using the same map for input and output results\n\nA map cannot be used both as an input and as an output as in this\ninvalid expression `oldmap = oldmap + 1`, instead a subsequent rename\nusing *[g.rename](g.rename.md)* is needed when the same name is desired:\n\n```sh\nr.mapcalc \"newmap = oldmap + 1\"\ng.rename raster=newmap,oldmap\n```\n\n### Random number generator initialization\n\nThe pseudo-random number generator used by the rand() function can be\ninitialised to a specific value using the **seed** parameter. This can be\nused to replicate a previous calculation.\n\nIf rand() function is used and no seed is given,\n*r.mapcalc* will generate a seed, resulting in a different result for\neach run.\n\nIn either case, the seed will be written to the map's history, and can\nbe seen using *r.info*.\n\nIf you want other people to be able to verify your results, it's\npreferable to use the **seed** parameter.",
+      "omissions": [
+        "ALTERNATIVES",
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Expression to evaluate",
+          "name": "expression",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "File containing expression(s) to evaluate Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "current",
+          "description": "The computational region that should be used.",
+          "name": "region",
+          "options": [
+            "current",
+            "intersect",
+            "union"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Seed value for the random number generator",
+          "name": "seed",
+          "options": [],
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_mapcalc(expression=None,  region=\"current\",  file=None,  seed=None,  nprocs=0,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.mapcalc.md;xml:interface-description",
+      "token_estimate": 2369,
+      "tool": "r.mapcalc"
+    }
+  ],
+  "omissions": [
+    "r.slope.aspect: EXAMPLES",
+    "r.mapcalc: ALTERNATIVES",
+    "r.mapcalc: EXAMPLES",
+    "r.mapcalc: DESCRIPTION (truncated)"
+  ],
+  "tokens": 7276,
+  "tool": null
+}

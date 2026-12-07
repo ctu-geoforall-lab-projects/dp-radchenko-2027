@@ -1,0 +1,173 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=72993 (minimum 1)",
+          "expected": 1,
+          "observed": 72993,
+          "output": "distill_streams_soils_rast",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_streams_soils_rast",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=2025000 (minimum 1)",
+          "expected": 1,
+          "observed": 2025000,
+          "output": "distill_streams_soils_dist",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_streams_soils_dist",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "7be39bf4254c04288ff2a657bc64daa07a75bf42b12f9de8f6684c13637aec2d",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "84ae7b79b884870e5497f4e8f3da3a1ab066d63ce8dbedf6d5b0d6034c334df0",
+      "completion_tokens": 365,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "soils",
+        "streams"
+      ],
+      "latency_s": 14.928598935000991,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7345,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.import: ALTERNATIVES",
+        "r.import: secondary EXAMPLES"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_streams_soils_dist",
+          "distill_streams_soils_rast"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7062,
+      "react_completion_tokens": 385,
+      "react_prompt_tokens": 8113,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.to.rast",
+        "v.distance",
+        "r.grow.distance",
+        "r.import",
+        "v.rast.stats"
+      ],
+      "seeded_layers": [
+        "soils",
+        "streams"
+      ],
+      "seeded_matched_layers": [
+        "soils",
+        "streams"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "query": "distance to nearest non-null raster cell"
+          },
+          "status": "ok",
+          "tokens": 403,
+          "tool": "search_modules",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "rasterize vector lines with constant value"
+          },
+          "status": "ok",
+          "tokens": 372,
+          "tool": "search_modules",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T16:24:30+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Align the grid to the extent and cell size of the soils raster, rasterize the streams vector lines using value 1 into distill_streams_soils_rast, and calculate the Euclidean distance in meters from those stream cells as distill_streams_soils_dist.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_083",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

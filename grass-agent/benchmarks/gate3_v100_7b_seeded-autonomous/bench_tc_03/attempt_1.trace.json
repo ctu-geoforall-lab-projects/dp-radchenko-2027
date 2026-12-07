@@ -1,0 +1,51 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [
+    "roadsmajor"
+  ],
+  "manual_omissions": [],
+  "manual_tokens": 4424,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "v.import",
+    "v.segment",
+    "v.to.lines",
+    "v.build.polylines",
+    "v.in.geonames"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "v.import",
+      "v.segment",
+      "v.to.lines",
+      "v.build.polylines",
+      "v.in.geonames"
+    ],
+    "layers": [
+      "roadsmajor"
+    ],
+    "manual_tokens": 4424,
+    "matched_layers": [
+      "roadsmajor"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "v.import",
+      "v.segment",
+      "v.to.lines",
+      "v.build.polylines",
+      "v.in.geonames"
+    ]
+  },
+  "synthesis_completion_tokens": 59,
+  "synthesis_prompt_tokens": 5435,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

@@ -1,0 +1,67 @@
+{
+  "started_at": "2026-12-02T19:48:02+00:00",
+  "completed_at": "2026-12-02T19:48:44+00:00",
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "train_file": "/tmp/qlora_smoke_data/train.jsonl",
+  "val_file": "/tmp/qlora_smoke_data/val.jsonl",
+  "output_dir": "/tmp/qlora_smoke_out",
+  "adapter_dir": "/tmp/qlora_smoke_out/adapter",
+  "merged_dir": null,
+  "gguf": null,
+  "modelfile": null,
+  "ollama_model": "qwen2.5-coder-grass:7b",
+  "max_seq_length": 4096,
+  "epochs": 1.0,
+  "learning_rate": 0.0002,
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_compute_dtype": "float16",
+    "bnb_4bit_use_double_quant": true
+  },
+  "fp16": true,
+  "bf16": false,
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6",
+    "peft": "0.22.0",
+    "bitsandbytes": "0.50.2"
+  },
+  "gpu": {
+    "name": "Tesla V100-PCIE-32GB",
+    "capability": [
+      7,
+      0
+    ],
+    "memory_gib": 31.7
+  },
+  "metrics": {
+    "train_runtime": 11.2979,
+    "train_samples_per_second": 0.354,
+    "train_steps_per_second": 0.177,
+    "total_flos": 185255493556224.0,
+    "train_loss": 0.9431655034422874,
+    "epoch": 1.0,
+    "eval": {
+      "eval_loss": 2.2026491165161133,
+      "eval_runtime": 0.1207,
+      "eval_samples_per_second": 8.284,
+      "eval_steps_per_second": 8.284,
+      "epoch": 1.0
+    }
+  }
+}

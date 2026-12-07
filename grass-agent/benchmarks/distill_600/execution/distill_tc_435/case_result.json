@@ -1,0 +1,235 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [],
+      "ast_sha256": "f98701b468c888712f0a2b16a1ab75482b80f3bd0575c75e054f752f9d5b7519",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "774ac11ae3211e28a932a0248ed66fc883d32a1fff86c5d54836d6526a8fe4fe",
+      "completion_tokens": 1197,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": "grass.tools.session_tools.ToolError: Column <area_sqkm> exists. To overwrite, use the --overwrite flag",
+      "exit_code": 1,
+      "failing_tool": "v.to.db",
+      "failure_mode": "general_exception",
+      "inspected_maps": [],
+      "latency_s": 24.20301250600096,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 6405,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "runtime_failed",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6406,
+      "react_completion_tokens": 1077,
+      "react_prompt_tokens": 12887,
+      "react_turns": 2,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.db.addcolumn",
+        "v.to.db",
+        "r.to.vect",
+        "v.select",
+        "v.neighbors"
+      ],
+      "seeded_layers": [
+        "zipcodes"
+      ],
+      "seeded_matched_layers": [
+        "zipcodes"
+      ],
+      "semantic_evaluated": false,
+      "semantic_passed": null,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "runtime",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 3,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "g.copy"
+          },
+          "status": "ok",
+          "tokens": 844,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "db.execute"
+          },
+          "status": "ok",
+          "tokens": 543,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "v.db.update"
+          },
+          "status": "ok",
+          "tokens": 564,
+          "tool": "get_manual_card",
+          "turn": 2
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    },
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=48 (minimum 1)",
+          "expected": 1,
+          "observed": 48,
+          "output": "distill_zipcodes_shape_metrics",
+          "passed": true,
+          "query": "v.info -t map=distill_zipcodes_shape_metrics",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "distill_zipcodes_shape_metrics",
+          "passed": true,
+          "query": "v.info -t map=distill_zipcodes_shape_metrics",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "a6c3738e3c25eef8537087ce490f81145d01a593e0c589a0b158cd07e24aa230",
+      "autonomous_fallback": false,
+      "budget_tier": "runtime",
+      "code_sha256": "5736f24f92623319193450249dc7da844499ec17e04b8a92a8fbb3c0a0de7ef0",
+      "completion_tokens": 1024,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 12.20720281100148,
+      "log_path": "attempt_2.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_zipcodes_shape_metrics"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 2,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7008,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_2.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_2.stderr",
+      "stdout_path": "attempt_2.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 1,
+    "runtime_used": 1,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "edge_case",
+  "completed_at": "2026-12-02T19:26:44+00:00",
+  "failure_mode_transitions": [
+    "general_exception",
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": false,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Copy the zipcodes vector polygons to distill_zipcodes_shape_metrics, add three double-precision attribute columns named area_sqkm, perim_km, and compact_idx, and populate them with each polygon's area in square kilometers, perimeter in kilometers, and compactness.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_435",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

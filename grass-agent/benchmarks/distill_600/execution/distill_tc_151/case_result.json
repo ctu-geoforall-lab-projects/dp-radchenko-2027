@@ -1,0 +1,231 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [],
+      "ast_sha256": "c56fe778c06cf0fd22520602bde5e25b81acad8e44aa84d9a4ec2390fc366f51",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "fe5d0b54416a9d094390a11b7e08d0288113f41168682d6f5e1ebbaf1668d204",
+      "completion_tokens": 315,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": "NameError: name 'io' is not defined. Did you mean: 'id'? Or did you forget to import 'io'?",
+      "exit_code": 1,
+      "failing_tool": null,
+      "failure_mode": "general_exception",
+      "inspected_maps": [],
+      "latency_s": 6.436701660999461,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7135,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.patch: EXAMPLES",
+        "r.import: ALTERNATIVES",
+        "r.import: secondary EXAMPLES"
+      ],
+      "new_maps": {
+        "raster": [],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "runtime_failed",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6972,
+      "react_completion_tokens": 131,
+      "react_prompt_tokens": 8518,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.clump",
+        "r.patch",
+        "r.import",
+        "r.to.rast3elev",
+        "v.extrude"
+      ],
+      "seeded_layers": [
+        "elevation"
+      ],
+      "seeded_matched_layers": [
+        "elevation"
+      ],
+      "semantic_evaluated": false,
+      "semantic_passed": null,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "runtime",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "r.recode"
+          },
+          "status": "ok",
+          "tokens": 801,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "recode raster ranges rules file"
+          },
+          "status": "ok",
+          "tokens": 410,
+          "tool": "search_modules",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    },
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=810 (minimum 1)",
+          "expected": 1,
+          "observed": 810,
+          "output": "distill_elev_three_zones",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_elev_three_zones",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=810 (minimum 1)",
+          "expected": 1,
+          "observed": 810,
+          "output": "distill_elev_zone_clumps",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_elev_zone_clumps",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "8b6079de193394ab8fe3951b0fd48fab3f731c87928dfcf5e379263cd3eeb8a0",
+      "autonomous_fallback": false,
+      "budget_tier": "runtime",
+      "code_sha256": "2eb49f4d8a192999a9518ab5416dbcc895b384eb48d1e3cc1b64443801ed637d",
+      "completion_tokens": 1112,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 10.90271642299922,
+      "log_path": "attempt_2.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [
+          "distill_elev_three_zones",
+          "distill_elev_zone_clumps"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 2,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7362,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_2.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_2.stderr",
+      "stdout_path": "attempt_2.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 1,
+    "runtime_used": 1,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T17:00:58+00:00",
+  "failure_mode_transitions": [
+    "general_exception",
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": false,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Recode the elevation raster into three elevation zones where values up to 100 meters become 1, 100 to 130 meters become 2, and values above 130 meters become 3 as distill_elev_three_zones, then group contiguous cells of identical zone into unique patches as distill_elev_zone_clumps.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_151",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

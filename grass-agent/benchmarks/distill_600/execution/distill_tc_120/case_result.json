@@ -1,0 +1,230 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [],
+      "ast_sha256": "c5dc0273098ebc376aeffa8c3a0702f8152ec3b91f401684632a0a54492ed447",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "db0bf62a1824059c5eb95f33798687f995a87a0f341d08fe26dac136871a4d94",
+      "completion_tokens": 722,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": "grass.tools.session_tools.ToolError: Column <east_m> exists. To overwrite, use the --overwrite flag",
+      "exit_code": 1,
+      "failing_tool": "v.to.db",
+      "failure_mode": "general_exception",
+      "inspected_maps": [],
+      "latency_s": 13.3054979740009,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7353,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.import: ALTERNATIVES"
+      ],
+      "new_maps": {
+        "raster": [],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "runtime_failed",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7197,
+      "react_completion_tokens": 181,
+      "react_prompt_tokens": 6819,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.db.addcolumn",
+        "d.shade",
+        "r.import",
+        "v.what.rast",
+        "v.rast.stats"
+      ],
+      "seeded_layers": [
+        "elevation_shade",
+        "firestations"
+      ],
+      "seeded_matched_layers": [
+        "elevation_shade",
+        "firestations"
+      ],
+      "semantic_evaluated": false,
+      "semantic_passed": null,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "runtime",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "v.to.db"
+          },
+          "status": "ok",
+          "tokens": 1218,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "g.copy"
+          },
+          "status": "ok",
+          "tokens": 844,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    },
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=71 (minimum 1)",
+          "expected": 1,
+          "observed": 71,
+          "output": "distill_firestations_xy_shade",
+          "passed": true,
+          "query": "v.info -t map=distill_firestations_xy_shade",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=point, expected point",
+          "expected": "point",
+          "observed": "point",
+          "output": "distill_firestations_xy_shade",
+          "passed": true,
+          "query": "v.info -t map=distill_firestations_xy_shade",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "1fc3f815e890a0181af3fbb31cd704a46846b3962721d9683752cadbacda6f50",
+      "autonomous_fallback": false,
+      "budget_tier": "runtime",
+      "code_sha256": "c741716c18b297d4ac398d700b18af0b2cee6e521ff22383e632269f1b483ba9",
+      "completion_tokens": 449,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 8.643917178000265,
+      "log_path": "attempt_2.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_firestations_xy_shade"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 2,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7729,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_2.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_2.stderr",
+      "stdout_path": "attempt_2.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 1,
+    "runtime_used": 1,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T16:42:19+00:00",
+  "failure_mode_transitions": [
+    "general_exception",
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": false,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Copy the firestations vector points to distill_firestations_xy_shade, add double-precision columns east_m and north_m, populate them with the point easting and northing coordinates, and sample the elevation_shade raster into a new column named shade_val.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_120",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

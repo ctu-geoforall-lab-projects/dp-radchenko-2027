@@ -1,0 +1,30 @@
+{
+  "fallback": true,
+  "pipeline": "planned",
+  "plan": null,
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 2048,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1223,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.null",
+    "r.to.rast3elev",
+    "r.grow.distance",
+    "r.buffer",
+    "r.relief",
+    "r.what",
+    "r.walk",
+    "r.cost",
+    "r.viewshed",
+    "r.surf.area",
+    "r.topidx",
+    "r.profile"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": false
+  }
+}

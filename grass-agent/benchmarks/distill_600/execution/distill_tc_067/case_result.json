@@ -1,0 +1,182 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=299 (minimum 1)",
+          "expected": 1,
+          "observed": 299,
+          "output": "distill_railroads_buf_75m",
+          "passed": true,
+          "query": "v.info -t map=distill_railroads_buf_75m",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "distill_railroads_buf_75m",
+          "passed": true,
+          "query": "v.info -t map=distill_railroads_buf_75m",
+          "tolerance": null
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=2562 (minimum 1)",
+          "expected": 1,
+          "observed": 2562,
+          "output": "distill_census_minus_rail",
+          "passed": true,
+          "query": "v.info -t map=distill_census_minus_rail",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "distill_census_minus_rail",
+          "passed": true,
+          "query": "v.info -t map=distill_census_minus_rail",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "04cf2d41849c902b312b9fea57e75811a655b10ddc3e16a6bcdc70098134c89c",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "f04bc9e83166a1276fe810447ed9dd19072db48854dbfa1a644c82baf103ba0d",
+      "completion_tokens": 2000,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "census"
+      ],
+      "latency_s": 80.94018928900005,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7275,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_census_minus_rail",
+          "distill_railroads_buf_75m"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7784,
+      "react_completion_tokens": 567,
+      "react_prompt_tokens": 7845,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.buffer",
+        "v.overlay",
+        "v.rast.stats",
+        "r.univar",
+        "v.db.addcolumn"
+      ],
+      "seeded_layers": [
+        "elevation",
+        "census",
+        "railroads"
+      ],
+      "seeded_matched_layers": [
+        "elevation",
+        "census",
+        "railroads"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "v.buffer"
+          },
+          "status": "ok",
+          "tokens": 1277,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "edge_case",
+  "completed_at": "2026-12-02T16:20:11+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Create a 75-meter buffer around the railroads vector lines as distill_railroads_buf_75m, erase those buffer areas from the census polygons using an overlay not-operation to produce distill_census_minus_rail, and compute univariate statistics of the elevation raster for each remaining polygon in distill_census_minus_rail using column-name prefix elev.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_067",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

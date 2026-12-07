@@ -1,0 +1,128 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "This program outputs two or four column (with **-g**) data to stdout or\nan ASCII file. The default two column output consists of cumulative\nprofile length and raster value. The optional four column output\nconsists of easting, northing, cumulative profile length, and raster\nvalue. Profile end or \"turning\" points can be set manually with the\n**coordinates** argument. The profile resolution, or distance between\nprofile points, is obtained from the current region resolution, or can\nbe manually set with the **resolution** argument.\n\nThe **coordinates** parameter can be set to comma separated geographic\ncoordinates for profile line endpoints. Alternatively the coordinate\npairs can be piped from the text file specified by **file** option, or\nif set to \"-\", from `stdin`. In these cases the coordinate pairs should\nbe given one comma separated pair per line.\n\nThe **resolution** parameter sets the distance between each profile\npoint (resolution). The resolution must be provided in GRASS database\nunits (i.e. decimal degrees for Lat Long databases and meters for UTM).\nBy default *r.profile* uses the resolution of the current GRASS region.\n\nThe **null** parameter can optionally be set to change the character\nstring representing null values.\n\nThe optional color output (with **-c**) provides the associated GRASS colour\nvalue for each profile point. The format of the color output is controlled by\nthe **color_format** option, which can be set to hex, triplet, rgb, or hsv\ncolor formats. The default color format is triplet for plain output, and hex\nfor JSON output.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\nr.profile -g input=elevation output=profile_points.csv \\\n          coordinates=641712,226095,641546,224138,641546,222048,641049,221186",
+        "r.profile elevation resolution=1000 file=- << EOF\n641712,226095\n641546,224138\n641546,222048\n641049,221186\nEOF"
+      ],
+      "flags": [
+        "-g  Output easting and northing in first two columns of four column output",
+        "-c  Output color values for each profile point (format controlled by color_format option; default is 'triplet' for plain output, 'hex' for JSON)"
+      ],
+      "notes": "The profile resolution is measured exactly from the supplied end or\n\"turning\" point along the profile. The end of a profile segment will be\nan exact multiple of the profile resolution and will therefore not\nalways match the end point coordinates entered for the segmanet.\n\nTo extract the numbers in scripts, following parameters can be used:\n\n```sh\nr.profile input=dgm12.5 coordinates=3570631,5763556 2>/dev/null\n```\n\nThis filters out everything except the numbers.\n\nOption **units** enables to set units of the profile length output. If\nthe units are not specified, current coordinate reference system's units\nwill be used. In case of geographic CRS (latitude/longitude), meters are\nused as default unit.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Color format",
+          "name": "color_format",
+          "options": [
+            "rgb",
+            "hex",
+            "hsv",
+            "triplet"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Profile coordinate pairs",
+          "name": "coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of input file containing coordinate pairs Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "csv",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "\\\"*",
+          "description": "String representing NULL value",
+          "name": "null_value",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-",
+          "description": "Name of file for output (use output=- for stdout)",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Resolution along profile (default = current region resolution)",
+          "name": "resolution",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "comma",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Units",
+          "name": "units",
+          "options": [
+            "meters",
+            "kilometers",
+            "feet",
+            "miles"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_profile(input,  output=\"-\",  coordinates=None,  file=None,  resolution=None,  null_value=\"\\\"*,  units=None,  format=\"plain\",  color_format=None,  separator=\"comma\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.profile.md;xml:interface-description",
+      "token_estimate": 1269,
+      "tool": "r.profile"
+    }
+  ],
+  "omissions": [],
+  "tokens": 1269,
+  "tool": null
+}

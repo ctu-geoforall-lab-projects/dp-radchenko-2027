@@ -1,0 +1,5 @@
+- **qwen3.8_27b / no-rag**: PERMANENT OK (7ee9b49d1126), WIND mutations 0, leaked scratch 0, cases 40/40
+- **qwen3.8_27b / manual-kb**: PERMANENT OK (7ee9b49d1126), WIND mutations 0, leaked scratch 0, cases 40/40
+- **qwen3.8_27b / planned**: PERMANENT OK (7ee9b49d1126), WIND mutations 0, leaked scratch 0, cases 40/40
+- **qwen3.8_27b / autonomous**: PERMANENT OK (7ee9b49d1126), WIND mutations 0, leaked scratch 0, cases 40/40
+- **qwen3.8_27b / seeded-autonomous**: PERMANENT OK (7ee9b49d1126), WIND mutations 0, leaked scratch 0, cases 40/40

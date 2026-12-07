@@ -1,0 +1,464 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.db.addcolumn* adds one or more column(s) to the attribute table\nconnected to a given vector map. It automatically checks the connection\nfor the specified layer.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.copy vect=roadsmajor,myroads\nv.db.addcolumn myroads columns=\"slope double precision\"\nv.info -c myroads",
+        "g.copy vect=roadsmajor,myroads\nv.db.addcolumn myroads columns=\"slope double precision,myname varchar(15)\"\nv.info -c myroads"
+      ],
+      "flags": [],
+      "notes": "*v.db.addcolumn* is a front-end to *db.execute* to allow easier usage.\nThe supported types of columns depend on the database backend. However,\nall backends should support VARCHAR, INT, DOUBLE PRECISION and DATE.\n\nThe existing database connection(s) can be verified with *v.db.connect*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name and type of the new column(s) ('name type [,name type, ...]')",
+          "name": "columns",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Layer number where to add column(s)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_db_addcolumn(map,  layer=\"1\",  columns,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.db.addcolumn.md;xml:interface-description",
+      "token_estimate": 338,
+      "tool": "v.db.addcolumn"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.distance* finds the nearest element in vector map (**to**) for\nelements in vector map (**from**). Various information about the\nvectors' relationships (distance, category, etc.) may be uploaded to the\nattribute table attached to the first vector map, or printed to\n'stdout'. A new vector map may be created where lines connecting nearest\npoints on features are written. **dmin** and/or **dmax** can be used to\nlimit the search radius (in lat-long projects to be given in meters\nsince they are calculated as geodesic distances on a sphere).\n\nFor lines to lines, say line A to line B, *v.distance* calculates the\nshortest distance of each vertex in A with each segment (not vertex) in\nB. The module then calculates the shortest distance of each vertex in B\nto each segment in A. The overall shortest distance of A points to B\nsegments and B points to A segments is used. Additionally, *v.distance*\nchecks for intersections. In case of intersections, the first\nintersection found is used and the distance set to zero.\n\nFor lines to areas, the distance is set to zero if a line is (partially)\ninside an area. The first point of the line that is inside the area is\nused as common point. The distance is also set to zero if the line\nintersects with the outer ring or any of the inner rings (isles), in\nwhich case the fist intersection is used as common point.\n\nFor areas to areas, the module checks first for overlap or if one area\nis (partially) inside the other area. This is computationally quite\nintensive. If the outer rings of the two areas do not overlap, the\ndistance is calculated as above for lines to lines, treating the outer\nrings as two lines. Again, the first point encountered falling into an\narea is used as common point, or the first intersection point.\n\nFor anything else than points to lines, there can be several common\nlocations with zero distance, and the common location would then be the\nresult of an overlay consisting of several points, lines, or areas.\n*v.distance* selects in these cases a single point, and does not create\nan overlay like *[v.overlay](v.overlay.md)*. In this implementation, any\nshared point is as good as any other. Calculating an intersection is\ncostlier than to check if a vertex is inside a polygon. For example, if\na vertex of the boundary of the 'to' area is inside the 'from' area, it\nis a common location. For speed reasons, the distance is then set to\nzero and no further tests are done.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.distance from=pnt to=ln upload=cat column=linecat",
+        "v.distance from=pnt to=ar upload=cat column=areacat"
+      ],
+      "flags": [
+        "-p  First column is always category of 'from' feature called from_cat",
+        "-a  Output may be written to stdout using the '-p' flag or uploaded to a new table created by the 'table' option; multiple 'upload' options may be used.",
+        "-s"
+      ],
+      "notes": "If a nearest feature does not have a category, the attribute column is\nupdated to NULL.\n\nThe upload **column**(s) must already exist. Create one with\n*[v.db.addcolumn](v.db.addcolumn.md)*.\n\nIn lat-long projects *v.distance* gives distances (*dist*, *from_along*,\nand *to_along*) not in degrees but in meters calculated as geodesic\ndistances on a sphere.\n\nIf one or both of the input vector maps are 3D, the user is notified\naccordingly.\n\nThe *-p* flag prints the results to standard output. By default the\noutput is in form of a linear matrix. If only only variable is uploaded\nand a square matrix is desired, the user can set the *-s* flag.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Column name(s) where values specified by 'upload' option will be uploaded",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "-1",
+          "description": "Maximum distance or -1 for no limit",
+          "name": "dmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "-1",
+          "description": "Minimum distance or -1 for no limit",
+          "name": "dmin",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of existing vector map (from)",
+          "name": "from",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (from)",
+          "name": "from_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Feature type (from)",
+          "name": "from_type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map containing lines connecting nearest elements",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "pipe",
+          "description": "Field separator for printing output to stdout",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for new attribute table",
+          "name": "table",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of existing vector map (to)",
+          "name": "to",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name of nearest feature (used with upload=to_attr)",
+          "name": "to_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (to)",
+          "name": "to_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Feature type (to)",
+          "name": "to_type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Values describing the relation between two nearest features",
+          "name": "upload",
+          "options": [
+            "cat",
+            "dist",
+            "to_x",
+            "to_y",
+            "to_along",
+            "to_angle",
+            "to_attr"
+          ],
+          "required": true,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_distance(from,  from_layer=\"1\",  from_type=\"point,line,area\",  to,  to_layer=\"1\",  to_type=\"point,line,area\",  output=None,  dmax=-1,  dmin=-1,  upload,  column=None,  to_column=None,  table=None,  separator=\"pipe\",  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.distance.md;xml:interface-description",
+      "token_estimate": 1636,
+      "tool": "v.distance"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.to.points* creates points along input 2D or 3D lines, boundaries and\nfaces. Point features including centroids and kernels are copied from\ninput vector map to the output. For details see notes about **type**\nparameter.\n\nThe output is a vector map with 2 layers. Layer 1 holds the category of\nthe input features; all points created along the same line have the same\ncategory, equal to the category of that line. In layer 2 each point has\nits unique category; other attributes stored in layer 2 are *lcat* - the\ncategory of the input line and *along* - the distance from line's start.\n\nBy default only features with category are processed, see **layer**\nparameter for details.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# The North Carolina data are metric.\n# 200m distance for points (maximum limit but not an exact distance)\nv.to.points input=railroads output=railroads_points dmax=200\n\n# verify the two layers in the resulting map\nv.category input=railroads_points option=report\n\n# vector info\nv.info map=railroads_points",
+        "v.to.points input=railroads output=railroads_nodes use=node"
+      ],
+      "flags": [
+        "-i  Interpolate points between line vertices (only for use=vertex)",
+        "-p  Use dmax as percentage of line length",
+        "-r  Start from the end node",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "The **dmax** parameter is the maximum limit but not an exact distance.\nTo place points with exact distance from the beginning of the vector\nline the user should use *[v.segment](v.segment.md)*.\n\nSet **layer** to -1 to process features from all layers including\nfeatures without category. Features will be assigned new unique\ncategories at layer 1. Option **layer=-1** should be used to convert\nboundaries, as in most of cases boundaries lack category values.\n\nThe **type** parameter is used to control which input vector geometry\ntypes to convert into points. Some caveats to consider about this\nparameter:\n\n- Points and centroids can be considered as \"lines\" with only one node.\n  Consequently, the result of selecting *point* or *centroid* as the\n  type parameter is that all points/centroids get written into the\n  output vector map. The original category numbers of the input\n  points/centroids get written to the '*lcat*' attribute in layer 2 of\n  the output vector map. All values for *along* are zero in the output\n  vector map, as only point geometry was used for input (there is no\n  linear distance to calculate *along*, as each point/centroid is the\n  start *and* end of its own \"line\").\n- Boundaries are treated as lines, with points getting interpolated\n  along the boundary perimeter according to **dmax**. If two adjoining\n  polygons share a topological boundary, the boundary only gets\n  converted to points once.\n- If the **type** parameter is set to *area*, the boundary of each area\n  is converted to points *regardless* of whether or not there is a\n  topological boundary between adjacent areas. In other words, the\n  common boundary of two adjoining areas, for example, gets converted to\n  points twice. The centroid is not converted to a point in the output\n  vector for *type=area*.\n\nThe **use=vertex** option is used to digitize points that fall on the\nline's vertices *only*. Parameter **dmax** is ignored in this case.\nSimilarly to **use=node** when only line's node are used. To filter only\nstarting/ending nodes use **use=start/end**.\n\nIf the **-i** flag is used in conjunction with the **use=vertex**\noption, *v.to.points* will digitize points on the line vertices, as well\nas interpolate points between line vertices using **dmax** as the\nmaximum allowable spacing.\n\nUse the **-p** flag to treat **dmax** as a percentage of each line\nlength. For example, to get points created for the beginning, middle and\nend only, use the **-p** flag and set **dmax** so that:\n\n```sh\n 50 < dmax <= 100\n```\n\nHence, if **dmax** is between 0.5x and 1.0x the line length, you will\nalways get points created at exactly the beginning, middle and end of\nthe input line.\n\nUse the **-r** flag to create points starting from the end node.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "100",
+          "description": "Maximum distance between points in map units or percentage with -p",
+          "name": "dmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Line layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "point,line,boundary,centroid,face",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area",
+            "face",
+            "kernel"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Use line nodes (start/end) or vertices only",
+          "name": "use",
+          "options": [
+            "node",
+            "start",
+            "end",
+            "vertex"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_points(input,  layer=\"1\",  type=\"point,line,boundary,centroid,face\",  output,  use=None,  dmax=100,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.points.md;xml:interface-description",
+      "token_estimate": 1510,
+      "tool": "v.to.points"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.segment* generates segments or points from input lines and from\npositions read from a text file or '`stdin`'. It includes the creation\nof parallel lines or points in given destination from the line.\n\nThe format is:\n\n```sh\nP <point id>   <line cat> <offset> [<side offset>]\nL <segment id> <line cat> <start offset> <end offset> [<side offset>]\n```\n\nThe offsets can be percent values of the line length. If the offsets are\nnegative, they start from the end node of the line. -0 means the end of\nthe line.\n\nThe user could send to `stdin` something like:\n\n```sh\nP 1 356 24.56\nP 2 495 12.31\nP 3 500 -12.31\nP 4 510 -20%\n...\n```\n\n(pipe or redirect from file into the command).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# extract lines from railroad map:\nv.extract input=railroads output=myrr cats=1\n\n# join segments into polyline and reassign category numbers\nv.build.polylines myrr out=myrr_pol\nv.category input=myrr_pol output=myrailroads option=add\n\n# zoom to an area of interest\ng.region vector=myrailroads -p\n\n# show line, category, direction (to find the beginning)\nd.mon wx0\nd.vect map=myrailroads display=shape,cat,dir lsize=12\n\n# extract line segment from 400m to 5000m from beginning of line 1\necho \"L 1 1 400 5000\" | v.segment input=myrailroads output=myrailroads_segl\nd.erase\nd.vect map=myrailroads\nd.vect map=myrailroads_segl col=green width=2\n\n# set node at 5000m from beginning of line 1\necho \"P 1 1 5000\" | v.segment input=myrailroads output=myrailroads_segp\nd.vect map=myrailroads_segp icon=basic/circle color=red fcolor=red size=5",
+        "v.segment input=myrailroads output=myrailroads_segl_side << EOF\nL 1 1 1000 2000 -500\nL 2 1 3000 4000 -500\nL 3 1 5000 6000 -500\nL 4 1 7000 8000 -500\nEOF\nd.erase\nd.vect map=myrailroads display=shape,dir\nd.vect -c map=myrailroads_segl_side width=2"
+      ],
+      "flags": [],
+      "notes": "A segment is only created for the first line found of the specified\ncategory.\n\nPoints are generated along the lines at the given distance(s) or\npercent(s) of the line length from the beginning or end, if offsets are\nnegative, of the vector line.\n\nThe side offset is the orthogonal distance from the line. Positive side\noffsets are to the right side of the line going forward, negative\noffsets are to the left (*d.vect* with *display=shape,dir* shows the\ndirection of vector lines). As the segment distance is measured along\nthe original line, side-offset lines will be longer than the start-end\nsegment distance for outside corners of curving lines, and shorter for\ninside corners.\n\nAll offsets are measured in map units (see \"*g.proj -p*\") or percents of\nthe line length, if followed by a % character.\n\nTo place a point in the middle of a line, 50% offset can be used or the\n*v.to.db* module may be used to find the line's length. Then half of\nthat distance can be used as the along-line offset.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector lines map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of file containing segment rules Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "rules",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_segment(input,  layer=\"1\",  output,  rules=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.segment.md;xml:interface-description",
+      "token_estimate": 1042,
+      "tool": "v.segment"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.lrs.where* identifies line id and real milepost+offset for points in\nvector map using linear reference system.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "lines",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "llayer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "player",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "points",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "$GISDBASE/$LOCATION_NAME/$MAPSET/sqlite/sqlite.db",
+          "description": "Database name for reference system table",
+          "name": "rsdatabase",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "sqlite",
+          "description": "Driver name for reference system table",
+          "name": "rsdriver",
+          "options": [
+            "dbf",
+            "mysql",
+            "odbc",
+            "ogr",
+            "pg",
+            "sqlite"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of the reference system table",
+          "name": "rstable",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1000",
+          "description": "Maximum distance to nearest line",
+          "name": "threshold",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_lrs_where(lines,  points,  llayer=\"1\",  player=\"1\",  rsdriver=\"sqlite\",  rsdatabase=\"$GISDBASE/$LOCATION_NAME/$MAPSET/sqlite/sqlite.db\",  rstable,  threshold=1000,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.lrs.where.md;xml:interface-description",
+      "token_estimate": 316,
+      "tool": "v.lrs.where"
+    }
+  ],
+  "omissions": [],
+  "tokens": 4842,
+  "tool": null
+}

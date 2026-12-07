@@ -1,0 +1,56 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "method=moving_average",
+          "average=5"
+        ],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Smooth the elevation raster with a 5x5 moving average window",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_elevation_smoothed"
+        ],
+        "tool": "r.resamp.rst"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 101,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 647,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.import",
+    "r.smooth.edgepreserve",
+    "r.resamp.rst",
+    "r.carve",
+    "r.sun",
+    "r.sunhours",
+    "r.walk",
+    "r.relief",
+    "r.horizon",
+    "r.to.rast3elev",
+    "r.cost",
+    "r.flow"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

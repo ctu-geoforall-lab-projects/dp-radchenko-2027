@@ -1,0 +1,180 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=2030704 (minimum 1)",
+          "expected": 1,
+          "observed": 2030704,
+          "output": "distill_elev_min_3x3",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_elev_min_3x3",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=2030704 (minimum 1)",
+          "expected": 1,
+          "observed": 2030704,
+          "output": "distill_elev_max_3x3",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_elev_max_3x3",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=810 (minimum 1)",
+          "expected": 1,
+          "observed": 810,
+          "output": "distill_relative_relief_ratio",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_relative_relief_ratio",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "b1deceb3a9b6ae6724e66c40192a1bf4bdaea82f0ddc67b6b8df047f85705a85",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "b027f29ea17821ffc9439a1d0f0f74a12f938c9cf7425c707f885d7982b3ef65",
+      "completion_tokens": 271,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 129.27033035600107,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7329,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.neighbors: EXAMPLES",
+        "r.neighbors: DESCRIPTION (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_elev_max_3x3",
+          "distill_elev_min_3x3",
+          "distill_relative_relief_ratio"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6928,
+      "react_completion_tokens": 322,
+      "react_prompt_tokens": 6331,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.relief",
+        "r.grow.distance",
+        "v.rast.stats",
+        "v.extrude",
+        "r.to.rast3elev"
+      ],
+      "seeded_layers": [
+        "elevation"
+      ],
+      "seeded_matched_layers": [
+        "elevation"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "r.neighbors"
+          },
+          "status": "ok",
+          "tokens": 2135,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "limit": 6,
+            "query": "focal statistics moving window neighborhood minimum maximum raster"
+          },
+          "status": "ok",
+          "tokens": 452,
+          "tool": "search_modules",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T15:56:27+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Calculate the 3x3 neighborhood minimum and maximum of the elevation raster as distill_elev_min_3x3 and distill_elev_max_3x3, then compute their floating-point range divided by the original elevation as distill_relative_relief_ratio.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_024",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

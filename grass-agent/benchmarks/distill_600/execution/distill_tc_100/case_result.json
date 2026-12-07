@@ -1,0 +1,168 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=167 (minimum 1)",
+          "expected": 1,
+          "observed": 167,
+          "output": "distill_schools_to_hospitals",
+          "passed": true,
+          "query": "v.info -t map=distill_schools_to_hospitals",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=point, expected point",
+          "expected": "point",
+          "observed": "point",
+          "output": "distill_schools_to_hospitals",
+          "passed": true,
+          "query": "v.info -t map=distill_schools_to_hospitals",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "829282aaf6f6d6081de5c245be8d725fd582a9be48e3fec3ae109973f9f1588e",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "7a5776e3edd89b1ae02cb1a51137b87395b3a9dec6d78408b4a19a52304935f3",
+      "completion_tokens": 985,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "schools"
+      ],
+      "latency_s": 19.874199190999207,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 6990,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_schools_to_hospitals"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7076,
+      "react_completion_tokens": 200,
+      "react_prompt_tokens": 7441,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.db.addcolumn",
+        "v.distance",
+        "v.net.distance",
+        "v.to.points",
+        "v.neighbors"
+      ],
+      "seeded_layers": [
+        "hospitals",
+        "schools"
+      ],
+      "seeded_matched_layers": [
+        "hospitals",
+        "schools"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "g.copy"
+          },
+          "status": "ok",
+          "tokens": 844,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "copy vector map to new name"
+          },
+          "status": "ok",
+          "tokens": 407,
+          "tool": "search_modules",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "edge_case",
+  "completed_at": "2026-12-02T16:34:41+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Copy the schools vector points to distill_schools_to_hospitals, add an integer column named near_hosp_cat and a double-precision column named hosp_dist_m to its attribute table, and populate them with the category and distance in meters to the nearest point in the hospitals vector layer.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_100",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

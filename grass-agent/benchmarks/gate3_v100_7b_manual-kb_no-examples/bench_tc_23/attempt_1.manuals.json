@@ -1,0 +1,394 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.drain* traces a flow through a least-cost path in an elevation model\nor cost surface. For cost surfaces, a movement direction map must be\nspecified with the **direction** option and the **-d** flag to trace a\nflow path following the given directions. Such a movement direction map\ncan be generated with *[r.walk](r.walk.md)*, *[r.cost](r.cost.md)*,\n*[r.slope.aspect](r.slope.aspect.md)* or *[r.watershed](r.watershed.md)*\nprovided that the direction is in degrees, measured counterclockwise\nfrom east.\n\nThe **output** raster map will show one or more least-cost paths between\neach user-provided location(s) and the minima (low category values) in\nthe raster **input** map. If the **-d** flag is used the output\nleast-cost paths will be found using the direction raster map. By\ndefault, the **output** will be an integer CELL map with category 1\nalong the least cost path, and null cells elsewhere.\n\nWith the **-c** (*copy*) flag, the input raster map cell values are\ncopied verbatim along the path. With the **-a** (*accumulate*) flag, the\naccumulated cell value from the starting point up to the current cell is\nwritten on output. With either the **-c** or the **-a** flags, the\n**output** map is created with the same cell type as the **input**\nraster map (integer, float or double). With the **-n** (*number*) flag,\nthe cells are numbered consecutively from the starting point to the\nfinal point. The **-c**, **-a**, and **-n** flags are mutually\nincompatible.\n\nFor an elevation surface, the path is calculated by choosing the steeper\n\"slope\" between adjacent cells. The slope calculation accurately\naccounts for the variable scale in lat-lon projections. For a cost\nsurface, the path is calculated by following the movement direction\nsurface back to the start point given in *[r.walk](r.walk.md)* or\n*[r.cost](r.cost.md)*. The path search stops as soon as a region border\nor a neighboring NULL cell is encountered, because in these cases the\ndirection can not be determined (the path could continue outside the\ncurrent region).\n\nThe **start_coordinates** parameter consists of map E and N grid\ncoordinates of a starting point. Each x,y pair is the easting and\nnorthing (respectively) of a starting point from which a least-cost\ncorridor will be developed. The **start_points** parameter can take\nmultiple vector maps containing additional starting points. Up to 1024\nstarting points can be input from a combination of the\n**start_coordinates** and **start_points** parameters.\n\n### Explanation of output values\n\nConsider the following example:\n\n```sh\nInput:                          Output:\n  ELEVATION SURFACE               LEAST COST PATH\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 19. 20. 18. 19. 16. 15. 15.    .   .   .   .   .   .   .   .\n. .  ---  . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 20| 19| 17. 16. 17. 16. 16.    .   . 1 . 1 . 1 .   .   .   .\n. .  ---  . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 18. 18. 24. 18. 15. 12. 11.    .   .   .   .   . 1 .   .   .\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 22. 16. 16. 18. 10. 10. 10.    .   .   .   .   . 1 .   .   .\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 17. 15. 15. 15. 10. 8 . 8 .    .   .   .   .   .   . 1 .   .\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 24. 16. 8 . 7 . 8 . 0 . 12.    .   .   .   .   .   . 1 .   .\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 17. 9 . 8 . 7 . 8 . 6 . 12.    .   .   .   .   .   .   .   .\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n```\n\nThe user-provided starting location in the above example is the boxed\n**19** in the left-hand map. The path in the output shows the least-cost\ncorridor for moving from the starting box to the lowest (smallest)\npossible point. This is the path a raindrop would take in this\nlandscape.\n\nWith the **-c** *(copy)* flag, you get the following result:\n\n```sh\nInput:                          Output:\n  ELEVATION SURFACE               LEAST COST PATH\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 19. 20. 18. 19. 16. 15. 15.    .   .   .   .   .   .   .   .\n. .  ---  . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 20| 19| 17. 16. 17. 16. 16.    .   . 19. 17. 16.   .   .   .\n. .  ---  . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 18. 18. 24. 18. 15. 12. 11.    .   .   .   .   . 15.   .   .\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 22. 16. 16. 18. 10. 10. 10.    .   .   .   .   . 10.   .   .\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 17. 15. 15. 15. 10. 8 . 8 .    .   .   .   .   .   . 8 .   .\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 24. 16. 8 . 7 . 8 . 0 .12 .    .   .   .   .   .   . 0 .   .\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 17. 9 . 8 . 7 . 8 . 6 .12 .    .   .   .   .   .   .   .   .\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n\nNote that the last 0 will not be put in the null values map.\n```\n\nWith the **-a** *(accumulate)* flag, you get the following result:\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "v.in.ascii input=- output=start format=point separator=comma <<EOF\n638667.15686275,220610.29411765\n638610.78431373,220223.03921569\nEOF",
+        "r.drain input=elev_lid792_1m output=drain_path drain=drain start_points=start"
+      ],
+      "flags": [
+        "-c  Copy input cell values on output",
+        "-a  Accumulate input values along the path",
+        "-n  Count cell numbers along the path",
+        "-d  The input raster map is a cost surface (direction surface must also be specified)"
+      ],
+      "notes": "If no direction input map is given, *r.drain* currently finds only the\nlowest point (the cell having the smallest category value) in the input\nfile that can be reached through directly adjacent cells that are less\nthan or equal in value to the cell reached immediately prior to it;\ntherefore, it will not necessarily reach the lowest point in the input\nfile. It currently finds *pits* in the data, rather than the lowest\npoint in the entire input map. The *[r.fill.dir](r.fill.dir.md)*,\n*[r.terraflow](r.terraflow.md)*, and *[r.basins.fill](r.basins.fill.md)*\nmodules can be used to fill in subbasins prior to processing with\n*r.drain*.\n\n*r.drain* will not give sane results at the region boundary. On outer\nrows and columns bordering the edge of the region, the flow direction is\nalways directly out of the map. In this case, the user could try\nadjusting the region extents slightly with *g.region* to allow\nadditional outlet paths for *r.drain*.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of input movement direction map associated with the cost surface",
+          "name": "direction",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output drain vector map",
+          "name": "drain",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation or cost surface raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of starting point(s) (E,N)",
+          "name": "start_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting vector points map(s)",
+          "name": "start_points",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_drain(input,  direction=None,  output,  drain=None,  start_coordinates=None,  start_points=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.drain.md;xml:interface-description",
+      "token_estimate": 2244,
+      "tool": "r.drain"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.flow* generates flowlines using a combined raster-vector approach\n(see [Mitasova and Hofierka\n1993](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/hmg.rev1.ps) and\n[Mitasova et al.\n1995](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/ijgis.html)) from\nan input **elevation** raster map (integer or floating point), and\noptionally an input **aspect** raster map and/or an input **barrier**\nraster map.\n\nThere are three possible output raster maps which can be produced in any\ncombination simultaneously: a vector map **flowline** of flowlines, a\nraster map **flowlength** of flowpath lengths, and a raster map\n**flowaccumulation** of flowline densities (which are equal upslope\ncontributed areas per unit width, when multiplied by resolution).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [],
+      "flags": [
+        "-u  Compute upslope flowlines instead of default downhill flowlines",
+        "-3  3D lengths instead of 2D",
+        "-m  Use less memory, at a performance penalty"
+      ],
+      "notes": "Aspect used for input must follow the same rules as aspect computed in\nother modules (see *[v.surf.rst](v.surf.rst.md)* or\n*[r.slope.aspect](r.slope.aspect.md)*).\n\nOutput **flowline** is generated downhill. The line segments of flowline\nvectors have endpoints on edges of a grid formed by drawing imaginary\nlines through the centers of the cells in the elevation map. Flowlines\nare generated from each cell downhill by default; they can be generated\nuphill using the flag **-u**. A flowline stops if its next segment would\nreverse the direction of flow (from up to down or vice-versa), cross a\nbarrier, or arrive at a cell with undefined elevation or aspect. Another\noption, **skip**, indicates that only the flowlines from every val-th\ncell are to be included in **flowline**. The default **skip** is\n`max(1,\u00a0<rows in elevation>/50,\u00a0<cols in elevation>/50)`. A high\n**skip** usually speeds up processing time and often improves the\nreadability of a visualization of **flowline**.\n\nFlowpath length output is given in a raster map **flowlength**. The\nvalue in each grid cell is the sum of the planar lengths of all segments\nof the flowline generated from that cell. If the flag **-3** is given,\nelevation is taken into account in calculating the length of each\nsegment.\n\nFlowline density downhill or uphill output is given in a raster map\n**flowaccumulation.** The value in each grid cell is the number of\nflowlines which pass through that grid cell, that means the number of\nflowlines from the entire map which have segment endpoints within that\ncell. With the **-m** flag less memory is used as aspect at each cell is\ncomputed on the fly. This option incurs a severe performance penalty. If\nthis flag is given, the **aspect** input map (if any) will be ignored.\nThe **barrier** parameter is a raster map name with non-zero values\nrepresenting barriers as input.\n\nFor best results, use input elevation maps with high precision units\n(e.g., centimeters) so that flowlines do not terminate prematurely in\nflat areas. To prevent the creation of tiny flowline segments with\nimperceivable changes in elevation, an endpoint which would land very\nclose to the center of a grid cell is quantized to the exact center of\nthat cell. The maximum distance between the intercepts along each axis\nof a single diagonal segment and another segment of 1/2 degree different\naspect is taken to be \"very close\" for that axis. Note that this\ndistance (the so-called \"quantization error\") is about 1-2% of the\nresolution on maps with square cells.\n\nThe values in length maps computed using the **-u** flag represent the\ndistances from each cell to an upland flat or singular point. Such\ndistances are useful in water erosion modeling for computation of the LS\nfactor in the standard form of USLE. Uphill flowlines merge on ridge\nlines; by redirecting the order of the flowline points in the output\nvector map, dispersed waterflow can be simulated. The density map can be\nused for the extraction of ridge lines.\n\nComputing the flowlines downhill simulates the actual flow (also known\nas the raindrop method). These flowlines tend to merge in valleys; they\ncan be used for localization of areas with waterflow accumulation and\nfor the extraction of channels. The downslope flowline density\nmultiplied by the resolution can be used as an approximation of the\nupslope contributing area per unit contour width. This area is a measure\nof potential water flux for the steady state conditions and can be used\nin the modeling of water erosion for the computation of the unit stream\npower based LS factor or sediment transport capacity.\n\n*r.flow* has been designed for modeling erosion on hillslopes and has\nrather strict conditions for ending flowlines. It is therefore not very\nsuitable for the extraction of stream networks or delineation of\nwatersheds unless a DEM without pits or flat areas is available\n(*[r.fill.dir](r.fill.dir.md)* can be used to fill pits).\n\nTo label the vector flowlines automatically, the user can use\n*[v.category](v.category.md)* (add categories).\n\n### Algorithm background\n\n*r.flow* uses an original vector-grid algorithm which uses an infinite\nnumber of directions between 0.0000... and 360.0000... and traces the\nflow as a line (vector) in the direction of gradient (rather than from\ncell to cell in one of the 8 directions = D-infinity algorithm). They\nare traced in any direction using aspect (so there is no limitation to 8\ndirections here). The D8 algorithm produces zig-zag lines. The value in\nthe outlet is very similar for *r.flow* algorithm (because it is\nessentially the watershed area), however the spatial distribution of\nflow, especially on hillslopes is quite different. It is still a 1D flow\nrouting so the dispersal flow is not accurately described, but still\nbetter than D8.\n\n*r.flow* uses a single flow algorithm, i.e. all flow is transported to a\nsingle cell downslope.\n\n### Diagnostics\n\n```sh\nElevation raster map resolution differs from current region resolution\n```\n\nThe resolutions of all input raster maps and the current region must\nmatch (see *[g.region](g.region.md)*).\n\n```sh\nResolution too unbalanced\n```\n\nThe difference in length between the two axes of a grid cell is so great\nthat quantization error is larger than one of the dimensions. Resample\nthe map and try again.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of input aspect raster map",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input barrier raster map",
+          "name": "barrier",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Maximum number of segments per flowline",
+          "name": "bound",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow accumulation raster map",
+          "name": "flowaccumulation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow path length raster map",
+          "name": "flowlength",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow line vector map",
+          "name": "flowline",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of cells between flowlines",
+          "name": "skip",
+          "options": [],
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_flow(elevation,  aspect=None,  barrier=None,  skip=None,  bound=None,  flowline=None,  flowlength=None,  flowaccumulation=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.flow.md;xml:interface-description",
+      "token_estimate": 2256,
+      "tool": "r.flow"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.fill.dir* filters and generates a depressionless elevation map and a\nflow direction map from a given raster elevation map. The method adopted\nto filter the elevation map and rectify it is based on the paper titled\n\"Extracting topographic structure from digital elevation model data for\ngeographic information system analysis\" by S.K. Jenson and J.O. Domingue\n(1988).\n\nThe procedure takes an elevation layer as input and initially fills all\nthe depressions with one pass across the layer. Next, the flow direction\nalgorithm tries to find a unique direction for each cell. If the\nwatershed program detects areas with pothholes, it delineates this area\nfrom the rest of the area and once again the depressions are filled\nusing the neighborhood technique used by the flow direction routine. The\nfinal output will be a depressionless elevation layer and a unique flow\ndirection layer.\n\nThis (D8) flow algorithm performs as follows: At each raster cell the\ncode determines the slope to each of the 8 surrounding cells and assigns\nthe flow direction to the highest slope out of the cell. If there is\nmore than one equal, non-zero slope then the code picks one direction\nbased on preferences that are hard-coded into the program. If the\nhighest slope is flat and in more than one direction then the code first\ntries to select an alternative based on flow directions in the adjacent\ncells. *r.fill.dir* iterates that process, effectively propagating flow\ndirections from areas where the directions are known into the area where\nthe flow direction cannot otherwise be resolved.\n\nThe **format** parameter is the type of format at which the user wishes\nto create the flow **direction** map. The flow direction map can be\nencoded in GRASS aspect format, ANSWERS (Beasley et.al, 1982), or\nAGNPS (Young et.al, 1985) format, so that it can be readily used as\ninput to other GRASS modules or the aforementioned hydrological\nmodels. The *grass* format gives the same category values as\n*[r.slope.aspect](r.slope.aspect.md)* gives for aspect, i.e. angles in\ndegrees counter-clockwise from east in 45 degree increments. The *agnps*\nformat gives category values from 1-8, with 1 facing north and\nincreasing values in the clockwise direction. The *answers* format gives\ncategory values from 0-360 degrees, with 0 (represented as 360) facing\neast and values increasing in the counter-clockwise direction at 45\ndegree increments. In all cases, NULL (no data) values are used for\ncells where direction cannot be determined.\n\nIn case of local problems, those unfilled areas can be stored\noptionally. Each unfilled area in this maps is numbered. The **-f** flag\ninstructs the program to fill single-cell pits but otherwise to just\nfind the undrained areas and exit. With the **-f** flag set the program\nwrites an elevation map with just single-cell pits filled, a direction\nmap with unresolved problems and a map of the undrained areas that were\nfound but not filled. This option was included because filling DEMs was\noften not the best way to solve a drainage problem. These options let\nthe user get a partially-fixed elevation map, identify the remaining\nproblems and fix the problems appropriately.\n\nIn some cases it may be necessary to run *r.fill.dir* repeatedly (using\noutput from one run as input to the next run) before all of problem\nareas are filled.\n\nThe resulting depressionless elevation raster map can further be\nprocessed to derive slopes and other attributes required by other\nhydrological models.\n\nAs any GRASS module, *r.fill.dir* respects the computational region\nsettings. Thus, the module can be used to generate a flow direction map\nfor any sub-area within the full raster map layer. Also, *r.fill.dir*\nwill take into account an active raster mask.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "r.fill.dir input=ansi.elev output=ansi.fill.elev direction=ansi.asp",
+        "# set computational region to elevation map\ng.region raster=elev_lid792_1m -p\n# generate depressionless DEM and related maps\nr.fill.dir input=elev_lid792_1m output=elev_lid792_1m_filled \\\n           direction=elev_lid792_1m_dir areas=elev_lid792_1m_error\n\n# generate elevation map of pixelwise differences to see obtained terrain alterations\nr.mapcalc \"elev_lid792_1m_diff = elev_lid792_1m_filled - elev_lid792_1m\"\nr.colors elev_lid792_1m_diff color=differences\n\n# assess univariate statistics of differences\nr.univar -e elev_lid792_1m_diff\n\n# vectorize filled areas (here all fills are of positive value, see r.univar output)\nr.mapcalc \"elev_lid792_1m_fill_area = if(elev_lid792_1m_diff > 0.0, 1, null() )\"\nr.to.vect input=elev_lid792_1m_fill_area output=elev_lid792_1m_fill_area type=area\n\n# generate shaded terrain for better visibility of results\nr.relief input=elev_lid792_1m_filled output=elev_lid792_1m_filled_shade\n\nd.mon wx0\nd.shade shade=elev_lid792_1m_filled_shade color=elev_lid792_1m_filled\nd.vect elev_lid792_1m_fill_area type=boundary color=red"
+      ],
+      "flags": [
+        "-f  Find unresolved areas only"
+      ],
+      "notes": "- The *r.fill.dir* module can be used not only to fill depression, but\n  also to detect water bodies or potential water bodies based on the\n  nature of the terrain and the digital elevation model used.\n- Not all depressions are errors in digital elevation models. In fact,\n  many are wetlands and as Jenkins and McCauley (2006) note careless use\n  of depression filling may lead to unintended consequences such as loss\n  of wetlands.\n- Although many hydrological algorithms require depression filling,\n  advanced algorithms such as those implemented in\n  *[r.watershed](r.watershed.md)* and *[r.sim.water](r.sim.water.md)* do\n  not require depressionless digital elevation model to work.\n- The flow direction map can be visualized with\n  *[d.rast.arrow](d.rast.arrow.md)*.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output raster map of problem areas",
+          "name": "areas",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name for output flow direction map for depressionless elevation raster map",
+          "name": "direction",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "grass",
+          "description": "Aspect direction format",
+          "name": "format",
+          "options": [
+            "agnps",
+            "answers",
+            "grass"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output depressionless elevation raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_fill_dir(input,  output,  direction,  areas=None,  format=\"grass\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.fill.dir.md;xml:interface-description",
+      "token_estimate": 1701,
+      "tool": "r.fill.dir"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.sunhours* calculates sun elevation and sun azimuth angles for the\ngiven time of day and each grid cell in the current region.\nAdditionally, the photoperiod (sunshine hours on flat terrain) can be\ncalculated.\n\nSun elevation, height, height angle, or solar altitude angle is the\nangle in degrees between the horizon and a line that points from the\nsite towards the centre of the sun.\n\nThe sun azimuth angle is here defined as the azimuth angle in degrees of\nthe sun from due north in a clockwise direction.\n\nThe time used here is defined such that 12:00 (high noon) is the time\nwhen the sun has reached its highest point in the sky at the current\nsite, unless the *-t* flag is used in which case time is interpreted as\nGreenwich standard time.\n\nIf a *sunhour* output map is specified, the module calculates sunshine\nhours for the given day. This option requires both Greenwhich standard\ntime and the use of the SOLPOS algorithm by NREL.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "# set computational region to North Carolina state extent\ng.region n=318500 s=-16000 w=124000 e=963000 res=500 -p\nr.sunhours elevation=sun_elev year=2010 month=10 day=11 hour=14 minute=00\n\n# visualize\nd.mon wx0\nd.rast sun_elev\nd.vect nc_state type=boundary\nd.legend sun_elev -s",
+        "g.region -p\nr.sunhours sunhour=photoperiod_doy_001 year=2012 day=1"
+      ],
+      "flags": [
+        "-t  Time is local sidereal time, not Greenwich standard time",
+        "-s  Do not use SOLPOS algorithm of NREL"
+      ],
+      "notes": "To consider also cast shadow effects of the terrain, *r.sun* has to be\nused.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Output raster map with solar azimuth angle",
+          "name": "azimuth",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Day",
+          "name": "day",
+          "options": [],
+          "required": true,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Output raster map with solar elevation angle",
+          "name": "elevation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "12",
+          "description": "Hour",
+          "name": "hour",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0",
+          "description": "Minutes",
+          "name": "minute",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Month",
+          "name": "month",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0",
+          "description": "Seconds",
+          "name": "second",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Output raster map with sunshine hours",
+          "name": "sunhour",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Year",
+          "name": "year",
+          "options": [],
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_sunhours(elevation=None,  azimuth=None,  sunhour=None,  year,  month=None,  day,  hour=12,  minute=0,  second=0,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.sunhours.md;xml:interface-description",
+      "token_estimate": 632,
+      "tool": "r.sunhours"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.water.outlet* generates a watershed basin from a drainage direction\nmap and a set of coordinates representing the outlet point of the watershed.\n\nInput drainage direction map indicates the \"aspect\" for each cell.\nMultiplying positive values by 45 will give the direction in degrees\nthat the surface runoff will travel from that cell. The value -1\nindicates that the cell is a depression area. Other negative values\nindicate that surface runoff is leaving the boundaries of the current\ngeographic region. The absolute value of these negative cells indicates\nthe direction of flow. This raster map is generated from\n*[r.watershed](r.watershed.md)*.\n\nOutput raster map values of one (1) indicate the watershed basin. Values\nof zero (0) are not in the watershed basin.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "In the context of this program, a watershed basin is the region upstream\nof an outlet point. Thus, if the user chooses an outlet point on a hill\nslope, the resulting map will be a thin sliver of land representing the\noverland slope uphill of the point.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Coordinates of outlet point",
+          "name": "coordinates",
+          "options": [],
+          "required": true,
+          "type": "east,north"
+        },
+        {
+          "default": null,
+          "description": "Name of input drainage direction map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output watershed basin map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_water_outlet(input,  output,  coordinates,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.water.outlet.md;xml:interface-description",
+      "token_estimate": 463,
+      "tool": "r.water.outlet"
+    }
+  ],
+  "omissions": [
+    "r.drain: EXAMPLES",
+    "r.drain: DESCRIPTION (truncated)",
+    "r.fill.dir: EXAMPLES",
+    "r.sunhours: EXAMPLES"
+  ],
+  "tokens": 7295,
+  "tool": null
+}

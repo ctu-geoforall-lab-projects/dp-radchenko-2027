@@ -1,0 +1,234 @@
+{
+  "cards": [
+    {
+      "alternatives": [
+        "r.mapcalc \u2014 expression-based classification"
+      ],
+      "constraints": [],
+      "description": "*v.to.rast* transforms GRASS vector map layers into GRASS raster map\nlayer format. Optionally, attributes can be converted to raster category\nlabels.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "db.describe -c table=vect_map\n\nncols:3\nColumn 1: CAT\nColumn 2: SPEED\nColumn 3: WIDTH",
+        "v.to.rast input=vect_map output=raster_map attribute_column=SPEED type=line"
+      ],
+      "flags": [
+        "-d  All cells touched by the line will be set, not only those on the render path"
+      ],
+      "notes": "In order to avoid unexpected results, the type of vector features should\nalways be specified. The default is to convert all vector features, but\nif only e.g. areas should be converted use *type=area* rather than\n*type=point,line,area*.\n\n*v.to.rast* will only affect data in areas lying inside the boundaries\nof the current geographic region. A grid cell belongs to the area where\nthe grid cell center falls into.\n\nBefore running *v.to.rast*, the user should therefore ensure that the\ncurrent geographic region is correctly set and that the region\nresolution is at the desired level.\n\nEither the ***column*** parameter or the ***value*** parameter must be\nspecified. The ***use*** option may be specified alone when using the\n*dir* option.\n\n***use*** options are:\n\n- *attr* - read values from attribute table (default)\n- *cat* - read values from category\n- *value* - use value specified by ***value*** option\n- *z* - use z coordinate (points or contours only)\n- *dir* - line direction in degrees counterclockwise from east (lines\n  only)\n\nThe ***column*** parameter uses an existing column from the vector map\ndatabase table as the category value in the output raster map. Existing\ntable columns can be shown by using *[db.describe](db.describe.md)*.\n\nAn empty raster map layer will be created if the vector map layer has\nnot been assigned category/attribute labels (e.g., through use of\n[v.category option=add](v.category.md)).\n\nOtherwise:\n\n- Labeled areas and/or centroids will produce filled raster coverages\n  with edges that straddle the original area boundary **as long as the\n  boundary is NOT labeled**.  \n  (Use `v.category option=del type=boundary` to remove.)\n- Labeled lines and boundaries will produce lines of raster cells which\n  touch the original vector line. This tends to be more aggressive than\n  area-only conversions.\n- Points and orphaned centroids will be converted into single cells on\n  the resultant raster map.\n\n**Line directions** are given in degrees counterclockwise from east.\n\nRaster category labels are supported for all of *use=* except *use=z*.\n\nThe **-d** flag applies only to lines and boundaries, the default is to\nset only those cells on the render path (thin line).\n\nBoundaries (usually without categories) can be rasterized with\n\n```sh\nv.to.rast type=boundary layer=-1 use=value\n```",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of column for 'attr' parameter (data type must be numeric)",
+          "name": "attribute_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of column used as raster category labels",
+          "name": "label_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of color definition column (with RRR:GGG:BBB entries)",
+          "name": "rgb_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Source of raster values",
+          "name": "use",
+          "options": [
+            "attr",
+            "cat",
+            "value",
+            "z",
+            "dir"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Raster value (for use=value)",
+          "name": "value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_rast(input,  layer=\"1\",  type=\"point,line,area\",  cats=None,  where=None,  output,  use,  attribute_column=None,  rgb_column=None,  label_column=None,  value=1,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.rast.md;xml:interface-description",
+      "token_estimate": 1294,
+      "tool": "v.to.rast"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The *v.dissolve* module is used to merge adjacent or overlapping\nfeatures in a vector map that share the same category value. The\nresulting merged feature(s) retain this category value.\n\n![Areas with the same attribute value (first image) are merged\ninto one (second image)](v_dissolve_zipcodes.png)\n![Areas with the same attribute value (first image) are merged\ninto one (second image)](v_dissolve_towns.png)  \n*Figure: Areas with the same attribute value (first image) are merged\ninto one (second image).*\n\nInstead of dissolving features based on the category values, the user\ncan define an integer or string column using the **column** parameter.\nIn that case, features that share the same value in that column are\ndissolved. Note, the newly created layer does not retain the category\n(cat) values from the input layer.\n\nNote that multiple areas with the same category or the same attribute\nvalue that are not adjacent are merged into one entity, which consists\nof multiple features, i.e., a multipart feature.\n\n### Attribute aggregation\n\nThe attributes of merged areas can be aggregated using various\naggregation methods. The specific methods available depend on the\nbackend used for aggregation. Two aggregate backends (specified with the\n**aggregate_backend** parameter) are available, *univar* and *sql*. The\nbackend is determined automatically based on the requested methods. When\nthe function is one of the *SQL* build-in aggregate functions, the *sql*\nbackend is used. Otherwise, the *univar* backend is used.\n\nThe default behavior is intended for interactive use and testing. For\nscripting and other automated usage, explicitly specifying the backend\nwith the **aggregate_backend** parameter is strongly recommended. When\nchoosing, note that the *sql* aggregate backend, regardless of the\nunderlying database, will typically perform significantly better than\nthe *univar* backend.\n\n#### Aggregation using univar backend\n\nWhen *univar* is used, the methods available are the ones which\n*v.db.univar* uses by default, i.e., *n*, *min*, *max*, *range*, *mean*,\n*mean_abs*, *variance*, *stddev*, *coef_var*, and *sum*.\n\n#### Aggregation using sql backend\n\nWhen the *sql* backend is used, the methods depend on the SQL database\nbackend used for the attribute table of the input vector. For SQLite,\nthere are at least the following [built-in aggregate\nfunctions](https://www.sqlite.org/lang_aggfunc.html): *count*, *min*,\n*max*, *avg*, *sum*, and *total*. For PostgreSQL, the list of [aggregate\nfunctions](https://www.postgresql.org/docs/current/functions-aggregate.html)\nis much longer and includes, e.g., *count*, *min*, *max*, *avg*, *sum*,\n*stddev*, and *variance*.\n\n#### Defining the aggregation method\n\nIf only the parameter **aggregate_columns** is provided, all the\nfollowing aggregation statistics are calculated: *n*, *min*, *max*,\n*mean*, and *sum*. If the *univar* backend is specified, all the\navailable methods for the *univar* backend are used.\n\nThe **aggregate_methods** parameter can be used to specify which\naggregation statistics should be computed. Alternatively, the parameter\n**aggregate_columns** can be used to specify the method using SQL\nsyntax. This provides the highest flexibility, and it is suitable for\nscripting. The SQL statement should specify both the column and the\nfunctions applied, e.g.,\n\n```sh\naggregate_columns=\"sum(cows) / sum(animals)\".\n```\n\nNote that when the **aggregate_columns** parameter is used, the *sql*\nbackend should be used. In addition, the **aggregate_columns** and\n**aggregate_methods** cannot be used together.\n\nFor convenience, certain methods, namely *n*, *count*, *mean*, and\n*avg*, are automatically converted to the appropriate name for the\nselected backend. However, for scripting, it is recommended to specify\nthe appropriate method (function) name for the backend, as the\nconversion is a heuristic that may change in the future.\n\nIf the **result_columns** is not provided, each method is applied to\neach column specified by **aggregate_columns**. This results in a column\nfor each of the combinations. These result columns have auto-generated\nnames based on the aggregate column and method. For example, setting the\nfollowing parameters:\n\n```sh\naggregate_columns=A,B\naggregate_methods=sum,n\n```\n\nresults in the following columns: A_sum, A_n, B_sum, B_n. See the\nExamples section.\n\nIf the **result_column** is provided, each method is applied only once\nto the matching column in the aggregate column list, and the result will\nbe available under the name of the matching result column. For example,\nsetting the following parameter:\n\n```sh\naggregate_columns=A,B\naggregate_methods=sum,max\nresult_column=sum_a, n_b\n```\n\nresults in the column *sum_a* with the sum of the values of *A* and the\ncolumn *n_b* with the max of *B*. Note that the number of items in\n**aggregate_columns**, **aggregate_methods** (unless omitted), and\n**result_column** needs to match, and no combinations are created on the\nfly. See the Examples section.\n\nFor scripting, it is recommended to specify all resulting column names,\nwhile for interactive use, automatically created combinations are\nexpected to be beneficial, especially for exploratory analysis.\n\nThe type of the result column is determined based on the method\nselected. For *n* and *count*, the type is INTEGER and for all other\nmethods, it is DOUBLE. Aggregate methods that produce other types\nrequire the type to be specified as part of the **result_columns**. A\ntype can be provided in **result_columns** using the SQL syntax\n`name type`, e.g., `sum_of_values double precision`. Type specification\nis mandatory when SQL syntax is used in **aggregate_columns** (and\n**aggregate_methods** is omitted).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.dissolve input=undissolved output=dissolved",
+        "g.copy vect=soils_general,mysoils_general\nv.dissolve mysoils_general output=mysoils_general_families column=GSL_NAME"
+      ],
+      "flags": [],
+      "notes": "GRASS defines a vector area as a composite entity consisting of a set of\nclosed boundaries and a centroid. The centroids must contain a category\nnumber (see *v.centroids*), this number is linked to area attributes and\ndatabase links.\n\nMultiple attributes may be linked to a single vector entity through\nnumbered fields referred to as layers. Refer to *v.category* for more\ndetails.\n\nMerging of areas can also be accomplished using `v.extract -d` which\nprovides some additional options. In fact, *v.dissolve* is simply a\nfront-end to that module. The use of the *column* parameter adds a call\nto *v.reclass* before.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Backend for attribute aggregation",
+          "name": "aggregate_backend",
+          "options": [
+            "sql",
+            "univar"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Names of attribute columns to get aggregate statistics for",
+          "name": "aggregate_columns",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Aggregate statistics method (e.g., sum)",
+          "name": "aggregate_methods",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column used to dissolve features",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name.",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "New attribute column names for aggregate statistics results",
+          "name": "result_columns",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_dissolve(input,  layer=\"1\",  column=None,  output,  aggregate_columns=None,  aggregate_methods=None,  result_columns=None,  aggregate_backend=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.dissolve.md;xml:interface-description",
+      "token_estimate": 2338,
+      "tool": "v.dissolve"
+    }
+  ],
+  "omissions": [],
+  "tokens": 3632,
+  "tool": null
+}

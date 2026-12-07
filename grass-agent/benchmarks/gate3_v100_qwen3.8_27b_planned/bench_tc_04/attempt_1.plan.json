@@ -1,0 +1,59 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "boundary_region is a vector polygon map containing area features suitable for rasterization",
+      "The 30-meter resolution is applied via the v.to.rast resolution parameter"
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "resolution=30",
+          "type=area"
+        ],
+        "id": 1,
+        "inputs": [
+          "boundary_region"
+        ],
+        "intent": "Rasterize boundary_region vector polygons to a 30-meter raster",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_region_raster"
+        ],
+        "tool": "v.to.rast"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 491,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 602,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.to.rast",
+    "r.to.vect",
+    "r.import",
+    "r.region",
+    "r.to.rast3",
+    "r.grow.distance",
+    "r.carve",
+    "v.in.region",
+    "v.what.rast",
+    "v.neighbors",
+    "r.walk",
+    "r.cost"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

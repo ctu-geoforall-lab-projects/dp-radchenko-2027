@@ -1,0 +1,10 @@
+from grass.tools import Tools
+tools = Tools()
+
+tools.v_surf_rst(
+    input="elev_points",
+    output="bench_interpolated_elevation",
+    tension=40.0,
+    smooth="data",
+    stdev=0.1
+)

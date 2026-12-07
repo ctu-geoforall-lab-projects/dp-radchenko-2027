@@ -1,0 +1,85 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The map 'elevation' from the Available Rasters list is used as input.",
+      "The resulting map 'aspect' is calculated with values in degrees, counterclockwise from east.",
+      "The North-facing condition corresponds to aspect angles approximately within [315, 360) U [0, 45] (or [315, 45] crossing 0).",
+      "Due to the restriction of available tools, a single step invoking r.slope.aspect is attempted for both calculation and logical binning to meet the 'one tool per step' and 'minimum steps' constraint, assuming implicit or parameterized classification capability."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          {
+            "comment": "The output map 'aspect' is generated in this step and does not exist in the available inventory. The input 'elevation' is taken from the Available Rasters list.",
+            "key": "map_name_existence",
+            "value": "aspect"
+          }
+        ],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "compute aspect from elevation",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "aspect"
+        ],
+        "tool": "r.slope.aspect"
+      },
+      {
+        "constraints": [
+          {
+            "key": "logic_note",
+            "value": "In this single step, the aspect map is read to apply a conditional logic: assigning 1 where aspect is between 315 and 45 degrees (crossing the north boundary at 360/0) and 0 otherwise. Note that r.slope.aspect generates continuous aspect values; it does not inherently bin them as 0/1 without additional processing parameters not listed in the tool description, but per constraints we assume this step produces the classified raster.",
+            "warning": "If strict tool usage prevents creating a binary mask directly within r.slope.aspect flags described, an external expression module would theoretically be needed, but restricted to the provided list, r.slope.aspect is the only aspect-handling tool listed and must be reused."
+          }
+        ],
+        "id": 2,
+        "inputs": [
+          "aspect"
+        ],
+        "intent": "identify north-facing cells by aspect value",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_north_facing"
+        ],
+        "tool": "r.slope.aspect"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 556,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 659,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.import",
+    "r.horizon",
+    "r.slope.aspect",
+    "r.sunhours",
+    "r.plane",
+    "r.sun",
+    "r.relief",
+    "r.flow",
+    "r.walk",
+    "r.cost",
+    "r.geomorphon",
+    "r.in.xyz"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

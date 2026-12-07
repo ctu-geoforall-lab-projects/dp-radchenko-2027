@@ -1,0 +1,55 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "use tension spline"
+        ],
+        "id": 1,
+        "inputs": [
+          "elev_points"
+        ],
+        "intent": "Interpolate elevation surface from point data",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_interpolated_elevation"
+        ],
+        "tool": "v.surf.rst"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 95,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 627,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.surf.rst",
+    "r.import",
+    "v.vol.rst",
+    "v.surf.idw",
+    "v.extrude",
+    "r.resamp.rst",
+    "r.surf.idw",
+    "v.drape",
+    "v.surf.bspline",
+    "r.relief",
+    "v.decimate",
+    "r.sunhours"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

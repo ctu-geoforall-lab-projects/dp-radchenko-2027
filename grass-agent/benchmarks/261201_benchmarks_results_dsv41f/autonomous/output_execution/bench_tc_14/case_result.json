@@ -1,0 +1,268 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [],
+      "ast_sha256": "360f80fed543c4f32d78efd1789825e84d0a9d418b2d06fcf68ed9ee185e5d21",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "b0ba0b4af16d598596ba52911cea96f51bbe7194cd719bbbb5d872a470878cf5",
+      "completion_tokens": 328,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": "AttributeError: 'ToolResult' object has no attribute 'get'",
+      "exit_code": 1,
+      "failing_tool": null,
+      "failure_mode": "general_exception",
+      "inspected_maps": [
+        "roadsmajor"
+      ],
+      "latency_s": 13.78003846699903,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 3798,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "runtime_failed",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 5177,
+      "react_completion_tokens": 539,
+      "react_prompt_tokens": 6271,
+      "react_turns": 3,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": false,
+      "semantic_passed": null,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "runtime",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 3,
+      "tool_calls": [
+        {
+          "args": {
+            "map_name": "roadsmajor"
+          },
+          "status": "ok",
+          "tokens": 101,
+          "tool": "describe_vector",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "v.clean"
+          },
+          "status": "ok",
+          "tokens": 2881,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "v.info"
+          },
+          "status": "ok",
+          "tokens": 917,
+          "tool": "get_manual_card",
+          "turn": 2
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    },
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=363 (minimum 1)",
+          "expected": 1,
+          "observed": 363,
+          "output": "bench_roads_clean",
+          "passed": true,
+          "query": "v.info -t map=bench_roads_clean",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=line, expected line",
+          "expected": "line",
+          "observed": "line",
+          "output": "bench_roads_clean",
+          "passed": true,
+          "query": "v.info -t map=bench_roads_clean",
+          "tolerance": null
+        },
+        {
+          "check": "any_of",
+          "detail": "any_of satisfied: alternative 1: all required columns present; alternative 2: missing columns ['STNAME']",
+          "expected": [
+            [
+              "cat",
+              "ROAD_NAME"
+            ],
+            [
+              "cat",
+              "STNAME"
+            ]
+          ],
+          "observed": [
+            [
+              "cat",
+              "MAJORRDS_",
+              "ROAD_NAME",
+              "MULTILANE",
+              "PROPYEAR",
+              "OBJECTID",
+              "SHAPE_LEN"
+            ],
+            [
+              "cat",
+              "MAJORRDS_",
+              "ROAD_NAME",
+              "MULTILANE",
+              "PROPYEAR",
+              "OBJECTID",
+              "SHAPE_LEN"
+            ]
+          ],
+          "output": "bench_roads_clean",
+          "passed": true,
+          "query": "v.info -c map=bench_roads_clean",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "c2582dabf953012ebce608927f002a088e1910d9c77b213ef7625c2591ff1fbd",
+      "autonomous_fallback": false,
+      "budget_tier": "runtime",
+      "code_sha256": "b3edbf1bed88a2de3a3420a6fc83bbc86dfe68969062048c55ddf49f9971e84f",
+      "completion_tokens": 375,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 8.014600227999836,
+      "log_path": "attempt_2.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "bench_roads_break",
+          "bench_roads_break_errors",
+          "bench_roads_clean",
+          "bench_roads_clean_errors"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 2,
+      "outcome": "executed_ok",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 4882,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_2.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_2.stderr",
+      "stdout_path": "attempt_2.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 1,
+    "runtime_used": 1,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "single_tool",
+  "completed_at": "2026-12-01T15:21:11+00:00",
+  "failure_mode_transitions": [
+    "general_exception",
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": false,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Clean the road network vector by removing duplicate line segments and snapping nodes with a 1-meter threshold. Write the cleaned roads to bench_roads_clean.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_14",
+  "tier": 1,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

@@ -1,0 +1,55 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The tool r.mask is used to create a mask from the vector map lakes, assigning 1 to lake cells and 0 elsewhere. The output name bench_lakes_mask follows the task requirement."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "lakes"
+        ],
+        "intent": "create binary mask from lake vector",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_lakes_mask"
+        ],
+        "tool": "r.mask"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 138,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 604,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.lake",
+    "r.mask",
+    "r.random",
+    "r.buffer",
+    "r.clump",
+    "r.plane",
+    "r.neighbors",
+    "r.fill.stats",
+    "r.category",
+    "r.region",
+    "r.in.pdal",
+    "r.patch"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

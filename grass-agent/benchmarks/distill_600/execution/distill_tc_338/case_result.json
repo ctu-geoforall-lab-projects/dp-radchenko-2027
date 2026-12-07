@@ -1,0 +1,165 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=2019304 (minimum 1)",
+          "expected": 1,
+          "observed": 2019304,
+          "output": "distill_elev_slope_deg_raw",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_elev_slope_deg_raw",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=7 (minimum 1)",
+          "expected": 1,
+          "observed": 7,
+          "output": "distill_steep12_elev110_mask",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_steep12_elev110_mask",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "068b3b9fb9a6469503408a3354d7589574e2c0c37d70a1eae8b1551abc747149",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "71977525935a52839f74d60edc7bb3dcbc41bec42382f05e84dca6f86e36076f",
+      "completion_tokens": 234,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 41.529036449999694,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7241,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.slope.aspect: EXAMPLES",
+        "r.slope.aspect: DESCRIPTION (truncated)",
+        "r.mask: EXAMPLES",
+        "r.mask: DESCRIPTION (truncated)",
+        "r.mask: NOTES (truncated)",
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.import: DESCRIPTION (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_elev_slope_deg_raw",
+          "distill_steep12_elev110_mask"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7106,
+      "react_completion_tokens": 143,
+      "react_prompt_tokens": 8006,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.slope.aspect",
+        "r.null",
+        "r.mask",
+        "v.extract",
+        "r.import"
+      ],
+      "seeded_layers": [
+        "elevation"
+      ],
+      "seeded_matched_layers": [
+        "elevation"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "r.mapcalc"
+          },
+          "status": "ok",
+          "tokens": 1243,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T18:37:39+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Compute the terrain slope in degrees from the elevation raster on its native grid as distill_elev_slope_deg_raw, then extract all cells steeper than 12 degrees with an elevation above 110 meters into a binary raster named distill_steep12_elev110_mask (1 where both conditions hold, null elsewhere).",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_338",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

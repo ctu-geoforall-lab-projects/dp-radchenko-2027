@@ -1,0 +1,209 @@
+{
+  "generated_at": "2026-12-02T20:51:35+00:00",
+  "prompt_suite": "benchmarks/distill_600/prompts_600.json",
+  "prompt_sha256": "1df82280485a2d01c4edb7e9936ff4eff7e69044aa1c2ef4295d8f9b32d47d91",
+  "expectations_file": "benchmarks/distill_600/distill_expectations_600.json",
+  "expectations_sha256": "f446a847a6ecff8ede0812383399d3f2b83a978c8bef4f0ff30f75b6b67955f8",
+  "semantic_assertions": true,
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "pipeline": "seeded-autonomous",
+  "num_ctx": 16384,
+  "timeout_s": 180,
+  "doc_sections": "all",
+  "dataset": "/home/rhea/grassdata/nc_basic_spm_grass7",
+  "permanent_hash_before": "7ee9b49d11264d9497dd28358260dd5a7dccf719f2dbbc9a6c4d2b7fcd56630e",
+  "permanent_hash_after": "7ee9b49d11264d9497dd28358260dd5a7dccf719f2dbbc9a6c4d2b7fcd56630e",
+  "permanent_unchanged": true,
+  "wind_checked": 43,
+  "wind_mutations": 0,
+  "leaked_scratch_dirs": [],
+  "cases_total": 600,
+  "verified": 568,
+  "excluded": 32,
+  "train": 510,
+  "val": 58,
+  "split_policy": "deterministic stratified per-(tier,category) shuffle; train=510 val=58 (val_target=58, min_val=57, max_val=68, train_limit=510, alloc={(1, 'single_tool'):27, (2, 'edge_case'):8, (2, 'multi_step'):23})",
+  "exclusions": [
+    {
+      "id": "distill_tc_030",
+      "reason": "pass_at_executed is false"
+    },
+    {
+      "id": "distill_tc_046",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_103",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_130",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_156",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_179",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_193",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_201",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_203",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_205",
+      "reason": "pass_at_executed is false"
+    },
+    {
+      "id": "distill_tc_211",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_222",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_228",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_247",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_252",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_278",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_285",
+      "reason": "pass_at_executed is false"
+    },
+    {
+      "id": "distill_tc_293",
+      "reason": "pass_at_executed is false"
+    },
+    {
+      "id": "distill_tc_294",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_300",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_331",
+      "reason": "pass_at_executed is false"
+    },
+    {
+      "id": "distill_tc_342",
+      "reason": "pass_at_executed is false"
+    },
+    {
+      "id": "distill_tc_363",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_383",
+      "reason": "pass_at_executed is false"
+    },
+    {
+      "id": "distill_tc_401",
+      "reason": "pass_at_executed is false"
+    },
+    {
+      "id": "distill_tc_406",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_432",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_446",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_463",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_473",
+      "reason": "pass_at_executed is false"
+    },
+    {
+      "id": "distill_tc_492",
+      "reason": "semantic assertions failed"
+    },
+    {
+      "id": "distill_tc_594",
+      "reason": "pass_at_executed is false"
+    }
+  ],
+  "run_meta": {
+    "attempt1_source": "fresh",
+    "autonomous_fallbacks": 26,
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "cases_completed": 40,
+    "cases_semantic": 40,
+    "cases_total": 40,
+    "context_overflow_events": 0,
+    "dataset": "nc_basic_spm_grass7",
+    "doc_sections": "schema,description,notes,examples",
+    "duplicate_tool_calls": 1,
+    "grass_version": "8.5.0",
+    "harness": "gate3",
+    "layer_inspections": 0,
+    "leaked_scratch_dirs": [],
+    "manual_budget_failures": 0,
+    "manual_cards_rendered": 40,
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "not_evaluated": [],
+    "num_ctx": 16384,
+    "permanent_hash_after": "7ee9b49d11264d9497dd28358260dd5a7dccf719f2dbbc9a6c4d2b7fcd56630e",
+    "permanent_hash_before": "7ee9b49d11264d9497dd28358260dd5a7dccf719f2dbbc9a6c4d2b7fcd56630e",
+    "pilot_expectations_hash": "f446a847a6ecff8ede0812383399d3f2b83a978c8bef4f0ff30f75b6b67955f8",
+    "pilot_reviewed": true,
+    "pilot_suite_hash": "1df82280485a2d01c4edb7e9936ff4eff7e69044aa1c2ef4295d8f9b32d47d91",
+    "pipeline": "seeded-autonomous",
+    "plan_attempts": 0,
+    "plan_fallbacks": 0,
+    "plan_repairs": 0,
+    "provider": "openai-compat",
+    "react_turns_total": 40,
+    "replans": 0,
+    "report_path": "/home/rhea/Downloads/grass-agent-opencode/benchmarks/distill_600/gate3_report.md",
+    "resumed": false,
+    "seeded_cards_total": 200,
+    "seeded_layers_total": 58,
+    "shortlist_shortfalls": 0,
+    "suites": [
+      "prompts_600.json"
+    ],
+    "timeout_s": 180,
+    "tool_calls_total": 40,
+    "tool_swaps": 0,
+    "tool_timeout_s": 15,
+    "wind_checked": 43,
+    "wind_mutations": 0
+  }
+}

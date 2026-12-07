@@ -1,0 +1,58 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "Using 'roadsmajor' as the closest available map to the referenced 'road network'; no dedicated 'roads' or 'road_network' map exists in the inventory.",
+      "Interpreting 'named road features' as vector features whose 'name' attribute column is non-null."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "select features where name IS NOT NULL"
+        ],
+        "id": 1,
+        "inputs": [
+          "roadsmajor"
+        ],
+        "intent": "Extract road features that have a non-null name attribute from the major road network",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_named_roads"
+        ],
+        "tool": "v.extract"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 0,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 0,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.extract",
+    "r.import",
+    "v.net.distance",
+    "v.net.components",
+    "v.net.allpairs",
+    "v.select",
+    "v.clip",
+    "v.net.bridge",
+    "v.net.centrality",
+    "v.net.connectivity",
+    "v.net.flow",
+    "v.net.path"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

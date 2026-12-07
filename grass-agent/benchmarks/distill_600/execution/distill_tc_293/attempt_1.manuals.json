@@ -1,0 +1,652 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.distance* finds the nearest element in vector map (**to**) for\nelements in vector map (**from**). Various information about the\nvectors' relationships (distance, category, etc.) may be uploaded to the\nattribute table attached to the first vector map, or printed to\n'stdout'. A new vector map may be created where lines connecting nearest\npoints on features are written. **dmin** and/or **dmax** can be used to\nlimit the search radius (in lat-long projects to be given in meters\nsince they are calculated as geodesic distances on a sphere).\n\nFor lines to lines, say line A to line B, *v.distance* calculates the\nshortest distance of each vertex in A with each segment (not vertex) in\nB. The module then calculates the shortest distance of each vertex in B\nto each segment in A. The overall shortest distance of A points to B\nsegments and B points to A segments is used. Additionally, *v.distance*\nchecks for intersections. In case of intersections, the first\nintersection found is used and the distance set to zero.\n\nFor lines to areas, the distance is set to zero if a line is (partially)\ninside an area. The first point of the line that is inside the area is\nused as common point. The distance is also set to zero if the line\nintersects with the outer ring or any of the inner rings (isles), in\nwhich case the fist intersection is used as common point.\n\nFor areas to areas, the module checks first for overlap or if one area\nis (partially) inside the other area. This is computationally quite\nintensive. If the outer rings of the two areas do not overlap, the\ndistance is calculated as above for lines to lines, treating the outer\nrings as two lines. Again, the first point encountered falling into an\narea is used as common point, or the first intersection point.\n\nFor anything else than points to lines, there can be several common\nlocations with zero distance, and the common location would then be the\nresult of an overlay consisting of several points, lines, or areas.\n*v.distance* selects in these cases a single point, and does not create\nan overlay like *[v.overlay](v.overlay.md)*. In this implementation, any\nshared point is as good as any other. Calculating an intersection is\ncostlier than to check if a vertex is inside a polygon. For example, if\na vertex of the boundary of the 'to' area is inside the 'from' area, it\nis a common location. For speed reasons, the distance is then set to\nzero and no further tests are done.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-p  First column is always category of 'from' feature called from_cat",
+        "-a  Output may be written to stdout using the '-p' flag or uploaded to a new table created by the 'table' option; multiple 'upload' options may be used.",
+        "-s"
+      ],
+      "notes": "If a nearest feature does not have a category, the attribute column is\nupdated to NULL.\n\nThe upload **column**(s) must already exist. Create one with\n*[v.db.addcolumn](v.db.addcolumn.md)*.\n\nIn lat-long projects *v.distance* gives distances (*dist*, *from_along*,\nand *to_along*) not in degrees but in meters calculated as geodesic\ndistances on a sphere.\n\nIf one or both of the input vector maps are 3D, the user is notified\naccordingly.\n\nThe *-p* flag prints the results to standard output. By default the\noutput is in form of a linear matrix. If only only variable is uploaded\nand a square matrix is desired, the user can set the *-s* flag.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Column name(s) where values specified by 'upload' option will be uploaded",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "-1",
+          "description": "Maximum distance or -1 for no limit",
+          "name": "dmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "-1",
+          "description": "Minimum distance or -1 for no limit",
+          "name": "dmin",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of existing vector map (from)",
+          "name": "from",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (from)",
+          "name": "from_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Feature type (from)",
+          "name": "from_type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map containing lines connecting nearest elements",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "pipe",
+          "description": "Field separator for printing output to stdout",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for new attribute table",
+          "name": "table",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of existing vector map (to)",
+          "name": "to",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name of nearest feature (used with upload=to_attr)",
+          "name": "to_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (to)",
+          "name": "to_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Feature type (to)",
+          "name": "to_type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Values describing the relation between two nearest features",
+          "name": "upload",
+          "options": [
+            "cat",
+            "dist",
+            "to_x",
+            "to_y",
+            "to_along",
+            "to_angle",
+            "to_attr"
+          ],
+          "required": true,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_distance(from,  from_layer=\"1\",  from_type=\"point,line,area\",  to,  to_layer=\"1\",  to_type=\"point,line,area\",  output=None,  dmax=-1,  dmin=-1,  upload,  column=None,  to_column=None,  table=None,  separator=\"pipe\",  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.distance.md;xml:interface-description",
+      "token_estimate": 1605,
+      "tool": "v.distance"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-c  Perform cross-validation procedure without raster approximation",
+        "-t  Use scale dependent tension",
+        "-d  Output partial derivatives instead of topographic parameters"
+      ],
+      "notes": "*v.surf.rst* uses regularized spline with tension for approximation from\nvector data. The module does not require input data with topology,\ntherefore both level1 (no topology) and level2 (with topology) vector\npoint data are supported. Additional points are used for approximation\nbetween each 2 points on a line if the distance between them is greater\nthan specified **dmax**. If **dmax** is small (less than cell size) the\nnumber of added data points can be vary large and slow down\napproximation significantly. The implementation has a segmentation\nprocedure based on quadtrees which enhances the efficiency for large\ndata sets. Special color tables are created by the program for output\nraster maps.\n\nTopographic parameters are computed directly from the approximation\nfunction so that the important relationships between these parameters\nare preserved. The equations for computation of these parameters and\ntheir interpretation is described in [Mitasova and Hofierka,\n1993](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/hmg.rev1.ps) or\nNeteler and Mitasova, 2004. Slopes and aspect are computed in degrees\n(0-90 and 1-360 respectively). The aspect raster map has value 0\nassigned to flat areas (with slope less than 0.1%) and to singular\npoints with undefined aspect. Aspect points downslope and is 90 to the\nNorth, 180 to the West, 270 to the South and 360 to the East, the values\nincrease counterclockwise. Curvatures are positive for convex and\nnegative for concave areas. Singular points with undefined curvatures\nhave assigned zero values.\n\nTension and smoothing allow user to tune the surface character. For most\nlandscape scale applications the default values should provide adequate\nresults. The program gives warning when significant overshoots appear in\nthe resulting surface and higher tension or smoothing should be used.\n\nTo select parameters that will produce a surface with desired\nproperties, it is useful to know that the method is scale dependent and\nthe tension works as a rescaling parameter (high tension \"increases the\ndistances between the points\" and reduces the range of impact of each\npoint, low tension \"decreases the distance\" and the points influence\neach other over longer range). Surface with tension set too high behaves\nlike a membrane (rubber sheet stretched over the data points) with peak\nor pit (\"crater\") in each given point and everywhere else the surface\ngoes rapidly to trend. If digitized contours are used as input data,\nhigh tension can cause artificial waves along contours. Lower tension\nand higher smoothing is suggested for such a case.\n\nSurface with **tension** set too low behaves like a stiff steel plate\nand overshoots can appear in areas with rapid change of gradient and\nsegmentation can be visible. Increase in tension should solve the\nproblems.\n\nThere are two options how **tension** can be applied in relation to\n**dnorm** (dnorm rescales the coordinates depending on the average data\ndensity so that the size of segments with **segmax=**40 points is around\n1 - this ensures the numerical stability of the computation):\n\n[...]",
+      "omissions": [
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output aspect raster map",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output cross-validation errors vector point map",
+          "name": "cvdev",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output deviations vector point map",
+          "name": "deviations",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Maximum distance between points on isoline (to insert additional points)",
+          "name": "dmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Minimum distance between points (to remove almost identical points). Default value is half of the smaller resolution of the current region",
+          "name": "dmin",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output surface elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of raster map used as mask",
+          "name": "mask",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output mean curvature raster map",
+          "name": "mcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "300",
+          "description": "Minimum number of points for approximation in a segment (>segmax)",
+          "name": "npmin",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "1",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map showing overlapping windows",
+          "name": "overwin",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output profile curvature raster map",
+          "name": "pcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Anisotropy scaling factor",
+          "name": "scalex",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "40",
+          "description": "Maximum number of points in a segment",
+          "name": "segmax",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope raster map",
+          "name": "slope",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Smoothing parameter",
+          "name": "smooth",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of the attribute column with smoothing parameters",
+          "name": "smooth_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output tangential curvature raster map",
+          "name": "tcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "40.",
+          "description": "Tension parameter",
+          "name": "tension",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Anisotropy angle (in degrees counterclockwise from East)",
+          "name": "theta",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map showing quadtree segmentation",
+          "name": "treeseg",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of the attribute column with values to be used for approximation",
+          "name": "zcolumn",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Conversion factor for values used for approximation",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_surf_rst(input,  layer=\"1\",  zcolumn=None,  where=None,  elevation=None,  slope=None,  aspect=None,  pcurvature=None,  tcurvature=None,  mcurvature=None,  deviations=None,  cvdev=None,  treeseg=None,  overwin=None,  nprocs=1,  mask=None,  tension=40.,  smooth=None,  smooth_column=None,  segmax=40,  npmin=300,  dmin=None,  dmax=None,  zscale=1.0,  theta=None,  scalex=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.surf.rst.md;xml:interface-description",
+      "token_estimate": 1956,
+      "tool": "v.surf.rst"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-e  Estimate resolution only",
+        "-n  Do not perform region cropping optimization",
+        "-l  Force Lat/Lon maps to fit into geographic coordinates (90N,S; 180E,W)",
+        "-o  Assume that the dataset has the same coordinate reference system (CRS) as the current project"
+      ],
+      "notes": "*r.import* checks the CRS metadata of the dataset to be imported against\nthe current project's CRS. If not identical a related error message is\nshown.  \nTo override this projection check (i.e. to use current project's CRS) by\nassuming that the dataset has the same CRS as the current project the\n**-o** flag can be used. This is also useful when geodata to be imported\ndo not contain any CRS metadata at all. The user must be sure that the\nCRS is identical in order to avoid introducing data errors.\n\n### Resolution\n\n*r.import* reports the estimated target resolution for each input band.\nThe estimated resolution will usually be some floating point number,\ne.g. 271.301. In case option **resolution** is set to *estimated*\n(default), this floating point number will be used as target resolution.\nSince the target resolution should be typically the rounded estimated\nresolution, e.g. 250 or 300 instead of 271.301, flag **-e** can be used\nfirst to obtain the estimate without importing the raster bands. Then\nthe desired resolution is set with option **resolution_value** and\noption **resolution**=*value*. For latlong projects, the resolution\nmight be set to arc seconds, e.g. 1, 3, 7.5, 15, and 30 arc seconds are\ncommonly used resolutions.\n\n### Resampling methods\n\nWhen reprojecting a map to a new spatial reference system, the projected\ndata is resampled with one of four different methods: nearest neighbor,\nbilinear, bicubic interpolation or lanczos.\n\nIn the following, common use cases are:\n\n**nearest** is the simplest method and the only possible method for\ncategorical data.\n\n**bilinear** does linear interpolation and provides smoother output than\n**nearest**. **bilinear** is recommended when reprojecting a DEM for\nhydrological analysis or for surfaces where overshoots must be avoided,\ne.g. precipitation should not become negative.\n\n**bicubic** produces smoother output than **bilinear**, at the cost of\novershoots. Here, valid pixels that are adjacent to NULL pixels or edge\npixels are set to NULL.\n\n**lanczos** produces the smoothest output of all methods and preserves\ncontrast best. **lanczos** is recommended for imagery. Both **bicubic**\nand **lanczos** preserve linear features. With **nearest** or\n**bilinear**, linear features can become zigzag features after\nreprojection.\n\nIn the bilinear, bicubic and lanczos methods, if any of the surrounding\ncells used to interpolate the new cell value are NULL, the resulting\ncell will be NULL, even if the nearest cell is not NULL. This will cause\nsome thinning along NULL borders, such as the coasts of land areas in a\nDEM. The bilinear_f, bicubic_f and lanczos_f interpolation methods can\nbe used if thinning along NULL edges is not desired. These methods \"fall\nback\" to simpler interpolation methods along NULL borders. That is, from\nlanczos to bicubic to bilinear to nearest.\n\nFor explanation of the **-l** flag, please refer to the\n[r.in.gdal](r.in.gdal.md) manual.\n\nWhen importing whole-world maps the user should disable map-trimming\nwith the **-n** flag. For further explanations of **-n** flag, please\nrefer the to [r.proj](r.proj.md) manual.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Input band(s) to select (default is all bands)",
+          "name": "band",
+          "options": [],
+          "required": false,
+          "type": "int | list[int] | str"
+        },
+        {
+          "default": "input",
+          "description": "Output raster map extent",
+          "name": "extent",
+          "options": [
+            "input",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of GDAL dataset to be imported",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "nearest",
+          "description": "Resampling method to use for reprojection",
+          "name": "resample",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic",
+            "lanczos",
+            "bilinear_f",
+            "bicubic_f",
+            "lanczos_f"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "estimated",
+          "description": "Resolution of output raster map (default: estimated)",
+          "name": "resolution",
+          "options": [
+            "estimated",
+            "value",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Resolution of output raster map (use with option resolution=value)",
+          "name": "resolution_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Title for resultant raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_import(input,  band=None,  memory=300,  output=None,  resample=\"nearest\",  extent=\"input\",  resolution=\"estimated\",  resolution_value=None,  title=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.import.md;xml:interface-description",
+      "token_estimate": 1445,
+      "tool": "r.import"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-n  Slower but uses less memory and includes points from outside region in the interpolation"
+      ],
+      "notes": "The amount of memory used by this program is related to the number of\nvector points in the current region. If the vector point map is very\ndense (i.e., contains many data points), the program may not be able to\nget all the memory it needs from the system. The time required to\nexecute is related to the resolution of the current region, after an\ninitial delay determined by the time taken to read the input vector\npoints map.\n\nNote that vector features without category in given **layer** are\n*skipped*.\n\nIf the user has a mask set, then interpolation is only done for those\ncells that fall within the mask. The module has two separate modes of\noperation for selecting the vector points that are used in the\ninterpolation:\n\nSimple, non-indexed mode (activated by **-n** flag)  \nWhen the **-n** flag is specified, all vector points in the input vector\nmap are searched through in order to find the **npoints** closest points\nto the centre of each cell in the output raster map. This mode of\noperation can be slow in the case of a very large number of vector\npoints.\n\nDefault, indexed mode  \nBy default (i.e. if **-n** flag is *not* specified), prior to the\ninterpolation, input vector points are indexed according to which output\nraster cell they fall into. This means that only cells nearby the one\nbeing interpolated need to be searched to find the **npoints** closest\ninput points, and the module can run many times faster on dense input\nmaps. It should be noted that:\n\n- Only vector points that lie within the current region are used in the\n  interpolation. If there are points outside the current region, this\n  may have an effect on the interpolated value of cells near the edges\n  of the region, and this effect will be more pronounced the fewer\n  points there are. If you wish to also include points outside the\n  region in the interpolation, then either use the **-n** flag, or set\n  the region to a larger extent (covering all input points) and use a\n  mask to limit interpolation to a smaller area.\n- If more than **npoints** points fall within a given cell then, rather\n  than interpolating, these points are aggregated by taking the mean.\n  This avoids the situation where some vector points can be discarded\n  and not used in the interpolation, for very dense input maps. Again,\n  use the **-n** flag if you wish to use only the **npoints** closest\n  points to the cell centre under all circumstances.\n\nThe **power** parameter defines an exponential distance weight. Greater\nvalues assign greater influence to values closer to the point to be\ninterpolated. The interpolation function peaks sharply over the given\ndata points for 0 \\< *p* \\< 1 and more smoothly for larger values. The\ndefault value for the power parameter is 2.\n\nBy setting **npoints**=1, the module can be used to calculate raster\nVoronoi diagrams (Thiessen polygons).",
+      "omissions": [
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of attribute column with values to interpolate",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "12",
+          "description": "Number of interpolation points",
+          "name": "npoints",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "2.0",
+          "description": "Power parameter",
+          "name": "power",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_surf_idw(input,  layer=\"1\",  column=None,  output,  npoints=12,  power=2.0,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.surf.idw.md;xml:interface-description",
+      "token_estimate": 1135,
+      "tool": "v.surf.idw"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.surf.idw* fills a grid cell (raster) matrix with interpolated values\ngenerated from input raster data points. It uses a numerical\napproximation technique based on distance squared weighting of the\nvalues of nearest data points. The number of nearest data points used to\ndetermined the interpolated value of a cell can be specified by the user\n(default: 12 nearest data points).\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-e  Output is the interpolation error"
+      ],
+      "notes": "*r.surf.idw* is a surface generation utility which uses inverse distance\nsquared weighting (as described in *Applied Geostatistics* by E. H.\nIsaaks and R. M. Srivastava, Oxford University Press, 1989) to assign\ninterpolated values. The implementation includes a customized data\nstructure somewhat akin to a sparse matrix which enhances the efficiency\nwith which nearest data points are selected. For latitude/longitude\nprojections, distances are calculated from point to point along a\ngeodesic.\n\nUnlike\n*[r.surf.idw2](https://grass.osgeo.org/grass8/manuals/addons/r.surf.idw2.html)*\n(addon), which processes all input data points in each interpolation\ncycle, *r.surf.idw* attempts to minimize the number of input data for\nwhich distances must be calculated. Execution speed is therefore a\nfunction of the search effort, and does not increase appreciably with\nthe number of input data points.\n\n*r.surf.idw* will generally outperform *r.surf.idw2* except when the\ninput data layer contains few non-zero data, i.e. when the cost of the\nsearch exceeds the cost of the additional distance calculations\nperformed by *r.surf.idw2*. The relative performance of these utilities\nwill depend on the comparative speed of boolean, integer and floating\npoint operations on a particular platform.\n\nWorst case search performance by *r.surf.idw* occurs when the\ninterpolated cell is located outside of the region in which input data\nare distributed. It therefore behooves the user to employ a mask when\ngeographic region boundaries include large areas outside the general\nextent of the input data.\n\nThe degree of smoothing produced by the interpolation will increase\nrelative to the number of nearest data points considered. The utility\nmay be used with regularly or irregularly spaced input data. However,\nthe output result for the former may include unacceptable\nnonconformities in the surface pattern.\n\n### Surface-generation error analysis\n\nThe **-e** flag option provides a standard surface-generation error\nanalysis facility. It produces an output raster map of the difference of\ninterpolated values minus input values for those cells whose input data\nare non-zero. For each interpolation cycle, the known value of the cell\nunder consideration is ignored, and the remaining input values are used\nto interpolate a result. The output raster map may be compared to the\ninput raster map to analyze the distribution of interpolation error.\nThis procedure may be helpful in choosing the number of nearest\nneighbors considered for surface generation.",
+      "omissions": [
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "12",
+          "description": "Number of interpolation points",
+          "name": "npoints",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_surf_idw(input,  output,  npoints=12,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.surf.idw.md;xml:interface-description",
+      "token_estimate": 1079,
+      "tool": "r.surf.idw"
+    }
+  ],
+  "omissions": [
+    "v.distance: EXAMPLES",
+    "v.surf.rst: DESCRIPTION (truncated)",
+    "v.surf.idw: DESCRIPTION (truncated)",
+    "r.surf.idw: DESCRIPTION (truncated)"
+  ],
+  "tokens": 7221,
+  "tool": null
+}

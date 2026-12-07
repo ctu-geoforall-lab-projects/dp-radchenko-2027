@@ -1,0 +1,74 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The 'streets' vector map contains a 'name' attribute for road features.",
+      "The 'boundary_region' vector map defines the area of interest for clipping."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "Select features with attribute 'name'"
+        ],
+        "id": 1,
+        "inputs": [
+          "streets"
+        ],
+        "intent": "Extract named road features",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "named_roads"
+        ],
+        "tool": "v.extract"
+      },
+      {
+        "constraints": [],
+        "id": 2,
+        "inputs": [
+          "named_roads",
+          "boundary_region"
+        ],
+        "intent": "Clip named roads to the region boundary",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_named_roads"
+        ],
+        "tool": "v.clip"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 190,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 566,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.extract",
+    "r.import",
+    "v.net.distance",
+    "v.net.components",
+    "v.net.allpairs",
+    "v.select",
+    "v.clip",
+    "v.net.bridge",
+    "v.net.centrality",
+    "v.net.connectivity",
+    "v.net.flow",
+    "v.net.path"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

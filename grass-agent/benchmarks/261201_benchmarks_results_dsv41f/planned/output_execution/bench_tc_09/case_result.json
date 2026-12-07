@@ -1,0 +1,154 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=810 (minimum 1)",
+          "expected": 1,
+          "observed": 810,
+          "output": "bench_elevation_double",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_elevation_double",
+          "tolerance": null
+        },
+        {
+          "check": "value_range",
+          "detail": "observed [115.224952697754, 304.525360107422], expected [115, 305]",
+          "expected": [
+            115,
+            305
+          ],
+          "observed": "115.224952697754\u2013304.525360107422",
+          "output": "bench_elevation_double",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_elevation_double",
+          "tolerance": null
+        },
+        {
+          "check": "mean",
+          "detail": "within 1.00% relative tolerance",
+          "expected": 220.975605585546,
+          "observed": 220.975605585546,
+          "output": "bench_elevation_double",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_elevation_double",
+          "tolerance": 0.01
+        }
+      ],
+      "ast_sha256": "c3819ee807a39a63a5f14b8b61c3d478eebd7bf14543e66b4354eb85d980763a",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "89741a1d48e6448b0a8c0d2ada32cb31dd19d1eeb185c725c52350d9978038ca",
+      "completion_tokens": 36,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 8.389927711999917,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7188,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.mapcalc: ALTERNATIVES",
+        "r.mapcalc: EXAMPLES",
+        "r.mapcalc: DESCRIPTION (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "bench_elevation_double"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "planned",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [
+        "r.mapcalc"
+      ],
+      "planner_completion_tokens": 344,
+      "planner_invocations": 1,
+      "planner_prompt_tokens": 633,
+      "prompt_tokens": 6639,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "edge_case",
+  "completed_at": "2026-12-01T14:51:12+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Multiply the elevation raster by 2 using raster map calculation and write the result to bench_elevation_double.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "planned",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_09",
+  "tier": 1,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

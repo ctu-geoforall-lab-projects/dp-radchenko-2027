@@ -1,0 +1,808 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-i  Create inverse mask",
+        "-r  Remove existing mask (overrides other options)"
+      ],
+      "notes": "The above method for specifying a \"mask\" may seem counterintuitive.\nAreas inside the mask are not hidden; areas outside the mask will be\nignored until the mask is removed.\n\n*r.mask* uses *r.reclass* to create a reclassification of an existing\nraster map and names it `MASK` by default. A reclass map takes up less\nspace, but is affected by any changes to the underlying map from which\nit was created. The user can select category values from the input\nraster to use in the mask with the *maskcats* parameter; if *r.mask* is\nrun from the command line, the category values listed in *maskcats* must\nbe quoted (see example below). Note that the *maskcats* can only be used\nif the input map is an integer map.\n\n### Different ways to create a mask\n\nMask can be created using *r.mask* or by creating a mask raster map\ndirectly.\n\nThe *r.mask* tool creates a mask with values 1 and NULL. By default,\n*r.mask* converts all non-NULL cells to 1. If a raster with ones (1) and\nNULLs values is used with *r.mask*, all raster cells with value 1 will\nbe included in the computation, while those with NULL will be masked\nout.\n\n```sh\nr.mapcalc -s \"map1 = if(row() < col(), 1, null())\"\nr.mask raster=map1\n```\n\nIf a binary map with zeros and ones as values is used with *r.mask*, and\nboth NULLs and zeros should be masked out, the **maskcats** parameter\ncan be used to specify the values that should be masked out:\n\n```sh\nr.mapcalc -s \"map2 = if(row() < col(), 1, 0)\"\nr.mask raster=map2 maskcats=\"0\"\n```\n\nMask can also be created directly using any tools that have a raster as\noutput, by naming the output raster `MASK` (or whatever the `GRASS_MASK`\nenvironment variable is set to). Both NULLs and zeros will be masked out\nin the raster mask. This allows for creation of a simple binary raster\nwith only ones and zeros where cells with zeros in the mask raster are\nexcluded from the computation (behaving as if they were NULL). A raster\nwith zeros and ones can be created and used directly as a mask by naming\nthe output raster `MASK`, e.g., using raster algebra:\n\n```sh\nr.mapcalc -s \"MASK = if(row() < col(), 1, 0)\"\n```\n\n### Handling of floating-point maps\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values (vector)",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (vector)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "\\\"*",
+          "description": "Raster values to use for mask",
+          "name": "maskcats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of raster map to use as mask",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of vector map to use as mask",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword (vector)",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_mask(raster=None,  maskcats=\"\\\"*,  vector=None,  layer=\"1\",  cats=None,  where=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.mask.md;xml:interface-description",
+      "token_estimate": 925,
+      "tool": "r.mask"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.rast3elev* creates a 3D volume map based on 2D elevation and value\nraster maps. If the 2d and 3d region settings are different, the 2d\nresolution will be adjust to the 3d resolution.\n\n![How r.to.rast3elev works](r.to.rast3elev.png)  \n*How r.to.rast3elev works*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "Simple Spearfish sample data set example\n\n```sh\ng.region raster=elevation.10m -p\ng.region res=200 res3=200 t=2000 b=0 tbres=20 -p\n\n# Write the values of raster map soils based on the elevation of elevation.10m\n# to the 3D map volev\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_l and fill the lower cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_l -l\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_u and fill the upper cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_u -u\n\n# Example with multiple elevation maps."
+      ],
+      "flags": [
+        "-u  Use the input map values to fill the upper cells",
+        "-l  Use the input map values to fill the lower cells",
+        "-m  Use 3D raster mask (if exists) with input map"
+      ],
+      "notes": "The height of the 2D elevation maps will be used to verify the position\nwithin the 3D region. If the cell value of the elevation raster maps is\nlocated within the 3D region, the cell value of the appropriate 2D input\nraster maps will be written to the associated 3D cell. There are flags\nand options to fill the upper and lower 3D cells with a specific value,\nor the input raster maps values.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map(s)",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the lower cells, default is null",
+          "name": "lower",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output 3D raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "32",
+          "description": "The maximum tile size in kilo bytes. Default is 32KB.",
+          "name": "tilesize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the upper cells, default is null",
+          "name": "upper",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_rast3elev(input,  elevation,  output,  upper=None,  lower=None,  tilesize=32,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.rast3elev.md;xml:interface-description",
+      "token_estimate": 714,
+      "tool": "r.to.rast3elev"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.relief* creates a raster shaded relief map based on current\nresolution settings and on sun altitude, azimuth, and z-exaggeration\nvalues entered by the user.\n\nThe parameters controlling the shading are:\n\n1. An **input** raster map to provide elevation values for the shaded\n    relief map. Typically, this would be a map layer of elevation;\n    however, any raster map layer can be named.\n2. The **altitude** of the sun in degrees above the horizon (a value\n    between 0 and 90 degrees).\n3. The **azimuth** of the sun in degrees to the east of north (a value\n    between 0 and 360 degrees; clockwise from north)\n4. The scaling parameter, which compensates for a different horizontal\n    **scale** than vertical scale. If **scale** is a number, then the\n    ewres and nsres are multiplied by that scale to calculate the\n    shading. (Default=1.0 for equivalent horizontal and vertical\n    scales.)\n5. The **zscale** exaggeration factor that changes the apparent relief\n    for the shaded relief map. This can be any positive (or negative)\n    floating point value. (default=1.0)\n6. Horizontal distances are calculated in meters, using geodesic\n    distances for a latitude-longitude projection. With an elevation map\n    measured in feet, the **units** option can be set to automatically\n    convert meters to international feet (0.3048 meters = 1 foot) or\n    survey feet (1200 / 3937 meters = 1 foot). The **units** parameter\n    overrides the **scale** parameter.\n\n*r.relief* assigns a grey-scale color table to the new shaded relief\nmap.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\nr.relief input=elevation output=elevation_shade",
+        "r.shade shade=elevation_shade color=elevation output=elevation_shaded"
+      ],
+      "flags": [],
+      "notes": "To visually improve the result of shade maps from low resolution\nelevation models, use *[r.resamp.interp](r.resamp.interp.md)* with\nbilinear or bicubic method to resample the DEM at higher resolution.\n*r.relief* is then run on the resampled DEM.\n\nThe current mask is ignored.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "30",
+          "description": "Altitude of the sun in degrees above the horizon",
+          "name": "altitude",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "270",
+          "description": "Azimuth of the sun in degrees to the east of north",
+          "name": "azimuth",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster (typically elevation) map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output shaded relief map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1",
+          "description": "Scale factor for converting meters to elevation units",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Elevation units (overrides scale factor)",
+          "name": "units",
+          "options": [
+            "intl",
+            "survey"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Factor for exaggerating relief",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_relief(input,  output,  altitude=30,  azimuth=270,  zscale=1,  scale=1,  units=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.relief.md;xml:interface-description",
+      "token_estimate": 892,
+      "tool": "r.relief"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*HIS* stands for hue, intensity, and saturation. *r.his* produces red,\ngreen and blue raster map layers providing a visually pleasing\ncombination of hue, intensity, and saturation values from two or three\nuser-specified raster map layers.\n\nThe human brain automatically interprets the vast amount of visual\ninformation available according to basic rules. Color, or *hue*, is used\nto categorize objects. Shading, or *intensity*, is interpreted as\nthree-dimensional texturing. Finally, the degree of haziness, or\n*saturation*, is associated with distance or depth. This program allows\ndata from up to three raster map layers to be combined into a color\nimage (in the form of separate red, green and blue raster map layers)\nwhich retains the original information in terms of *hue*, *intensity*,\nand *saturation*.\n\nWhile any raster map layer can be used to represent the hue information,\nmap layers with a few very distinct colors work best. Only raster map\nlayers representing continuously varying data like elevation, aspect,\nweights, intensities, or amounts can suitably be used to provide\nintensity and saturation information.\n\nFor example, a visually pleasing image can be made by using a watershed\nmap for the *hue* factor, an aspect map for the *intensity* factor, and\nan elevation map for *saturation*. (The user may wish to leave out the\nelevation information for a first try.) Ideally, the resulting image\nshould resemble the view from an aircraft looking at a terrain on a\nsunny day with a bit of haze in the valleys.\n\n### The Process\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-c  Use colors from color tables for NULL values"
+      ],
+      "notes": "The name is misleading. The actual conversion used is\n\n```sh\n  H.i.s + G.(1-s)\n\nwhere\n\n  H   is the R,G,B color from the hue map\n  i   is the red value from the intensity map\n  s   is the red value from the saturation map\n  G   is 50% gray (R = G = B = 0.5)\n\n```\n\nEither (but not both) of the intensity or the saturation map layers may\nbe omitted. This means that it is possible to produce output images that\nrepresent combinations of *his, hi,* or *hs*. The separate *red*,\n*green* and *blue* maps can be displayed on the graphics monitor using\n*[d.rgb](d.rgb.md)*, or combined into a composite RGB layer using\n*[r.composite](r.composite.md)*. Users wishing to simply display an\n*his* composite image without actually generating any layers should use\nthe program *[d.his](d.his.md)*.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Color to use instead of NULL values",
+          "name": "bgcolor",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of output layer to be used for blue",
+          "name": "blue",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of output layer to be used for green",
+          "name": "green",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of layer to be used for hue",
+          "name": "hue",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of layer to be used for intensity",
+          "name": "intensity",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name of output layer to be used for red",
+          "name": "red",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of layer to be used for saturation",
+          "name": "saturation",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_his(hue,  intensity=None,  saturation=None,  red,  green,  blue,  bgcolor=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.his.md;xml:interface-description",
+      "token_estimate": 1054,
+      "tool": "r.his"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "**r.support** allows the user to create and/or edit raster map support\ninformation. Editing of raster map color tables, category labels,\nheader, history, semantic label elements and title is supported.\nCategory labels can also be copied from another raster map.\n\n### Raster semantic labels and band management\n\nRaster semantic label concept is similar to dimension name in other GIS\nand remote sensing applications. Most common usage will be assigning a\nremote sensing platform sensor band identifier to the raster map\nmetadata, although any identifier is supported (see\n[i.band.library](i.band.library.md)). Raster semantic label is suggested\nto work with imagery classification tools.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.copy raster=landuse,my_landuse",
+        "r.support -s map=my_landuse"
+      ],
+      "flags": [
+        "-b  Delete the semantic label",
+        "-s  Update statistics (histogram, range)",
+        "-n  Create/reset the null file",
+        "-d  Delete the null file"
+      ],
+      "notes": "If metadata options such as **title** or **history** are given the\nmodule will run non-interactively. If only the map name is given\n*r.support* will run interactively within a terminal shell and the user\nwith be prompted for input.\n\nFreeform metadata information is stored in a \"`hist`\" file which may be\nappended to by using the **history** option. Currently this is limited\nto 50 lines of text with a maximum line length of 78 characters. Any\ninput larger than this will be wrapped to the next line. All other\nmetadata strings available as standard options are limited to 79\ncharacters.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Text to use for data description or keyword(s)",
+          "name": "description",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Text to append to the next line of the map's metadata file",
+          "name": "history",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Text file from which to load history Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "loadhistory",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name of raster map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Raster map from which to copy category table",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Text file in which to save history",
+          "name": "savehistory",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Semantic label e.g. S2_8A",
+          "name": "semantic_label",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Text to use for data source, line 1",
+          "name": "source1",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Text to use for data source, line 2",
+          "name": "source2",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Title for resultant raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Text to use for map data units",
+          "name": "units",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Text to use for map vertical datum",
+          "name": "vdatum",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_support(map,  title=None,  history=None,  units=None,  vdatum=None,  source1=None,  source2=None,  description=None,  raster=None,  loadhistory=None,  savehistory=None,  semantic_label=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.support.md;xml:interface-description",
+      "token_estimate": 878,
+      "tool": "r.support"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-d  Set from default region",
+        "-s  Only possible from the PERMANENT mapset",
+        "-p  Print the current region",
+        "-l  Print the current region in lat/long using the current ellipsoid/datum",
+        "-e  Print the current region extent",
+        "-c  Print the current region map center coordinates",
+        "-t  Print the current region in GMT style",
+        "-w  Print the current region in WMS style",
+        "-m  Print region resolution in meters (geodesic)",
+        "-n  The difference between the projection's grid north and true north, measured at the center coordinates of the current region.",
+        "-3  Print also 3D settings",
+        "-b  Print the maximum bounding box in lat/long on WGS84",
+        "-g  This flag is deprecated and will be removed in a future release. Use format=shell instead.",
+        "-f  Print in one line (flat) in shell script style (ignores format parameter)",
+        "-a  Align region to resolution (default = align to bounds, works only for 2D resolution)",
+        "-u  Do not update the current region",
+        "-o  Force update of the current region"
+      ],
+      "notes": "After all updates have been applied, the current region's southern and\nwestern boundaries are (silently) adjusted so that the north/south\ndistance is a multiple of the north/south resolution and that the\neast/west distance is a multiple of the east/west resolution.\n\nWith the **-a** flag all four boundaries are adjusted to be even\nmultiples of the resolution, aligning the region to the resolution\nsupplied by the user. The default is to align the region resolution to\nmatch the region boundaries.\n\nThe **-m** flag will report the region resolution in meters. The\nresolution is calculated by averaging the resolution at the region\nboundaries. This resolution is calculated by dividing the geodesic\ndistance in meters at the boundary by the number of rows or columns. For\nexample the east / west resolution (ewres) is determined from an average\nof the geodesic distances at the North and South boundaries divided by\nthe number of columns.\n\nThe **-p** (or **-g**) option is recognized last. This means that all\nchanges are applied to the region settings before printing occurs.\n\nThe ****format=shell** parameter prints the current region settings in shell\nscript style. This format can be given back to *g.region* on its command line.\nThis may also be used to save region settings as shell environment\nvariables with the UNIX eval command, \"`` eval `g.region -p format=shell` ``\".\n\nThe **-g** flag is deprecated and will be removed in a future release. Please\nuse **format=shell** instead.\n\nWith **-u** flag current region is not updated even if one or more\noptions for changing region is used (**res=**, **raster=**, etc). This\ncan be used for example to print modified region values for further use\nwithout actually modifying the current region. Similarly, **-o** flag\nforces to update current region file even when e.g., only printing was\nspecified. Flag **-o** was added in GRASS version 8 to simulate\n*g.region* behavior in prior versions when current region file was\nalways updated unless **-u** was specified.\n\n### Additional parameter information\n\nOption **zoom** shrinks current region settings to the smallest region\nencompassing all non-NULL data in the named raster map layer that fall\ninside the user's current region. In this way you can tightly zoom in on\nisolated clumps within a bigger map.\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Adjust region cells to cleanly align with this raster map",
+          "name": "align",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Value for the bottom edge",
+          "name": "b",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of columns in the new region",
+          "name": "cols",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Value for the eastern edge",
+          "name": "e",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "East-west 2D grid resolution",
+          "name": "ewres",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "East-west 3D grid resolution",
+          "name": "ewres3",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "shell",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of cells to add to each side of the current region extent",
+          "name": "grow",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Value for the northern edge",
+          "name": "n",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "North-south 2D grid resolution",
+          "name": "nsres",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "North-south 3D grid resolution",
+          "name": "nsres3",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Set region to match raster map(s)",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Set region to match 3D raster map(s) (both 2D and 3D values)",
+          "name": "raster_3d",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Set current region from named region",
+          "name": "region",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "2D grid resolution (north-south and east-west)",
+          "name": "res",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "3D grid resolution (north-south, east-west and top-bottom)",
+          "name": "res3",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of rows in the new region",
+          "name": "rows",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Value for the southern edge",
+          "name": "s",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Save current region settings in named region file",
+          "name": "save",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Value for the top edge",
+          "name": "t",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Top-bottom 3D grid resolution",
+          "name": "tbres",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Set region to match vector map(s)",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Value for the western edge",
+          "name": "w",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Shrink region until it meets non-NULL data from this raster map",
+          "name": "zoom",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        }
+      ],
+      "signature": "grass.tools.Tools.g_region(region=None,  raster=None,  raster_3d=None,  vector=None,  n=None,  s=None,  e=None,  w=None,  t=None,  b=None,  rows=None,  cols=None,  res=None,  res3=None,  nsres=None,  ewres=None,  nsres3=None,  ewres3=None,  tbres=None,  zoom=None,  align=None,  grow=None,  save=None,  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/g.region.md;xml:interface-description",
+      "token_estimate": 1712,
+      "tool": "g.region"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "Any ASCII TAB characters which may be in the label are replaced by\nspaces.\n\nThe output from *r.category* can be redirected into a file, or piped\ninto another program.\n\n### Input from a file\n\nThe **rules** option allows the user to assign category labels from\nvalues found in a file (without header). The label can refer to a single\ncategory, range of categories, floating point value, or a range of\nfloating point values. The format is given as follows (when separator is\nset to colon; no white space must be used after the separator):\n\n```sh\ncat:Label\nval1:val2:Label\n```\n\nIf the filename is given as \"-\", the category labels are read from\n`stdin`\n\n### Default and dynamic category labels\n\nDefault and dynamic category labels can be created for categories that\nare not explicitly labeled. The coefficient line can be followed by\nexplicit category labels which override the format label generation.\n\n```sh\n   0:no data\n   2:   .\n   5:   .             ## explicit category labels\n   7:   .\n```\n\nexplicit labels can be also of the form:\n\n```sh\n   5.5:5:9 label description\n   or\n   15:30  label description\n```\n\nIn the format line\n\n- `$1` refers to the value `num*5.0+1000` (ie, using the first 2\n  coefficients)\n- `$2` refers to the value `num*5.0+1005` (ie, using the last 2\n  coefficients)\n\n`$1.2` will print `$1` with 2 decimal places.\n\nAlso, the form `$?xxx$yyy$` translates into `yyy` if the category is 1,\nxxx otherwise. The `$yyy$` is optional. Thus\n\n`$1 meter$?s`\n\nwill become:  \n`1 meter` (for category 1)  \n`2 meters` (for category 2), etc.\n\n`label_format='Elevation: $1.2 to $2.2 feet' ## Format Statement`  \n`coefficients=\"5.0,1000,5.0,1005\" ## Coefficients`\n\nThe format and coefficients above would be used to generate the\nfollowing statement in creation of the format appropriate category\nstring for category \"num\":\n\n`sprintf(buff,\"Elevation: %.2f to %.2f feet\", num*5.0+1000, num*5.0*1005)`\n\nNote: while both the format and coefficient lines must be present a\nblank line for the format string will effectively suppress automatic\nlabel generation.\n\nTo use a \"`$`\" in the label without triggering the plural test, put\n\"`$$`\" in the format string.\n\nUse 'single quotes' when using a \"`$`\" on the command line to avoid\nunwanted shell substitution.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Dynamic label coefficients",
+          "name": "coefficients",
+          "options": [],
+          "required": false,
+          "type": "mult1,offset1,mult2,offset2"
+        },
+        {
+          "default": "none",
+          "description": "Color format",
+          "name": "color_format",
+          "options": [
+            "none",
+            "rgb",
+            "hex",
+            "triplet",
+            "hsv"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Output format ('plain', 'json')",
+          "name": "format",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Default label or format string for dynamic labeling",
+          "name": "label_format",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of raster map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Raster map from which to copy category table",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "File containing category label rules (or \"-\" to read from stdin) Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "rules",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "tab",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Comma separated value list",
+          "name": "values",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_category(map,  cats=None,  values=None,  separator=\"tab\",  raster=None,  rules=None,  format=None,  label_format=None,  coefficients=None,  color_format=\"none\",  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.category.md;xml:interface-description",
+      "token_estimate": 1095,
+      "tool": "r.category"
+    }
+  ],
+  "omissions": [
+    "r.mask: EXAMPLES",
+    "r.mask: DESCRIPTION (truncated)",
+    "r.mask: NOTES (truncated)",
+    "r.his: EXAMPLES",
+    "r.his: DESCRIPTION (truncated)",
+    "g.region: EXAMPLES",
+    "g.region: DESCRIPTION (truncated)",
+    "g.region: NOTES (truncated)",
+    "r.category: EXAMPLES",
+    "r.category: DESCRIPTION (truncated)"
+  ],
+  "tokens": 7269,
+  "tool": null
+}

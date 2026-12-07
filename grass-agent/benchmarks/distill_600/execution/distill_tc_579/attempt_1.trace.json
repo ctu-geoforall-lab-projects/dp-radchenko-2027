@@ -1,0 +1,51 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [
+    "hospitals"
+  ],
+  "manual_omissions": [],
+  "manual_tokens": 4085,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "v.to.db",
+    "v.delaunay",
+    "v.vect.stats",
+    "v.voronoi",
+    "v.drape"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "v.to.db",
+      "v.delaunay",
+      "v.vect.stats",
+      "v.voronoi",
+      "v.drape"
+    ],
+    "layers": [
+      "hospitals"
+    ],
+    "manual_tokens": 4085,
+    "matched_layers": [
+      "hospitals"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "v.to.db",
+      "v.delaunay",
+      "v.vect.stats",
+      "v.voronoi",
+      "v.drape"
+    ]
+  },
+  "synthesis_completion_tokens": 290,
+  "synthesis_prompt_tokens": 5519,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

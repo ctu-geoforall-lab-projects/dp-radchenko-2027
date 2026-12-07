@@ -1,0 +1,71 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.hull* computes the convex hull of a vector map and outputs the convex\nhull polygon as a vector area map. The convex hull, or convex envelope,\nfor an object or a set of objects is the minimal convex set containing\nthe given objects. This module creates a vector polygon containing all\nvector points or lines of the input map.\n\nIn the case of 3D input points, the hull will be a 3D hull as well,\nunless the user specifies the **-f** flag. The 3D hull will be composed\nof triangular faces.\n\n![Convex hull polygon](v_hull.png)  \n*Fig: Convex hull polygon created with v.hull*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-r  Limit to current region",
+        "-f  Create a 'flat' 2D hull even if the input is 3D points"
+      ],
+      "notes": "In order to use the **where** option the **layer** option must be set to\na positive number (the default is '-1' for 'all layers'), otherwise all\npoints from all layers will be used and the **cats** and **where**\noptions will be ignored.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_hull(input,  layer=\"-1\",  output,  cats=None,  where=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.hull.md;xml:interface-description",
+      "token_estimate": 447,
+      "tool": "v.hull"
+    }
+  ],
+  "omissions": [],
+  "tokens": 447,
+  "tool": null
+}

@@ -1,0 +1,30 @@
+{
+  "fallback": true,
+  "pipeline": "planned",
+  "plan": null,
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 294,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1250,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.import",
+    "v.segment",
+    "v.to.lines",
+    "v.build.polylines",
+    "v.in.lines",
+    "v.in.geonames",
+    "v.in.e00",
+    "v.to.points",
+    "v.to.3d",
+    "v.external",
+    "v.external.out",
+    "v.db.select"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": false
+  }
+}

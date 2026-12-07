@@ -1,0 +1,64 @@
+{
+  "autonomous_fallback": true,
+  "duplicate_tool_calls": 1,
+  "fallback_reason": "no_progress_stall",
+  "inspected_maps": [],
+  "manual_omissions": [],
+  "manual_tokens": 6224,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 124,
+  "react_prompt_tokens": 7451,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "v.buffer",
+    "r.to.vect",
+    "v.segment",
+    "v.to.points",
+    "v.overlay"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "v.buffer",
+      "r.to.vect",
+      "v.segment",
+      "v.to.points",
+      "v.overlay"
+    ],
+    "layers": [
+      "railroads",
+      "roadsmajor"
+    ],
+    "manual_tokens": 6224,
+    "matched_layers": [
+      "railroads",
+      "roadsmajor"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "v.buffer",
+      "r.to.vect",
+      "v.segment",
+      "v.to.points",
+      "v.overlay"
+    ]
+  },
+  "synthesis_completion_tokens": 167,
+  "synthesis_prompt_tokens": 6399,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "module_name": "v.overlay"
+      },
+      "cached": null,
+      "canonical_key": "get_manual_card:{\"module_name\": \"v.overlay\"}",
+      "observation": "Duplicate tool call rejected: get_manual_card({\"module_name\": \"v.overlay\"}) was already pre-fetched in Step 0. Refer to the earlier result above or emit the final executable Python script now.",
+      "status": "duplicate",
+      "tokens": 61,
+      "tool": "get_manual_card",
+      "turn": 1
+    }
+  ]
+}

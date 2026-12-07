@@ -1,0 +1,216 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=2019304 (minimum 1)",
+          "expected": 1,
+          "observed": 2019304,
+          "output": "bench_slope_contours",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_slope_contours",
+          "tolerance": null
+        },
+        {
+          "check": "value_range",
+          "detail": "observed [0.0, 80.0847091674805], expected [0, 90]",
+          "expected": [
+            0,
+            90
+          ],
+          "observed": "0.0\u201380.0847091674805",
+          "output": "bench_slope_contours",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_slope_contours",
+          "tolerance": null
+        },
+        {
+          "check": "mean",
+          "detail": "observed 6.78509856634099, expected 3.86452240667335, tolerance 5.00% (delta 2.92058 > 0.193226)",
+          "expected": 3.86452240667335,
+          "observed": 6.78509856634099,
+          "output": "bench_slope_contours",
+          "passed": false,
+          "query": "r.univar -g -r map=bench_slope_contours",
+          "tolerance": 0.05
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=122 (minimum 1)",
+          "expected": 1,
+          "observed": 122,
+          "output": "bench_contours",
+          "passed": true,
+          "query": "v.info -t map=bench_contours",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=line, expected line",
+          "expected": "line",
+          "observed": "line",
+          "output": "bench_contours",
+          "passed": true,
+          "query": "v.info -t map=bench_contours",
+          "tolerance": null
+        },
+        {
+          "check": "required_columns",
+          "detail": "all required columns present",
+          "expected": [
+            "cat",
+            "level"
+          ],
+          "observed": [
+            "cat",
+            "level"
+          ],
+          "output": "bench_contours",
+          "passed": true,
+          "query": "v.info -c map=bench_contours",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "9e545eac08dccb90ffee7e8b76e1d6ea397eccaf4cd157252e24fa5607e4c2e9",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "fe05dcc0b8cb39e642215b12a5c62383a4418fe80aa75888dccf04b20029dc21",
+      "completion_tokens": 99,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "elevation"
+      ],
+      "latency_s": 14.129026889801025,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 3889,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [
+          "bench_slope_contours"
+        ],
+        "vector": [
+          "bench_contours"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 5204,
+      "react_completion_tokens": 62,
+      "react_prompt_tokens": 1617,
+      "react_turns": 2,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": false,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 3,
+      "tool_calls": [
+        {
+          "args": {
+            "map_name": "elevation"
+          },
+          "status": "ok",
+          "tokens": 107,
+          "tool": "describe_raster",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "r_slope_aspect"
+          },
+          "status": "ok",
+          "tokens": 3210,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "r_contour"
+          },
+          "status": "ok",
+          "tokens": 679,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-01T14:49:46+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": false,
+  "prompt": "Compute slope from the elevation raster and generate 10-meter contour lines. Write the slope to bench_slope_contours and the contours to bench_contours.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "qwen2.5-coder:32b",
+    "num_ctx": 16384,
+    "pipeline": "autonomous",
+    "provider": "ollama",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_05",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

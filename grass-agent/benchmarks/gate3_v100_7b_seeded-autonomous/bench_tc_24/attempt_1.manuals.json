@@ -1,0 +1,353 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.lake* fills a lake to a target water level from a given start point.\nThe user can think of it as *[r.grow](r.grow.md)* with additional checks\nfor elevation. The resulting raster map contains cells with values\nrepresenting lake depth and NULL for all other cells beyond the lake.\nLake depth is reported relative to specified water level (specified\nlevel = 0 depth).\n\nThis module uses a 3x3 moving window approach to find all cells that\nmatch three criteria and to define the lake:\n\n- cells are below the specified elevation (i.e., water level);\n- cells are connected with an initial cell (seed or coordinates pair\n  value);\n- cells are not NULL or masked.\n\nThe water level must be in DEM units.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-n  Use negative depth values for lake raster map",
+        "-o  Overwrite seed map with result (lake) map"
+      ],
+      "notes": "The seed (starting) point can be a raster map with at least one cell\nvalue greater than zero, or a seed point can be specified as an E, N\ncoordinate pair. If the seed is specified as a coordinate pair, an\nadditional check is done to make sure that the target water level is\nabove the level of the DEM. When a raster map is used as a seed,\nhowever, no such checks are done. Specifying a target water level below\nsurface represented by DEM will result in an empty map. Note: a raster\nlake map created in a previous run can also be used as a seed map for a\nnew run to simulate rising water levels.\n\nThe module will create a new map (**lake=foo**) or can be set to replace\nthe input (**seed=bar**) map if the **-o** flag is used. The user can\nuse **-o** flag to create animations of rising water level without\nproducing a separate map for each frame. An initial seed map must be\ncreated to start the sequence, and will be overwritten during subsequent\nruns with resulting water levels maps (i.e., a single file serves for\nboth input and output).\n\nNegative output (the **-n** flag) is useful for visualisations in NVIZ.\nIt equals the mapcalc's expression *\"negative = 0 - positive\"*.\n\n### r.mapcalc equivalent - for GRASS hackers\n\nThis module was initially created as a script using\n*[r.mapcalc](r.mapcalc.md)*. This had some limitations - it was slow and\nno checks where done to find out required iteration count. The shell\nscript code (using *[r.mapcalc](r.mapcalc.md)*) used in the original\nscript is shown below:\n\n```sh\n${seedmap} = if( ${dem}, \\\nif( if( isnull(${seedmap}),0,${seedmap} > 0), ${wlevel}-${dem}, \\\n if( \\\n  if(isnull(${seedmap}[-1,0]),0, ${seedmap}[-1,0] > 0 && ${wlevel} > ${dem}) ||\\\n  if(isnull(${seedmap}[-1,1]),0, ${seedmap}[-1,1] > 0 && ${wlevel} > ${dem}) ||\\\n  if(isnull(${seedmap}[0,1]), 0, ${seedmap}[0,1] > 0  && ${wlevel} > ${dem}) ||\\\n  if(isnull(${seedmap}[1,1]), 0, ${seedmap}[1,1] > 0  && ${wlevel} > ${dem}) ||\\\n  if(isnull(${seedmap}[1,0]), 0, ${seedmap}[1,0] > 0  && ${wlevel} > ${dem}) ||\\\n  if(isnull(${seedmap}[1,-1]),0, ${seedmap}[1,-1] > 0 && ${wlevel} > ${dem}) ||\\\n  if(isnull(${seedmap}[0,-1]),0, ${seedmap}[0,-1] > 0 && ${wlevel} > ${dem}) ||\\\n  if(isnull(${seedmap}[-1,-1]),0, ${seedmap}[-1,-1] > 0 && ${wlevel} > ${dem}),\\\n ${wlevel}-${dem}, null() )))\n```\n\nThe `${seedmap}` variable is replaced by seed map names, `${dem}` with\nDEM map name, and `${wlevel}` with target water level. To get single\nwater level, this code block is called with same level numerous times\n(in a loop) as the lake grows by single cells during single run.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Seed point coordinates",
+          "name": "coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "lake",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Input raster map with given starting point(s) (at least 1 cell > 0)",
+          "name": "seed",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Water level",
+          "name": "water_level",
+          "options": [],
+          "required": true,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_lake(elevation,  water_level,  lake=None,  coordinates=None,  seed=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.lake.md;xml:interface-description",
+      "token_estimate": 1259,
+      "tool": "r.lake"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.mask* facilitates the creation and management of a raster mask to\ncontrol raster operations. While the computational region specifies the\nextent (rectangular bounding box) and resolution, the mask specifies the\narea that should be considered for the operations and area which should\nbe ignored. The mask is represented as a raster map called `MASK` by\ndefault.\n\nThe mask is applied when *reading* an existing GRASS raster map, for\nexample when used as an input map in a module. The mask will block out\ncertain areas of a raster map from analysis and/or display, by \"hiding\"\nthem from sight of other GRASS modules. Data falling within the\nboundaries of the mask can be modified and operated upon by other GRASS\nraster modules; data falling outside the mask is treated as if it were\nNULL.\n\nBy default, *r.mask* converts any non-NULL value in the input map,\nincluding zero, to 1. All these areas will be part of the mask (see the\nnotes for more details). To only convert specific values (or range of\nvalues) to 1 and the rest to NULL, use the *maskcats* parameter.\n\nBecause the mask raster map created with *r.mask* is actually only a\nreclass map named `MASK` by default, it can be copied, renamed, removed,\nand used in analyses, just like other GRASS raster maps.\n\nThe user should be aware that a mask remains in place until it is\nremoved or renamed. To remove a mask and restore raster operations to\nnormal (i.e., all cells of the current region), remove the mask by\nsetting the **-r** flag (`r.mask -r`). Alternatively, a mask can be\nremoved using *g.remove* or by renaming it to any other name with\n*g.rename*.\n\nThe `GRASS_MASK` environment variable can be used to specify the raster\nmap which will be used as a mask. If the environment variable is not\ndefined, the name `MASK` is used instead.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# set computation region to lakes raster map\ng.region raster=lakes -p\n# use lakes as mask\nr.mask raster=lakes\n# get statistics for elevation pixels of lakes:\nr.univar elevation",
+        "r.mask -r"
+      ],
+      "flags": [
+        "-i  Create inverse mask",
+        "-r  Remove existing mask (overrides other options)"
+      ],
+      "notes": "The above method for specifying a \"mask\" may seem counterintuitive.\nAreas inside the mask are not hidden; areas outside the mask will be\nignored until the mask is removed.\n\n*r.mask* uses *r.reclass* to create a reclassification of an existing\nraster map and names it `MASK` by default. A reclass map takes up less\nspace, but is affected by any changes to the underlying map from which\nit was created. The user can select category values from the input\nraster to use in the mask with the *maskcats* parameter; if *r.mask* is\nrun from the command line, the category values listed in *maskcats* must\nbe quoted (see example below). Note that the *maskcats* can only be used\nif the input map is an integer map.\n\n### Different ways to create a mask\n\nMask can be created using *r.mask* or by creating a mask raster map\ndirectly.\n\nThe *r.mask* tool creates a mask with values 1 and NULL. By default,\n*r.mask* converts all non-NULL cells to 1. If a raster with ones (1) and\nNULLs values is used with *r.mask*, all raster cells with value 1 will\nbe included in the computation, while those with NULL will be masked\nout.\n\n```sh\nr.mapcalc -s \"map1 = if(row() < col(), 1, null())\"\nr.mask raster=map1\n```\n\nIf a binary map with zeros and ones as values is used with *r.mask*, and\nboth NULLs and zeros should be masked out, the **maskcats** parameter\ncan be used to specify the values that should be masked out:\n\n```sh\nr.mapcalc -s \"map2 = if(row() < col(), 1, 0)\"\nr.mask raster=map2 maskcats=\"0\"\n```\n\nMask can also be created directly using any tools that have a raster as\noutput, by naming the output raster `MASK` (or whatever the `GRASS_MASK`\nenvironment variable is set to). Both NULLs and zeros will be masked out\nin the raster mask. This allows for creation of a simple binary raster\nwith only ones and zeros where cells with zeros in the mask raster are\nexcluded from the computation (behaving as if they were NULL). A raster\nwith zeros and ones can be created and used directly as a mask by naming\nthe output raster `MASK`, e.g., using raster algebra:\n\n```sh\nr.mapcalc -s \"MASK = if(row() < col(), 1, 0)\"\n```\n\n### Handling of floating-point maps\n\n*r.mask* treats floating-point maps the same as integer maps (except\nthat floating maps are not allowed in combination with the *maskcats*\nparameter); all non-NULL values of the input raster map are converted to\n1 and are thus part of the mask. In the example below, all raster cells\nare part of the mask, i.e., nothing is blocked out from analysis and/or\ndisplay.\n\n```sh\nr.mapcalc \"map3 = rand(0.0,1.0)\"\nr.mask raster=map3\n```\n\nHowever, when using another method than *r.mask* to create a mask, the\nuser should be aware that the mask is read as an integer map. If mask is\na floating-point map, the values will be converted to integers using the\nmap's quantisation rules (this defaults to round-to-nearest, but can be\nchanged with r.quant).\n\n```sh\nr.mapcalc \"map4 = rand(0.0,1.0)\"\ng.copy raster=map4,MASK\n```\n\nIn the example above, raster cells with a rounded value of 1 are part of\nthe mask, while raster cells with a rounded value of 0 are converted to\nNULL and consequently blocked out from analysis and/or display.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values (vector)",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (vector)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "\\\"*",
+          "description": "Raster values to use for mask",
+          "name": "maskcats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of raster map to use as mask",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of vector map to use as mask",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword (vector)",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_mask(raster=None,  maskcats=\"\\\"*,  vector=None,  layer=\"1\",  cats=None,  where=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.mask.md;xml:interface-description",
+      "token_estimate": 1849,
+      "tool": "r.mask"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The module *r.random* creates a raster map with values in random places.\nAlternatively, it creates random vector points at these places. Number\nof random cells or points can be a fixed number or a percentage of cells\nfrom the input. By default, generated cells or points will be subset of\nnon-NULL cells of the input. Resulting raster map consists of original\ncell values at the selected random locations and NULL (no data) values\nelsewhere.\n\n### Placement of cells and points\n\nThe module allows the user to create a raster map and/or a vector points\nmap containing coordinates of points whose locations have been randomly\ndetermined. The module places these randomly generated vector points\nwithin the current computational region and raster mask (if any), on\nnon-NULL raster cells in a user-specified raster map. If the user sets\nthe **-n** flag, points will be randomly generated across all cells\n(even those with NULL values). Cells in the resulting raster overlap\nwith the cells of the input raster based on the current computational\nregion. Points in the resulting vector map are placed in cell centers of\nthese cells.\n\n### Number of cells and points\n\nThe user may specify the quantity of random locations to be generated\neither as a *positive integer* (e.g., 10), or as a *percentage of the\nraster map's cells* (e.g., 10%, or 3.05%). The number of cells\nconsidered for the percentage reflects whether or not the **-n** flag\nwas given. Options are 0-100; fractions of percent may be stated as\ndecimals (e.g., 66.67%, or 0.05%).\n\n### Values\n\nThe cell values and corresponding category names (if present) associated\nwith the random point locations in the *input* map are assigned to the\nnewly generated cells in the *raster* map. If the **-n** is specified,\nthen a unique entry is made for the value used where the *input* was\nNULL. This value is at least 1 less than the smallest value in the\n*input* raster and is given a medium gray color.\n\nIf a *cover* raster map is specified, values are taken from the *cover*\nraster map instead of the *input* raster map. If a *cover* raster map is\nspecified and the *cover* map contains NULL (no data) values, these\npoints are suppressed in the resulting *vector* or *raster* map.\n\n### Vector output\n\nThe *vector* file created by *r.random* contains vector points that\nrepresent the *center points* of the randomly generated cells. A *value*\nattribute contains the cell value of the *input* raster (or the assigned\nvalue when **-n** is used). If a *cover* map is additionally specified,\na second column *covervalue* is populated with raster values from the\n*cover* map.\n\nIf the user sets the **-b** flag, vector points are written without\ntopology to minimize the required resources. This is suitable input to\n*v.surf.rst* and other vector modules.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\nr.random elevation vector=elevrand n=100\nv.db.select elevrand\nv.univar elevrand col=value type=point",
+        "g.region raster=elevation -p\nr.random -z elevation cover=landclass96 vector=luserand3d n=100\n\n# data output (value: elevation, covervalue: landuse class):\nv.db.select luserand3d\ncat|value|covervalue\n1|111.229591|5\n2|71.093758|1\n3|122.51075|5\n4|146.17395|4\n..."
+      ],
+      "flags": [
+        "-s  Generate random seed (result is non-deterministic)",
+        "-n  Generate points also for NULL cells",
+        "-z  Input raster values will be used for Z coordinates",
+        "-b  Do not build topology for vector points"
+      ],
+      "notes": "To decide on the number of points *r.random* will create, use\n*[r.univar](r.univar.md)*, *[g.region](g.region.md)*, or\n*[r.report](r.report.md)*. *r.univar* is the fastest way to obtain\nnumber of non-NULL cells and NULL cells in a raster map given the\ncurrent computational region and raster mask:\n\n```sh\nr.univar map=inputmap\n```\n\nThe text output contains total number of null and non-null cells (called\n`cells` in the machine-readable shell script style output), total null\ncells (`null_cells`), and number of non-null cells (`n`). Alternatively,\nyou can use the following to examine the computational region and the\nraster map:\n\n```sh\ng.region -p\nr.report map=inputmap units=c null=\"*\" nsteps=1\n```\n\nTo create random vector point locations within some, but not all,\ncategories of a integer input raster map (aka CELL raster map), the user\nmust first create a reclassified raster map of the original raster map\n(e.g., using the GRASS module *[r.reclass](r.reclass.md)*) that contains\nonly the desired categories, and then use the reclassed raster map as\ninput to *r.random*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of cover raster map",
+          "name": "cover",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "The number of points (or cells) to generate",
+          "name": "npoints",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Seed value for the random number generator",
+          "name": "seed",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_random(input,  cover=None,  npoints,  raster=None,  vector=None,  seed=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.random.md;xml:interface-description",
+      "token_estimate": 1618,
+      "tool": "r.random"
+    },
+    {
+      "alternatives": [
+        "v.buffer \u2014 vector buffer"
+      ],
+      "constraints": [],
+      "description": "*r.buffer* creates a new raster map showing buffer (a.k.a. \"distance\" or\n\"proximity\") zones around all cells that contain non-NULL category\nvalues in an existing raster map. The distances of buffer zones from\ncells with non-zero category values are user-chosen and must be positive\nvalue(s). Suppose, for example, that you want to place buffer zones\naround roads. This program could create the raster map shown below on\nthe right based on road information contained in the raster map shown on\nthe left.\n\n```sh\n      000000000000000000000000 222233333333333333444444\n      111000000000000000000000 111222222222223333333333\n      000111111111100000000000 222111111111122223333333\n      000000001000011100000000 332222221222211122222222\n      000000001000000011111111 333333321233222211111111\n      000000001000000000000000 433333321233333222222222\n      000000001000000000000000 444443321233333333333333\n      000000001000000000000000 444443321233443333333333\n      000000001000000000000000 444443321233444444444444\n\n      Category 0: No roads\n      Category 1: Road location\n      Category 2: Buffer Zone 1 around roads\n      Category 3: Buffer Zone 2 around roads\n      Category 4: Buffer Zone 3 around roads\n```",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-z  Ignore zero (0) data cells instead of NULL cells"
+      ],
+      "notes": "The user has the option of identifying up to 250 continuous zones. The\nzones are identified by specifying the upper limit of each desired zone\n(*r.buffer* assumes that `0` is the starting point). \"Continuous\" is\nused in the sense that each category zone's lower value is the previous\nzone's upper value. The first buffer zone always has distance `0` as its\nlower bound. Buffer distances can be specified using one of five units\nwith the **units** parameter.\n\nDistances from cells containing the user-specified category values are\ncalculated using the \"fromcell\" method. This method locates each cell\nthat contains a category value from which distances are to be\ncalculated, and draws the requested distance rings around them. This\nmethod works very fast when there are few cells containing the category\nvalues of interest, but works slowly when there are numerous cells\ncontaining the category values of interest spread throughout the area.\n\n*r.buffer* measures distances from center of cell to center of cell\nusing Euclidean distance measure for planimetric coordinate reference\nsystems (like UTM) and using ellipsoidal geodesic distance measure for\nlatitude/longitude CRS.\n\n*r.buffer* calculates distance zones from all cells having non-NULL\ncategory values in the **input** map. If the user wishes to calculate\ndistances from only selected **input** map category values, the user\nshould run (for example) *[r.reclass](r.reclass.md)* prior to\n*r.buffer*, to reclass all categories from which distance zones are not\ndesired to be calculated into category NULL.\n\nThe **-z** flag can be used to ignore raster values of zero instead of\nNULL values in the input raster map.\n\nWhen working with massive raster regions consider the\n*[r.buffer.lowmem](r.buffer.lowmem.md)* module if RAM use becomes a\nproblem. The lowmem version can be \\> 40x slower, but will work with\nminimal memory requirements. The classic *r.buffer* should be able to\ndeal with raster maps of 32000x32000 size on a system with 1 GB RAM, and\nrasters of 90000x90000 on a system with 8 GB RAM without going into\nswap.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Distance zone(s)",
+          "name": "distances",
+          "options": [],
+          "required": true,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "meters",
+          "description": "Units of distance",
+          "name": "units",
+          "options": [
+            "meters",
+            "kilometers",
+            "feet",
+            "miles",
+            "nautmiles"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_buffer(input,  output,  distances,  units=\"meters\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.buffer.md;xml:interface-description",
+      "token_estimate": 1248,
+      "tool": "r.buffer"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.clump* finds all areas of contiguous cell category values (connected\ncomponents) in the input raster map. NULL values in the input are\nignored. It assigns a unique category value to each such area (\"clump\")\nin the resulting output raster map.\n\nCategory distinctions in the input raster map are preserved. This means\nthat if distinct category values are adjacent, they will NOT be clumped\ntogether. The user can run *[r.reclass](r.reclass.md)* prior to\n*r.clump* to recategorize cells and reassign cell category values.\n\n*r.clump* can also perform \"fuzzy\" clumping where neighboring cells that\nare not identical but similar to each other are clumped together. Here,\nthe spectral distance between two cells is scaled to the range \\[0, 1\\]\nand compared to the *threshold* value. Cells are clumped together if\ntheir spectral distance is \u2264 *threshold*. The result is very sensitive\nto this *threshold* value, a recommended start value is 0.01, then\nincreasing or decreasing this value according to the desired output.\nOnce a suitable threshold has been determined, noise can be reduced by\nmerging small clumps with the *minsize* option.\n\n*r.clump* can also use multiple raster maps of any kind (CELL, FCELL,\nDCELL) as input. In this case, the spectral distance between cells is\nused to determine the similarity of two cells. This means that input\nmaps must be metric: the difference cell 1 - cell 2 must make sense.\nCategorical maps, e.g. land cover, can not be used in this case.\nExamples for valid input maps are satellite imagery, vegetation indices,\nelevation, climatic parameters etc.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=lakes -p\n\n# report sizes by waterbody type\nr.report lakes units=h\n\n# clump per raster polygon\nr.clump lakes out=lakes_individual\n\n# report sizes by individual waterbody\nr.report lakes_individual units=h",
+        "g.region raster=lsat7_2002_10 -p\nr.clump in=lsat7_2002_10,lsat7_2002_20,lsat7_2002_30,lsat7_2002_40,lsat7_2002_50,lsat7_2002_70 \\\n        out=lsat7_2002_clump threshold=0.045\n\n# reduce noise\nr.clump in=lsat7_2002_10,lsat7_2002_20,lsat7_2002_30,lsat7_2002_40,lsat7_2002_50,lsat7_2002_70 \\\n        out=lsat7_2002_clump_min10 threshold=0.045 minsize=10"
+      ],
+      "flags": [
+        "-d  Clumps are also traced along diagonal neighboring cells",
+        "-g"
+      ],
+      "notes": "By default, the resulting clumps are connected only by their four direct\nneighbors (left, right, top, bottom). The *-d* flag activates also\ndiagonal clump tracing.\n\n*r.clump* works properly with raster map that contains only \"fat\" areas\n(more than a single cell in width). Linear elements (lines that are a\nsingle cell wide) may or may not be clumped together depending on the\ndirection of the line - horizontal and vertical lines of cells are\nconsidered to be contiguous, but diagonal lines of cells are not\nconsidered to be contiguous and are broken up into separate clumps\nunless the *-d* flag is used.\n\nA random color table and other support files are generated for the\noutput raster map.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Minimum clump size in cells",
+          "name": "minsize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "0",
+          "description": "Threshold to identify similar cells",
+          "name": "threshold",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Title for output raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_clump(input,  output=None,  title=None,  threshold=0,  minsize=1,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.clump.md;xml:interface-description",
+      "token_estimate": 1106,
+      "tool": "r.clump"
+    }
+  ],
+  "omissions": [],
+  "tokens": 7081,
+  "tool": null
+}

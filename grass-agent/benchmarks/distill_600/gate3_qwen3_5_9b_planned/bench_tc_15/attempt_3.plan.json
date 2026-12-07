@@ -1,0 +1,71 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The 'geology' map exists in the vector inventory.",
+      "GRASS region is set to meters (or area conversion logic is handled by v.to.db based on current units, assuming standard practice)."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "geology"
+        ],
+        "intent": "Add area_sqm column to geology vector",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "geology"
+        ],
+        "tool": "v.db.addcolumn"
+      },
+      {
+        "constraints": [],
+        "id": 2,
+        "inputs": [
+          "geology"
+        ],
+        "intent": "Copy geology map to new output map with updated attributes",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_geology_area"
+        ],
+        "tool": "v.to.db"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 0,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 0,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.to.db",
+    "r.to.vect",
+    "r.import",
+    "v.vect.stats",
+    "v.in.region",
+    "v.rast.stats",
+    "v.neighbors",
+    "v.what.rast",
+    "v.mkgrid",
+    "v.vol.rst",
+    "v.db.addcolumn",
+    "v.db.dropcolumn"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

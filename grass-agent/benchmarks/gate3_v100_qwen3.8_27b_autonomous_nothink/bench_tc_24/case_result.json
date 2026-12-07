@@ -1,0 +1,250 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [],
+      "ast_sha256": "ad7dcfbfc5ac13cc07778aaa278ddc3a39b698e17484e89698619dd57ca3698a",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "e32130bab068cc5c60809ddb7c6b59083da9f2f349506f277b0ebbc5ab4f7cba",
+      "completion_tokens": 121,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": "grass.tools.session_tools.ToolError: Run `r.recode input=lakes output=bench_lakes_mask rules=34300:34300:1:1",
+      "exit_code": 1,
+      "failing_tool": "r.recode",
+      "failure_mode": "general_exception",
+      "inspected_maps": [],
+      "latency_s": 22.9557953258045,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 6612,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.mapcalc: ALTERNATIVES",
+        "r.mapcalc: EXAMPLES",
+        "r.mapcalc: DESCRIPTION (truncated)"
+      ],
+      "new_maps": {
+        "raster": [],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "runtime_failed",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6482,
+      "react_completion_tokens": 149,
+      "react_prompt_tokens": 11838,
+      "react_turns": 3,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": false,
+      "semantic_passed": null,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "runtime",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 5,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "r.recode"
+          },
+          "status": "ok",
+          "tokens": 801,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "map_name": "lakes"
+          },
+          "status": "ok",
+          "tokens": 62,
+          "tool": "describe_raster",
+          "turn": 2
+        },
+        {
+          "args": {
+            "module_name": "r.mapcalc"
+          },
+          "status": "ok",
+          "tokens": 5811,
+          "tool": "get_manual_card",
+          "turn": 2
+        },
+        {
+          "args": {
+            "module_name": "r.where"
+          },
+          "status": "not_found",
+          "tokens": 46,
+          "tool": "get_manual_card",
+          "turn": 3
+        },
+        {
+          "args": {
+            "module_name": "r.mapset"
+          },
+          "status": "not_found",
+          "tokens": 47,
+          "tool": "get_manual_card",
+          "turn": 3
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    },
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=16 (minimum 1)",
+          "expected": 1,
+          "observed": 16,
+          "output": "bench_lakes_mask",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_lakes_mask",
+          "tolerance": null
+        },
+        {
+          "check": "value_range",
+          "detail": "observed [0.0, 0.0], expected [0, 1]",
+          "expected": [
+            0,
+            1
+          ],
+          "observed": "0.0\u20130.0",
+          "output": "bench_lakes_mask",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_lakes_mask",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "9ea61510c9b97d80869ecdaf6b495e5cd485c8be76a400e2f8e91cbd43f9bfe7",
+      "autonomous_fallback": false,
+      "budget_tier": "runtime",
+      "code_sha256": "9a1e4bdd1c73c58fccd049730b0dc42019acda582c4f4fe827f57ed871038d38",
+      "completion_tokens": 40,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 10.423377379775047,
+      "log_path": "attempt_2.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [
+          "bench_lakes_mask"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 2,
+      "outcome": "executed_ok",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6921,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_2.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_2.stderr",
+      "stdout_path": "attempt_2.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 1,
+    "runtime_used": 1,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "edge_case",
+  "completed_at": "2026-12-02T18:37:50+00:00",
+  "failure_mode_transitions": [
+    "general_exception",
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": false,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Create a binary raster named bench_lakes_mask with 1 for lake cells and 0 elsewhere.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "qwen3.8:27b",
+    "num_ctx": 16384,
+    "pipeline": "autonomous",
+    "provider": "ollama",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_24",
+  "tier": 1,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

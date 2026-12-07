@@ -1,0 +1,469 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The *v.dissolve* module is used to merge adjacent or overlapping\nfeatures in a vector map that share the same category value. The\nresulting merged feature(s) retain this category value.\n\n![Areas with the same attribute value (first image) are merged\ninto one (second image)](v_dissolve_zipcodes.png)\n![Areas with the same attribute value (first image) are merged\ninto one (second image)](v_dissolve_towns.png)  \n*Figure: Areas with the same attribute value (first image) are merged\ninto one (second image).*\n\nInstead of dissolving features based on the category values, the user\ncan define an integer or string column using the **column** parameter.\nIn that case, features that share the same value in that column are\ndissolved. Note, the newly created layer does not retain the category\n(cat) values from the input layer.\n\nNote that multiple areas with the same category or the same attribute\nvalue that are not adjacent are merged into one entity, which consists\nof multiple features, i.e., a multipart feature.\n\n### Attribute aggregation\n\nThe attributes of merged areas can be aggregated using various\naggregation methods. The specific methods available depend on the\nbackend used for aggregation. Two aggregate backends (specified with the\n**aggregate_backend** parameter) are available, *univar* and *sql*. The\nbackend is determined automatically based on the requested methods. When\nthe function is one of the *SQL* build-in aggregate functions, the *sql*\nbackend is used. Otherwise, the *univar* backend is used.\n\nThe default behavior is intended for interactive use and testing. For\nscripting and other automated usage, explicitly specifying the backend\nwith the **aggregate_backend** parameter is strongly recommended. When\nchoosing, note that the *sql* aggregate backend, regardless of the\nunderlying database, will typically perform significantly better than\nthe *univar* backend.\n\n#### Aggregation using univar backend\n\nWhen *univar* is used, the methods available are the ones which\n*v.db.univar* uses by default, i.e., *n*, *min*, *max*, *range*, *mean*,\n*mean_abs*, *variance*, *stddev*, *coef_var*, and *sum*.\n\n#### Aggregation using sql backend\n\nWhen the *sql* backend is used, the methods depend on the SQL database\nbackend used for the attribute table of the input vector. For SQLite,\nthere are at least the following [built-in aggregate\nfunctions](https://www.sqlite.org/lang_aggfunc.html): *count*, *min*,\n*max*, *avg*, *sum*, and *total*. For PostgreSQL, the list of [aggregate\nfunctions](https://www.postgresql.org/docs/current/functions-aggregate.html)\nis much longer and includes, e.g., *count*, *min*, *max*, *avg*, *sum*,\n*stddev*, and *variance*.\n\n#### Defining the aggregation method\n\nIf only the parameter **aggregate_columns** is provided, all the\nfollowing aggregation statistics are calculated: *n*, *min*, *max*,\n*mean*, and *sum*. If the *univar* backend is specified, all the\navailable methods for the *univar* backend are used.\n\nThe **aggregate_methods** parameter can be used to specify which\naggregation statistics should be computed. Alternatively, the parameter\n**aggregate_columns** can be used to specify the method using SQL\nsyntax. This provides the highest flexibility, and it is suitable for\nscripting. The SQL statement should specify both the column and the\nfunctions applied, e.g.,\n\n```sh\naggregate_columns=\"sum(cows) / sum(animals)\".\n```\n\nNote that when the **aggregate_columns** parameter is used, the *sql*\nbackend should be used. In addition, the **aggregate_columns** and\n**aggregate_methods** cannot be used together.\n\nFor convenience, certain methods, namely *n*, *count*, *mean*, and\n*avg*, are automatically converted to the appropriate name for the\nselected backend. However, for scripting, it is recommended to specify\nthe appropriate method (function) name for the backend, as the\nconversion is a heuristic that may change in the future.\n\nIf the **result_columns** is not provided, each method is applied to\neach column specified by **aggregate_columns**. This results in a column\nfor each of the combinations. These result columns have auto-generated\nnames based on the aggregate column and method. For example, setting the\nfollowing parameters:\n\n```sh\naggregate_columns=A,B\naggregate_methods=sum,n\n```\n\nresults in the following columns: A_sum, A_n, B_sum, B_n. See the\nExamples section.\n\nIf the **result_column** is provided, each method is applied only once\nto the matching column in the aggregate column list, and the result will\nbe available under the name of the matching result column. For example,\nsetting the following parameter:\n\n```sh\naggregate_columns=A,B\naggregate_methods=sum,max\nresult_column=sum_a, n_b\n```\n\nresults in the column *sum_a* with the sum of the values of *A* and the\ncolumn *n_b* with the max of *B*. Note that the number of items in\n**aggregate_columns**, **aggregate_methods** (unless omitted), and\n**result_column** needs to match, and no combinations are created on the\nfly. See the Examples section.\n\nFor scripting, it is recommended to specify all resulting column names,\nwhile for interactive use, automatically created combinations are\nexpected to be beneficial, especially for exploratory analysis.\n\nThe type of the result column is determined based on the method\nselected. For *n* and *count*, the type is INTEGER and for all other\nmethods, it is DOUBLE. Aggregate methods that produce other types\nrequire the type to be specified as part of the **result_columns**. A\ntype can be provided in **result_columns** using the SQL syntax\n`name type`, e.g., `sum_of_values double precision`. Type specification\nis mandatory when SQL syntax is used in **aggregate_columns** (and\n**aggregate_methods** is omitted).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.dissolve input=undissolved output=dissolved",
+        "g.copy vect=soils_general,mysoils_general\nv.dissolve mysoils_general output=mysoils_general_families column=GSL_NAME"
+      ],
+      "flags": [],
+      "notes": "GRASS defines a vector area as a composite entity consisting of a set of\nclosed boundaries and a centroid. The centroids must contain a category\nnumber (see *v.centroids*), this number is linked to area attributes and\ndatabase links.\n\nMultiple attributes may be linked to a single vector entity through\nnumbered fields referred to as layers. Refer to *v.category* for more\ndetails.\n\nMerging of areas can also be accomplished using `v.extract -d` which\nprovides some additional options. In fact, *v.dissolve* is simply a\nfront-end to that module. The use of the *column* parameter adds a call\nto *v.reclass* before.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Backend for attribute aggregation",
+          "name": "aggregate_backend",
+          "options": [
+            "sql",
+            "univar"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Names of attribute columns to get aggregate statistics for",
+          "name": "aggregate_columns",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Aggregate statistics method (e.g., sum)",
+          "name": "aggregate_methods",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column used to dissolve features",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name.",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "New attribute column names for aggregate statistics results",
+          "name": "result_columns",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_dissolve(input,  layer=\"1\",  column=None,  output,  aggregate_columns=None,  aggregate_methods=None,  result_columns=None,  aggregate_backend=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.dissolve.md;xml:interface-description",
+      "token_estimate": 2338,
+      "tool": "v.dissolve"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\nA true vector tracing of the area edges might appear blocky, since the\nvectors outline the edges of raster data that are stored in rectangular\ncells. To produce a better-looking vector map, *r.to.vect* smoothes the\ncorners of the vector data as they are being extracted. At each change\nin direction (i.e., each corner), the two midpoints of the corner cell\n(half the cell's height and width) are taken, and the line segment\nconnecting them is used to outline this corner in the resultant vector\nmap. (The cell's cornermost node is ignored.) Because vectors are\nsmoothed by this program, the resulting vector map will not be \"true\" to\nthe raster map from which it was created. The user should check the\nresolution of the geographic region (and the original data) to estimate\nthe possible error introduced by smoothing.\n\n*r.to.vect* extracts only area edges from the named raster input file.\nIf the raster map contains other data (i.e., line edges, or point data)\nthe output may be wrong.\n\nBy default, area centroids are often located close to boundaries and not\nin the middle of an area. Centroids can be more centrally located with\nthe *-c* flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\n# random sampling of points (note that r.random also writes vector points)\nr.random elevation raster_output=elevrand1000 n=1000\nr.to.vect input=elevrand1000 output=elevrand1000 type=point\n# univariate statistics of sample points\nv.univar elevrand1000 column=value type=point\n# compare to univariate statistics on original full raster map\nr.univar elevation",
+        "g.region raster=elevation -p\nr.watershed elev=elevation stream=elev.streams thresh=50000\nr.to.vect -s input=elev.streams output=elev_streams type=line\n# drop \"label\" column which is superfluous in this example\nv.db.dropcolumn map=elev_streams column=label\nv.db.renamecolumn map=elev_streams column=value,basin_id\n# report length per basin ID\nv.report map=elev_streams option=length units=meters sort=asc"
+      ],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 1235,
+      "tool": "r.to.vect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.db.join* joins the content of another table into the connected\nattribute table of a vector map.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# check original map attributes\nv.db.select geology column=GEO_NAME,SHAPE_area\n\n# import of CSV table\ndb.in.ogr input=nc_geology.csv output=nc_geology\n\n# work on copy of geology map in current mapset\ng.copy vector=geology,mygeology\n\n# check column names of vector map attributes\nv.info -c mygeology\n\n# check column names of legend table\ndb.describe -c nc_geology\n\n# join table using key columns (map: \"GEO_NAME\"; table: \"geol_id\")\nv.db.join map=mygeology column=GEO_NAME other_table=nc_geology other_column=geol_id\n\n# verify result (here abbreviated)\nv.db.select mygeology | head -3\ncat|onemap_pro|PERIMETER|GEOL250_|GEOL250_ID|GEO_NAME|SHAPE_area|SHAPE_len|geol_id|longname|comment\n1|963738.75|4083.97998|2|1|Zml|963738.608571|4083.979839|Zml|Metagraywacke|Interlayered with metaconglomerate, ...\n2|22189124|26628.261719|3|2|Zmf|22189123.2296|26628.261112|Zmf|Metafelsite|Light-colored porphyritic extrusive rock\n...",
+        "g.copy vect=soils,mysoils\n\n# import legend table\ndb.in.ogr soils_legend.csv out=soils_legend\n\n# get join column names\nv.info -c mysoils\ndb.describe -c soils_legend\n\n# look at original table\nv.db.select mysoils\ncat|label\n1|Aab\n2|Ba\n3|Bb\n4|BcB\n5|BcC\n...\n\n# look at legend\ndb.select table=soils_legend\ndb.select table=soils_legend | head -7\nid|shortname|longname\n0|no data|no data\n0|AaB|Alice fine sandy loam, 0 to 6\n0|Ba|Barnum silt loam\n0|Bb|Barnum silt loam, channeled\n0|BcB|Boneek silt loam, 2 to 6\n0|BcC|Boneek silt loam, 6 to 9\n...\n\n# join soils_legend into mysoils attribute table\nv.db.join mysoils col=label other_table=soils_legend ocol=shortname\n\n# verification of join\nv.db.select mysoils\ncat|label|id|shortname|longname\n1|Aab|||\n2|Ba|2|Ba|Barnum silt loam\n3|Bb|3|Bb|Barnum silt loam, channeled\n4|BcB|4|BcB|Boneek silt loam, 2 to 6\n5|BcC|5|BcC|Boneek silt loam, 6 to 9\n..."
+      ],
+      "flags": [],
+      "notes": "*v.db.join* is a front-end to *db.execute* to allow easier usage. The\nvector attribute table must be stored in a SQL database (SQLite,\nPostgreSQL, MySQL, ODBC, ...). The DBF backend is not supported. Tables\ncan be imported with *db.in.ogr*.\n\nThe vector map-database connection(s) can be verified with\n*v.db.connect*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Identifier column (e.g.: cat) in the vector table to be used for join",
+          "name": "column",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Columns to exclude from the other table",
+          "name": "exclude_columns",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Identifier column (e.g.: id) in the other table used for join",
+          "name": "other_column",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Other table name",
+          "name": "other_table",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Subset of columns from the other table",
+          "name": "subset_columns",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_db_join(map,  layer=\"1\",  column,  other_table,  other_column,  subset_columns=None,  exclude_columns=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.db.join.md;xml:interface-description",
+      "token_estimate": 934,
+      "tool": "v.db.join"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.net.steiner* calculates the optimal connection of nodes on a vector\nnetwork.\n\nA Steiner tree is used to calculate the minimum-cost vector network\nconnecting some number of end nodes in a network framework. For example\nit could be used to find the path following a road system which will\nminimize the amount of fibre optic cable needed to connect a series of\nsatellite offices.\n\nCosts may be either line lengths, or attributes saved in a database\ntable. These attribute values are taken as costs of whole segments, not\nas costs to traverse a length unit (e.g. meter) of the segment. For\nexample, if the speed limit is 100 km / h, the cost to traverse a 10 km\nlong road segment must be calculated as length / speed = 10 km / (100\nkm/h) = 0.1 h. Supported are cost assignments for both arcs and nodes.\nFor areas, costs will be calculated along boundary lines.\n\nPoints representing nodes must be exactly on network nodes, and the\ninput vector map needs to be prepared with *v.net operation=connect*.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-g  Use geodesic calculation for longitude-latitude projects"
+      ],
+      "notes": "Current implementation of obtaining Steiner tree is not memory\nefficient. An attempt to run module on a network with large number of\nintersections thus might result in failure to allocate memory or out of\nmemory condition.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Arcs' cost column (for both directions)",
+          "name": "acolumn",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Arc layer",
+          "name": "arc_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "line,boundary",
+          "description": "Arc type",
+          "name": "arc_type",
+          "options": [
+            "line",
+            "boundary"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "2",
+          "description": "Node layer (used for terminals)",
+          "name": "node_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Number of Steiner points (-1 for all possible)",
+          "name": "npoints",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Category values",
+          "name": "terminal_cats",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_net_steiner(input,  output,  arc_type=\"line,boundary\",  arc_layer=\"1\",  node_layer=\"2\",  acolumn=None,  terminal_cats,  npoints=-1,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.net.steiner.md;xml:interface-description",
+      "token_estimate": 660,
+      "tool": "v.net.steiner"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.to.rast* transforms GRASS vector map layers into GRASS raster map\nlayer format. Optionally, attributes can be converted to raster category\nlabels.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "db.describe -c table=vect_map\n\nncols:3\nColumn 1: CAT\nColumn 2: SPEED\nColumn 3: WIDTH",
+        "v.to.rast input=vect_map output=raster_map attribute_column=SPEED type=line"
+      ],
+      "flags": [
+        "-d  All cells touched by the line will be set, not only those on the render path"
+      ],
+      "notes": "In order to avoid unexpected results, the type of vector features should\nalways be specified. The default is to convert all vector features, but\nif only e.g. areas should be converted use *type=area* rather than\n*type=point,line,area*.\n\n*v.to.rast* will only affect data in areas lying inside the boundaries\nof the current geographic region. A grid cell belongs to the area where\nthe grid cell center falls into.\n\nBefore running *v.to.rast*, the user should therefore ensure that the\ncurrent geographic region is correctly set and that the region\nresolution is at the desired level.\n\nEither the ***column*** parameter or the ***value*** parameter must be\nspecified. The ***use*** option may be specified alone when using the\n*dir* option.\n\n***use*** options are:\n\n- *attr* - read values from attribute table (default)\n- *cat* - read values from category\n- *value* - use value specified by ***value*** option\n- *z* - use z coordinate (points or contours only)\n- *dir* - line direction in degrees counterclockwise from east (lines\n  only)\n\nThe ***column*** parameter uses an existing column from the vector map\ndatabase table as the category value in the output raster map. Existing\ntable columns can be shown by using *[db.describe](db.describe.md)*.\n\nAn empty raster map layer will be created if the vector map layer has\nnot been assigned category/attribute labels (e.g., through use of\n[v.category option=add](v.category.md)).\n\nOtherwise:\n\n- Labeled areas and/or centroids will produce filled raster coverages\n  with edges that straddle the original area boundary **as long as the\n  boundary is NOT labeled**.  \n  (Use `v.category option=del type=boundary` to remove.)\n- Labeled lines and boundaries will produce lines of raster cells which\n  touch the original vector line. This tends to be more aggressive than\n  area-only conversions.\n- Points and orphaned centroids will be converted into single cells on\n  the resultant raster map.\n\n**Line directions** are given in degrees counterclockwise from east.\n\nRaster category labels are supported for all of *use=* except *use=z*.\n\nThe **-d** flag applies only to lines and boundaries, the default is to\nset only those cells on the render path (thin line).\n\nBoundaries (usually without categories) can be rasterized with\n\n```sh\nv.to.rast type=boundary layer=-1 use=value\n```",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of column for 'attr' parameter (data type must be numeric)",
+          "name": "attribute_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of column used as raster category labels",
+          "name": "label_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of color definition column (with RRR:GGG:BBB entries)",
+          "name": "rgb_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Source of raster values",
+          "name": "use",
+          "options": [
+            "attr",
+            "cat",
+            "value",
+            "z",
+            "dir"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Raster value (for use=value)",
+          "name": "value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_rast(input,  layer=\"1\",  type=\"point,line,area\",  cats=None,  where=None,  output,  use,  attribute_column=None,  rgb_column=None,  label_column=None,  value=1,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.rast.md;xml:interface-description",
+      "token_estimate": 1275,
+      "tool": "v.to.rast"
+    }
+  ],
+  "omissions": [],
+  "tokens": 6442,
+  "tool": null
+}

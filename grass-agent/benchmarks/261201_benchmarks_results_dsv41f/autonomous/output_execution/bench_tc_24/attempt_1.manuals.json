@@ -1,0 +1,234 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.mapcalc* performs arithmetic on raster map layers. New raster map\nlayers can be created which are arithmetic expressions involving\nexisting raster map layers, integer or floating point constants, and\nfunctions.\n\n### Program use\n\n*r.mapcalc* expression have the form:\n\n**result =** *expression*\n\nwhere *result* is the name of a raster map layer to contain the result\nof the calculation and **expression** is any legal arithmetic expression\ninvolving existing raster map layers (except *result* itself), integer\nor floating point constants, and functions known to the calculator.\nParentheses are allowed in the expression and may be nested to any\ndepth. *result* will be created in the user's current mapset.\n\nAs **expression=** is the first option, it is the default. This means\nthat passing an expression on the command line is possible as long as\nthe expression is quoted and a space is included before the first *=*\nsign. Example ('foo' is the resulting map):\n\n```sh\nr.mapcalc \"foo = 1\"\n```\n\nor:\n\n```sh\nr.mapcalc 'foo = 1'\n```\n\nAn unquoted expression (i.e. split over multiple arguments) won't work,\nnor will omitting the space before the = sign:\n\n```sh\nr.mapcalc 'foo=1'\nSorry, <foo> is not a valid parameter\n```\n\nTo read command from the file, use file= explicitly, e.g.:\n\n```sh\nr.mapcalc file=file\n```\n\nor:\n\n```sh\nr.mapcalc file=- < file\n```\n\nor:\n\n```sh\nr.mapcalc file=- <<EOF\nfoo = 1\nEOF\n```\n\nThe formula entered to *r.mapcalc* by the user is recorded both in the\n*result* map title (which appears in the category file for *result*) and\nin the history file for *result*.\n\nSome characters have special meaning to the command shell. If the user\nis entering input to *r.mapcalc* on the command line, expressions should\nbe enclosed within single quotes. See NOTES, below.\n\n### Computational regions in r.mapcalc\n\nBy default *r.mapcalc* uses the current region as computational region\nthat was set with [g.region](g.region.md) for processing. Sometimes it\nis necessary to use a region that is derived from the raster maps in the\nexpression to set the computational region. This is of high importance\nfor modules that use r.mapcalc internally to process time series of\nsatellite images that all have different spatial extents. A module that\nrequires this feature is [t.rast.algebra](t.rast.algebra.md). The\n*region* option of *r.mapcalc* was implemented to address this\nrequirement. It allows computing and using a region based on all raster\nmaps in an expression. Three modes are supported:\n\n- Setting the *region* parameter to *current* will result in the use of\n  the current region as computational region. This is the default. The\n  current region can be set with [g.region](g.region.md).\n- The parameter *union* will force r.mapcalc to compute the disjoint\n  union of all regions from raster maps specified in the expression.\n  This computed region will then be used as computational region at\n  runtime. The region of the mapset will not be modified. The smallest\n  spatial resolution of all raster maps will be used for processing.\n- The parameter *intersect* will force r.mapcalc to compute the\n  intersection of all regions from raster maps specified in the\n  expression. This computed region will then be used as computational\n  region at runtime. The region of the mapset will not be modified. The\n  smallest spatial resolution of all raster maps will be used for\n  processing.\n\n### Operators and order of precedence\n\nThe following operators are supported:\n\n| Operator | Meaning                    | Type        | Precedence |\n|----------|----------------------------|-------------|------------|\n| -        | negation                   | Arithmetic  | 12         |\n| ~        | one's complement           | Bitwise     | 12         |\n| !        | not                        | Logical     | 12         |\n| ^        | exponentiation             | Arithmetic  | 11         |\n| %        | modulus                    | Arithmetic  | 10         |\n| /        | division                   | Arithmetic  | 10         |\n| *        | multiplication             | Arithmetic  | 10         |\n| +        | addition                   | Arithmetic  | 9          |\n| -        | subtraction                | Arithmetic  | 9          |\n| <<       | left shift                 | Bitwise     | 8          |\n| >>       | right shift                | Bitwise     | 8          |\n| >>>      | right shift (unsigned)     | Bitwise     | 8          |\n| >        | greater than               | Logical     | 7          |\n| >=       | greater than or equal      | Logical     | 7          |\n| <        | less than                  | Logical     | 7          |\n| <=       | less than or equal         | Logical     | 7          |\n| ==       | equal                      | Logical     | 6          |\n| !=       | not equal                  | Logical     | 6          |\n| &        | bitwise and                | Bitwise     | 5          |\n| \\|       | bitwise or                 | Bitwise     | 4          |\n| &&       | logical and                | Logical     | 3          |\n| &&&      | logical and\\[1\\]           | Logical     | 3          |\n| \\|\\|     | logical or                 | Logical     | 2          |\n| \\|\\|\\|   | logical or\\[1\\]            | Logical     | 2          |\n| ?:       | conditional                | Logical     | 1          |\n\n(modulus is the remainder upon division)\n\n\\[1\\] The &&& and \\|\\|\\| operators handle null values differently to\nother operators. See the section entitled **NULL support** below for\nmore details.\n\nThe operators are applied from left to right, with those of higher\nprecedence applied before those with lower precedence. Division by 0 and\nmodulus by 0 are acceptable and give a NULL result. The logical\noperators give a 1 result if the comparison is true, 0 otherwise.\n\n### Raster map layer names\n\nAnything in the expression which is not a number, operator, or function\nname is taken to be a raster map layer name. Examples:\n\n```sh\nelevation\nx3\n3d.his\n```\n\nMost GRASS raster map layers meet this naming convention. However, if a\nraster map layer has a name which conflicts with the above rule, it\nshould be quoted. For example, the expression\n\n```sh\nx = a-b\n```\n\nwould be interpreted as: x equals a minus b, whereas\n\n```sh\nx = \"a-b\"\n```\n\nwould be interpreted as: x equals the raster map layer named *a-b*\n\nAlso\n\n```sh\nx = 3107\n```\n\nwould create *x* filled with the number 3107, while\n\n```sh\nx = \"3107\"\n```\n\nwould copy the raster map layer *3107* to the raster map layer *x*.\n\nQuotes are not required unless the raster map layer names look like\nnumbers or contain operators, OR unless the program is run\nnon-interactively. Examples given here assume the program is run\ninteractively. See NOTES, below.\n\n*r.mapcalc* will look for the raster map layers according to the user's\ncurrent mapset search path. It is possible to override the search path\nand specify the mapset from which to select the raster map layer. This\nis done by specifying the raster map layer name in the form:\n\n```sh\nname@mapset\n```\n\nFor example, the following is a legal expression:\n\n```sh\nresult = x@PERMANENT / y@SOILS\n```\n\nThe mapset specified does not have to be in the mapset search path.\n(This method of overriding the mapset search path is common to all GRASS\ncommands, not just *r.mapcalc*.)\n\n### The neighborhood modifier\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-s  This flag is deprecated and will be removed in a future release. Seeding is automatic or use parameter seed.",
+        "-l  List input and output maps"
+      ],
+      "notes": "### Usage from command line\n\nExtra care must be taken if the expression is given on the command line.\nSome characters have special meaning to the UNIX shell. These include,\namong others:\n\n```sh\n* ( ) > & |\n```\n\nIt is advisable to put single quotes around the expression; e.g.:\n\n```sh\n'result = elevation * 2'\n```\n\nWithout the quotes, the `*`, which has special meaning to the UNIX\nshell, would be altered and *r.mapcalc* would see something other than\nthe `*`.\n\n### Multiple computations\n\nIn general, it's preferable to do as much as possible in each r.mapcalc\ncommand. E.g. rather than:\n\n```sh\n        r.mapcalc \"$GIS_OPT_OUTPUT.r = r#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * r#$GIS_OPT_SECOND\"\n        r.mapcalc \"$GIS_OPT_OUTPUT.g = g#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * g#$GIS_OPT_SECOND\"\n        r.mapcalc \"$GIS_OPT_OUTPUT.b = b#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * b#$GIS_OPT_SECOND\"\n```\n\nuse:\n\n```sh\n    r.mapcalc <<EOF\n        $GIS_OPT_OUTPUT.r = r#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * r#$GIS_OPT_SECOND\n        $GIS_OPT_OUTPUT.g = g#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * g#$GIS_OPT_SECOND\n        $GIS_OPT_OUTPUT.b = b#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * b#$GIS_OPT_SECOND\n        EOF\n```\n\nas the latter will read each input map only once.\n\n### Backwards compatibility\n\nFor the backwards compatibility with GRASS 6, if no options are given,\nit manufactures `file=-` (which reads from stdin), so you can continue\nto use e.g.:\n\n```sh\nr.mapcalc < file\n```\n\nor:\n\n```sh\nr.mapcalc <<EOF\nfoo = 1\nEOF\n```\n\nBut unless you need compatibility with previous GRASS versions, use\n`file=` explicitly, as stated above.\n\nWhen the map name contains uppercase letter(s) or a dot which are not\nallowed to be in module option names, the *r.mapcalc* command will be\nvalid also without quotes:\n\n```sh\nr.mapcalc elevation_A=1\nr.mapcalc elevation.1=1\n```\n\nHowever, this syntax is not recommended as quotes as stated above more\nsafe. Using quotes is both backwards compatible and valid in future.\n\n### Interactive input in command line\n\nFor formulas that the user enters from standard input (rather than from\nthe command line), a line continuation feature now exists. If the user\nadds a backslash to the end of an input line, *r.mapcalc* assumes that\nthe formula being entered by the user continues on to the next input\nline. There is no limit to the possible number of input lines or to the\nlength of a formula.\n\nIf the *r.mapcalc* formula entered by the user is very long, the map\ntitle will contain only some of it, but most (if not all) of the formula\nwill be placed into the history file for the *result* map.\n\n### Raster mask handling\n\n*r.mapcalc* follows the common GRASS behavior of raster mask handling,\nso the mask is only applied when reading an existing GRASS raster map.\nThis implies that, for example, the command:\n\n```sh\nr.mapcalc \"elevation_exaggerated = elevation * 3\"\n```\n\ncreate a map with NULL cells for the masked-out cells if raster mask is\nactive.\n\nHowever, when creating a map which is not based on any map, e.g. a map\nfrom a constant:\n\n```sh\nr.mapcalc \"base_height = 200.0\"\n```\n\nthe created raster map is limited only by a computation region but it is\nnot affected by an active raster mask. This is expected because, as\nmentioned above, the mask is only applied when reading, not when writing\na raster map. If the raster mask should be applied in this case, an\n`if()` function including the mask raster should be used, e.g. (assuming\nthe mask is called `MASK`):\n\n```sh\nr.mapcalc \"base_height = if(MASK, 200.0, null())\"\n```\n\nWhen testing expressions related to mask handling keep in mind that when\nthe raster mask is active, you don't see data in masked areas even if\nthey are not NULL. See *[r.mask](r.mask.md)* for details.\n\n### eval function\n\nIf the output of the computation should be only one map but the\nexpression is so complex that it is better to split it to several\nexpressions, the `eval` function can be used:\n\n```sh\nr.mapcalc << EOF\neval(elev_200 = elevation - 200, \\\n     elev_5 = 5 * elevation, \\\n     elev_p = pow(elev_5, 2))\nelevation_result = (0.5 * elev_200) + 0.8 * elev_p\nEOF\n```\n\nThis example uses unix-like `<< EOF` syntax to provide input to\n*r.mapcalc*.\n\nNote that the temporary variables (maps) are not created and thus it\ndoes not matter whether they exists or not. In the example above, if map\n`elev_200` exists it will not be overwritten and no error will be\ngenerated. The reason is that the name `elev_200` now denotes the\ntemporary variable (map) and not the existing map. The following parts\nof the expression will use the temporary `elev_200` and the existing\n`elev_200` will be left intact and will not be used. If a user want to\nuse the existing map, the name of the temporary variable (map) must be\nchanged.\n\n### Using the same map for input and output results\n\nA map cannot be used both as an input and as an output as in this\ninvalid expression `oldmap = oldmap + 1`, instead a subsequent rename\nusing *[g.rename](g.rename.md)* is needed when the same name is desired:\n\n```sh\nr.mapcalc \"newmap = oldmap + 1\"\ng.rename raster=newmap,oldmap\n```\n\n### Random number generator initialization\n\nThe pseudo-random number generator used by the rand() function can be\ninitialised to a specific value using the **seed** parameter. This can be\nused to replicate a previous calculation.\n\nIf rand() function is used and no seed is given,\n*r.mapcalc* will generate a seed, resulting in a different result for\neach run.\n\nIn either case, the seed will be written to the map's history, and can\nbe seen using *r.info*.\n\nIf you want other people to be able to verify your results, it's\npreferable to use the **seed** parameter.",
+      "omissions": [
+        "ALTERNATIVES"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Expression to evaluate",
+          "name": "expression",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "File containing expression(s) to evaluate Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "current",
+          "description": "The computational region that should be used.",
+          "name": "region",
+          "options": [
+            "current",
+            "intersect",
+            "union"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Seed value for the random number generator",
+          "name": "seed",
+          "options": [],
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_mapcalc(expression=None,  region=\"current\",  file=None,  seed=None,  nprocs=0,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.mapcalc.md;xml:interface-description",
+      "token_estimate": 4433,
+      "tool": "r.mapcalc"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.colors* allows the user to create and/or modify the color table for a\nraster map or several raster maps at once. The raster maps (specified on\nthe command line by **map** or as **file** using an input file with one\nmap name per line) must exist in the user's current mapset search path.\n\nThe **raster** option allows user to specify a raster map *name* from\nwhich to copy the color map.\n\nThe **raster_3d** option allows user to specify a 3D raster map *name*\nfrom which to copy the color map.\n\nThe **-e** flag equalizes the original raster's color table. It can\npreclude the need for *grey.eq* rule, when used as **-e color**=*grey*.\nNote however, that this will not yield a color table identical to\n*color=grey.eq*, because *grey.eq* scales the fraction by 256 to get a\ngrey level, while **-e** uses it to interpolate the original color\ntable. If the original color table is a 0-255 grey scale, **-e** is\neffectively scaling the fraction by 255. Different algorithms are used.\n**-e** is designed to work with any color table, both the floating point\nand the integer raster maps.\n\nThe **-g** flag divides the raster's grey value range into 100\nlogarithmically equal steps (where \"step\" is a rule with the same grey\nlevel for the start and end points). It can preclude the need for\n*grey.log* rule, when used as **-g color**=*grey*. Note however, that\nthis will not yield a color table identical to *color=grey.log*.\nDifferent algorithms are used. Unlike **color**=*grey.log*, **-g** is\ndesigned to work with both floating point and integer rasters, without\nperformance issues with large datasets, of any original color table.\nLogarithmic scaling doesn't work on negative values. In the case when\nthe value range includes zero, there's no realistic solution.\n\nThe **-e** and **-g** flags are not mutually exclusive.\n\n**offset** and **scale** modify color rules to match the values of a\nraster map using the formula *new_value = (old_value + offset) x scale*.\nFor example, if the units of a raster map are Kelvin x 50, the color\nrules *celsius* can be applied with *offset=273.15* and *scale=50*.\n\nIf the user specifies the **-w** flag, the current color table file for\nthe input map will not be overwritten. This means that the color table\nis created only if the *map* does not already have a color table. If\nthis option is not specified, the color table will be created if one\ndoes not exist, or modified if it does.\n\nColor table types *aspect, grey, grey.eq* (histogram-equalized grey\nscale), *byg* (blue-yellow-green), *byr* (blue-yellow-red), *gyr*\n(green-yellow-red), *rainbow, ramp, ryg* (red-yellow-green), *random*,\nand *wave* are pre-defined color tables that *r.colors* knows how to\ncreate without any further input.\n\nIn case several input raster maps are provided the range (min, max) of\nall maps will be used for color table creation. Hence the created color\ntable will span from the smallest minimum to the largest maximum value\nof all input raster maps and will be applied to all input raster maps.\n\nIn general, tables which associate colors with percentages (aspect,\nbcyr, byg, byr, elevation, grey, gyr, rainbow, ramp, ryb, ryg and wave)\ncan be applied to any data, while those which use absolute values\n(aspectcolr, curvature, etopo2, evi, ndvi, population, slope, srtm, and\nterrain) only make sense for data with certain ranges. One can get a\nrough idea of the applicability of a colour table by reading the\ncorresponding rules file (`$GISBASE/etc/colors/<name>`). For example the\n*slope* rule is defined as:\n\n```sh\n0  255:255:255\n2  255:255:0\n5  0:255:0\n10 0:255 255\n15 0:0:255\n30 255:0:255\n50 255:0:0\n90 0:0:0\n```\n\nThis is designed for the slope map generated by\n*[r.slope.aspect](r.slope.aspect.md)*, where the value is a slope angle\nbetween 0 and 90 degrees.\n\nSimilarly, the *aspectcolr* rule:\n\n```sh\n0 white\n1 yellow\n90 green\n180 cyan\n270 red\n360 yellow\n```\n\nis designed for the aspect maps produced by\n*[r.slope.aspect](r.slope.aspect.md)*, where the value is a heading\nbetween 0 and 360 degrees.\n\nThe **rules** color table type will cause *r.colors* to read color table\nspecifications from standard input (stdin) and will build the color\ntable accordingly.\n\nUsing color table type **rules**, there are two ways to build a color\ntable: by category values and by \"percent\" values.\n\nTo build a color table by category values' indices, the user should\ndetermine the range of category values in the raster map with which the\ncolor table will be used. Specific category values will then be\nassociated with specific colors. Note that a color does not have to be\nassigned for every valid category value because *r.colors* will\ninterpolate a color ramp to fill in where color specification rules have\nbeen left out. The format of such a specification is as follows:\n\n```sh\ncategory_value color_name\ncategory_value color_name\n.. ..\n.. ..\ncategory_value color_name\nend\n```\n\nEach category value must be valid for the raster map, category values\nmust be in ascending order and only use standard GRASS color names\n(aqua, black, blue, brown, cyan, gray, green, grey, indigo, magenta,\norange, purple, red, violet, white, yellow).\n\nColors can also be specified by color numbers each in the range 0-255.\nThe format of a category value color table specification using color\nnumbers instead of color names is as follows:\n\n```sh\ncategory_value red_number:green_number:blue_number\ncategory_value red_number:green_number:blue_number\n.. .. .. ..\n.. .. .. ..\ncategory_value red_number:green_number:blue_number\nend\n```\n\nSpecifying a color table by \"percent\" values allows one to treat a color\ntable as if it were numbered from 0 to 100. The format of a \"percent\"\nvalue color table specification is the same as for a category value\ncolor specification, except that the category values are replaced by\n\"percent\" values, each from 0-100, in ascending order. The format is as\nfollows:\n\n```sh\npercent_value% color_name\npercent_value% color_name\n.. ..\n.. ..\npercent_value% color_name\nend\n```\n\nUsing \"percent\" value color table specification rules, colors can also\nbe specified by color numbers each in the range 0-255. The format of a\npercent value color table specification using color numbers instead of\ncolor names is as follows:\n\n```sh\npercent_value% red_number:green_number:blue_number\npercent_value% red_number:green_number:blue_number\n.. .. .. ..\n.. .. .. ..\npercent_value% red_number:green_number:blue_number\nend\n```\n\nNote that you can also mix these two methods of color table\nspecification; for example:\n\n```sh\n0 black\n10% yellow\n78 blue\n100% 0:255:230\nend\n```\n\nTo set the NULL (no data) color, use the \"nv\" (null values) parameter:\n\n```sh\n0 black\n10% yellow\nnv white\nend\n```\n\nTo set the color to used for undefined values (beyond the range of the\ncolor rules) use the \"default\" parameter:\n\n```sh\n0 red\n1 blue\ndefault grey\nend\n```",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "1 red\n2 green\n3 blue\nend",
+        "# read input from stdin\ncat rules.file | r.colors map=threecats rules=-\n\n# read directly from file\nr.colors map=threecats rules=rules.file"
+      ],
+      "flags": [
+        "-r  Remove existing color table",
+        "-w  Only write new color table if it does not already exist",
+        "-l  List available rules then exit",
+        "-d  If a color rule is given, only this rule is listed",
+        "-n  Invert colors",
+        "-g  Logarithmic scaling",
+        "-a  Logarithmic-absolute scaling",
+        "-e  Histogram equalization"
+      ],
+      "notes": "All color tables are stored in `$GISBASE/etc/colors/`. Further\nuser-defined color tables can also be stored in this directory for\naccess from the *color* parameter or in a user defined directory. See\nalso *r.colors.out* for printing color tables easily to the terminal.\n\nThe color table assigned to a raster map is stored in\n`$GISDBASE/location/mapset/colr/`.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of color table",
+          "name": "color",
+          "options": [
+            "aspect",
+            "aspectcolr",
+            "bcyr",
+            "bgyr",
+            "blues",
+            "byg",
+            "byr",
+            "celsius",
+            "corine",
+            "curvature",
+            "differences",
+            "elevation",
+            "etopo2",
+            "evi",
+            "fahrenheit",
+            "forest_cover",
+            "gdd",
+            "grass",
+            "greens",
+            "grey",
+            "grey.eq",
+            "grey.log",
+            "grey1.0",
+            "grey255",
+            "gyr",
+            "haxby",
+            "inferno",
+            "kelvin",
+            "magma",
+            "ndvi",
+            "ndwi",
+            "nlcd",
+            "oranges",
+            "plasma",
+            "population",
+            "population_dens",
+            "precipitation",
+            "precipitation_daily",
+            "precipitation_monthly",
+            "rainbow",
+            "ramp",
+            "random",
+            "reds",
+            "roygbiv",
+            "rstcurv",
+            "ryb",
+            "ryg",
+            "sepia",
+            "slope",
+            "soilmoisture",
+            "srtm",
+            "srtm_percent",
+            "srtm_plus",
+            "terrain",
+            "viridis",
+            "water",
+            "wave"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Input file with one map name per line Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "None",
+          "description": "Name of raster map(s)",
+          "name": "map",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "0",
+          "description": "Offset for color rule values",
+          "name": "offset",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Raster map from which to copy color table",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "3D raster map from which to copy color table",
+          "name": "raster_3d",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Path to rules file Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "rules",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "1",
+          "description": "Scale for color rule values",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_colors(map=None,  file=None,  color=None,  raster=None,  raster_3d=None,  rules=None,  offset=0,  scale=1,  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.colors.md;xml:interface-description",
+      "token_estimate": 2936,
+      "tool": "r.colors"
+    }
+  ],
+  "omissions": [
+    "r.mapcalc: ALTERNATIVES"
+  ],
+  "tokens": 7369,
+  "tool": null
+}

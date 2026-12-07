@@ -1,0 +1,70 @@
+{
+  "cards": [
+    {
+      "alternatives": [
+        "v.buffer \u2014 vector buffer"
+      ],
+      "constraints": [],
+      "description": "*r.buffer* creates a new raster map showing buffer (a.k.a. \"distance\" or\n\"proximity\") zones around all cells that contain non-NULL category\nvalues in an existing raster map. The distances of buffer zones from\ncells with non-zero category values are user-chosen and must be positive\nvalue(s). Suppose, for example, that you want to place buffer zones\naround roads. This program could create the raster map shown below on\nthe right based on road information contained in the raster map shown on\nthe left.\n\n```sh\n      000000000000000000000000 222233333333333333444444\n      111000000000000000000000 111222222222223333333333\n      000111111111100000000000 222111111111122223333333\n      000000001000011100000000 332222221222211122222222\n      000000001000000011111111 333333321233222211111111\n      000000001000000000000000 433333321233333222222222\n      000000001000000000000000 444443321233333333333333\n      000000001000000000000000 444443321233443333333333\n      000000001000000000000000 444443321233444444444444\n\n      Category 0: No roads\n      Category 1: Road location\n      Category 2: Buffer Zone 1 around roads\n      Category 3: Buffer Zone 2 around roads\n      Category 4: Buffer Zone 3 around roads\n```",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-z  Ignore zero (0) data cells instead of NULL cells"
+      ],
+      "notes": "The user has the option of identifying up to 250 continuous zones. The\nzones are identified by specifying the upper limit of each desired zone\n(*r.buffer* assumes that `0` is the starting point). \"Continuous\" is\nused in the sense that each category zone's lower value is the previous\nzone's upper value. The first buffer zone always has distance `0` as its\nlower bound. Buffer distances can be specified using one of five units\nwith the **units** parameter.\n\nDistances from cells containing the user-specified category values are\ncalculated using the \"fromcell\" method. This method locates each cell\nthat contains a category value from which distances are to be\ncalculated, and draws the requested distance rings around them. This\nmethod works very fast when there are few cells containing the category\nvalues of interest, but works slowly when there are numerous cells\ncontaining the category values of interest spread throughout the area.\n\n*r.buffer* measures distances from center of cell to center of cell\nusing Euclidean distance measure for planimetric coordinate reference\nsystems (like UTM) and using ellipsoidal geodesic distance measure for\nlatitude/longitude CRS.\n\n*r.buffer* calculates distance zones from all cells having non-NULL\ncategory values in the **input** map. If the user wishes to calculate\ndistances from only selected **input** map category values, the user\nshould run (for example) *[r.reclass](r.reclass.md)* prior to\n*r.buffer*, to reclass all categories from which distance zones are not\ndesired to be calculated into category NULL.\n\nThe **-z** flag can be used to ignore raster values of zero instead of\nNULL values in the input raster map.\n\nWhen working with massive raster regions consider the\n*[r.buffer.lowmem](r.buffer.lowmem.md)* module if RAM use becomes a\nproblem. The lowmem version can be \\> 40x slower, but will work with\nminimal memory requirements. The classic *r.buffer* should be able to\ndeal with raster maps of 32000x32000 size on a system with 1 GB RAM, and\nrasters of 90000x90000 on a system with 8 GB RAM without going into\nswap.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Distance zone(s)",
+          "name": "distances",
+          "options": [],
+          "required": true,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "meters",
+          "description": "Units of distance",
+          "name": "units",
+          "options": [
+            "meters",
+            "kilometers",
+            "feet",
+            "miles",
+            "nautmiles"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_buffer(input,  output,  distances,  units=\"meters\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.buffer.md;xml:interface-description",
+      "token_estimate": 1248,
+      "tool": "r.buffer"
+    }
+  ],
+  "omissions": [],
+  "tokens": 1248,
+  "tool": null
+}

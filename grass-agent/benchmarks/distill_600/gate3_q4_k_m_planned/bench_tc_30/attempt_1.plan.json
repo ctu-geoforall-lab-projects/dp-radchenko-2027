@@ -1,0 +1,56 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The 'geology' vector map is available in the dataset.",
+      "The 'GEO_NAME' attribute column exists on the 'geology' vector map."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "geology"
+        ],
+        "intent": "Extract geology polygons with a non-null GEO_NAME",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_named_geology"
+        ],
+        "tool": "v.extract"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 120,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 1186,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.null",
+    "v.extract",
+    "r.to.vect",
+    "r.import",
+    "v.in.geonames",
+    "v.db.join",
+    "v.mkgrid",
+    "v.to.rast",
+    "v.to.rast3",
+    "v.extrude",
+    "v.db.select",
+    "v.clip"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

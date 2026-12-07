@@ -1,0 +1,83 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 1,
+    "planner_invocations": 2,
+    "replan_count": 0,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Calculate slope in degrees from elevation raster",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_steep_slope"
+        ],
+        "tool": "r.slope.aspect"
+      },
+      {
+        "constraints": [],
+        "id": 2,
+        "inputs": [
+          "bench_steep_slope"
+        ],
+        "intent": "Reclassify slope raster to identify steep areas",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_steep_reclassified"
+        ],
+        "tool": "r.reclass"
+      },
+      {
+        "constraints": [],
+        "id": 3,
+        "inputs": [
+          "bench_steep_reclassified"
+        ],
+        "intent": "Convert reclassified steep slope raster to vector polygons",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_steep"
+        ],
+        "tool": "r.to.vect"
+      }
+    ]
+  },
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 0,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 0,
+  "replan_count": 0,
+  "revision": 1,
+  "shortlist": [
+    "r.slope.aspect",
+    "r.reclass",
+    "v.to.db",
+    "r.to.vect",
+    "r.import",
+    "r.geomorphon",
+    "v.extrude",
+    "v.vect.stats",
+    "v.rast.stats",
+    "v.drape",
+    "r.contour",
+    "r.watershed"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

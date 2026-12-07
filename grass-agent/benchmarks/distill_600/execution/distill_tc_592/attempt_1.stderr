@@ -1,0 +1,42 @@
+Traceback (most recent call last):
+  File "/home/rhea/Downloads/grass-agent-opencode/benchmarks/distill_600/execution/distill_tc_592/attempt_1.py", line 11, in <module>
+    tools.v_voronoi(
+    ~~~~~~~~~~~~~~~^
+        input="schools",
+        ^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        overwrite=True,
+        ^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib64/grass85/etc/python/grass/tools/support.py", line 188, in wrapper
+    return self._run_function(tool_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/grass85/etc/python/grass/tools/session_tools.py", line 415, in run
+    result = self._run_cmd(
+        args,
+    ...<3 lines>...
+        **popen_options,
+    )
+  File "/usr/lib64/grass85/etc/python/grass/tools/session_tools.py", line 505, in _run_cmd
+    result = self.call_cmd(
+        command,
+    ...<2 lines>...
+        **popen_options,
+    )
+  File "/usr/lib64/grass85/etc/python/grass/tools/session_tools.py", line 591, in call_cmd
+    return gs.handle_errors(
+           ~~~~~~~~~~~~~~~~^
+        returncode,
+        ^^^^^^^^^^^
+    ...<6 lines>...
+        env=popen_options["env"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib64/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.tools.session_tools.ToolError: Run `v.voronoi --o -a input=schools output=distill_schools_voronoi_areas` ended with an error (return code 1):
+Reading features...
+ERROR: Found 0 vertices in <schools@PERMANENT>, but at least 2 are needed
+

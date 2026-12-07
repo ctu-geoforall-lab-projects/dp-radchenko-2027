@@ -1,0 +1,74 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "upload=dist",
+          "to_column=dist"
+        ],
+        "id": 1,
+        "inputs": [
+          "schools",
+          "hospitals"
+        ],
+        "intent": "Find the nearest hospital for each school and calculate the distance",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "schools_hospitals_distance"
+        ],
+        "tool": "v.distance"
+      },
+      {
+        "constraints": [
+          "columns=dist DOUBLE PRECISION"
+        ],
+        "id": 2,
+        "inputs": [
+          "schools_hospitals_distance"
+        ],
+        "intent": "Copy the result to the desired output map name",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_schools_distance"
+        ],
+        "tool": "v.db.addcolumn"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 0,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 0,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.db.addcolumn",
+    "v.distance",
+    "v.net.distance",
+    "r.grow.distance",
+    "r.distance",
+    "v.db.univar",
+    "v.lrs.where",
+    "m.measure",
+    "v.neighbors",
+    "v.rast.stats",
+    "t.rast.univar",
+    "db.databases"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

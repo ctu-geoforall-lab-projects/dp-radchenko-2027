@@ -1,0 +1,66 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/gate3_v100_32b_planned/bench_tc_03/attempt_2.py", line 4, in <module>
+    tools.v_import(input="roadsmajor.shp", output="bench_imported_roads", **{"-o": True})
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/support.py", line 188, in wrapper
+    return self._run_function(tool_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 415, in run
+    result = self._run_cmd(
+        args,
+    ...<3 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 505, in _run_cmd
+    result = self.call_cmd(
+        command,
+    ...<2 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 591, in call_cmd
+    return gs.handle_errors(
+           ~~~~~~~~~~~~~~~~^
+        returncode,
+        ^^^^^^^^^^^
+    ...<6 lines>...
+        env=popen_options["env"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.tools.session_tools.ToolError: Run `v.import input=roadsmajor.shp output=bench_imported_roads -o=True` ended with an error (return code 1):
+Imports vector data into a GRASS vector map using OGR library and reprojects on the fly.
+
+Usage:
+ v.import [-flo] input=string [layer=string[,string,...]] [output=name]
+   [extent=string] [encoding=string] [snap=value] [epsg=value]
+   [datum_trans=value] [--overwrite] [--help] [--verbose] [--quiet]
+   [--ui]
+
+Flags:
+  -f   List supported OGR formats and exit
+  -l   List available OGR layers in data source and exit
+  -o   Override projection check (use current project's CRS)
+
+Parameters:
+        input   Name of OGR datasource to be imported
+        layer   OGR layer name. If not given, all available layers are imported
+       output   Name for output vector map (default: input)
+       extent   Output vector map extent
+                options: input,region
+                default: input
+     encoding   Encoding value for attribute data
+         snap   Snapping threshold for boundaries (map units)
+                default: -1
+         epsg   EPSG projection code
+                options: 1-1000000
+  datum_trans   Index number of datum transform parameters
+                options: -1-100
+
+ERROR: v.import: Sorry, <=> is not a valid flag
+ERROR: v.import: Sorry, <T> is not a valid flag
+ERROR: v.import: Sorry, <r> is not a valid flag
+ERROR: v.import: Sorry, <u> is not a valid flag
+ERROR: v.import: Sorry, <e> is not a valid flag
+

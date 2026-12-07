@@ -1,0 +1,78 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/gate3_v100_14b_autonomous/bench_tc_38/attempt_1.py", line 5, in <module>
+    tools.v_distance(**{"from": "schools", "to": "hospitals", "upload": "dist", "output": "bench_schools_distance"})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/support.py", line 188, in wrapper
+    return self._run_function(tool_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 415, in run
+    result = self._run_cmd(
+        args,
+    ...<3 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 505, in _run_cmd
+    result = self.call_cmd(
+        command,
+    ...<2 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 591, in call_cmd
+    return gs.handle_errors(
+           ~~~~~~~~~~~~~~~~^
+        returncode,
+        ^^^^^^^^^^^
+    ...<6 lines>...
+        env=popen_options["env"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.tools.session_tools.ToolError: Run `v.distance from=schools to=hospitals upload=dist output=bench_schools_distance` ended with an error (return code 1):
+Finds the nearest element in vector map 'to' for elements in vector map 'from'.
+
+Usage:
+ v.distance [-pas] from=name [from_layer=string]
+   [from_type=string[,string,...]] to=name [to_layer=string]
+   [to_type=string[,string,...]] [output=name] [dmax=value] [dmin=value]
+   upload=string[,string,...] [column=name[,name,...]] [to_column=name]
+   [table=name] [separator=character] format=name [--overwrite] [--help]
+   [--verbose] [--quiet] [--ui]
+
+Flags:
+  -p   Print output to stdout, don't update attribute table
+  -a   Calculate distances to all features within the threshold
+  -s   Print output as square matrix (only possible for one single upload variable)
+
+Parameters:
+        from   Name of existing vector map (from)
+  from_layer   Layer number or name (from)
+               default: 1
+   from_type   Feature type (from)
+               options: point,line,boundary,centroid,area
+               default: point,line,area
+          to   Name of existing vector map (to)
+    to_layer   Layer number or name (to)
+               default: 1
+     to_type   Feature type (to)
+               options: point,line,boundary,centroid,area
+               default: point,line,area
+      output   Name for output vector map containing lines connecting nearest elements
+        dmax   Maximum distance or -1 for no limit
+               default: -1
+        dmin   Minimum distance or -1 for no limit
+               default: -1
+      upload   Values describing the relation between two nearest features
+               options: cat,dist,to_x,to_y,to_along,to_angle,to_attr
+      column   Column name(s) where values specified by 'upload' option will be uploaded
+   to_column   Column name of nearest feature (used with upload=to_attr)
+       table   Name for new attribute table
+   separator   Field separator for printing output to stdout
+               default: pipe
+      format   Output format
+               options: plain,json
+               default: plain
+
+ERROR: Option <upload> requires at least one of <-p>, <table> or <column>
+

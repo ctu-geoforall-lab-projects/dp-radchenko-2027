@@ -1,0 +1,718 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*d.vect* displays vector maps in the active frame on the graphics\nmonitor.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# display roads with category numbers:\nd.vect map=roads display=shape,cat label_color=green\n\n# display randomly colorized soils map with attributes\nd.vect -c map=soils attribute_column=label\n\n# display randomly colorized selected vectors from soils map\nd.vect -c map=soils where=\"label='VBF'\" display=shape attribute_column=label",
+        "g.region raster=elevation.10m\nr.random input=elevation.10m n=5000 vector=random3d -z\nd.mon start=x0\n# display as black points\nd.vect map=random3d\n# display 3D points colorized according to z height\nd.vect map=random3d zcolor=gyr\n\n# 3D contour lines\nr.contour input=elevation.10m output=contour20m step=20\nd.vect map=contour20m zcolor=gyr\n\n# generate 3D triangles\nv.delaunay input=random3d output=random3d_del\n# display 3D polygons colorized according to z height\nd.vect map=random3d_del type=area zcolor=gyr"
+      ],
+      "flags": [
+        "-c  Random colors according to category number (or layer number if 'layer=-1' is given)",
+        "-i  Use values from 'cats' option as feature id",
+        "-r  This makes circle areas proportionate to the size_column values instead of circle radius",
+        "-s"
+      ],
+      "notes": "*d.vect* can simply be used typing `d.vect map=vector_map`. There are a\nlarge variety of optional parameters which allow the user to specify\nvector type, colors, data fields, SQL queries, label size and\njustification, etc.\n\nWhen *d.vect* is used with **where** parameter on MS Windows Command\nPrompt, it is important to use `\u02c6` caret symbol for escaping special\ncharacters `< > ( ) & | , ; \"`.\n\n```sh\nd.vect map=vector_map where=\"cat \u02c6> 10 AND cat \u02c6< 20\"\n```\n\nBy default *d.vect* areas are filled with **fill_color** and outlined\nwith **color**. Area outlines can be suppressed with\n\n```sh\nd.vect map=vector_map color=none\n```\n\nand areas can be made transparent with\n\n```sh\nd.vect map=vector_map fill_color=none\n```\n\nIn order to display attributes in the map, **attribute_column** must be\nspecified.\n\nFeature colors may be specified by *[v.colors](v.colors.md)* in a form\nof color table or in an attribute table column containing `RRR:GGG:BBB`\nvalues.\n\nA table for a vector map might look like this:\n\n```sh\ndb.select sql=\"select * from testisola\"\ncat|label|GRASSRGB\n0|no data|255:255:255\n90|FRASSILONGO|23:245:67\n104|LEVICO|23:145:67\n139|PERGINE VALSUGANA|223:45:237\n168|SANT'ORSOLA|223:45:67\n190|TENNA|123:45:67\n```\n\nTo add the GRASSRGB color column, use\n*[v.db.addcolumn](v.db.addcolumn.md)*:\n\n```sh\nv.db.addcolumn map=testisola columns=\"GRASSRGB varchar(11)\"\n```\n\nTo add/change a color, use *[v.db.update](v.db.update.md)*:\n\n```sh\nv.db.update map=testisola column=GRASSRGB value=\"123:45:237\" where=\"cat=139\"\n```\n\nA much simpler method of color coding is by using the **-c** flag which\ndisplays vector elements of like category number with a random color.\n\nThis module can use FreeType/TrueType fonts if they have already been\nselected with *[d.font](d.font.md)*.\n\nParameter **width** is set by default to '0'. XDRIVER specifies the\nprecise behaviour for non-zero line width, but drivers have some freedom\nas to how zero-width lines are handled, so they can use the hardware's\n\"thin line\" drawing primitive, if it has one. A width of zero can\npotentially result in significantly faster operation. On drivers where\nthere is no such thing as a \"thin\" line, the driver will use a sensible\ndefault (which might not be the same as '1').",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of column to be displayed as a label",
+          "name": "attribute_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "0:29:57",
+          "description": "Feature color",
+          "name": "color",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "shape",
+          "description": "Display",
+          "name": "display",
+          "options": [
+            "shape",
+            "cat",
+            "topo",
+            "vert",
+            "dir",
+            "zcoor"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Text encoding",
+          "name": "encoding",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "0:103:204",
+          "description": "Area fill color",
+          "name": "fill_color",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Font name",
+          "name": "font",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "basic/x",
+          "description": "Point and centroid symbol",
+          "name": "icon",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "legend/area",
+          "description": "Area/boundary symbol for legend",
+          "name": "icon_area",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "legend/line",
+          "description": "Line symbol for legend",
+          "name": "icon_line",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "none",
+          "description": "Label border color",
+          "name": "label_bcolor",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "none",
+          "description": "Label background color",
+          "name": "label_bgcolor",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "red",
+          "description": "Label color",
+          "name": "label_color",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number for labels (default: the given layer number)",
+          "name": "label_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "8",
+          "description": "Label size (pixels)",
+          "name": "label_size",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Label to display after symbol in vector legend",
+          "name": "legend_label",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Maximum region size (average from height and width) when map is displayed",
+          "name": "maxreg",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Minimum region size (average from height and width) when map is displayed",
+          "name": "minreg",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Colorize features according to color definition column",
+          "name": "rgb_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of numeric column containing symbol rotation angle",
+          "name": "rotation_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "5",
+          "description": "Symbol size",
+          "name": "size",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of numeric column containing symbol size",
+          "name": "size_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area,face",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area",
+            "face"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "0",
+          "description": "Line width",
+          "name": "width",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name of numeric column containing line width",
+          "name": "width_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Scale factor for width_column",
+          "name": "width_scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "left",
+          "description": "Label horizontal justification",
+          "name": "xref",
+          "options": [
+            "left",
+            "center",
+            "right"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "center",
+          "description": "Label vertical justification",
+          "name": "yref",
+          "options": [
+            "top",
+            "center",
+            "bottom"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Colorize point or area features according to z-coordinate",
+          "name": "zcolor",
+          "options": [
+            "aspect",
+            "aspectcolr",
+            "bcyr",
+            "bgyr",
+            "blues",
+            "byg",
+            "byr",
+            "celsius",
+            "corine",
+            "curvature",
+            "differences",
+            "elevation",
+            "etopo2",
+            "evi",
+            "fahrenheit",
+            "forest_cover",
+            "gdd",
+            "grass",
+            "greens",
+            "grey",
+            "grey.eq",
+            "grey.log",
+            "grey1.0",
+            "grey255",
+            "gyr",
+            "haxby",
+            "inferno",
+            "kelvin",
+            "magma",
+            "ndvi",
+            "ndwi",
+            "nlcd",
+            "oranges",
+            "plasma",
+            "population",
+            "population_dens",
+            "precipitation",
+            "precipitation_daily",
+            "precipitation_monthly",
+            "rainbow",
+            "ramp",
+            "random",
+            "reds",
+            "roygbiv",
+            "rstcurv",
+            "ryb",
+            "ryg",
+            "sepia",
+            "slope",
+            "soilmoisture",
+            "srtm",
+            "srtm_percent",
+            "srtm_plus",
+            "terrain",
+            "viridis",
+            "water",
+            "wave"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.d_vect(map,  layer=\"1\",  display=\"shape\",  type=\"point,line,area,face\",  cats=None,  where=None,  color=\"0:29:57\",  fill_color=\"0:103:204\",  rgb_column=None,  zcolor=None,  width=0,  width_column=None,  width_scale=1,  icon=\"basic/x\",  size=5,  size_column=None,  rotation_column=None,  icon_area=\"legend/area\",  icon_line=\"legend/line\",  legend_label=None,  label_layer=\"1\",  attribute_column=None,  label_color=\"red\",  label_bgcolor=\"none\",  label_bcolor=\"none\",  label_size=8,  font=None,  encoding=None,  xref=\"left\",  yref=\"center\",  minreg=None,  maxreg=None,  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/d.vect.md;xml:interface-description",
+      "token_estimate": 2249,
+      "tool": "d.vect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.sample* samples a GRASS raster map at the point locations in the\ninput file by either cubic convolution interpolation, bilinear\ninterpolation, or nearest neighbor sampling (default).\n\nThis program may be especially useful when sampling for cross validation\nof interpolations whose output is a raster map.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "The output points will have the easting and northing of the input\npoints. The input category value is used. The input attribute, raster\nvalue and difference is written to output.\n\nWhen NULL values are encountered for a cell, zero value is used instead.\nIn these cases, more acurrate results may be obtained by using the\ndefault nearest neighbor comparisons.\n\nThis program may not work properly with lat-long data when the **-bc**\nflags are used.\n\nWhen interpolation is done (i.e., the **-bc** flags are used), values\nare assumed to be located at the centroid of grid cells. Therefore,\ncurrent resolution settings are important.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of attribute column to use for comparison",
+          "name": "column",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector point map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "nearest",
+          "description": "Sampling interpolation method",
+          "name": "method",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map to store differences",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of raster map to be sampled",
+          "name": "raster",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "1.0",
+          "description": "Scaling factor for values read from raster map",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_sample(input,  layer=\"1\",  column,  output,  raster,  method=\"nearest\",  zscale=1.0,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.sample.md;xml:interface-description",
+      "token_estimate": 532,
+      "tool": "v.sample"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The module *r.random* creates a raster map with values in random places.\nAlternatively, it creates random vector points at these places. Number\nof random cells or points can be a fixed number or a percentage of cells\nfrom the input. By default, generated cells or points will be subset of\nnon-NULL cells of the input. Resulting raster map consists of original\ncell values at the selected random locations and NULL (no data) values\nelsewhere.\n\n### Placement of cells and points\n\nThe module allows the user to create a raster map and/or a vector points\nmap containing coordinates of points whose locations have been randomly\ndetermined. The module places these randomly generated vector points\nwithin the current computational region and raster mask (if any), on\nnon-NULL raster cells in a user-specified raster map. If the user sets\nthe **-n** flag, points will be randomly generated across all cells\n(even those with NULL values). Cells in the resulting raster overlap\nwith the cells of the input raster based on the current computational\nregion. Points in the resulting vector map are placed in cell centers of\nthese cells.\n\n### Number of cells and points\n\nThe user may specify the quantity of random locations to be generated\neither as a *positive integer* (e.g., 10), or as a *percentage of the\nraster map's cells* (e.g., 10%, or 3.05%). The number of cells\nconsidered for the percentage reflects whether or not the **-n** flag\nwas given. Options are 0-100; fractions of percent may be stated as\ndecimals (e.g., 66.67%, or 0.05%).\n\n### Values\n\nThe cell values and corresponding category names (if present) associated\nwith the random point locations in the *input* map are assigned to the\nnewly generated cells in the *raster* map. If the **-n** is specified,\nthen a unique entry is made for the value used where the *input* was\nNULL. This value is at least 1 less than the smallest value in the\n*input* raster and is given a medium gray color.\n\nIf a *cover* raster map is specified, values are taken from the *cover*\nraster map instead of the *input* raster map. If a *cover* raster map is\nspecified and the *cover* map contains NULL (no data) values, these\npoints are suppressed in the resulting *vector* or *raster* map.\n\n### Vector output\n\nThe *vector* file created by *r.random* contains vector points that\nrepresent the *center points* of the randomly generated cells. A *value*\nattribute contains the cell value of the *input* raster (or the assigned\nvalue when **-n** is used). If a *cover* map is additionally specified,\na second column *covervalue* is populated with raster values from the\n*cover* map.\n\nIf the user sets the **-b** flag, vector points are written without\ntopology to minimize the required resources. This is suitable input to\n*v.surf.rst* and other vector modules.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\nr.random elevation vector=elevrand n=100\nv.db.select elevrand\nv.univar elevrand col=value type=point",
+        "g.region raster=elevation -p\nr.random -z elevation cover=landclass96 vector=luserand3d n=100\n\n# data output (value: elevation, covervalue: landuse class):\nv.db.select luserand3d\ncat|value|covervalue\n1|111.229591|5\n2|71.093758|1\n3|122.51075|5\n4|146.17395|4\n..."
+      ],
+      "flags": [
+        "-s  Generate random seed (result is non-deterministic)",
+        "-n  Generate points also for NULL cells",
+        "-z  Input raster values will be used for Z coordinates",
+        "-b  Do not build topology for vector points"
+      ],
+      "notes": "To decide on the number of points *r.random* will create, use\n*[r.univar](r.univar.md)*, *[g.region](g.region.md)*, or\n*[r.report](r.report.md)*. *r.univar* is the fastest way to obtain\nnumber of non-NULL cells and NULL cells in a raster map given the\ncurrent computational region and raster mask:\n\n```sh\nr.univar map=inputmap\n```\n\nThe text output contains total number of null and non-null cells (called\n`cells` in the machine-readable shell script style output), total null\ncells (`null_cells`), and number of non-null cells (`n`). Alternatively,\nyou can use the following to examine the computational region and the\nraster map:\n\n```sh\ng.region -p\nr.report map=inputmap units=c null=\"*\" nsteps=1\n```\n\nTo create random vector point locations within some, but not all,\ncategories of a integer input raster map (aka CELL raster map), the user\nmust first create a reclassified raster map of the original raster map\n(e.g., using the GRASS module *[r.reclass](r.reclass.md)*) that contains\nonly the desired categories, and then use the reclassed raster map as\ninput to *r.random*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of cover raster map",
+          "name": "cover",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "The number of points (or cells) to generate",
+          "name": "npoints",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Seed value for the random number generator",
+          "name": "seed",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_random(input,  cover=None,  npoints,  raster=None,  vector=None,  seed=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.random.md;xml:interface-description",
+      "token_estimate": 1618,
+      "tool": "r.random"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.drape* converts 2D/3D vector data into 3D vector format via sampling\nof an elevation surface. Three sampling algorithms adapted from\n*[v.sample](v.sample.md)* were incorporated into this module: nearest\nneighbor, bilinear, and cubic convultion.\n\n*v.drape* will skip vector features outside of current computational\nregion or where raster map has NULL value. It's possible to include all\nvector features by specifying height value that will be assigned to\nverticles whose values can not be determined from raster map.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.drape in=roads elevation=elevation.10m method=bilinear out=roads3d\nv.info roads3d",
+        "v.drape input=roads type=line elevation=elevation.dem output=roads_3d \\\n        method=nearest scale=1.0 where='cat=5' layer=1 null_value=1000"
+      ],
+      "flags": [],
+      "notes": "Additional vertices can be added to the input 2D vector map with\n*[v.split](v.split.md)*.\n\nThe module can be used in conjunction with *[v.out.pov](v.out.pov.md)*\nand *[r.out.pov](r.out.pov.md)* to export a complete set of vector and\nraster data for display in [POVRAY](http://www.povray.org/).",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Elevation raster map for height extraction",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "nearest",
+          "description": "Sampling interpolation method",
+          "name": "method",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Height for sampled raster NULL values",
+          "name": "null_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Scale factor sampled raster values",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "point,line,boundary,centroid",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_drape(input,  layer=\"-1\",  cats=None,  where=None,  type=\"point,line,boundary,centroid\",  output,  elevation,  method=\"nearest\",  scale=1.0,  null_value=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.drape.md;xml:interface-description",
+      "token_estimate": 676,
+      "tool": "v.drape"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.rast3elev* creates a 3D volume map based on 2D elevation and value\nraster maps. If the 2d and 3d region settings are different, the 2d\nresolution will be adjust to the 3d resolution.\n\n![How r.to.rast3elev works](r.to.rast3elev.png)  \n*How r.to.rast3elev works*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "Simple Spearfish sample data set example\n\n```sh\ng.region raster=elevation.10m -p\ng.region res=200 res3=200 t=2000 b=0 tbres=20 -p\n\n# Write the values of raster map soils based on the elevation of elevation.10m\n# to the 3D map volev\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_l and fill the lower cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_l -l\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_u and fill the upper cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_u -u\n\n# Example with multiple elevation maps."
+      ],
+      "flags": [
+        "-u  Use the input map values to fill the upper cells",
+        "-l  Use the input map values to fill the lower cells",
+        "-m  Use 3D raster mask (if exists) with input map"
+      ],
+      "notes": "The height of the 2D elevation maps will be used to verify the position\nwithin the 3D region. If the cell value of the elevation raster maps is\nlocated within the 3D region, the cell value of the appropriate 2D input\nraster maps will be written to the associated 3D cell. There are flags\nand options to fill the upper and lower 3D cells with a specific value,\nor the input raster maps values.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map(s)",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the lower cells, default is null",
+          "name": "lower",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output 3D raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "32",
+          "description": "The maximum tile size in kilo bytes. Default is 32KB.",
+          "name": "tilesize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the upper cells, default is null",
+          "name": "upper",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_rast3elev(input,  elevation,  output,  upper=None,  lower=None,  tilesize=32,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.rast3elev.md;xml:interface-description",
+      "token_estimate": 714,
+      "tool": "r.to.rast3elev"
+    }
+  ],
+  "omissions": [],
+  "tokens": 5789,
+  "tool": null
+}

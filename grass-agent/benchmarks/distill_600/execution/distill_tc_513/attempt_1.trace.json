@@ -1,0 +1,75 @@
+{
+  "autonomous_fallback": true,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "no_progress_stall",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "v.dissolve: EXAMPLES",
+    "v.dissolve: DESCRIPTION (truncated)",
+    "r.import: ALTERNATIVES",
+    "r.import: secondary EXAMPLES"
+  ],
+  "manual_tokens": 7124,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 427,
+  "react_prompt_tokens": 8237,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "v.buffer",
+    "v.dissolve",
+    "v.select",
+    "r.to.vect",
+    "r.import"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "v.buffer",
+      "v.dissolve",
+      "v.select",
+      "r.to.vect",
+      "r.import"
+    ],
+    "layers": [
+      "schools",
+      "streets"
+    ],
+    "manual_tokens": 7124,
+    "matched_layers": [
+      "schools",
+      "streets"
+    ],
+    "omissions": [
+      "v.dissolve: EXAMPLES",
+      "v.dissolve: DESCRIPTION (truncated)",
+      "r.import: ALTERNATIVES",
+      "r.import: secondary EXAMPLES"
+    ],
+    "retrieved_cards": [
+      "v.buffer",
+      "v.dissolve",
+      "v.select",
+      "r.to.vect",
+      "r.import"
+    ]
+  },
+  "synthesis_completion_tokens": 286,
+  "synthesis_prompt_tokens": 7189,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 5,
+        "query": "dissolve buffer zones select intersecting lines"
+      },
+      "cached": null,
+      "canonical_key": "search_modules:{\"limit\": 5, \"query\": \"dissolve buffer zones select intersecting lines\"}",
+      "observation": "Found 5 matching GRASS modules for query \"dissolve buffer zones select intersecting lines\":\n1. v.buffer (tools.v_buffer) \u2014 Creates a buffer around vector features of given type. [Note: vector buffer; alternatives: r.buffer (raster buffer)]\n2. v.dissolve (tools.v_dissolve) \u2014 Dissolves adjacent or overlapping features sharing a common category number or attribute.\n3. v.select (tools.v_select) \u2014 Selects features from vector map (A) by features from other vector map (B).\n4. v.parallel (tools.v_parallel) \u2014 Creates parallel line to input vector lines.\n5. v.to.lines (tools.v_to_lines) \u2014 Converts vector polygons or points to lines.\nUse get_manual_card(module_name=\"...\") to inspect full parameters, flags, closed enums, and NOTES constraints before calling a tool.",
+      "status": "ok",
+      "tokens": 241,
+      "tool": "search_modules",
+      "turn": 1
+    }
+  ]
+}

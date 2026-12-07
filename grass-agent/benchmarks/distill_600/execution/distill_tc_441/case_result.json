@@ -1,0 +1,169 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=8554 (minimum 1)",
+          "expected": 1,
+          "observed": 8554,
+          "output": "distill_streams_simplified_20m",
+          "passed": true,
+          "query": "v.info -t map=distill_streams_simplified_20m",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=line, expected line",
+          "expected": "line",
+          "observed": "line",
+          "output": "distill_streams_simplified_20m",
+          "passed": true,
+          "query": "v.info -t map=distill_streams_simplified_20m",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "dbd2e984aa180a4976c38ec58a3bd71e28b7e105d08f8988e3c1a661bf69f8a8",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "4370f95f256c6ad298bd002dfc13ebb78b255e81c1124974a906663e49a2f99a",
+      "completion_tokens": 113,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "streams"
+      ],
+      "latency_s": 7.555429362000723,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7172,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.import: DESCRIPTION (truncated)",
+        "v.surf.rst: DESCRIPTION (truncated)",
+        "v.surf.rst: NOTES (truncated)",
+        "v.to.points: EXAMPLES",
+        "v.to.points: DESCRIPTION (truncated)",
+        "v.generalize: ALTERNATIVES",
+        "v.generalize: EXAMPLES",
+        "v.generalize: DESCRIPTION (truncated)",
+        "v.generalize: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_streams_simplified_20m"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6787,
+      "react_completion_tokens": 114,
+      "react_prompt_tokens": 7724,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.import",
+        "v.split",
+        "v.surf.rst",
+        "v.parallel",
+        "v.to.points"
+      ],
+      "seeded_layers": [
+        "streams"
+      ],
+      "seeded_matched_layers": [
+        "streams"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "v.generalize"
+          },
+          "status": "ok",
+          "tokens": 1452,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "single_tool",
+  "completed_at": "2026-12-02T19:27:29+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Simplify the streams vector lines using the Douglas-Peucker algorithm with a 20-meter tolerance and save the generalized lines as distill_streams_simplified_20m.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_441",
+  "tier": 1,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

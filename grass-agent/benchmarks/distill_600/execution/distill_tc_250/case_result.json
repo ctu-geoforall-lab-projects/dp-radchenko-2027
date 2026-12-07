@@ -1,0 +1,183 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=965 (minimum 1)",
+          "expected": 1,
+          "observed": 965,
+          "output": "distill_elev_cost_from_hosp",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_elev_cost_from_hosp",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=4 (minimum 1)",
+          "expected": 1,
+          "observed": 4,
+          "output": "distill_hosp_drain_rast",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_hosp_drain_rast",
+          "tolerance": null
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=1 (minimum 1)",
+          "expected": 1,
+          "observed": 1,
+          "output": "distill_hosp_drain_line",
+          "passed": true,
+          "query": "v.info -t map=distill_hosp_drain_line",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=line, expected line",
+          "expected": "line",
+          "observed": "line",
+          "output": "distill_hosp_drain_line",
+          "passed": true,
+          "query": "v.info -t map=distill_hosp_drain_line",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "29f8f5fa5bf7aac2cbde91f84b618d3b6477dbb2a64a9355975a19f32d536254",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "9bbeeed1a01973d52d9117533617dbdd279a14ad903e25ce56751083ff1c4baf",
+      "completion_tokens": 1389,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 19.89387455099859,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 6981,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.cost: EXAMPLES",
+        "r.drain: EXAMPLES",
+        "r.drain: DESCRIPTION (truncated)",
+        "v.surf.rst: DESCRIPTION (truncated)",
+        "v.surf.rst: NOTES (truncated)",
+        "d.vect: EXAMPLES",
+        "d.vect: DESCRIPTION (truncated)",
+        "d.vect: NOTES (truncated)",
+        "r.walk: EXAMPLES",
+        "r.walk: DESCRIPTION (truncated)",
+        "r.walk: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_elev_cost_from_hosp",
+          "distill_hosp_cost_dir",
+          "distill_hosp_drain_rast"
+        ],
+        "vector": [
+          "distill_hosp_drain_line"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 8109,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.cost",
+        "r.drain",
+        "v.surf.rst",
+        "d.vect",
+        "r.walk"
+      ],
+      "seeded_layers": [
+        "elevation",
+        "hospitals"
+      ],
+      "seeded_matched_layers": [
+        "elevation",
+        "hospitals"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T17:39:29+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Calculate the least-cost cumulative travel cost surface across the elevation raster starting from the hospitals vector points as distill_elev_cost_from_hosp, then trace the least-cost drain path from coordinates 638000, 223000 back to the nearest hospital as raster distill_hosp_drain_rast and vector line distill_hosp_drain_line.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_250",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

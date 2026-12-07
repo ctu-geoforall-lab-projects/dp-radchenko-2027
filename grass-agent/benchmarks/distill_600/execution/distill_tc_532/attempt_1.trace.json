@@ -1,0 +1,61 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "r.patch: EXAMPLES",
+    "r.walk: EXAMPLES",
+    "r.walk: DESCRIPTION (truncated)"
+  ],
+  "manual_tokens": 7339,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.patch",
+    "r.to.rast3elev",
+    "r.cost",
+    "r.composite",
+    "r.walk"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.patch",
+      "r.to.rast3elev",
+      "r.cost",
+      "r.composite",
+      "r.walk"
+    ],
+    "layers": [
+      "elevation",
+      "lakes",
+      "landuse"
+    ],
+    "manual_tokens": 7339,
+    "matched_layers": [
+      "elevation",
+      "lakes",
+      "landuse"
+    ],
+    "omissions": [
+      "r.patch: EXAMPLES",
+      "r.walk: EXAMPLES",
+      "r.walk: DESCRIPTION (truncated)"
+    ],
+    "retrieved_cards": [
+      "r.patch",
+      "r.to.rast3elev",
+      "r.cost",
+      "r.composite",
+      "r.walk"
+    ]
+  },
+  "synthesis_completion_tokens": 383,
+  "synthesis_prompt_tokens": 8606,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

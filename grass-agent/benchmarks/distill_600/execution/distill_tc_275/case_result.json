@@ -1,0 +1,183 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=2019304 (minimum 1)",
+          "expected": 1,
+          "observed": 2019304,
+          "output": "distill_slope_cost_surface",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_slope_cost_surface",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=866 (minimum 1)",
+          "expected": 1,
+          "observed": 866,
+          "output": "distill_fire_slope_cumcost",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_fire_slope_cumcost",
+          "tolerance": null
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=2 (minimum 1)",
+          "expected": 1,
+          "observed": 2,
+          "output": "distill_hosp_to_fire_path",
+          "passed": true,
+          "query": "v.info -t map=distill_hosp_to_fire_path",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=line, expected line",
+          "expected": "line",
+          "observed": "line",
+          "output": "distill_hosp_to_fire_path",
+          "passed": true,
+          "query": "v.info -t map=distill_hosp_to_fire_path",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "4ac4fae70454230b7549a5db64282470c77fc87922d5737643229006ebbafc57",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "91399f4988e5d6a099912f53dc4bb6fb19ac145a0982fa1fcb947aca4faed028",
+      "completion_tokens": 726,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 45.13068682699668,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7236,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.path: EXAMPLES",
+        "r.slope.aspect: EXAMPLES",
+        "r.cost: EXAMPLES",
+        "v.surf.rst: DESCRIPTION (truncated)",
+        "v.surf.rst: NOTES (truncated)",
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.import: DESCRIPTION (truncated)",
+        "r.import: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_fire_slope_cumcost",
+          "distill_fire_slope_dirs",
+          "distill_slope_cost_surface"
+        ],
+        "vector": [
+          "distill_hosp_to_fire_path"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 8262,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.path",
+        "r.slope.aspect",
+        "r.cost",
+        "v.surf.rst",
+        "r.import"
+      ],
+      "seeded_layers": [
+        "elevation",
+        "firestations",
+        "hospitals"
+      ],
+      "seeded_matched_layers": [
+        "elevation",
+        "firestations",
+        "hospitals"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T17:50:34+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Compute the slope in degrees from the elevation raster as distill_slope_cost_surface, calculate the cumulative cost surface from the firestations vector points across that slope raster into distill_fire_slope_cumcost, and trace the least-cost vector path from the hospitals vector points back to the firestations as distill_hosp_to_fire_path.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_275",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

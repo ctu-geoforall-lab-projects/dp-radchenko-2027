@@ -1,0 +1,484 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.drain* traces a flow through a least-cost path in an elevation model\nor cost surface. For cost surfaces, a movement direction map must be\nspecified with the **direction** option and the **-d** flag to trace a\nflow path following the given directions. Such a movement direction map\ncan be generated with *[r.walk](r.walk.md)*, *[r.cost](r.cost.md)*,\n*[r.slope.aspect](r.slope.aspect.md)* or *[r.watershed](r.watershed.md)*\nprovided that the direction is in degrees, measured counterclockwise\nfrom east.\n\nThe **output** raster map will show one or more least-cost paths between\neach user-provided location(s) and the minima (low category values) in\nthe raster **input** map. If the **-d** flag is used the output\nleast-cost paths will be found using the direction raster map. By\ndefault, the **output** will be an integer CELL map with category 1\nalong the least cost path, and null cells elsewhere.\n\nWith the **-c** (*copy*) flag, the input raster map cell values are\ncopied verbatim along the path. With the **-a** (*accumulate*) flag, the\naccumulated cell value from the starting point up to the current cell is\nwritten on output. With either the **-c** or the **-a** flags, the\n**output** map is created with the same cell type as the **input**\nraster map (integer, float or double). With the **-n** (*number*) flag,\nthe cells are numbered consecutively from the starting point to the\nfinal point. The **-c**, **-a**, and **-n** flags are mutually\nincompatible.\n\nFor an elevation surface, the path is calculated by choosing the steeper\n\"slope\" between adjacent cells. The slope calculation accurately\naccounts for the variable scale in lat-lon projections. For a cost\nsurface, the path is calculated by following the movement direction\nsurface back to the start point given in *[r.walk](r.walk.md)* or\n*[r.cost](r.cost.md)*. The path search stops as soon as a region border\nor a neighboring NULL cell is encountered, because in these cases the\ndirection can not be determined (the path could continue outside the\ncurrent region).\n\nThe **start_coordinates** parameter consists of map E and N grid\ncoordinates of a starting point. Each x,y pair is the easting and\nnorthing (respectively) of a starting point from which a least-cost\ncorridor will be developed. The **start_points** parameter can take\nmultiple vector maps containing additional starting points. Up to 1024\nstarting points can be input from a combination of the\n**start_coordinates** and **start_points** parameters.\n\n### Explanation of output values\n\nConsider the following example:\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-c  Copy input cell values on output",
+        "-a  Accumulate input values along the path",
+        "-n  Count cell numbers along the path",
+        "-d  The input raster map is a cost surface (direction surface must also be specified)"
+      ],
+      "notes": "If no direction input map is given, *r.drain* currently finds only the\nlowest point (the cell having the smallest category value) in the input\nfile that can be reached through directly adjacent cells that are less\nthan or equal in value to the cell reached immediately prior to it;\ntherefore, it will not necessarily reach the lowest point in the input\nfile. It currently finds *pits* in the data, rather than the lowest\npoint in the entire input map. The *[r.fill.dir](r.fill.dir.md)*,\n*[r.terraflow](r.terraflow.md)*, and *[r.basins.fill](r.basins.fill.md)*\nmodules can be used to fill in subbasins prior to processing with\n*r.drain*.\n\n*r.drain* will not give sane results at the region boundary. On outer\nrows and columns bordering the edge of the region, the flow direction is\nalways directly out of the map. In this case, the user could try\nadjusting the region extents slightly with *g.region* to allow\nadditional outlet paths for *r.drain*.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of input movement direction map associated with the cost surface",
+          "name": "direction",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output drain vector map",
+          "name": "drain",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation or cost surface raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of starting point(s) (E,N)",
+          "name": "start_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting vector points map(s)",
+          "name": "start_points",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_drain(input,  direction=None,  output,  drain=None,  start_coordinates=None,  start_points=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.drain.md;xml:interface-description",
+      "token_estimate": 1436,
+      "tool": "r.drain"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-s  SFD: single flow direction, MFD: multiple flow direction",
+        "-4  Allow only horizontal and vertical flow of water",
+        "-m  Only needed if memory requirements exceed available RAM; see manual on how to calculate memory requirements",
+        "-a  See manual for a detailed description of flow accumulation output",
+        "-b  Flow direction in flat areas is modified to look prettier"
+      ],
+      "notes": "Without flag **-m** set, the entire analysis is run in memory maintained\nby the operating system. This can be limiting, but is very fast. Setting\nthis flag causes the program to manage memory on disk which allows very\nlarge maps to be processed but is slower.\n\nFlag **-s** force the module to use single flow direction (SFD, D8)\ninstead of multiple flow direction (MFD). MFD is enabled by default.\n\nBy **-4** flag the user allow only horizontal and vertical flow of\nwater. Stream and slope lengths are approximately the same as outputs\nfrom default surface flow (allows horizontal, vertical, and diagonal\nflow of water). This flag will also make the drainage basins look more\nhomogeneous.\n\nWhen **-a** flag is specified the module will use positive flow\naccumulation even for likely underestimates. When this flag is not set,\ncells with a flow accumulation value that is likely to be an\nunderestimate are converted to the negative. See below for a detailed\ndescription of flow accumulation output.\n\nOption **convergence** specifies convergence factor for MFD. Lower\nvalues result in higher divergence, flow is more widely distributed.\nHigher values result in higher convergence, flow is less widely\ndistributed, becoming more similar to SFD.\n\nOption **elevation** specifies the elevation data on which entire\nanalysis is based. NULL (nodata) cells are ignored, zero and negative\nvalues are valid elevation data. Gaps in the elevation map that are\nlocated within the area of interest must be filled beforehand, e.g. with\n*[r.fillnulls](r.fillnulls.md)*, to avoid distortions. The elevation map\nneed not be sink-filled because the module uses a least-cost algorithm.\n\nOption **depression** specifies the optional map of actual depressions\nor sinkholes in the landscape that are large enough to slow and store\nsurface runoff from a storm event. All cells that are not NULL and not\nzero indicate depressions. Water will flow into but not out of\ndepressions.\n\nRaster **flow** map specifies amount of overland flow per cell. This map\nindicates the amount of overland flow units that each cell will\ncontribute to the watershed basin model. Overland flow units represent\nthe amount of overland flow each cell contributes to surface flow. If\nomitted, a value of one (1) is assumed.\n\nRaster **retention** map specifies correction factors per cell for flow\ndistribution. This map indicates the percentage of overland flow units\nleaving each cell. Values should be between zero and 100. If omitted, a\nvalue of 100 is assumed.\n\nInput Raster map or value containing the percent of disturbed land\n(i.e., croplands, and construction sites) where the raster or input\nvalue of 17 equals 17%. If no map or value is given, *r.watershed*\nassumes no disturbed land. This input is used for the RUSLE\ncalculations.\n\nOption **blocking** specifies terrain that will block overland surface\nflow. Blocking cells and streams stop the slope length for the RUSLE.\nAll cells that are not NULL and not zero indicate blocking terrain.\n\nOption **threshold** specifies the minimum size of an exterior watershed\nbasin in cells, if no flow map is input, or overland flow units when a\nflow map is given. Warning: low threshold values will dramactically\nincrease run time and generate difficult to read basin and half_basin\nresults. This parameter also controls the level of detail in the\n**stream** segments map.\n\nValue given by **max_slope_length** option indicates the maximum length\nof overland surface flow in meters. If overland flow travels greater\nthan the maximum length, the program assumes the maximum length (it\nassumes that landscape characteristics not discernible in the digital\nelevation model exist that maximize the slope length). This input is\nused for the RUSLE calculations and is a sensitive parameter.\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output accumulation raster map",
+          "name": "accumulation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output basins raster map",
+          "name": "basin",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map blocking overland surface flow",
+          "name": "blocking",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "5",
+          "description": "Convergence factor for MFD (1-10)",
+          "name": "convergence",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name of input depressions raster map",
+          "name": "depression",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map percent of disturbed land",
+          "name": "disturbed_land",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output drainage direction raster map",
+          "name": "drainage",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster representing amount of overland flow per cell",
+          "name": "flow",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output half basins raster map",
+          "name": "half_basin",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope length raster map",
+          "name": "length_slope",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Maximum length of surface flow in map units",
+          "name": "max_slope_length",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map with percentages for flow accumulation.",
+          "name": "retention",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope steepness raster map",
+          "name": "slope_steepness",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output stream power index a \\* tan(b)",
+          "name": "spi",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output stream segments raster map",
+          "name": "stream",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output topographic index ln(a / tan(b)) map",
+          "name": "tci",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Minimum size of exterior watershed basin",
+          "name": "threshold",
+          "options": [],
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_watershed(elevation,  depression=None,  flow=None,  disturbed_land=None,  blocking=None,  retention=None,  threshold=None,  max_slope_length=None,  accumulation=None,  tci=None,  spi=None,  drainage=None,  basin=None,  stream=None,  half_basin=None,  length_slope=None,  slope_steepness=None,  convergence=5,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.watershed.md;xml:interface-description",
+      "token_estimate": 2127,
+      "tool": "r.watershed"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.water.outlet* generates a watershed basin from a drainage direction\nmap and a set of coordinates representing the outlet point of the watershed.\n\nInput drainage direction map indicates the \"aspect\" for each cell.\nMultiplying positive values by 45 will give the direction in degrees\nthat the surface runoff will travel from that cell. The value -1\nindicates that the cell is a depression area. Other negative values\nindicate that surface runoff is leaving the boundaries of the current\ngeographic region. The absolute value of these negative cells indicates\nthe direction of flow. This raster map is generated from\n*[r.watershed](r.watershed.md)*.\n\nOutput raster map values of one (1) indicate the watershed basin. Values\nof zero (0) are not in the watershed basin.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "In the context of this program, a watershed basin is the region upstream\nof an outlet point. Thus, if the user chooses an outlet point on a hill\nslope, the resulting map will be a thin sliver of land representing the\noverland slope uphill of the point.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Coordinates of outlet point",
+          "name": "coordinates",
+          "options": [],
+          "required": true,
+          "type": "east,north"
+        },
+        {
+          "default": null,
+          "description": "Name of input drainage direction map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output watershed basin map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_water_outlet(input,  output,  coordinates,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.water.outlet.md;xml:interface-description",
+      "token_estimate": 463,
+      "tool": "r.water.outlet"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.fill.dir* filters and generates a depressionless elevation map and a\nflow direction map from a given raster elevation map. The method adopted\nto filter the elevation map and rectify it is based on the paper titled\n\"Extracting topographic structure from digital elevation model data for\ngeographic information system analysis\" by S.K. Jenson and J.O. Domingue\n(1988).\n\nThe procedure takes an elevation layer as input and initially fills all\nthe depressions with one pass across the layer. Next, the flow direction\nalgorithm tries to find a unique direction for each cell. If the\nwatershed program detects areas with pothholes, it delineates this area\nfrom the rest of the area and once again the depressions are filled\nusing the neighborhood technique used by the flow direction routine. The\nfinal output will be a depressionless elevation layer and a unique flow\ndirection layer.\n\nThis (D8) flow algorithm performs as follows: At each raster cell the\ncode determines the slope to each of the 8 surrounding cells and assigns\nthe flow direction to the highest slope out of the cell. If there is\nmore than one equal, non-zero slope then the code picks one direction\nbased on preferences that are hard-coded into the program. If the\nhighest slope is flat and in more than one direction then the code first\ntries to select an alternative based on flow directions in the adjacent\ncells. *r.fill.dir* iterates that process, effectively propagating flow\ndirections from areas where the directions are known into the area where\nthe flow direction cannot otherwise be resolved.\n\nThe **format** parameter is the type of format at which the user wishes\nto create the flow **direction** map. The flow direction map can be\nencoded in GRASS aspect format, ANSWERS (Beasley et.al, 1982), or\nAGNPS (Young et.al, 1985) format, so that it can be readily used as\ninput to other GRASS modules or the aforementioned hydrological\nmodels. The *grass* format gives the same category values as\n*[r.slope.aspect](r.slope.aspect.md)* gives for aspect, i.e. angles in\ndegrees counter-clockwise from east in 45 degree increments. The *agnps*\nformat gives category values from 1-8, with 1 facing north and\nincreasing values in the clockwise direction. The *answers* format gives\ncategory values from 0-360 degrees, with 0 (represented as 360) facing\neast and values increasing in the counter-clockwise direction at 45\ndegree increments. In all cases, NULL (no data) values are used for\ncells where direction cannot be determined.\n\nIn case of local problems, those unfilled areas can be stored\noptionally. Each unfilled area in this maps is numbered. The **-f** flag\ninstructs the program to fill single-cell pits but otherwise to just\nfind the undrained areas and exit. With the **-f** flag set the program\nwrites an elevation map with just single-cell pits filled, a direction\nmap with unresolved problems and a map of the undrained areas that were\nfound but not filled. This option was included because filling DEMs was\noften not the best way to solve a drainage problem. These options let\nthe user get a partially-fixed elevation map, identify the remaining\nproblems and fix the problems appropriately.\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-f  Find unresolved areas only"
+      ],
+      "notes": "- The *r.fill.dir* module can be used not only to fill depression, but\n  also to detect water bodies or potential water bodies based on the\n  nature of the terrain and the digital elevation model used.\n- Not all depressions are errors in digital elevation models. In fact,\n  many are wetlands and as Jenkins and McCauley (2006) note careless use\n  of depression filling may lead to unintended consequences such as loss\n  of wetlands.\n- Although many hydrological algorithms require depression filling,\n  advanced algorithms such as those implemented in\n  *[r.watershed](r.watershed.md)* and *[r.sim.water](r.sim.water.md)* do\n  not require depressionless digital elevation model to work.\n- The flow direction map can be visualized with\n  *[d.rast.arrow](d.rast.arrow.md)*.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output raster map of problem areas",
+          "name": "areas",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name for output flow direction map for depressionless elevation raster map",
+          "name": "direction",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "grass",
+          "description": "Aspect direction format",
+          "name": "format",
+          "options": [
+            "agnps",
+            "answers",
+            "grass"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output depressionless elevation raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_fill_dir(input,  output,  direction,  areas=None,  format=\"grass\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.fill.dir.md;xml:interface-description",
+      "token_estimate": 1535,
+      "tool": "r.fill.dir"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-u  Compute upslope flowlines instead of default downhill flowlines",
+        "-3  3D lengths instead of 2D",
+        "-m  Use less memory, at a performance penalty"
+      ],
+      "notes": "Aspect used for input must follow the same rules as aspect computed in\nother modules (see *[v.surf.rst](v.surf.rst.md)* or\n*[r.slope.aspect](r.slope.aspect.md)*).\n\nOutput **flowline** is generated downhill. The line segments of flowline\nvectors have endpoints on edges of a grid formed by drawing imaginary\nlines through the centers of the cells in the elevation map. Flowlines\nare generated from each cell downhill by default; they can be generated\nuphill using the flag **-u**. A flowline stops if its next segment would\nreverse the direction of flow (from up to down or vice-versa), cross a\nbarrier, or arrive at a cell with undefined elevation or aspect. Another\noption, **skip**, indicates that only the flowlines from every val-th\ncell are to be included in **flowline**. The default **skip** is\n`max(1,\u00a0<rows in elevation>/50,\u00a0<cols in elevation>/50)`. A high\n**skip** usually speeds up processing time and often improves the\nreadability of a visualization of **flowline**.\n\nFlowpath length output is given in a raster map **flowlength**. The\nvalue in each grid cell is the sum of the planar lengths of all segments\nof the flowline generated from that cell. If the flag **-3** is given,\nelevation is taken into account in calculating the length of each\nsegment.\n\nFlowline density downhill or uphill output is given in a raster map\n**flowaccumulation.** The value in each grid cell is the number of\nflowlines which pass through that grid cell, that means the number of\nflowlines from the entire map which have segment endpoints within that\ncell. With the **-m** flag less memory is used as aspect at each cell is\ncomputed on the fly. This option incurs a severe performance penalty. If\nthis flag is given, the **aspect** input map (if any) will be ignored.\nThe **barrier** parameter is a raster map name with non-zero values\nrepresenting barriers as input.\n\nFor best results, use input elevation maps with high precision units\n(e.g., centimeters) so that flowlines do not terminate prematurely in\nflat areas. To prevent the creation of tiny flowline segments with\nimperceivable changes in elevation, an endpoint which would land very\nclose to the center of a grid cell is quantized to the exact center of\nthat cell. The maximum distance between the intercepts along each axis\nof a single diagonal segment and another segment of 1/2 degree different\naspect is taken to be \"very close\" for that axis. Note that this\ndistance (the so-called \"quantization error\") is about 1-2% of the\nresolution on maps with square cells.\n\nThe values in length maps computed using the **-u** flag represent the\ndistances from each cell to an upland flat or singular point. Such\ndistances are useful in water erosion modeling for computation of the LS\nfactor in the standard form of USLE. Uphill flowlines merge on ridge\nlines; by redirecting the order of the flowline points in the output\nvector map, dispersed waterflow can be simulated. The density map can be\nused for the extraction of ridge lines.\n\nComputing the flowlines downhill simulates the actual flow (also known\nas the raindrop method). These flowlines tend to merge in valleys; they\ncan be used for localization of areas with waterflow accumulation and\nfor the extraction of channels. The downslope flowline density\nmultiplied by the resolution can be used as an approximation of the\nupslope contributing area per unit contour width. This area is a measure\nof potential water flux for the steady state conditions and can be used\nin the modeling of water erosion for the computation of the unit stream\npower based LS factor or sediment transport capacity.\n\n*r.flow* has been designed for modeling erosion on hillslopes and has\nrather strict conditions for ending flowlines. It is therefore not very\nsuitable for the extraction of stream networks or delineation of\nwatersheds unless a DEM without pits or flat areas is available\n(*[r.fill.dir](r.fill.dir.md)* can be used to fill pits).\n\n[...]",
+      "omissions": [
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of input aspect raster map",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input barrier raster map",
+          "name": "barrier",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Maximum number of segments per flowline",
+          "name": "bound",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow accumulation raster map",
+          "name": "flowaccumulation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow path length raster map",
+          "name": "flowlength",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow line vector map",
+          "name": "flowline",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of cells between flowlines",
+          "name": "skip",
+          "options": [],
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_flow(elevation,  aspect=None,  barrier=None,  skip=None,  bound=None,  flowline=None,  flowlength=None,  flowaccumulation=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.flow.md;xml:interface-description",
+      "token_estimate": 1609,
+      "tool": "r.flow"
+    }
+  ],
+  "omissions": [
+    "r.drain: EXAMPLES",
+    "r.drain: DESCRIPTION (truncated)",
+    "r.watershed: EXAMPLES",
+    "r.watershed: DESCRIPTION (truncated)",
+    "r.watershed: NOTES (truncated)",
+    "r.fill.dir: EXAMPLES",
+    "r.fill.dir: DESCRIPTION (truncated)",
+    "r.flow: DESCRIPTION (truncated)",
+    "r.flow: NOTES (truncated)"
+  ],
+  "tokens": 7170,
+  "tool": null
+}

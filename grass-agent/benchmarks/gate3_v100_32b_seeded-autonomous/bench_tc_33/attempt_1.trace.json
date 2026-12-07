@@ -1,0 +1,69 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "v.distance: EXAMPLES",
+    "v.distance: DESCRIPTION (truncated)",
+    "v.surf.rst: DESCRIPTION (truncated)",
+    "v.surf.rst: NOTES (truncated)",
+    "r.grow.distance: EXAMPLES",
+    "r.walk: EXAMPLES",
+    "r.walk: DESCRIPTION (truncated)",
+    "r.walk: NOTES (truncated)",
+    "v.net.distance: EXAMPLES"
+  ],
+  "manual_tokens": 7023,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "v.distance",
+    "v.surf.rst",
+    "r.grow.distance",
+    "r.walk",
+    "v.net.distance"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "v.distance",
+      "v.surf.rst",
+      "r.grow.distance",
+      "r.walk",
+      "v.net.distance"
+    ],
+    "layers": [
+      "hospitals"
+    ],
+    "manual_tokens": 7023,
+    "matched_layers": [
+      "hospitals"
+    ],
+    "omissions": [
+      "v.distance: EXAMPLES",
+      "v.distance: DESCRIPTION (truncated)",
+      "v.surf.rst: DESCRIPTION (truncated)",
+      "v.surf.rst: NOTES (truncated)",
+      "r.grow.distance: EXAMPLES",
+      "r.walk: EXAMPLES",
+      "r.walk: DESCRIPTION (truncated)",
+      "r.walk: NOTES (truncated)",
+      "v.net.distance: EXAMPLES"
+    ],
+    "retrieved_cards": [
+      "v.distance",
+      "v.surf.rst",
+      "r.grow.distance",
+      "r.walk",
+      "v.net.distance"
+    ]
+  },
+  "synthesis_completion_tokens": 125,
+  "synthesis_prompt_tokens": 7441,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

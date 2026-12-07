@@ -1,0 +1,312 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\nA true vector tracing of the area edges might appear blocky, since the\nvectors outline the edges of raster data that are stored in rectangular\ncells. To produce a better-looking vector map, *r.to.vect* smoothes the\ncorners of the vector data as they are being extracted. At each change\nin direction (i.e., each corner), the two midpoints of the corner cell\n(half the cell's height and width) are taken, and the line segment\nconnecting them is used to outline this corner in the resultant vector\nmap. (The cell's cornermost node is ignored.) Because vectors are\nsmoothed by this program, the resulting vector map will not be \"true\" to\nthe raster map from which it was created. The user should check the\nresolution of the geographic region (and the original data) to estimate\nthe possible error introduced by smoothing.\n\n*r.to.vect* extracts only area edges from the named raster input file.\nIf the raster map contains other data (i.e., line edges, or point data)\nthe output may be wrong.\n\nBy default, area centroids are often located close to boundaries and not\nin the middle of an area. Centroids can be more centrally located with\nthe *-c* flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\n# random sampling of points (note that r.random also writes vector points)\nr.random elevation raster_output=elevrand1000 n=1000\nr.to.vect input=elevrand1000 output=elevrand1000 type=point\n# univariate statistics of sample points\nv.univar elevrand1000 column=value type=point\n# compare to univariate statistics on original full raster map\nr.univar elevation",
+        "g.region raster=elevation -p\nr.watershed elev=elevation stream=elev.streams thresh=50000\nr.to.vect -s input=elev.streams output=elev_streams type=line\n# drop \"label\" column which is superfluous in this example\nv.db.dropcolumn map=elev_streams column=label\nv.db.renamecolumn map=elev_streams column=value,basin_id\n# report length per basin ID\nv.report map=elev_streams option=length units=meters sort=asc"
+      ],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 1235,
+      "tool": "r.to.vect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.hull* computes the convex hull of a vector map and outputs the convex\nhull polygon as a vector area map. The convex hull, or convex envelope,\nfor an object or a set of objects is the minimal convex set containing\nthe given objects. This module creates a vector polygon containing all\nvector points or lines of the input map.\n\nIn the case of 3D input points, the hull will be a 3D hull as well,\nunless the user specifies the **-f** flag. The 3D hull will be composed\nof triangular faces.\n\n![Convex hull polygon](v_hull.png)  \n*Fig: Convex hull polygon created with v.hull*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-r  Limit to current region",
+        "-f  Create a 'flat' 2D hull even if the input is 3D points"
+      ],
+      "notes": "In order to use the **where** option the **layer** option must be set to\na positive number (the default is '-1' for 'all layers'), otherwise all\npoints from all layers will be used and the **cats** and **where**\noptions will be ignored.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_hull(input,  layer=\"-1\",  output,  cats=None,  where=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.hull.md;xml:interface-description",
+      "token_estimate": 447,
+      "tool": "v.hull"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.build.polylines* builds polylines from the lines or boundaries in a\nvector map.\n\nA line is defined by one start node, one end node and any number of\nvertices between the start and end nodes. The shortest possible line\nconsists of only two vertices where the coordinates of the start and end\nnodes are identical to those of the two vertices.\n\n*v.build.polylines* picks a line and from its start node, walks back as\nlong as exactly one other line of the same type is connected to this\nnode. Line directions are reversed as required, i.e. it does not matter\nif the next line is connected to the current node by its start or end\nnode. Once the start line of a polyline is identified, it walks forward\nand adds all vertices (in reverse order if needed) of connected lines to\nthe start line, i.e. the start line and connecting lines are reversed as\nneeded. That is, if a line is reversed depends on what node is initially\npicked for building polylines. If the direction of lines is important\n(it's not for boundaries to build areas), you have to manually change\nline directions with either *[v.edit](v.edit.md)* or the *[wxGUI vector\ndigitizer](wxGUI.vdigit.md)*.\n\nPolylines provide the most appropriate representation of curved lines\nwhen it is important that nodes serve to define topology rather than\ngeometry. Curved lines are usually digitized as polylines, but these are\nsometimes broken into their constituent straight line segments during\nconversion from one data format to another. *v.build.polylines* can be\nused to rebuild such broken polylines.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "*v.build.polylines* combines only lines of the same type to a new\npolyline, i.e. lines and boundaries are kept separate.\n\nCategory number(s) are assigned to a polyline based on **cats**\nparameter.\n\n- **cats=no** - No category number is assigned to a polyline. Also\n  attributes tables linked to the input vector map are not copied to the\n  output vector map.\n- **cats=first** - Assign to a polyline category number of the first\n  line. All linked attributes tables are copied to the output vector map\n  without filtering, but the categories are processed according to the\n  cats option.\n- **cats=multi** - If the lines that make up a polyline have different\n  category numbers then *v.build.polylines* will set the multiple\n  category numbers to a polyline. Also all linked attributes tables are\n  copied to the output vector map.\n- **cats=same** - Assigned lines to a polyline have same category\n  numbers in all layers. Linked attributes tables are copied to the\n  output vector map.\n\n*v.build.polylines* correctly handles **input** vector maps containing\nlines, boundaries, centroids and points. Lines and boundaries will be\nconverted to polylines. Areas are guaranteed to be preserved.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "no",
+          "description": "Category number mode",
+          "name": "cats",
+          "options": [
+            "no",
+            "first",
+            "multi",
+            "same"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "line,boundary",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "line",
+            "boundary"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_build_polylines(input,  output,  cats=\"no\",  type=\"line,boundary\",  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.build.polylines.md;xml:interface-description",
+      "token_estimate": 1029,
+      "tool": "v.build.polylines"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.lidar.growing* is the second of three steps to filter LiDAR data. The\nfilter aims to recognize and extract attached and detached object (such\nas buildings, bridges, power lines, trees, etc.) in order to create a\nDigital Terrain Model.  \n  \nThe modules identifies which is the internal area of every object on a\nLiDAR point surface. The classification categories from\n*v.lidar.edgedetection* are now rasterized. For each cell, it is\nevaluated if it (the cell) contains a point with double impulse\n(difference between the first and last pulse greater than a given\nthreshold). Starting from cells classified as OBJECT and with only one\npulse all linked cells are selected and a convex hull algorithm is\napplied to them. Simultaneously, the mean of the corresponding heights\n(mean edge height) are computed. Points inside the convex hull are\nclassified as OBJECT if their height is greater than or equal to the\npreviously mean computed edge height. This last step is done only in\ncase of high planimetric resolution.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.lidar.growing input=edge output=growing first=firstpulse"
+      ],
+      "flags": [],
+      "notes": "The input data should be the output result of the\n*v.lidar.edgedetection*, module. Otherwise, it goes to error! The output\nof this module will be the input of *v.lidar.correction* module. The\noutput will be a vector map which points are pre-classified as:  \n  \nTERRAIN SINGLE PULSE (cat = 1, layer = 2)  \nTERRAIN DOUBLE PULSE (cat = 2, layer = 2)  \nOBJECT SINGLE PULSE (cat = 3, layer = 2)  \nOBJECT DOUBLE PULSE (cat = 4, layer = 2)  \n  \nThe final result of the whole procedure (*v.lidar.edgedetection*,\n*v.lidar.growing*, *v.lidar.correction*) will be a point classification\nin the same categories as above.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of the first pulse vector map",
+          "name": "first",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "0.6",
+          "description": "Threshold for double pulse in region growing",
+          "name": "td",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0.2",
+          "description": "Threshold for cell object frequency in region growing",
+          "name": "tj",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_lidar_growing(input,  output,  first,  tj=0.2,  td=0.6,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.lidar.growing.md;xml:interface-description",
+      "token_estimate": 699,
+      "tool": "v.lidar.growing"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.in.region* creates a new vector map from current region extent.\n\nIf the output of *v.in.region* is to be used for raster reprojection,\nthe **-d** flag should be used after setting the region to the raster\nmap to be reprojected with *[r.proj](r.proj.md)*.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-d  Densify lines using region resolution"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "1",
+          "description": "Category value",
+          "name": "cat",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "area",
+          "description": "Select type: line or area",
+          "name": "type",
+          "options": [
+            "line",
+            "area"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_in_region(output,  type=\"area\",  cat=1,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.in.region.md;xml:interface-description",
+      "token_estimate": 215,
+      "tool": "v.in.region"
+    }
+  ],
+  "omissions": [],
+  "tokens": 3625,
+  "tool": null
+}

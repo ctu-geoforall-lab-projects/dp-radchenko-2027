@@ -1,0 +1,205 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.flow* generates flowlines using a combined raster-vector approach\n(see [Mitasova and Hofierka\n1993](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/hmg.rev1.ps) and\n[Mitasova et al.\n1995](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/ijgis.html)) from\nan input **elevation** raster map (integer or floating point), and\noptionally an input **aspect** raster map and/or an input **barrier**\nraster map.\n\nThere are three possible output raster maps which can be produced in any\ncombination simultaneously: a vector map **flowline** of flowlines, a\nraster map **flowlength** of flowpath lengths, and a raster map\n**flowaccumulation** of flowline densities (which are equal upslope\ncontributed areas per unit width, when multiplied by resolution).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-u  Compute upslope flowlines instead of default downhill flowlines",
+        "-3  3D lengths instead of 2D",
+        "-m  Use less memory, at a performance penalty"
+      ],
+      "notes": "Aspect used for input must follow the same rules as aspect computed in\nother modules (see *[v.surf.rst](v.surf.rst.md)* or\n*[r.slope.aspect](r.slope.aspect.md)*).\n\nOutput **flowline** is generated downhill. The line segments of flowline\nvectors have endpoints on edges of a grid formed by drawing imaginary\nlines through the centers of the cells in the elevation map. Flowlines\nare generated from each cell downhill by default; they can be generated\nuphill using the flag **-u**. A flowline stops if its next segment would\nreverse the direction of flow (from up to down or vice-versa), cross a\nbarrier, or arrive at a cell with undefined elevation or aspect. Another\noption, **skip**, indicates that only the flowlines from every val-th\ncell are to be included in **flowline**. The default **skip** is\n`max(1,\u00a0<rows in elevation>/50,\u00a0<cols in elevation>/50)`. A high\n**skip** usually speeds up processing time and often improves the\nreadability of a visualization of **flowline**.\n\nFlowpath length output is given in a raster map **flowlength**. The\nvalue in each grid cell is the sum of the planar lengths of all segments\nof the flowline generated from that cell. If the flag **-3** is given,\nelevation is taken into account in calculating the length of each\nsegment.\n\nFlowline density downhill or uphill output is given in a raster map\n**flowaccumulation.** The value in each grid cell is the number of\nflowlines which pass through that grid cell, that means the number of\nflowlines from the entire map which have segment endpoints within that\ncell. With the **-m** flag less memory is used as aspect at each cell is\ncomputed on the fly. This option incurs a severe performance penalty. If\nthis flag is given, the **aspect** input map (if any) will be ignored.\nThe **barrier** parameter is a raster map name with non-zero values\nrepresenting barriers as input.\n\nFor best results, use input elevation maps with high precision units\n(e.g., centimeters) so that flowlines do not terminate prematurely in\nflat areas. To prevent the creation of tiny flowline segments with\nimperceivable changes in elevation, an endpoint which would land very\nclose to the center of a grid cell is quantized to the exact center of\nthat cell. The maximum distance between the intercepts along each axis\nof a single diagonal segment and another segment of 1/2 degree different\naspect is taken to be \"very close\" for that axis. Note that this\ndistance (the so-called \"quantization error\") is about 1-2% of the\nresolution on maps with square cells.\n\nThe values in length maps computed using the **-u** flag represent the\ndistances from each cell to an upland flat or singular point. Such\ndistances are useful in water erosion modeling for computation of the LS\nfactor in the standard form of USLE. Uphill flowlines merge on ridge\nlines; by redirecting the order of the flowline points in the output\nvector map, dispersed waterflow can be simulated. The density map can be\nused for the extraction of ridge lines.\n\nComputing the flowlines downhill simulates the actual flow (also known\nas the raindrop method). These flowlines tend to merge in valleys; they\ncan be used for localization of areas with waterflow accumulation and\nfor the extraction of channels. The downslope flowline density\nmultiplied by the resolution can be used as an approximation of the\nupslope contributing area per unit contour width. This area is a measure\nof potential water flux for the steady state conditions and can be used\nin the modeling of water erosion for the computation of the unit stream\npower based LS factor or sediment transport capacity.\n\n*r.flow* has been designed for modeling erosion on hillslopes and has\nrather strict conditions for ending flowlines. It is therefore not very\nsuitable for the extraction of stream networks or delineation of\nwatersheds unless a DEM without pits or flat areas is available\n(*[r.fill.dir](r.fill.dir.md)* can be used to fill pits).\n\nTo label the vector flowlines automatically, the user can use\n*[v.category](v.category.md)* (add categories).\n\n### Algorithm background\n\n*r.flow* uses an original vector-grid algorithm which uses an infinite\nnumber of directions between 0.0000... and 360.0000... and traces the\nflow as a line (vector) in the direction of gradient (rather than from\ncell to cell in one of the 8 directions = D-infinity algorithm). They\nare traced in any direction using aspect (so there is no limitation to 8\ndirections here). The D8 algorithm produces zig-zag lines. The value in\nthe outlet is very similar for *r.flow* algorithm (because it is\nessentially the watershed area), however the spatial distribution of\nflow, especially on hillslopes is quite different. It is still a 1D flow\nrouting so the dispersal flow is not accurately described, but still\nbetter than D8.\n\n*r.flow* uses a single flow algorithm, i.e. all flow is transported to a\nsingle cell downslope.\n\n### Diagnostics\n\n```sh\nElevation raster map resolution differs from current region resolution\n```\n\nThe resolutions of all input raster maps and the current region must\nmatch (see *[g.region](g.region.md)*).\n\n```sh\nResolution too unbalanced\n```\n\nThe difference in length between the two axes of a grid cell is so great\nthat quantization error is larger than one of the dimensions. Resample\nthe map and try again.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of input aspect raster map",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input barrier raster map",
+          "name": "barrier",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Maximum number of segments per flowline",
+          "name": "bound",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow accumulation raster map",
+          "name": "flowaccumulation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow path length raster map",
+          "name": "flowlength",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow line vector map",
+          "name": "flowline",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of cells between flowlines",
+          "name": "skip",
+          "options": [],
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_flow(elevation,  aspect=None,  barrier=None,  skip=None,  bound=None,  flowline=None,  flowlength=None,  flowaccumulation=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.flow.md;xml:interface-description",
+      "token_estimate": 2256,
+      "tool": "r.flow"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.stream.extract* extracts streams in both raster and vector format\nfrom a required input **elevation** map and optional input\n**accumulation** map.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "NULL (nodata) cells in the input **elevation** map are ignored, zero and\nnegative values are valid elevation data. Gaps in the elevation map that\nare located within the area of interest must be filled beforehand, e.g.\nwith *[r.fillnulls](r.fillnulls.md)*, to avoid distortions.\n\nAll non-NULL and non-zero cells of **depression** map will be regarded\nas real depressions. Streams will not be routed out of depressions. If\nan area is marked as depression but the elevation model has no\ndepression at this location, streams will not stop there. If a flow\naccumulation map and a map with real depressions are provided, the flow\naccumulation map must match the depression map such that flow is not\ndistributed out of the indicated depressions. It is recommended to use\ninternally computed flow accumulation if a depression map is provided.\n\nOption **threshold** defines the minimum (optionally modified) flow\naccumulation value that will initiate a new stream. If Montgomery's\nmethod for channel initiation is used, the cell value of the\naccumulation input map is multiplied by\n`(tan(local slope))^mexp` and then compared to\n**threshold**. If **mexp** is given, then the method of Montgomery and\nFoufoula-Georgiou (1993) is used to initiate a stream with this value.\nThe cell value of the accumulation input map is multiplied by\n`(tan(local slope))^mexp` and then compared to\n**threshold**. If threshold is reached or exceeded, a new stream is\ninitiated. The default value 0 disables Montgomery. Montgomery and\nFoufoula-Georgiou (1993) generally recommend to use 2.0 as exponent.\n**mexp** values closer to 0 will produce streams more similar to streams\nextracted with Montgomery disabled. Larger **mexp** values decrease the\nnumber of streams in flat areas and increase the number of streams in\nsteep areas. If **weight** is given, the weight is applied first.\n\nOption **d8cut** defines minimum amount of overland flow (accumulation)\nwhen SFD (D8) will be used instead of MFD (FD8) to calculate flow\naccumulation. Only applies if no accumulation map is provided. Setting\nto 0 disables MFD completely.\n\nOption **stream_length** defines minimum stream length in number of\ncells for first-order (head/spring) stream segments. All first-order\nstream segments shorter than **stream_length** will be deleted.\n\nOutput **direction** raster map contains flow direction for all non-NULL\ncells in input elevation. Flow direction is of D8 type with a range of 1\nto 8. Multiplying values with 45 gives degrees CCW from East. Flow\ndirection was adjusted during thinning, taking shortcuts and skipping\ncells that were eliminated by the thinning procedure.\n\n### Stream extraction\n\nIf no **accumulation** input map is provided, flow accumulation is\ndetermined with a hydrological analysis similar to\n*[r.watershed](r.watershed.md)*. The algorithm is MFD (FD8) after\nHolmgren 1994, as for *[r.watershed](r.watershed.md)*. The **threshold**\noption determines the number of streams and detail of stream networks.\nWhenever flow accumulation reaches **threshold**, a new stream is\nstarted and traced downstream to its outlet point. As for\n*[r.watershed](r.watershed.md)*, flow accumulation is calculated as the\nnumber of cells draining through a cell.\n\nIf **accumulation** is given, then the accumulation values of the\nprovided **accumulation** map are used and not calculated from the input\n**elevation** map. In this case, the **elevation** map must be exactly\nthe same map used to calculate **accumulation**. If **accumulation** was\ncalculated with *[r.terraflow](r.terraflow.md)*, the filled elevation\noutput of *[r.terraflow](r.terraflow.md)* must be used. Further on, the\ncurrent region should be aligned to the **accumulation** map. Flow\ndirection is first calculated from **elevation** and then adjusted to\n**accumulation**. It is not necessary to provide **accumulation** as the\nnumber of cells, it can also be the optionally adjusted or weighed total\ncontributing area in square meters or any other unit. When an original\nflow accumulation map is adjusted or weighed, the adjustment or weighing\nshould not convert valid accumulation values to NULL (nodata) values.\n\nIn case of getting the error message\n`ERROR: Accumulation raster map is NULL but elevation map is not NULL`\nthe computational region must be carefully adjusted to exclude NULL\npixels in the accumulation raster map prior to stream extraction.\n\n### Weighed flow accumulation\n\nFlow accumulation can be calculated first, e.g. with\n*[r.watershed](r.watershed.md)*, and then modified before using it as\ninput for *r.stream.extract*. In its general form, a weighed\naccumulation map is generated by first creating a weighing map and then\nmultiplying the accumulation map with the weighing map using\n*[r.mapcalc](r.mapcalc.md)*. It is highly recommended to evaluate the\nweighed flow accumulation map first, before using it as input for\n*r.stream.extract*.\n\nThis allows e.g. to decrease the number of streams in dry areas and\nincrease the number of streams in wet areas by setting **weight** to\nsmaller than 1 in dry areas and larger than 1 in wet areas.\n\nAnother possibility is to restrict channel initiation to valleys\ndetermined from terrain morphology. Valleys can be determined with\n*[r.param.scale](r.param.scale.md)* `method=crosc` (cross-sectional or\ntangential curvature). Curvature values \\< 0 indicate concave features,\ni.e. valleys. The size of the processing window determines whether\nnarrow or broad valleys will be identified (See example below).\n\n### Defining a region of interest\n\nThe stream extraction procedure can be restricted to a certain region of\ninterest, e.g. a subbasin, by setting the computational region with\n*[g.region](g.region.md)* and/or creating a mask with\n*[r.mask](r.mask.md)*. Such region of interest should be a complete\ncatchment area, complete in the sense that the complete area upstream of\nan outlet point is included and buffered with at least one cell.\n\n### Stream output\n\nThe output raster and vector contains stream segments with unique IDs.\nNote that these IDs are different from the IDs assigned by\n*[r.watershed](r.watershed.md)*. The vector output also contains points\nat the location of the start of a stream segment, at confluences and at\nstream network outlet locations.\n\nOutput **stream_raster** raster map stores extracted streams. Cell\nvalues encode a unique ID for each stream segment.\n\nOutput **stream_vector** vector map stores extracted stream segments and\npoints. Points are written at the start location of each stream segment\nand at the outlet of a stream network. In layer 1, categories are unique\nIDs, identical to the cell value of the raster output. The attribute\ntable for layer 1 holds information about the type of stream segment:\nstart segment, or intermediate segment with tributaries, and about the\nstream network this stream or node belongs to. Columns are\n`cat int,stream_type varchar(),type_code int,network int`. The network\nattribute is the network ID of the stream/node. The encoding for\ntype_code is 0 = start, 1 = intermediate. In layer 2, categories are\nidentical to type_code in layer 1 with additional category 2 = outlet\nfor outlet points. Points with category 1 = intermediate in layer 2 are\nat the location of confluences.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of input accumulation raster map",
+          "name": "accumulation",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Use SFD above this threshold",
+          "name": "d8cut",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map with real depressions",
+          "name": "depression",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map with flow direction",
+          "name": "direction",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0",
+          "description": "Montgomery exponent for slope, disabled with 0",
+          "name": "mexp",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0",
+          "description": "Delete stream segments shorter than stream_length cells",
+          "name": "stream_length",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map with unique stream ids",
+          "name": "stream_raster",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map with unique stream ids",
+          "name": "stream_vector",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Minimum flow accumulation for streams",
+          "name": "threshold",
+          "options": [],
+          "required": true,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_stream_extract(elevation,  accumulation=None,  depression=None,  threshold,  d8cut=None,  mexp=0,  stream_length=0,  memory=300,  stream_raster=None,  stream_vector=None,  direction=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.stream.extract.md;xml:interface-description",
+      "token_estimate": 2742,
+      "tool": "r.stream.extract"
+    }
+  ],
+  "omissions": [],
+  "tokens": 4998,
+  "tool": null
+}

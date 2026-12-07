@@ -1,0 +1,184 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=249323 (minimum 1)",
+          "expected": 1,
+          "observed": 249323,
+          "output": "bench_landuse_reclass",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_landuse_reclass",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "938c94c591f071e0748a9c312255c02065f361ae0039e76282a0d318314b9f52",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "47280113077ece2e0ec10fc9808cf01d94f375166a63585c4200e3a6288c004d",
+      "completion_tokens": 237,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "landuse"
+      ],
+      "latency_s": 26.677125234156847,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 2597,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [
+          "bench_landuse_reclass"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 4072,
+      "react_completion_tokens": 200,
+      "react_prompt_tokens": 12534,
+      "react_turns": 5,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 6,
+      "tool_calls": [
+        {
+          "args": {
+            "map_name": "landuse"
+          },
+          "status": "ok",
+          "tokens": 63,
+          "tool": "describe_raster",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "reclassify raster rules create new categories"
+          },
+          "status": "ok",
+          "tokens": 451,
+          "tool": "search_modules",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "r.reclass"
+          },
+          "status": "ok",
+          "tokens": 1689,
+          "tool": "get_manual_card",
+          "turn": 2
+        },
+        {
+          "args": {
+            "query": "r.report raster category values legend"
+          },
+          "status": "ok",
+          "tokens": 436,
+          "tool": "search_modules",
+          "turn": 3
+        },
+        {
+          "args": {
+            "module_name": "r.report"
+          },
+          "status": "ok",
+          "tokens": 908,
+          "tool": "get_manual_card",
+          "turn": 3
+        },
+        {
+          "args": {
+            "format": "json",
+            "map": "landuse",
+            "units": "cells"
+          },
+          "status": "unknown_tool",
+          "tokens": 40,
+          "tool": "r.report",
+          "turn": 4
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "single_tool",
+  "completed_at": "2026-12-02T18:36:28+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Reclassify the landuse raster into broad categories using reclass rules and write the result to bench_landuse_reclass.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "qwen3.8:27b",
+    "num_ctx": 16384,
+    "pipeline": "autonomous",
+    "provider": "ollama",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_20",
+  "tier": 1,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

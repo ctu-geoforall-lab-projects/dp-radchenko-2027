@@ -1,0 +1,57 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/distill_600/gate3_qwen3_5_9b_planned/bench_tc_40/attempt_1.py", line 7, in <module>
+    tools.r_to_vect(input=result_clump, output="bench_lake_clump_polygons", type="area")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/support.py", line 188, in wrapper
+    return self._run_function(tool_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 415, in run
+    result = self._run_cmd(
+        args,
+    ...<3 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 505, in _run_cmd
+    result = self.call_cmd(
+        command,
+    ...<2 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 591, in call_cmd
+    return gs.handle_errors(
+           ~~~~~~~~~~~~~~~~^
+        returncode,
+        ^^^^^^^^^^^
+    ...<6 lines>...
+        env=popen_options["env"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.tools.session_tools.ToolError: Run `r.to.vect output=bench_lake_clump_polygons type=area` ended with an error (return code 1):
+Converts a raster map into a vector map.
+
+Usage:
+ r.to.vect [-svzbct] input=name output=name type=string [column=name]
+   [--overwrite] [--help] [--verbose] [--quiet] [--ui]
+
+Flags:
+  -s   Smooth corners of area features
+  -v   Use raster values as categories instead of unique sequence (CELL only)
+  -z   Write raster values as z coordinate
+  -b   Do not build vector topology
+  -c   Move centroids to more central locations within areas
+  -t   Do not create attribute table
+
+Parameters:
+   input   Name of input raster map
+  output   Name for output vector map
+    type   Output feature type
+           options: point,line,area
+  column   Name of attribute column to store value
+           default: value
+
+ERROR: Required parameter <input> not set:
+	(Name of input raster map)
+

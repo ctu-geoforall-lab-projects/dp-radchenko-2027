@@ -1,0 +1,162 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=157 (minimum 1)",
+          "expected": 1,
+          "observed": 157,
+          "output": "bench_hospitals_raster",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_hospitals_raster",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=1010600 (minimum 1)",
+          "expected": 1,
+          "observed": 1010600,
+          "output": "bench_distance",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_distance",
+          "tolerance": null
+        },
+        {
+          "check": "value_range",
+          "detail": "observed [0.0, 161505.417865779], expected [0, 161506]",
+          "expected": [
+            0,
+            161506
+          ],
+          "observed": "0.0\u2013161505.417865779",
+          "output": "bench_distance",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_distance",
+          "tolerance": null
+        },
+        {
+          "check": "mean",
+          "detail": "within 5.00% relative tolerance",
+          "expected": 40470.4763760589,
+          "observed": 40470.4763760589,
+          "output": "bench_distance",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_distance",
+          "tolerance": 0.05
+        }
+      ],
+      "ast_sha256": "8625435014f5a0badae41bace6811e00fca8488221e35ea5676b21eef1d78885",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "68a6c1dee18da08131a947016232b28a35ab79fe625c9459d6034ac8e9fbb2d2",
+      "completion_tokens": 346,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 18.202071249950677,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 2506,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [
+          "bench_distance",
+          "bench_hospitals_raster"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "planned",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [
+        "v.to.rast",
+        "r.grow.distance"
+      ],
+      "planner_completion_tokens": 407,
+      "planner_invocations": 1,
+      "planner_prompt_tokens": 664,
+      "prompt_tokens": 3093,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T14:54:05+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Convert the hospital points to a raster and calculate the minimum Euclidean distance from each cell to the nearest hospital. Write the hospitals raster to bench_hospitals_raster and the distance surface to bench_distance.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "qwen3.8:27b",
+    "num_ctx": 16384,
+    "pipeline": "planned",
+    "provider": "ollama",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_33",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

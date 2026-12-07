@@ -1,0 +1,30 @@
+{
+  "fallback": true,
+  "pipeline": "planned",
+  "plan": null,
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 850,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1512,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.clean",
+    "v.net.path",
+    "v.net",
+    "v.net.flow",
+    "v.net.allpairs",
+    "v.net.centrality",
+    "v.net.components",
+    "v.segment",
+    "v.net.connectivity",
+    "v.net.bridge",
+    "v.split",
+    "v.net.spanningtree"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": false
+  }
+}

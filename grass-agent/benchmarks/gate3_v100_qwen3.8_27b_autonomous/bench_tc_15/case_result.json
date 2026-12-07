@@ -1,0 +1,269 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [],
+      "ast_sha256": "72389ee52b08dd521b118561778554583015c3fe06f5029bfd9c588a3bb1c90e",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "807fea56ae29effdd734b73a0ecd14b504d2f8a8f9287285e46a4a0e1d974be2",
+      "completion_tokens": 379,
+      "duplicate": false,
+      "duplicate_tool_calls": 1,
+      "error_excerpt": "tools.v_copy: unknown tool (no 'v.copy' in knowledge base)",
+      "exit_code": null,
+      "failing_tool": null,
+      "failure_mode": "schema_misuse",
+      "inspected_maps": [],
+      "latency_s": 20.70828270819038,
+      "log_path": "",
+      "manual_card_tokens": 1218,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "static_rejected",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 3298,
+      "react_completion_tokens": 360,
+      "react_prompt_tokens": 4906,
+      "react_turns": 3,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": false,
+      "semantic_passed": null,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "static",
+      "static_issues": [
+        "tools.v_copy: unknown tool (no 'v.copy' in knowledge base)"
+      ],
+      "static_passed": false,
+      "stderr_path": "",
+      "stdout_path": "",
+      "timed_out": false,
+      "tool_call_count": 5,
+      "tool_calls": [
+        {
+          "args": {
+            "map_name": "geology"
+          },
+          "status": "ok",
+          "tokens": 116,
+          "tool": "describe_vector",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "v.to.db"
+          },
+          "status": "ok",
+          "tokens": 1218,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "v.copy"
+          },
+          "status": "not_found",
+          "tokens": 44,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "copy vector map to new name"
+          },
+          "status": "ok",
+          "tokens": 256,
+          "tool": "search_modules",
+          "turn": 2
+        },
+        {
+          "args": {
+            "module_name": "v.copy"
+          },
+          "status": "duplicate",
+          "tokens": 58,
+          "tool": "get_manual_card",
+          "turn": 2
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "",
+      "wind_hash_before": "",
+      "wind_unchanged": true
+    },
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=1832 (minimum 1)",
+          "expected": 1,
+          "observed": 1832,
+          "output": "bench_geology_area",
+          "passed": true,
+          "query": "v.info -t map=bench_geology_area",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "bench_geology_area",
+          "passed": true,
+          "query": "v.info -t map=bench_geology_area",
+          "tolerance": null
+        },
+        {
+          "check": "required_columns",
+          "detail": "all required columns present",
+          "expected": [
+            "cat",
+            "area_sqm"
+          ],
+          "observed": [
+            "cat",
+            "onemap_pro",
+            "PERIMETER",
+            "GEOL250_",
+            "GEOL250_ID",
+            "GEO_NAME",
+            "SHAPE_area",
+            "SHAPE_len",
+            "area_sqm"
+          ],
+          "output": "bench_geology_area",
+          "passed": true,
+          "query": "v.info -c map=bench_geology_area",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "1d22888932031c433003abd1262c3427dc4f652c292842030affeee6ce4d9c92",
+      "autonomous_fallback": false,
+      "budget_tier": "static",
+      "code_sha256": "fd9a077a6e843a34e5f84eb5c4fcad40dd0ca30591f0465529c18e68f7a4daee",
+      "completion_tokens": 602,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 17.09044613316655,
+      "log_path": "attempt_2.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "bench_geology_area"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 2,
+      "outcome": "executed_ok",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 2479,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_2.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_2.stderr",
+      "stdout_path": "attempt_2.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 1,
+    "static_used": 1
+  },
+  "category": "single_tool",
+  "completed_at": "2026-12-02T15:15:49+00:00",
+  "failure_mode_transitions": [
+    "schema_misuse",
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": false,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Populate an area_sqm attribute on a copy of the geology polygons with each polygon's area in square meters. Write the result to bench_geology_area.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "qwen3.8:27b",
+    "num_ctx": 16384,
+    "pipeline": "autonomous",
+    "provider": "ollama",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_15",
+  "tier": 1,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

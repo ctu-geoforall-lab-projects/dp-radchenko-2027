@@ -1,0 +1,71 @@
+{
+  "autonomous_fallback": true,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "no_progress_stall",
+  "inspected_maps": [
+    "geology"
+  ],
+  "manual_omissions": [
+    "v.vol.rst: EXAMPLES"
+  ],
+  "manual_tokens": 7165,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 361,
+  "react_prompt_tokens": 8050,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "v.overlay",
+    "v.to.db",
+    "r.to.vect",
+    "v.in.region",
+    "v.vol.rst"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "v.overlay",
+      "v.to.db",
+      "r.to.vect",
+      "v.in.region",
+      "v.vol.rst"
+    ],
+    "layers": [
+      "geology",
+      "boundary_region"
+    ],
+    "manual_tokens": 7165,
+    "matched_layers": [
+      "geology",
+      "boundary_region"
+    ],
+    "omissions": [
+      "v.vol.rst: EXAMPLES"
+    ],
+    "retrieved_cards": [
+      "v.overlay",
+      "v.to.db",
+      "r.to.vect",
+      "v.in.region",
+      "v.vol.rst"
+    ]
+  },
+  "synthesis_completion_tokens": 193,
+  "synthesis_prompt_tokens": 6992,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 3,
+        "query": "v.overlay clip intersect vector areas"
+      },
+      "cached": null,
+      "canonical_key": "search_modules:{\"limit\": 3, \"query\": \"v.overlay clip intersect vector areas\"}",
+      "observation": "Found 3 matching GRASS modules for query \"v.overlay clip intersect vector areas\":\n1. v.overlay (tools.v_overlay) \u2014 Overlays two vector maps offering clip, intersection, difference, symmetrical difference, union operators.\n2. v.to.db (tools.v_to_db) \u2014 Populates attribute values from vector features.\n3. v.select (tools.v_select) \u2014 Selects features from vector map (A) by features from other vector map (B).\nUse get_manual_card(module_name=\"...\") to inspect full parameters, flags, closed enums, and NOTES constraints before calling a tool.",
+      "status": "ok",
+      "tokens": 170,
+      "tool": "search_modules",
+      "turn": 1
+    }
+  ]
+}

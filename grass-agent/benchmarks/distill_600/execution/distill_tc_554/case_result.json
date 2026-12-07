@@ -1,0 +1,180 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=2019304 (minimum 1)",
+          "expected": 1,
+          "observed": 2019304,
+          "output": "distill_slope_deg_for_flat",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_slope_deg_for_flat",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=984670 (minimum 1)",
+          "expected": 1,
+          "observed": 984670,
+          "output": "distill_gentle_high_mask",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_gentle_high_mask",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "31d769be488f9cdda8183ca9e843bb1557559e560e17b461b7cda230ef9e2965",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "baeb2d9a02bfb3d44998483764d96b560a9761612c1f3870e5e6b45adf40a143",
+      "completion_tokens": 538,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 11.714584640001704,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 6670,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.slope.aspect: EXAMPLES",
+        "r.slope.aspect: DESCRIPTION (truncated)",
+        "r.null: EXAMPLES",
+        "r.null: DESCRIPTION (truncated)",
+        "r.mask: EXAMPLES",
+        "r.mask: DESCRIPTION (truncated)",
+        "r.mask: NOTES (truncated)",
+        "r.relief: EXAMPLES",
+        "r.relief: DESCRIPTION (truncated)",
+        "r.geomorphon: EXAMPLES",
+        "r.geomorphon: DESCRIPTION (truncated)",
+        "g.region: EXAMPLES",
+        "g.region: DESCRIPTION (truncated)",
+        "g.region: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_gentle_high_mask",
+          "distill_slope_deg_for_flat"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6730,
+      "react_completion_tokens": 184,
+      "react_prompt_tokens": 7743,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.slope.aspect",
+        "r.null",
+        "r.mask",
+        "r.relief",
+        "r.geomorphon"
+      ],
+      "seeded_layers": [
+        "elevation"
+      ],
+      "seeded_matched_layers": [
+        "elevation"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "r.mapcalc"
+          },
+          "status": "ok",
+          "tokens": 1100,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "g.region"
+          },
+          "status": "ok",
+          "tokens": 1455,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T20:18:37+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "On the native grid of the elevation raster, compute the terrain slope in degrees as distill_slope_deg_for_flat, then create a binary mask named distill_gentle_high_mask that equals 1 where slope is under 5 degrees and elevation is above 100 meters, and null elsewhere.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_554",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

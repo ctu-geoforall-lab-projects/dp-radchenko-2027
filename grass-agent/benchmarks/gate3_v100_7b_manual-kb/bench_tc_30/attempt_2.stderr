@@ -1,0 +1,83 @@
+Manages the boundary definitions for the geographic region.
+
+Usage:
+ g.region [-dsplectwmn3bgfauo] [region=name] [raster=name[,name,...]]
+   [raster_3d=name] [vector=name[,name,...]] [n=value] [s=value]
+   [e=value] [w=value] [t=value] [b=value] [rows=value] [cols=value]
+   [res=value] [res3=value] [nsres=value] [ewres=value] [nsres3=value]
+   [ewres3=value] [tbres=value] [zoom=name] [align=name] [grow=value]
+   [save=name] format=name [--overwrite] [--help] [--verbose] [--quiet]
+   [--ui]
+
+Flags:
+  -d   Set from default region
+  -s   Save as default region
+  -p   Print the current region
+  -l   Print the current region in lat/long using the current ellipsoid/datum
+  -e   Print the current region extent
+  -c   Print the current region map center coordinates
+  -t   Print the current region in GMT style
+  -w   Print the current region in WMS style
+  -m   Print region resolution in meters (geodesic)
+  -n   Print the convergence angle (degrees CCW)
+  -3   Print also 3D settings
+  -b   Print the maximum bounding box in lat/long on WGS84
+  -g   Print in shell script style [deprecated]
+  -f   Print in one line (flat) in shell script style (ignores format parameter)
+  -a   Align region to resolution (default = align to bounds, works only for 2D resolution)
+  -u   Do not update the current region
+  -o   Force update of the current region
+
+Parameters:
+     region   Set current region from named region
+     raster   Set region to match raster map(s)
+  raster_3d   Set region to match 3D raster map(s) (both 2D and 3D values)
+     vector   Set region to match vector map(s)
+          n   Value for the northern edge
+          s   Value for the southern edge
+          e   Value for the eastern edge
+          w   Value for the western edge
+          t   Value for the top edge
+          b   Value for the bottom edge
+       rows   Number of rows in the new region
+       cols   Number of columns in the new region
+        res   2D grid resolution (north-south and east-west)
+       res3   3D grid resolution (north-south, east-west and top-bottom)
+      nsres   North-south 2D grid resolution
+      ewres   East-west 2D grid resolution
+     nsres3   North-south 3D grid resolution
+     ewres3   East-west 3D grid resolution
+      tbres   Top-bottom 3D grid resolution
+       zoom   Shrink region until it meets non-NULL data from this raster map
+      align   Adjust region cells to cleanly align with this raster map
+       grow   Number of cells to add to each side of the current region extent
+       save   Save current region settings in named region file
+     format   Output format
+              options: plain,shell,json
+              default: plain
+
+ERROR: g.region: Sorry, <east> is not a valid parameter
+ERROR: g.region: Sorry, <west> is not a valid parameter
+ERROR: g.region: Sorry, <north> is not a valid parameter
+ERROR: g.region: Sorry, <south> is not a valid parameter
+ERROR: g.region: Sorry, <zone> is not a valid parameter
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/gate3_v100_7b_manual-kb/bench_tc_30/attempt_2.py", line 6, in <module>
+    with gscript.RegionManager(east=180, west=-180, north=90, south=-90, rows=18000, cols=36000, zone=1):
+         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/script/raster.py", line 579, in __enter__
+    return self.activate()
+           ~~~~~~~~~~~~~^^
+  File "/usr/lib/grass85/etc/python/grass/script/raster.py", line 546, in activate
+    run_command(
+    ~~~~~~~~~~~^
+        "g.region", save=self.region_name, env=self.env, **self._region_inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/script/core.py", line 621, in run_command
+    return handle_errors(returncode, result=None, args=args, kwargs=kwargs)
+  File "/usr/lib/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.exceptions.CalledModuleError: Module run `g.region save=region_lincalc_04_1596_9fc2d7cf2b9c470ab249f1a9c130d6e2 east=180 west=-180 north=90 south=-90 rows=18000 cols=36000 zone=1` ended with an error.
+The subprocess ended with a non-zero return code: 1. See errors above the traceback or in the error output.

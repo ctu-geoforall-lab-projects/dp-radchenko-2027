@@ -1,0 +1,57 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "r.slope.aspect produces both slope (bench_slope) and aspect (bench_aspect) in a single call; aspect is measured counterclockwise from east as documented."
+    ],
+    "plan_repair_count": 1,
+    "planner_invocations": 2,
+    "replan_count": 0,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Calculate slope and aspect from the elevation raster",
+        "output_types": [
+          "raster",
+          "raster"
+        ],
+        "outputs": [
+          "bench_slope",
+          "bench_aspect"
+        ],
+        "tool": "r.slope.aspect"
+      }
+    ]
+  },
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 643,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1422,
+  "replan_count": 0,
+  "revision": 1,
+  "shortlist": [
+    "r.slope.aspect",
+    "r.geomorphon",
+    "r.flow",
+    "r.relief",
+    "r.sunhours",
+    "r.plane",
+    "r.carve",
+    "r.watershed",
+    "r.shade",
+    "r.sun",
+    "r.fill.dir",
+    "r.walk"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

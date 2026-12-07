@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/gate3_v100_7b_manual-kb/bench_tc_06/attempt_2.py", line 11, in <module>
+    tools.v_to_rast(input="streams_buffer_vector", output="bench_streams_buffer_raster", use="cat")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/support.py", line 188, in wrapper
+    return self._run_function(tool_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 415, in run
+    result = self._run_cmd(
+        args,
+    ...<3 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 505, in _run_cmd
+    result = self.call_cmd(
+        command,
+    ...<2 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 591, in call_cmd
+    return gs.handle_errors(
+           ~~~~~~~~~~~~~~~~^
+        returncode,
+        ^^^^^^^^^^^
+    ...<6 lines>...
+        env=popen_options["env"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.tools.session_tools.ToolError: Run `v.to.rast input=streams_buffer_vector output=bench_streams_buffer_raster use=cat` ended with an error (return code 1):
+WARNING: Unable to open vector map
+         <streams_buffer_vector@tmp_9c7009dbbd144deb87ef325657030f5c> on
+         level 2. Try to rebuild vector topology with v.build.
+ERROR: Unable to open vector map <streams_buffer_vector>
+

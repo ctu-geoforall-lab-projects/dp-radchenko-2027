@@ -1,0 +1,715 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.db.addcolumn* adds one or more column(s) to the attribute table\nconnected to a given vector map. It automatically checks the connection\nfor the specified layer.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.copy vect=roadsmajor,myroads\nv.db.addcolumn myroads columns=\"slope double precision\"\nv.info -c myroads",
+        "g.copy vect=roadsmajor,myroads\nv.db.addcolumn myroads columns=\"slope double precision,myname varchar(15)\"\nv.info -c myroads"
+      ],
+      "flags": [],
+      "notes": "*v.db.addcolumn* is a front-end to *db.execute* to allow easier usage.\nThe supported types of columns depend on the database backend. However,\nall backends should support VARCHAR, INT, DOUBLE PRECISION and DATE.\n\nThe existing database connection(s) can be verified with *v.db.connect*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name and type of the new column(s) ('name type [,name type, ...]')",
+          "name": "columns",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Layer number where to add column(s)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_db_addcolumn(map,  layer=\"1\",  columns,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.db.addcolumn.md;xml:interface-description",
+      "token_estimate": 338,
+      "tool": "v.db.addcolumn"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.distance* finds the nearest element in vector map (**to**) for\nelements in vector map (**from**). Various information about the\nvectors' relationships (distance, category, etc.) may be uploaded to the\nattribute table attached to the first vector map, or printed to\n'stdout'. A new vector map may be created where lines connecting nearest\npoints on features are written. **dmin** and/or **dmax** can be used to\nlimit the search radius (in lat-long projects to be given in meters\nsince they are calculated as geodesic distances on a sphere).\n\nFor lines to lines, say line A to line B, *v.distance* calculates the\nshortest distance of each vertex in A with each segment (not vertex) in\nB. The module then calculates the shortest distance of each vertex in B\nto each segment in A. The overall shortest distance of A points to B\nsegments and B points to A segments is used. Additionally, *v.distance*\nchecks for intersections. In case of intersections, the first\nintersection found is used and the distance set to zero.\n\nFor lines to areas, the distance is set to zero if a line is (partially)\ninside an area. The first point of the line that is inside the area is\nused as common point. The distance is also set to zero if the line\nintersects with the outer ring or any of the inner rings (isles), in\nwhich case the fist intersection is used as common point.\n\nFor areas to areas, the module checks first for overlap or if one area\nis (partially) inside the other area. This is computationally quite\nintensive. If the outer rings of the two areas do not overlap, the\ndistance is calculated as above for lines to lines, treating the outer\nrings as two lines. Again, the first point encountered falling into an\narea is used as common point, or the first intersection point.\n\nFor anything else than points to lines, there can be several common\nlocations with zero distance, and the common location would then be the\nresult of an overlay consisting of several points, lines, or areas.\n*v.distance* selects in these cases a single point, and does not create\nan overlay like *[v.overlay](v.overlay.md)*. In this implementation, any\nshared point is as good as any other. Calculating an intersection is\ncostlier than to check if a vertex is inside a polygon. For example, if\na vertex of the boundary of the 'to' area is inside the 'from' area, it\nis a common location. For speed reasons, the distance is then set to\nzero and no further tests are done.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.distance from=pnt to=ln upload=cat column=linecat",
+        "v.distance from=pnt to=ar upload=cat column=areacat"
+      ],
+      "flags": [
+        "-p  First column is always category of 'from' feature called from_cat",
+        "-a  Output may be written to stdout using the '-p' flag or uploaded to a new table created by the 'table' option; multiple 'upload' options may be used.",
+        "-s"
+      ],
+      "notes": "If a nearest feature does not have a category, the attribute column is\nupdated to NULL.\n\nThe upload **column**(s) must already exist. Create one with\n*[v.db.addcolumn](v.db.addcolumn.md)*.\n\nIn lat-long projects *v.distance* gives distances (*dist*, *from_along*,\nand *to_along*) not in degrees but in meters calculated as geodesic\ndistances on a sphere.\n\nIf one or both of the input vector maps are 3D, the user is notified\naccordingly.\n\nThe *-p* flag prints the results to standard output. By default the\noutput is in form of a linear matrix. If only only variable is uploaded\nand a square matrix is desired, the user can set the *-s* flag.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Column name(s) where values specified by 'upload' option will be uploaded",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "-1",
+          "description": "Maximum distance or -1 for no limit",
+          "name": "dmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "-1",
+          "description": "Minimum distance or -1 for no limit",
+          "name": "dmin",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of existing vector map (from)",
+          "name": "from",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (from)",
+          "name": "from_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Feature type (from)",
+          "name": "from_type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map containing lines connecting nearest elements",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "pipe",
+          "description": "Field separator for printing output to stdout",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for new attribute table",
+          "name": "table",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of existing vector map (to)",
+          "name": "to",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name of nearest feature (used with upload=to_attr)",
+          "name": "to_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (to)",
+          "name": "to_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Feature type (to)",
+          "name": "to_type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Values describing the relation between two nearest features",
+          "name": "upload",
+          "options": [
+            "cat",
+            "dist",
+            "to_x",
+            "to_y",
+            "to_along",
+            "to_angle",
+            "to_attr"
+          ],
+          "required": true,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_distance(from,  from_layer=\"1\",  from_type=\"point,line,area\",  to,  to_layer=\"1\",  to_type=\"point,line,area\",  output=None,  dmax=-1,  dmin=-1,  upload,  column=None,  to_column=None,  table=None,  separator=\"pipe\",  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.distance.md;xml:interface-description",
+      "token_estimate": 1636,
+      "tool": "v.distance"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.net.distance* finds the nearest element in set *to* for every point\nin set *from*.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# connect schools to streets as layer 2\nv.net input=streets_wake points=schools_wake output=streets_net1 \\\n      operation=connect thresh=400 arc_layer=1 node_layer=2\n\n# connect hospitals to streets as layer 3\nv.net input=streets_net1 points=hospitals output=streets_net2 \\\n      operation=connect thresh=400 arc_layer=1 node_layer=3\n\n# inspect the result\nv.category in=streets_net2 op=report\n\n# shortest paths from schools (points in layer 2) to nearest hospitals (points in layer 3)\nv.net.distance in=streets_net2 out=schools_to_hospitals flayer=2 to_layer=3\n\n# visualization\ng.region vector=streets_wake\nd.mon wx0\nd.vect streets_wake color=220:220:220\nd.vect schools_wake color=green size=10\nd.vect map=hospitals icon=basic/cross3 size=15 color=black fcolor=red\nd.vect schools_to_hospitals",
+        "# add coordinates of pollution point source of pollution as vector\npollution.txt:\n634731.563206905|216390.501834892\n\nv.in.ascii input=pollution.txt output=pollution\n\n# add table to vector\nv.db.addtable map=pollution\n\n# add coordinates of sample points as vector\nsamples.txt:\n634813.332814905|216333.590706166\n634893.462007813|216273.763350851\n634918.660011082|216254.949609689\n\nv.in.ascii input=samples.txt output=samples\n\n# add table to vector\nv.db.addtable map=samples\n\n# connect samples and pollution to streams\nv.net -c input=streams points=samples output=streams_samples \\\n         operation=connect node_layer=3 threshold=10 \\\nv.net -c input=streams_samples points=pollution\n         output=streams_samples_pollution operation=connect \\\n         node_layer=4 threshold=10\n\n# check vector layers\nv.category input=streams_samples_pollution option=report\nLayer/table: 1/streams_samples_pollution\ntype       count        min        max\npoint          0          0          0\nline        8562      40102     101351\nboundary       0          0          0\ncentroid       0          0          0\narea           0          0          0\nface           0          0          0\nkernel         0          0          0\nall         8562      40102     101351\nLayer: 3\ntype       count        min        max\npoint          3          1          3\nline           0          0          0\nboundary       0          0          0\ncentroid       0          0          0\narea           0          0          0\nface           0          0          0\nkernel         0          0          0\nall            3          1          3\nLayer: 4\ntype       count        min        max\npoint          1          1          1\nline           0          0          0\nboundary       0          0          0\ncentroid       0          0          0\narea           0          0          0\nface           0          0          0\nkernel         0          0          0\nall            1          1          1\n\n# calculate distance between sample points and pollution point source\nv.net.distance input=streams_samples_pollution \\\n      output=distance_samples_to_pollution from_layer=3 to_layer=4\n\n# check results\nv.report map=distance_samples_to_pollution@vnettest option=length\ncat|tcat|dist|length\n1|1|100.0|100.0\n2|1|200.0|200.0\n3|1|231.446|231.446"
+      ],
+      "flags": [
+        "-g  Use geodesic calculation for longitude-latitude projects",
+        "-l  Write each output path as one line, not as original input segments."
+      ],
+      "notes": "These two sets are given by the respective **layer**, **where** and\n**cats** parameters. The type of *to* features is specified by\n**to_type** parameter. All *from* features are *points*. A table is\nlinked to **output** map containing various information about the\nrelation. More specifically, the table has three columns: *cat*, *tcat*\nand *dist* storing category of each *from* feature, category of the\nnearest *to* feature and the distance between them respectively.\n\nFurthermore, the **output** map contains the shortest path between each\n*cat*, *tcat* pair. Each path consists of several lines. If a line is on\nthe shortest path from a point then the category of this point is\nassigned to the line. Note that every line may contain more than one\ncategory value since a single line may be on the shortest path for more\nthan one *from* feature. And so the shortest paths can be easily\nobtained by querying lines with corresponding category number.\nAlternatively, unique paths can be created with the *-l* flag where each\npath will be a separate single line in the output.\n\nThe costs of arcs in forward and backward direction are specified by\n**arc_column** and **arc_backward_column** columns respectively. If\n**arc_backward_column** is not given, the same cost is used in both\ndirections.\n\n*v.net.distance* will not work if you are trying to find the nearest\nneighbors within a group of nodes, i.e. where *to* and *from* are the\nsame set of nodes, as the closest node will be the node itself and the\nresult will be zero-length paths. In order to find nearest neighbors\nwithin a group of nodes, you can either loop through each node as *to*\nand all other nodes as *from* or create a complete distance matrix with\n[v.net.allpairs](v.net.allpairs.md) and select the lowest non-zero\ndistance for each node.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Arc backward direction cost column (number)",
+          "name": "arc_backward_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Arc forward/both direction(s) cost column (number)",
+          "name": "arc_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Arc layer",
+          "name": "arc_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "line,boundary",
+          "description": "Arc type",
+          "name": "arc_type",
+          "options": [
+            "line",
+            "boundary"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "From category values",
+          "name": "from_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "From layer number or name",
+          "name": "from_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "From WHERE conditions of SQL statement without 'where' keyword",
+          "name": "from_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Node cost column (number)",
+          "name": "node_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "2",
+          "description": "Node layer",
+          "name": "node_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "To category values",
+          "name": "to_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "to_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point",
+          "description": "To feature type",
+          "name": "to_type",
+          "options": [
+            "point",
+            "line",
+            "boundary"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "To WHERE conditions of SQL statement without 'where' keyword",
+          "name": "to_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_net_distance(input,  output,  arc_layer=\"1\",  arc_type=\"line,boundary\",  node_layer=\"2\",  from_layer=\"1\",  from_cats=None,  from_where=None,  to_layer=\"1\",  to_type=\"point\",  to_cats=None,  to_where=None,  arc_column=None,  arc_backward_column=None,  node_column=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.net.distance.md;xml:interface-description",
+      "token_estimate": 2082,
+      "tool": "v.net.distance"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "This module makes each cell value a function of the attribute values\nassigned to the vector points or centroids in an area around the cell\nwith a diameter of *size* around it, and stores the new cell values in\nthe *output* raster map layer. By default, the module just counts the\nnumber of points. The user can also choose amongst a variety of\naggregate statistics using the parameter *method*. These statistics are\ncalculated on the attributes in the *point_column*. Using the usual\n*cats* and *where* parameters the user can chose to take only a subset\nof the points into account.\n\nNote that *size* is defined as the diameter, and so has to be twice the\nwanted search radius, and that the module works within the current\ncomputational region which can be adjusted using\n[g.region](g.region.md). If the vector map falls completely outside the\ncurrent region, the module will stop with an error.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "count",
+          "description": "Method for aggregate statistics (count if non given)",
+          "name": "method",
+          "options": [
+            "count",
+            "sum",
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "maximum",
+            "range",
+            "stddev",
+            "variance",
+            "diversity"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Column name of points map to use for statistics",
+          "name": "points_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Neighborhood diameter in map units",
+          "name": "size",
+          "options": [],
+          "required": true,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_neighbors(input,  layer=\"1\",  output,  method=\"count\",  size,  points_column=None,  cats=None,  where=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.neighbors.md;xml:interface-description",
+      "token_estimate": 579,
+      "tool": "v.neighbors"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.vect.stats* counts the number of points in vector map *points*\nfalling into each area in vector map *areas*. Optionally statistics on\npoint attributes in *points* are calculated for each area. The results\nare either uploaded to the attribute table of the vector map *areas* or\nprinted to stdout.\n\n### Statistical methods\n\nUsing numeric attribute values of all points falling into a given area,\na new value is determined with the selected method. *v.vect.stats* can\nperform the following operations:\n\n**sum**  \nThe sum of values.\n\n**average**  \nThe average value of all point attributes (sum / count).\n\n**median**  \nThe value found half-way through a list of the attribute values, when\nthese are ranged in numerical order.\n\n**mode**  \nThe most frequently occurring value.\n\n**minimum**  \nThe minimum observed value.\n\n**min_cat**  \nThe point category corresponding to the minimum observed value.\n\n**maximum**  \nThe maximum observed value.\n\n**max_cat**  \nThe point category corresponding to the maximum observed value.\n\n**range**  \nThe range of the observed values.\n\n**stddev**  \nThe statistical standard deviation of the attribute values.\n\n**variance**  \nThe statistical variance of the attribute values.\n\n**diversity**  \nThe number of different attribute values.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# work on map copy for attribute editing\ng.copy vector=zipcodes_wake,myzipcodes_wake\n\n# set computational region: extent of ZIP code map, raster pixels\n# aligned to raster map\ng.region vector=myzipcodes_wake align=elev_state_500m -p\n#  generate random elevation points\nr.random elev_state_500m vector=rand5000 n=5000\nv.colors rand5000 color=elevation\n\n# visualization\nd.mon wx0\nd.vect myzipcodes_wake -c\nd.vect rand5000",
+        "v.vect.stats points=rand5000 area=myzipcodes_wake -p"
+      ],
+      "flags": [
+        "-p  First column is always area category"
+      ],
+      "notes": "Points not falling into any area are ignored. Areas without category (no\ncentroid attached or centroid without category) are ignored. If no\npoints are falling into a given area, the point count is set to 0 (zero)\nand the statistics result to \"null\".\n\nThe columns *count_column* and *stats_column* are created if not yet\nexisting. If they do already exist, the *count_column* must be of type\ninteger and the *stats_column* of type double precision.\n\nIn case that *v.vect.stats* complains about the *points_column* of the\ninput points vector map not being numeric, the module *v.db.update* can\nbe used to perform type casting, i.e. adding and populating an\nadditional numeric column with the values type converted from string\nattributes to floating point numbers.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of existing vector map with areas",
+          "name": "areas",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values for area map",
+          "name": "areas_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number for area map",
+          "name": "areas_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword for area map",
+          "name": "areas_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name to upload points count",
+          "name": "count_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "csv",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Method for aggregate statistics",
+          "name": "method",
+          "options": [
+            "sum",
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "min_cat",
+            "maximum",
+            "max_cat",
+            "range",
+            "stddev",
+            "variance",
+            "diversity"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of existing vector map with points",
+          "name": "points",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values for points map",
+          "name": "points_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name of points map to use for statistics",
+          "name": "points_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number for points map",
+          "name": "points_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword for points map",
+          "name": "points_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name to upload statistics",
+          "name": "stats_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point",
+          "description": "Feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_vect_stats(points,  areas,  type=\"point\",  points_layer=\"1\",  points_cats=None,  points_where=None,  areas_layer=\"1\",  areas_cats=None,  areas_where=None,  method=None,  points_column=None,  count_column=None,  stats_column=None,  separator=None,  format=\"plain\",  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.vect.stats.md;xml:interface-description",
+      "token_estimate": 1326,
+      "tool": "v.vect.stats"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The *g.copy* module creates a copy of existing raster maps, vector maps,\nor other elements. The copy is always created in the current mapset. The\nsource data can be in the current mapset, in an explicitly specified\nmapset, or in a mapset which is in the current mapset search path\n(typically the PERMANENT mapset).\n\nThe maps and other elements to copy are specified in pairs\n**from**,**to** according to their types. Although typically only one\nmap is copied in one module call, multiple pairs can be provided for\neach type and multiple types can be provided at the same time.\n\n### Relation to mapsets\n\nA user may access data stored under the other mapsets listed in their\nmapset search path. However, the user may only modify data stored under\ntheir own current mapset. *g.copy* allows the user to copy existing data\nfiles **from** other mapsets **to** the user's current mapset\n(`g.mapset -p`). The files to be copied must exist in the user's current\nmapset search path (`g.mapsets -p`) and project; output is sent to the\nrelevant data element directory(ies) under the user's current mapset.\n\n### Behavior on error\n\nErrors typically occur when a map or other element does not exist,\n**from** and **to** are the same, **to** element already exists and\noverwriting (e.g., by **--overwrite**) is not enabled, or the **to**\nelement has an illegal name. When only one map or other element is\nrequested to be copied and the copying is not possible or fails, an\nerror is reported.\n\nIf multiple maps or other elements are copied in one command, *g.copy*\nattempts to copy as much as possible even when problems occur with one\nof the elements. In that case, copying of the element causing problems\nis skipped, and *g.copy* proceeds with copying the remaining elements.\nIf nothing can be copied or an error occurred during one of the copy\noperations, an error message is reported after other possible copy\noperations were performed.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.copy raster=soils,soils.ph\ng.copy vector=roads,rds.old\n\n# or even combined:\ng.copy raster=soils,soils.ph vector=roads,rds.old",
+        "g.copy raster=soils@wilson,soils"
+      ],
+      "flags": [],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "imagery group(s) to be copied",
+          "name": "group",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "paint label file(s) to be copied",
+          "name": "label",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "raster map(s) to be copied",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "3D raster map(s) to be copied",
+          "name": "raster_3d",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "region definition(s) to be copied",
+          "name": "region",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "vector map(s) to be copied",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        }
+      ],
+      "signature": "grass.tools.Tools.g_copy(raster=None,  raster_3d=None,  vector=None,  label=None,  region=None,  group=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/g.copy.md;xml:interface-description",
+      "token_estimate": 844,
+      "tool": "g.copy"
+    }
+  ],
+  "omissions": [],
+  "tokens": 6805,
+  "tool": null
+}

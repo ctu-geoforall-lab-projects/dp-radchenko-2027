@@ -1,0 +1,57 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "r.slope.aspect is the closest available tool for computing profile curvature; its description mentions aspect but in GRASS GIS it also supports curvature (profile and plan) outputs via the output_curvprofile parameter."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "output_curvprofile=bench_profile_curvature"
+        ],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Calculate profile curvature from the elevation raster",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_profile_curvature"
+        ],
+        "tool": "r.slope.aspect"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 607,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 595,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.geomorphon",
+    "r.slope.aspect",
+    "r.profile",
+    "r.sunhours",
+    "r.flow",
+    "r.object.geometry",
+    "r.relief",
+    "r.carve",
+    "r.li.edgedensity",
+    "r.to.rast3elev",
+    "r.sun",
+    "r.contour"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

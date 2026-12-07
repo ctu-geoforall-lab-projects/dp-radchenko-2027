@@ -1,0 +1,157 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=2019304 (minimum 1)",
+          "expected": 1,
+          "observed": 2019304,
+          "output": "distill_lakes_grid_aspect_deg",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_lakes_grid_aspect_deg",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=35900 (minimum 1)",
+          "expected": 1,
+          "observed": 35900,
+          "output": "distill_lakes_masked_aspect",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_lakes_masked_aspect",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "1a75286399dc77179b33b48347845726e5aa551ae7b0cc5efe9cff035556edd4",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "4477591f74fb23b2b973c397c7440af0bc4bef83f31749d815cdb0d8004e9a2f",
+      "completion_tokens": 1157,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "lakes"
+      ],
+      "latency_s": 15.230172438999944,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7219,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.mask: EXAMPLES",
+        "r.mask: DESCRIPTION (truncated)",
+        "r.slope.aspect: EXAMPLES",
+        "r.slope.aspect: DESCRIPTION (truncated)",
+        "r.horizon: EXAMPLES",
+        "r.horizon: DESCRIPTION (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_lakes_grid_aspect_deg",
+          "distill_lakes_masked_aspect"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 8043,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.null",
+        "r.mask",
+        "r.slope.aspect",
+        "r.plane",
+        "r.horizon"
+      ],
+      "seeded_layers": [
+        "elevation",
+        "lakes"
+      ],
+      "seeded_matched_layers": [
+        "elevation",
+        "lakes"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "edge_case",
+  "completed_at": "2026-12-02T16:44:14+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Align the working grid to the exact extent and resolution of the lakes raster, compute the terrain aspect in degrees from the elevation raster as distill_lakes_grid_aspect_deg, and mask that aspect map so only cells falling inside non-null lakes cells remain as distill_lakes_masked_aspect.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_127",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

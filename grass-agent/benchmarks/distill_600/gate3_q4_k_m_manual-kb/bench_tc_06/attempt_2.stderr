@@ -1,0 +1,65 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/distill_600/gate3_q4_k_m_manual-kb/bench_tc_06/attempt_2.py", line 7, in <module>
+    tools.r_stream_extract(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        elevation="elevation",
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        flags="s",
+        ^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/tools/support.py", line 188, in wrapper
+    return self._run_function(tool_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 415, in run
+    result = self._run_cmd(
+        args,
+    ...<3 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 505, in _run_cmd
+    result = self.call_cmd(
+        command,
+    ...<2 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 591, in call_cmd
+    return gs.handle_errors(
+           ~~~~~~~~~~~~~~~~^
+        returncode,
+        ^^^^^^^^^^^
+    ...<6 lines>...
+        env=popen_options["env"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.tools.session_tools.ToolError: Run `r.stream.extract -s elevation=elevation threshold=250 stream_raster=stream_buffer_100m_tmp stream_vector=bench_streams_buffer_100m` ended with an error (return code 1):
+Performs stream network extraction.
+
+Usage:
+ r.stream.extract elevation=name [accumulation=name] [depression=name]
+   threshold=value [d8cut=value] [mexp=value] [stream_length=value]
+   [memory=memory in MB] [stream_raster=name] [stream_vector=name]
+   [direction=name] [--overwrite] [--help] [--verbose] [--quiet] [--ui]
+
+Parameters:
+      elevation   Name of input elevation raster map
+   accumulation   Name of input accumulation raster map
+     depression   Name of input raster map with real depressions
+      threshold   Minimum flow accumulation for streams
+          d8cut   Use SFD above this threshold
+           mexp   Montgomery exponent for slope, disabled with 0
+                  default: 0
+  stream_length   Delete stream segments shorter than stream_length cells
+                  default: 0
+         memory   Maximum memory to be used (in MB)
+                  default: 300
+  stream_raster   Name for output raster map with unique stream ids
+  stream_vector   Name for output vector map with unique stream ids
+      direction   Name for output raster map with flow direction
+
+ERROR: r.stream.extract: Sorry, <s> is not a valid flag
+

@@ -1,0 +1,68 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 1,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "hospitals"
+        ],
+        "intent": "Convert hospital points to a raster",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "hospital_raster"
+        ],
+        "tool": "v.to.rast"
+      },
+      {
+        "constraints": [],
+        "id": 2,
+        "inputs": [
+          "hospital_raster"
+        ],
+        "intent": "Calculate the minimum Euclidean distance from each cell to the nearest hospital",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_distance"
+        ],
+        "tool": "r.grow.distance"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 157,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 851,
+  "replan_count": 1,
+  "revision": 1,
+  "shortlist": [
+    "v.distance",
+    "v.surf.rst",
+    "r.grow.distance",
+    "r.import",
+    "r.walk",
+    "v.net.distance",
+    "r.distance",
+    "v.rast.stats",
+    "v.neighbors",
+    "r.cost",
+    "v.to.rast",
+    "r.to.rast3"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

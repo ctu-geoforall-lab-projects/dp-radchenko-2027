@@ -1,0 +1,59 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The vector map geology contains the geology polygons and has a GEO_NAME attribute.",
+      "The raster map geology is not used because the task requires polygons."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "where=GEO_NAME IS NOT NULL",
+          "use vector map geology"
+        ],
+        "id": 1,
+        "inputs": [
+          "geology"
+        ],
+        "intent": "Extract geology vector polygons whose GEO_NAME attribute is non-null",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_named_geology"
+        ],
+        "tool": "v.extract"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 339,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 551,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.null",
+    "v.extract",
+    "r.to.vect",
+    "r.import",
+    "v.in.geonames",
+    "v.db.join",
+    "v.mkgrid",
+    "v.to.rast",
+    "v.to.rast3",
+    "v.extrude",
+    "v.db.select",
+    "v.clip"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "]bench_landuse_reclass: Create reclassified output map using standard reclass rules file (e.g., 'landuse.reclass.txt')"
+        ],
+        "id": 1,
+        "inputs": [
+          "landuse"
+        ],
+        "intent": "reclassify landuse raster into broad categories",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_landuse_reclass"
+        ],
+        "tool": "r.reclass"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 127,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 602,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.reclass",
+    "r.import",
+    "r.reclass.area",
+    "r.clump",
+    "r.category",
+    "r.composite",
+    "r.carve",
+    "r.rgb",
+    "v.reclass",
+    "r.plane",
+    "r.what",
+    "r.recode"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

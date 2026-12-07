@@ -1,0 +1,327 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [],
+      "ast_sha256": "b5ad8db4784d8b77e625e3dbfbc01aa76bdb1d6bdcf52c8e56404c5091afe9ed",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "49e2a900f04298e36ec24cab2770b0499f43b120f8b19126b8cf1d9beb524c88",
+      "completion_tokens": 141,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": "tools.v_to_db: invalid value(s) for 'type': area (allowed: point, line, boundary, centroid)",
+      "exit_code": null,
+      "failing_tool": null,
+      "failure_mode": "schema_misuse",
+      "inspected_maps": [],
+      "latency_s": 7.437253634001536,
+      "log_path": "",
+      "manual_card_tokens": 7022,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "static_rejected",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 8434,
+      "react_completion_tokens": 451,
+      "react_prompt_tokens": 12620,
+      "react_turns": 3,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.db.addcolumn",
+        "r.to.vect",
+        "v.neighbors",
+        "v.select",
+        "v.overlay"
+      ],
+      "seeded_layers": [
+        "zipcodes"
+      ],
+      "seeded_matched_layers": [
+        "zipcodes"
+      ],
+      "semantic_evaluated": false,
+      "semantic_passed": null,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "static",
+      "static_issues": [
+        "tools.v_to_db: invalid value(s) for 'type': area (allowed: point, line, boundary, centroid)",
+        "tools.v_to_db: invalid value(s) for 'type': area (allowed: point, line, boundary, centroid)"
+      ],
+      "static_passed": false,
+      "stderr_path": "",
+      "stdout_path": "",
+      "timed_out": false,
+      "tool_call_count": 6,
+      "tool_calls": [
+        {
+          "args": {
+            "query": "copy vector map"
+          },
+          "status": "ok",
+          "tokens": 358,
+          "tool": "search_modules",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "upload area perimeter to attribute table"
+          },
+          "status": "ok",
+          "tokens": 348,
+          "tool": "search_modules",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "update attribute column with SQL expression"
+          },
+          "status": "ok",
+          "tokens": 361,
+          "tool": "search_modules",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "g.copy"
+          },
+          "status": "ok",
+          "tokens": 844,
+          "tool": "get_manual_card",
+          "turn": 2
+        },
+        {
+          "args": {
+            "module_name": "v.to.db"
+          },
+          "status": "ok",
+          "tokens": 1218,
+          "tool": "get_manual_card",
+          "turn": 2
+        },
+        {
+          "args": {
+            "module_name": "v.db.update"
+          },
+          "status": "ok",
+          "tokens": 564,
+          "tool": "get_manual_card",
+          "turn": 2
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "",
+      "wind_hash_before": "",
+      "wind_unchanged": true
+    },
+    {
+      "assertion_results": [],
+      "ast_sha256": "06b7d2aeaa3aab3b0d33782c7187b85ed118761bc259c2a7e272561b6c4b44cc",
+      "autonomous_fallback": false,
+      "budget_tier": "static",
+      "code_sha256": "295c475b60d7ee9b4176705d6b2e6ce90b49baf9c554527fca4bfe36f53f3cd2",
+      "completion_tokens": 168,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": "grass.tools.session_tools.ToolError: Column <compact_idx> exists. To overwrite, use the --overwrite flag",
+      "exit_code": 1,
+      "failing_tool": "v.to.db",
+      "failure_mode": "general_exception",
+      "inspected_maps": [],
+      "latency_s": 3.347605355000269,
+      "log_path": "attempt_2.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 2,
+      "outcome": "runtime_failed",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7433,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_2.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": false,
+      "semantic_passed": null,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "runtime",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_2.stderr",
+      "stdout_path": "attempt_2.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    },
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=48 (minimum 1)",
+          "expected": 1,
+          "observed": 48,
+          "output": "distill_zipcodes_compact_fd",
+          "passed": true,
+          "query": "v.info -t map=distill_zipcodes_compact_fd",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "distill_zipcodes_compact_fd",
+          "passed": true,
+          "query": "v.info -t map=distill_zipcodes_compact_fd",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "0eb98b807685ccee8c893e4ffd89177f77089cbc97ed62f3e3fe2509154242a8",
+      "autonomous_fallback": false,
+      "budget_tier": "runtime",
+      "code_sha256": "bab5d2f998b180a18e0dabaf6c98e96e6c67a1e6897f172201401781cbd71e3f",
+      "completion_tokens": 244,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 4.2148300879998715,
+      "log_path": "attempt_3.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_zipcodes_compact_fd"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 3,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7649,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_3.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_3.stderr",
+      "stdout_path": "attempt_3.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 1,
+    "runtime_used": 1,
+    "static_limit": 2,
+    "static_remaining": 1,
+    "static_used": 1
+  },
+  "category": "edge_case",
+  "completed_at": "2026-12-02T17:01:41+00:00",
+  "failure_mode_transitions": [
+    "schema_misuse",
+    "general_exception",
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": false,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Copy the zipcodes vector polygons to distill_zipcodes_compact_fd, add double-precision columns compact_idx and fractal_dim, and populate them with each polygon's compactness and fractal dimension.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_154",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

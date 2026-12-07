@@ -1,0 +1,118 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The 'streams' vector layer contains the initial stream network and will be used as a reference for the extraction process."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Calculate initial flow direction and accumulation",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "flow_direction"
+        ],
+        "tool": "r.fill.dir"
+      },
+      {
+        "constraints": [],
+        "id": 2,
+        "inputs": [
+          "elevation",
+          "flow_direction"
+        ],
+        "intent": "Calculate flow accumulation",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "flow_accumulation"
+        ],
+        "tool": "r.flow"
+      },
+      {
+        "constraints": [],
+        "id": 3,
+        "inputs": [
+          "flow_accumulation"
+        ],
+        "intent": "Extract streams exceeding 20 accumulation",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_accumulation"
+        ],
+        "tool": "r.series.accumulate"
+      },
+      {
+        "constraints": [],
+        "id": 4,
+        "inputs": [
+          "flow_direction",
+          "bench_accumulation"
+        ],
+        "intent": "Identify stream cells from extraction",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "stream_cells"
+        ],
+        "tool": "r.water.outlet"
+      },
+      {
+        "constraints": [],
+        "id": 5,
+        "inputs": [
+          "streams",
+          "stream_cells"
+        ],
+        "intent": "Convert stream cells to vector format",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_streams_raster"
+        ],
+        "tool": "v.extract"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 0,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 0,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.drain",
+    "v.extract",
+    "r.stream.extract",
+    "r.watershed",
+    "r.flow",
+    "v.rast.stats",
+    "r.fill.dir",
+    "r.terraflow",
+    "r.series.accumulate",
+    "v.vect.stats",
+    "r.water.outlet",
+    "r.slope.aspect"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

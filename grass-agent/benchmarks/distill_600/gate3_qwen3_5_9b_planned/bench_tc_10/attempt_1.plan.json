@@ -1,0 +1,54 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "geology",
+          "boundary_region"
+        ],
+        "intent": "clip geology map with boundary_region map",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_geology_clipped"
+        ],
+        "tool": "v.clip"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 54,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 565,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.overlay",
+    "v.to.db",
+    "r.to.vect",
+    "r.import",
+    "v.in.region",
+    "v.to.lines",
+    "v.lidar.growing",
+    "v.vol.rst",
+    "v.vect.stats",
+    "v.select",
+    "v.clip",
+    "v.mkgrid"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "cards": [
+    {
+      "alternatives": [
+        "r.import \u2014 modern raster import wrapper",
+        "v.in.ogr \u2014 low-level vector OGR import"
+      ],
+      "constraints": [],
+      "description": "*v.import* imports vector data from files and database connections\nsupported by the [OGR](https://gdal.org/) library into the current\nproject (previously called location) and mapset. If the coordinate\nreference system (CRS) of the input does not match the CRS of the\nproject, the input is reprojected into the current project. In case that\nthe CRS of the input map does match the CRS of the project, the input is\nimported directly.\n\n### Supported Vector Formats\n\n*v.import* uses the OGR library which supports various vector data\nformats including [ESRI\nShapefile](https://gdal.org/en/stable/drivers/vector/shapefile.html),\n[Mapinfo File](https://gdal.org/en/stable/drivers/vector/mitab.html), UK\n.NTF, SDTS, TIGER, IHO S-57 (ENC), DGN, GML, GPX, AVCBin, REC, Memory,\nOGDI, and PostgreSQL, depending on the local OGR installation. For\ndetails see the [OGR web\nsite](https://gdal.org/en/stable/drivers/vector/). The OGR (Simple\nFeatures Library) is part of the [GDAL](https://gdal.org) library, hence\nGDAL needs to be installed to use *v.import*.\n\nThe list of actually supported formats can be printed by **-f** flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-f  List supported OGR formats and exit",
+        "-l  List available OGR layers in data source and exit",
+        "-o  Assume that the dataset has the same coordinate reference system (CRS) as the current project"
+      ],
+      "notes": "*v.import* checks the CRS metadata of the dataset to be imported against\nthat of the current project. If not identical a related error message is\nshown.  \nTo override this CRS check (i.e. to use current project's CRS) by\nassuming that the dataset has the same CRS as the current project the\n**-o** flag can be used. This is also useful when geodata to be imported\ndo not contain any CRS metadata at all. The user must be sure that the\nCRS is identical in order to avoid introducing data errors.\n\n### Topology cleaning\n\nWhen importing polygons, non-topological polygons are converted to\ntopological areas. If the input polygons contain errors (unexpected\noverlapping areas, small gaps between polygons, or warnings about being\nunable to calculate centroids), the import might need to be repeated\nusing a *snap* value as suggested in the output messages. The default\nvalue of `snap=-1` means that no snapping will be done.\n\nThe *snap* threshold defines the maximal distance from one to another\nvertex in map units (for latitude-longitude projects in degrees). If\nthere is no other vertex within *snap* distance, no snapping will be\ndone. Note that a too large value can severely damage area topology,\nbeyond repair.\n\n*Post-processing:* Snapped boundaries may need to be cleaned with\n*v.clean*, using its tools *break,rmdupl,rmsa*. For details, refer to\nthe *v.clean* manual page.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Index number of datum transform parameters",
+          "name": "datum_trans",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Encoding value for attribute data",
+          "name": "encoding",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "EPSG projection code",
+          "name": "epsg",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "input",
+          "description": "Output vector map extent",
+          "name": "extent",
+          "options": [
+            "input",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of OGR datasource to be imported",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "OGR layer name. If not given, all available layers are imported",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map (default: input)",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Snapping threshold for boundaries (map units)",
+          "name": "snap",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_import(input,  layer=None,  output=None,  extent=\"input\",  encoding=None,  snap=-1,  epsg=None,  datum_trans=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.import.md;xml:interface-description",
+      "token_estimate": 1151,
+      "tool": "v.import"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.in.e00* imports ASCII and binary E00 vector maps into GRASS.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "Sometimes an .e00 coverage consists of multiple files, where a single\ndata set is contained as a series of files named filename.e00,\nfilename.e01, filename.e02 etc. The user must take care to download them\nall, the scripts automatically detects the presence of such multiple\nfiles.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input E00 file",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "point",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_in_e00(input,  type=\"point\",  output,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.in.e00.md;xml:interface-description",
+      "token_estimate": 230,
+      "tool": "v.in.e00"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.unpack* allows unpacking vector maps packed by *[v.pack](v.pack.md)*.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-o  Assume that the dataset has same coordinate reference system as the current project",
+        "-p"
+      ],
+      "notes": "Name of the vector map is determined by default from pack file\ninternals. Optionally the name can be given by **output** parameter.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input pack file",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_unpack(input,  output=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.unpack.md;xml:interface-description",
+      "token_estimate": 185,
+      "tool": "v.unpack"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.in.geonames* imports Geonames.org country files (Gazetteer data) into\na GRASS vector points map. The country files can be downloaded from the\n[GeoNames Data Dump Server](https://download.geonames.org/export/dump/).\nOnly original files can be processed (unzip compressed file first).\nThese Geonames files are encoded in UTF-8 which is maintained in the\nGRASS database.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "*v.in.geonames* calls *[v.in.ascii](v.in.ascii.md)* to import data into\nGRASS.\n\nThe current DB connection is used to write the database table (see\n*[db.connect](db.connect.md)*). If importing into a [DBF\ndatabase](grass-dbf.md), the original column names longer that 10\ncharacters are shortened to 10 characters to meet the DBF column name\nrestrictions. If this is a problem consider choosing another database\ndriver with *[db.connect](db.connect.md)* (eg. to [SQLite\ndriver](grass-sqlite.md)).\n\nThe main 'geoname' table has the following fields\n\n```sh\ngeonameid         : integer id of record in geonames database\nname              : name of geographical point (utf8) varchar(200)\nasciiname         : name of geographical point in plain ascii characters, varchar(200)\nalternatenames    : alternatenames, comma separated varchar(4000)\nlatitude          : latitude in decimal degrees (wgs84)\nlongitude         : longitude in decimal degrees (wgs84)\nfeature class     : see https://www.geonames.org/export/codes.html, char(1)\nfeature code      : see https://www.geonames.org/export/codes.html, varchar(10)\ncountry code      : ISO-3166 2-letter country code, 2 characters\ncc2               : alternate country codes, comma separated, ISO-3166 2-letter country code, 60 characters\nadmin1 code       : fipscode (subject to change to iso code), isocode for the us and ch, see file admin1Codes.txt for display names of this code; varchar(20)\nadmin2 code       : code for the second administrative division, a county in the US, see file admin2Codes.txt; varchar(80)\nadmin3 code       : code for third level administrative division, varchar(20)\nadmin4 code       : code for fourth level administrative division, varchar(20)\npopulation        : integer\nelevation         : in meters, integer\ngtopo30           : average elevation of 30'x30' (ca 900mx900m) area in meters, integer\ntimezone          : the timezone id (see file https://download.geonames.org/export/dump/timeZones.txt)\nmodification date : date of last modification in yyyy-MM-dd format\n```",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of uncompressed geonames file (with .txt extension) Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_in_geonames(input,  output,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.in.geonames.md;xml:interface-description",
+      "token_estimate": 900,
+      "tool": "v.in.geonames"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.in.mapgen* allows the user to import Mapgen or Matlab vector maps\ninto GRASS.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-f  Input map is in Matlab format",
+        "-z  Create a 3D vector points map from 3 column Matlab data"
+      ],
+      "notes": "This module only imports data into vector lines.\n\nThe user can get coastline data in Mapgen or Matlab format from NOAA's\nCoastline Extractor at\n<https://www.ngdc.noaa.gov/mgg/shorelines/shorelines.html>.\n\nMatlab vector line maps are simply a series of \"x y\" data points. Lines\nare separated by a row containing `NaN NaN`. Output from Matlab with\nthis command:  \n\n```sh\n    save filename.txt arrayname -ASCII\n```\n\nThe user can import 3D lines from Matlab by exporting a 3 column array\nand using the **-z** flag.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input file in Mapgen/Matlab format Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map (omit for display to stdout)",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_in_mapgen(input,  output=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.in.mapgen.md;xml:interface-description",
+      "token_estimate": 369,
+      "tool": "v.in.mapgen"
+    }
+  ],
+  "omissions": [],
+  "tokens": 2834,
+  "tool": null
+}

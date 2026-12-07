@@ -1,0 +1,427 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.extract* allows a user to select vector objects from an existing\nvector map and creates a new map containing only the selected objects.\nDatabase tables can be queried with SQL statements, if a connection is\nestablished. Dissolving (optional) is based on the output categories. If\n2 adjacent areas have the same output category, the boundary is removed.\n\nIf **cats**, **file**, **random** or **where** options are not\nspecified, all features of given type and layer are extracted.\nCategories are not changed in that case.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.extract -d cats=1,2,3,4 input=soils_wake output=soil_groupa type=area new=0",
+        "v.extract -d cats=1-4 input=soils_wake output=soil_groupa type=area new=-1"
+      ],
+      "flags": [
+        "-d  Dissolve common boundaries (default is no)",
+        "-t  Do not copy attributes (see also 'new' parameter)",
+        "-r  Reverse selection"
+      ],
+      "notes": "Only features with a category number in the selected layer will be\nextracted. So if you want to extract boundaries (which are usually\nwithout category, as that information is normally held in the area's\ncentroid) you must first use *[v.category](v.category.md)* to add them,\nor use **layer=-1**.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column for dissolving areas",
+          "name": "dissolve_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Input text file with category numbers/number ranges to be extracted Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Desired new category value (enter -1 to keep original categories)",
+          "name": "new",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of random categories matching vector objects to extract",
+          "name": "random",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "point,line,boundary,centroid,area,face",
+          "description": "Types to be extracted",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area",
+            "face"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_extract(input,  layer=\"1\",  type=\"point,line,boundary,centroid,area,face\",  cats=None,  where=None,  output,  file=None,  random=None,  new=-1,  dissolve_column=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.extract.md;xml:interface-description",
+      "token_estimate": 763,
+      "tool": "v.extract"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.to.points* creates points along input 2D or 3D lines, boundaries and\nfaces. Point features including centroids and kernels are copied from\ninput vector map to the output. For details see notes about **type**\nparameter.\n\nThe output is a vector map with 2 layers. Layer 1 holds the category of\nthe input features; all points created along the same line have the same\ncategory, equal to the category of that line. In layer 2 each point has\nits unique category; other attributes stored in layer 2 are *lcat* - the\ncategory of the input line and *along* - the distance from line's start.\n\nBy default only features with category are processed, see **layer**\nparameter for details.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# The North Carolina data are metric.\n# 200m distance for points (maximum limit but not an exact distance)\nv.to.points input=railroads output=railroads_points dmax=200\n\n# verify the two layers in the resulting map\nv.category input=railroads_points option=report\n\n# vector info\nv.info map=railroads_points",
+        "v.to.points input=railroads output=railroads_nodes use=node"
+      ],
+      "flags": [
+        "-i  Interpolate points between line vertices (only for use=vertex)",
+        "-p  Use dmax as percentage of line length",
+        "-r  Start from the end node",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "The **dmax** parameter is the maximum limit but not an exact distance.\nTo place points with exact distance from the beginning of the vector\nline the user should use *[v.segment](v.segment.md)*.\n\nSet **layer** to -1 to process features from all layers including\nfeatures without category. Features will be assigned new unique\ncategories at layer 1. Option **layer=-1** should be used to convert\nboundaries, as in most of cases boundaries lack category values.\n\nThe **type** parameter is used to control which input vector geometry\ntypes to convert into points. Some caveats to consider about this\nparameter:\n\n- Points and centroids can be considered as \"lines\" with only one node.\n  Consequently, the result of selecting *point* or *centroid* as the\n  type parameter is that all points/centroids get written into the\n  output vector map. The original category numbers of the input\n  points/centroids get written to the '*lcat*' attribute in layer 2 of\n  the output vector map. All values for *along* are zero in the output\n  vector map, as only point geometry was used for input (there is no\n  linear distance to calculate *along*, as each point/centroid is the\n  start *and* end of its own \"line\").\n- Boundaries are treated as lines, with points getting interpolated\n  along the boundary perimeter according to **dmax**. If two adjoining\n  polygons share a topological boundary, the boundary only gets\n  converted to points once.\n- If the **type** parameter is set to *area*, the boundary of each area\n  is converted to points *regardless* of whether or not there is a\n  topological boundary between adjacent areas. In other words, the\n  common boundary of two adjoining areas, for example, gets converted to\n  points twice. The centroid is not converted to a point in the output\n  vector for *type=area*.\n\nThe **use=vertex** option is used to digitize points that fall on the\nline's vertices *only*. Parameter **dmax** is ignored in this case.\nSimilarly to **use=node** when only line's node are used. To filter only\nstarting/ending nodes use **use=start/end**.\n\nIf the **-i** flag is used in conjunction with the **use=vertex**\noption, *v.to.points* will digitize points on the line vertices, as well\nas interpolate points between line vertices using **dmax** as the\nmaximum allowable spacing.\n\nUse the **-p** flag to treat **dmax** as a percentage of each line\nlength. For example, to get points created for the beginning, middle and\nend only, use the **-p** flag and set **dmax** so that:\n\n```sh\n 50 < dmax <= 100\n```\n\nHence, if **dmax** is between 0.5x and 1.0x the line length, you will\nalways get points created at exactly the beginning, middle and end of\nthe input line.\n\nUse the **-r** flag to create points starting from the end node.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "100",
+          "description": "Maximum distance between points in map units or percentage with -p",
+          "name": "dmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Line layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "point,line,boundary,centroid,face",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area",
+            "face",
+            "kernel"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Use line nodes (start/end) or vertices only",
+          "name": "use",
+          "options": [
+            "node",
+            "start",
+            "end",
+            "vertex"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_points(input,  layer=\"1\",  type=\"point,line,boundary,centroid,face\",  output,  use=None,  dmax=100,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.points.md;xml:interface-description",
+      "token_estimate": 1510,
+      "tool": "v.to.points"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.in.db* creates a new vector point map from database table or file\ncontaining coordinates.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.in.db driver=pg database=\"host=myserver.itc.it,dbname=mydb\" \\\n        table=pat_stazioni x=east y=north z=quota key=id output=pat_stazioni",
+        "v.in.db driver=pg database=\"host=myserver.itc.it,dbname=mydb\" \\\n        table=station x=\"x(geom)\" y=\"y(geom)\" z=\"z(geom)\" key=id out=meteostations"
+      ],
+      "flags": [
+        "-t  Use imported table as attribute table for new map"
+      ],
+      "notes": "If GRASS comes with [OGR](grass-ogr.md) support than *v.in.db* allows\nimporting data from different input files, eg. CSV or MS Excel (assuming\nthat GDAL/OGR library is compiled with this support).\n\n*v.in.db* creates key column \"cat\" automatically when **key** option is\nnot given. Note that this operation is possible to perform only when\n**-t** flag is not given. Currently, automated creation of key column is\nsupported only when default DB driver for output vector map is [SQLite\ndriver](grass-sqlite.md) otherwise **key** option must be specified by\nthe user. Default DB driver is defined by *[db.connect](db.connect.md)*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "$GISDBASE/$LOCATION_NAME/$MAPSET/sqlite/sqlite.db",
+          "description": "Name of database",
+          "name": "database",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "sqlite",
+          "description": "Name of database driver",
+          "name": "driver",
+          "options": [
+            "dbf",
+            "mysql",
+            "odbc",
+            "ogr",
+            "pg",
+            "sqlite"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of column containing category number",
+          "name": "key",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Input table name",
+          "name": "table",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of column containing x coordinate",
+          "name": "x",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of column containing y coordinate",
+          "name": "y",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of column containing z coordinate",
+          "name": "z",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_in_db(table,  driver=\"sqlite\",  database=\"$GISDBASE/$LOCATION_NAME/$MAPSET/sqlite/sqlite.db\",  x,  y,  z=None,  key=None,  where=None,  output,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.in.db.md;xml:interface-description",
+      "token_estimate": 640,
+      "tool": "v.in.db"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.segment* generates segments or points from input lines and from\npositions read from a text file or '`stdin`'. It includes the creation\nof parallel lines or points in given destination from the line.\n\nThe format is:\n\n```sh\nP <point id>   <line cat> <offset> [<side offset>]\nL <segment id> <line cat> <start offset> <end offset> [<side offset>]\n```\n\nThe offsets can be percent values of the line length. If the offsets are\nnegative, they start from the end node of the line. -0 means the end of\nthe line.\n\nThe user could send to `stdin` something like:\n\n```sh\nP 1 356 24.56\nP 2 495 12.31\nP 3 500 -12.31\nP 4 510 -20%\n...\n```\n\n(pipe or redirect from file into the command).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# extract lines from railroad map:\nv.extract input=railroads output=myrr cats=1\n\n# join segments into polyline and reassign category numbers\nv.build.polylines myrr out=myrr_pol\nv.category input=myrr_pol output=myrailroads option=add\n\n# zoom to an area of interest\ng.region vector=myrailroads -p\n\n# show line, category, direction (to find the beginning)\nd.mon wx0\nd.vect map=myrailroads display=shape,cat,dir lsize=12\n\n# extract line segment from 400m to 5000m from beginning of line 1\necho \"L 1 1 400 5000\" | v.segment input=myrailroads output=myrailroads_segl\nd.erase\nd.vect map=myrailroads\nd.vect map=myrailroads_segl col=green width=2\n\n# set node at 5000m from beginning of line 1\necho \"P 1 1 5000\" | v.segment input=myrailroads output=myrailroads_segp\nd.vect map=myrailroads_segp icon=basic/circle color=red fcolor=red size=5",
+        "v.segment input=myrailroads output=myrailroads_segl_side << EOF\nL 1 1 1000 2000 -500\nL 2 1 3000 4000 -500\nL 3 1 5000 6000 -500\nL 4 1 7000 8000 -500\nEOF\nd.erase\nd.vect map=myrailroads display=shape,dir\nd.vect -c map=myrailroads_segl_side width=2"
+      ],
+      "flags": [],
+      "notes": "A segment is only created for the first line found of the specified\ncategory.\n\nPoints are generated along the lines at the given distance(s) or\npercent(s) of the line length from the beginning or end, if offsets are\nnegative, of the vector line.\n\nThe side offset is the orthogonal distance from the line. Positive side\noffsets are to the right side of the line going forward, negative\noffsets are to the left (*d.vect* with *display=shape,dir* shows the\ndirection of vector lines). As the segment distance is measured along\nthe original line, side-offset lines will be longer than the start-end\nsegment distance for outside corners of curving lines, and shorter for\ninside corners.\n\nAll offsets are measured in map units (see \"*g.proj -p*\") or percents of\nthe line length, if followed by a % character.\n\nTo place a point in the middle of a line, 50% offset can be used or the\n*v.to.db* module may be used to find the line's length. Then half of\nthat distance can be used as the along-line offset.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector lines map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of file containing segment rules Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "rules",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_segment(input,  layer=\"1\",  output,  rules=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.segment.md;xml:interface-description",
+      "token_estimate": 1042,
+      "tool": "v.segment"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.patch* allows the user to combine any number of vector maps together\nto create one composite vector map. If the table structures are\nidentical, attributes are transferred to the new table.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.patch input=geology,streams out=geol_streams",
+        "g.copy vect=roads,transport\n   v.patch -a input=railroads output=transport --overwrite"
+      ],
+      "flags": [
+        "-n  Applicable when input is points without topology",
+        "-z  Applicable when input is points with z coordinate but without topology",
+        "-e  Only the table of layer 1 is currently supported",
+        "-a  Append files to existing file (overwriting existing files must be activated)",
+        "-b  Advantageous when handling a large number of points"
+      ],
+      "notes": "Any vectors that are duplicated among the maps being patched together\n(e.g., border lines) will have to be edited or removed after *v.patch*\nis run. Such editing can be done automatically using\n*[v.clean](v.clean.md)*.\n\nLines may need to be snapped with *[v.clean](v.clean.md)\ntool=snap,break,rmdupl*.\n\nBoundaries may need to be cleaned with *[v.clean](v.clean.md)\ntool=break,rmdupl,rmsa* repeatedly until the *rmsa* tool (Remove small\nangles at nodes) no longer modifies any boundaries. If vector topology\nis still not clean, boundaries may also need to be snapped with\n*[v.clean](v.clean.md) tool=snap,break,rmdupl*.\n\nWhen using the *-e* flag, *v.patch* shifts category (cat) values in the\noutput so that category numbers from the different input maps do not\noverlap. This shift is applied to both the category values of the\nfeatures and the category values in the attribute tables. Hence, there\nis no need to run *[v.category](v.category.md)* and\n*[v.db.update](v.db.update.md)* beforehand.\n\nWhen using the *-a* flag, the user has to make sure that the features in\nthe different maps added to the output map do not have overlapping\ncategory numbers, unless identical category numbers reflect identical\nattributes, otherwise the attributes of the added maps are lost. To\navoid this, the user can use *v.category option=sum* to change category\nvalues of some of the maps before patching.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output vector map where bounding boxes of input vector maps are written to",
+          "name": "bbox",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_patch(input,  output,  bbox=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.patch.md;xml:interface-description",
+      "token_estimate": 778,
+      "tool": "v.patch"
+    }
+  ],
+  "omissions": [],
+  "tokens": 4733,
+  "tool": null
+}

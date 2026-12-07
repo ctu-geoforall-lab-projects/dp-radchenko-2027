@@ -1,0 +1,67 @@
+{
+  "autonomous_fallback": true,
+  "duplicate_tool_calls": 1,
+  "fallback_reason": "no_progress_stall",
+  "inspected_maps": [
+    "roadsmajor",
+    "zipcodes"
+  ],
+  "manual_omissions": [],
+  "manual_tokens": 6800,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 107,
+  "react_prompt_tokens": 7940,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "v.select",
+    "r.to.vect",
+    "v.extract",
+    "v.overlay",
+    "v.db.select"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "v.select",
+      "r.to.vect",
+      "v.extract",
+      "v.overlay",
+      "v.db.select"
+    ],
+    "layers": [
+      "roadsmajor",
+      "zipcodes"
+    ],
+    "manual_tokens": 6800,
+    "matched_layers": [
+      "roadsmajor",
+      "zipcodes"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "v.select",
+      "r.to.vect",
+      "v.extract",
+      "v.overlay",
+      "v.db.select"
+    ]
+  },
+  "synthesis_completion_tokens": 168,
+  "synthesis_prompt_tokens": 6889,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "module_name": "v.select"
+      },
+      "cached": null,
+      "canonical_key": "get_manual_card:{\"module_name\": \"v.select\"}",
+      "observation": "Duplicate tool call rejected: get_manual_card({\"module_name\": \"v.select\"}) was already pre-fetched in Step 0. Refer to the earlier result above or emit the final executable Python script now.",
+      "status": "duplicate",
+      "tokens": 61,
+      "tool": "get_manual_card",
+      "turn": 1
+    }
+  ]
+}

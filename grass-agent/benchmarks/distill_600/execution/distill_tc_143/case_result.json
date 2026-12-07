@@ -1,0 +1,173 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=2 (minimum 1)",
+          "expected": 1,
+          "observed": 2,
+          "output": "distill_hospitals_on_geol_rast",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_hospitals_on_geol_rast",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=225000 (minimum 1)",
+          "expected": 1,
+          "observed": 225000,
+          "output": "distill_hospitals_geol_dist_m",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_hospitals_geol_dist_m",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "927f78fe33a237bad1be8af74f4841628b41ff786b949bc9d88ef4c07dee3bf3",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "43072560fd452207686f3731c965a1a96d982788425c948324168a7574dba2a6",
+      "completion_tokens": 517,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "hospitals"
+      ],
+      "latency_s": 12.62796620500012,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7249,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.category: EXAMPLES",
+        "r.category: DESCRIPTION (truncated)",
+        "v.to.rast: EXAMPLES",
+        "v.distance: EXAMPLES",
+        "v.distance: DESCRIPTION (truncated)",
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.import: DESCRIPTION (truncated)",
+        "r.import: NOTES (truncated)",
+        "g.region: EXAMPLES",
+        "g.region: DESCRIPTION (truncated)",
+        "g.region: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_hospitals_geol_dist_m",
+          "distill_hospitals_on_geol_rast"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7088,
+      "react_completion_tokens": 194,
+      "react_prompt_tokens": 8087,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.category",
+        "v.to.rast",
+        "v.distance",
+        "r.grow.distance",
+        "r.import"
+      ],
+      "seeded_layers": [
+        "geology",
+        "hospitals"
+      ],
+      "seeded_matched_layers": [
+        "geology",
+        "hospitals"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "g.region"
+          },
+          "status": "ok",
+          "tokens": 1633,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T16:50:08+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Match the extent and resolution of the geology raster, rasterize the hospitals vector points using their category values into distill_hospitals_on_geol_rast, and calculate the Euclidean distance in meters to the nearest hospital cell as distill_hospitals_geol_dist_m.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_143",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

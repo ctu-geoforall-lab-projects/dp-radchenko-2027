@@ -1,0 +1,73 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "type=line"
+        ],
+        "id": 1,
+        "inputs": [
+          "roadsmajor"
+        ],
+        "intent": "Remove duplicate line segments from the road network",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_roads_clean_tmp"
+        ],
+        "tool": "v.clean"
+      },
+      {
+        "constraints": [
+          "type=point",
+          "threshold=1"
+        ],
+        "id": 2,
+        "inputs": [
+          "bench_roads_clean_tmp"
+        ],
+        "intent": "Snap nodes of the cleaned road network with a 1-meter threshold",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_roads_clean"
+        ],
+        "tool": "v.clean"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 167,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 1172,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.clean",
+    "v.net.path",
+    "v.net",
+    "v.net.flow",
+    "v.net.allpairs",
+    "v.net.centrality",
+    "v.net.components",
+    "v.segment",
+    "v.net.connectivity",
+    "v.net.bridge",
+    "v.split",
+    "v.net.spanningtree"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [
+    "soils"
+  ],
+  "manual_omissions": [
+    "r.patch: EXAMPLES",
+    "r.patch: DESCRIPTION (truncated)"
+  ],
+  "manual_tokens": 7348,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.reclass",
+    "r.clump",
+    "r.patch",
+    "r.import",
+    "r.reclass.area"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.reclass",
+      "r.clump",
+      "r.patch",
+      "r.import",
+      "r.reclass.area"
+    ],
+    "layers": [
+      "soils"
+    ],
+    "manual_tokens": 7348,
+    "matched_layers": [
+      "soils"
+    ],
+    "omissions": [
+      "r.patch: EXAMPLES",
+      "r.patch: DESCRIPTION (truncated)"
+    ],
+    "retrieved_cards": [
+      "r.reclass",
+      "r.clump",
+      "r.patch",
+      "r.import",
+      "r.reclass.area"
+    ]
+  },
+  "synthesis_completion_tokens": 1085,
+  "synthesis_prompt_tokens": 8064,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

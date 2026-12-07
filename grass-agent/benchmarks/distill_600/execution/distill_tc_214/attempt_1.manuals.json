@@ -1,0 +1,517 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\nA true vector tracing of the area edges might appear blocky, since the\nvectors outline the edges of raster data that are stored in rectangular\ncells. To produce a better-looking vector map, *r.to.vect* smoothes the\ncorners of the vector data as they are being extracted. At each change\nin direction (i.e., each corner), the two midpoints of the corner cell\n(half the cell's height and width) are taken, and the line segment\nconnecting them is used to outline this corner in the resultant vector\nmap. (The cell's cornermost node is ignored.) Because vectors are\nsmoothed by this program, the resulting vector map will not be \"true\" to\nthe raster map from which it was created. The user should check the\nresolution of the geographic region (and the original data) to estimate\nthe possible error introduced by smoothing.\n\n*r.to.vect* extracts only area edges from the named raster input file.\nIf the raster map contains other data (i.e., line edges, or point data)\nthe output may be wrong.\n\nBy default, area centroids are often located close to boundaries and not\nin the middle of an area. Centroids can be more centrally located with\nthe *-c* flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\n# random sampling of points (note that r.random also writes vector points)\nr.random elevation raster_output=elevrand1000 n=1000\nr.to.vect input=elevrand1000 output=elevrand1000 type=point\n# univariate statistics of sample points\nv.univar elevrand1000 column=value type=point\n# compare to univariate statistics on original full raster map\nr.univar elevation",
+        "g.region raster=elevation -p\nr.watershed elev=elevation stream=elev.streams thresh=50000\nr.to.vect -s input=elev.streams output=elev_streams type=line\n# drop \"label\" column which is superfluous in this example\nv.db.dropcolumn map=elev_streams column=label\nv.db.renamecolumn map=elev_streams column=value,basin_id\n# report length per basin ID\nv.report map=elev_streams option=length units=meters sort=asc"
+      ],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 1235,
+      "tool": "r.to.vect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.delaunay* uses an existing vector points map (**input**) to create a\nDelaunay triangulation vector map (**output**).\n\nDelaunay triangulation example (red-yellow points are the data points\nfrom which the triangulation was generated):\n\n![v_delaunay](v_delaunay.png)",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-r  Use only points in current region",
+        "-l  Output triangulation as a graph (lines), not areas"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_delaunay(input,  layer=\"-1\",  output,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.delaunay.md;xml:interface-description",
+      "token_estimate": 230,
+      "tool": "v.delaunay"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.net.distance* finds the nearest element in set *to* for every point\nin set *from*.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# connect schools to streets as layer 2\nv.net input=streets_wake points=schools_wake output=streets_net1 \\\n      operation=connect thresh=400 arc_layer=1 node_layer=2\n\n# connect hospitals to streets as layer 3\nv.net input=streets_net1 points=hospitals output=streets_net2 \\\n      operation=connect thresh=400 arc_layer=1 node_layer=3\n\n# inspect the result\nv.category in=streets_net2 op=report\n\n# shortest paths from schools (points in layer 2) to nearest hospitals (points in layer 3)\nv.net.distance in=streets_net2 out=schools_to_hospitals flayer=2 to_layer=3\n\n# visualization\ng.region vector=streets_wake\nd.mon wx0\nd.vect streets_wake color=220:220:220\nd.vect schools_wake color=green size=10\nd.vect map=hospitals icon=basic/cross3 size=15 color=black fcolor=red\nd.vect schools_to_hospitals",
+        "# add coordinates of pollution point source of pollution as vector\npollution.txt:\n634731.563206905|216390.501834892\n\nv.in.ascii input=pollution.txt output=pollution\n\n# add table to vector\nv.db.addtable map=pollution\n\n# add coordinates of sample points as vector\nsamples.txt:\n634813.332814905|216333.590706166\n634893.462007813|216273.763350851\n634918.660011082|216254.949609689\n\nv.in.ascii input=samples.txt output=samples\n\n# add table to vector\nv.db.addtable map=samples\n\n# connect samples and pollution to streams\nv.net -c input=streams points=samples output=streams_samples \\\n         operation=connect node_layer=3 threshold=10 \\\nv.net -c input=streams_samples points=pollution\n         output=streams_samples_pollution operation=connect \\\n         node_layer=4 threshold=10\n\n# check vector layers\nv.category input=streams_samples_pollution option=report\nLayer/table: 1/streams_samples_pollution\ntype       count        min        max\npoint          0          0          0\nline        8562      40102     101351\nboundary       0          0          0\ncentroid       0          0          0\narea           0          0          0\nface           0          0          0\nkernel         0          0          0\nall         8562      40102     101351\nLayer: 3\ntype       count        min        max\npoint          3          1          3\nline           0          0          0\nboundary       0          0          0\ncentroid       0          0          0\narea           0          0          0\nface           0          0          0\nkernel         0          0          0\nall            3          1          3\nLayer: 4\ntype       count        min        max\npoint          1          1          1\nline           0          0          0\nboundary       0          0          0\ncentroid       0          0          0\narea           0          0          0\nface           0          0          0\nkernel         0          0          0\nall            1          1          1\n\n# calculate distance between sample points and pollution point source\nv.net.distance input=streams_samples_pollution \\\n      output=distance_samples_to_pollution from_layer=3 to_layer=4\n\n# check results\nv.report map=distance_samples_to_pollution@vnettest option=length\ncat|tcat|dist|length\n1|1|100.0|100.0\n2|1|200.0|200.0\n3|1|231.446|231.446"
+      ],
+      "flags": [
+        "-g  Use geodesic calculation for longitude-latitude projects",
+        "-l  Write each output path as one line, not as original input segments."
+      ],
+      "notes": "These two sets are given by the respective **layer**, **where** and\n**cats** parameters. The type of *to* features is specified by\n**to_type** parameter. All *from* features are *points*. A table is\nlinked to **output** map containing various information about the\nrelation. More specifically, the table has three columns: *cat*, *tcat*\nand *dist* storing category of each *from* feature, category of the\nnearest *to* feature and the distance between them respectively.\n\nFurthermore, the **output** map contains the shortest path between each\n*cat*, *tcat* pair. Each path consists of several lines. If a line is on\nthe shortest path from a point then the category of this point is\nassigned to the line. Note that every line may contain more than one\ncategory value since a single line may be on the shortest path for more\nthan one *from* feature. And so the shortest paths can be easily\nobtained by querying lines with corresponding category number.\nAlternatively, unique paths can be created with the *-l* flag where each\npath will be a separate single line in the output.\n\nThe costs of arcs in forward and backward direction are specified by\n**arc_column** and **arc_backward_column** columns respectively. If\n**arc_backward_column** is not given, the same cost is used in both\ndirections.\n\n*v.net.distance* will not work if you are trying to find the nearest\nneighbors within a group of nodes, i.e. where *to* and *from* are the\nsame set of nodes, as the closest node will be the node itself and the\nresult will be zero-length paths. In order to find nearest neighbors\nwithin a group of nodes, you can either loop through each node as *to*\nand all other nodes as *from* or create a complete distance matrix with\n[v.net.allpairs](v.net.allpairs.md) and select the lowest non-zero\ndistance for each node.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Arc backward direction cost column (number)",
+          "name": "arc_backward_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Arc forward/both direction(s) cost column (number)",
+          "name": "arc_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Arc layer",
+          "name": "arc_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "line,boundary",
+          "description": "Arc type",
+          "name": "arc_type",
+          "options": [
+            "line",
+            "boundary"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "From category values",
+          "name": "from_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "From layer number or name",
+          "name": "from_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "From WHERE conditions of SQL statement without 'where' keyword",
+          "name": "from_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Node cost column (number)",
+          "name": "node_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "2",
+          "description": "Node layer",
+          "name": "node_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "To category values",
+          "name": "to_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "to_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point",
+          "description": "To feature type",
+          "name": "to_type",
+          "options": [
+            "point",
+            "line",
+            "boundary"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "To WHERE conditions of SQL statement without 'where' keyword",
+          "name": "to_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_net_distance(input,  output,  arc_layer=\"1\",  arc_type=\"line,boundary\",  node_layer=\"2\",  from_layer=\"1\",  from_cats=None,  from_where=None,  to_layer=\"1\",  to_type=\"point\",  to_cats=None,  to_where=None,  arc_column=None,  arc_backward_column=None,  node_column=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.net.distance.md;xml:interface-description",
+      "token_estimate": 2082,
+      "tool": "v.net.distance"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.net.centrality* computes degree, closeness, betweenness and\neigenvector centrality measures.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.net.centrality input=roads output=roads_cent closeness=closeness \\\n      betweenness=betweenness -a"
+      ],
+      "flags": [
+        "-g  Use geodesic calculation for longitude-latitude projects",
+        "-a  Add points on nodes"
+      ],
+      "notes": "The module computes various centrality measures for each node and stores\nthem in the given columns of an attribute table, which is created and\nlinked to the output map. For the description of these, please check the\nfollowing [wikipedia article](https://en.wikipedia.org/wiki/Centrality).\nIf the column name is not given for a measure then that measure is not\ncomputed. If **-a** flag is set then points are added on nodes without\npoints. Also, the points for which the output is computed can be\nspecified by **cats**, **layer** and **where** parameters. However, if\nany of these parameters is present then **-a** flag is ignored and no\nnew points are added.  \nBetweenness measure is not normalised. In order to get the normalised\nvalues (between 0 and 1), each number needs to be divided by *N choose\n2=N\\*(N-1)/2* where N is the number of nodes in the connected component.\nComputation of eigenvector measure terminates if the given number of\niterations is reached or the cumulative *squared* error between the\nsuccessive iterations is less than **error**.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Arc backward direction cost column (number)",
+          "name": "arc_backward_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Arc forward/both direction(s) cost column (number)",
+          "name": "arc_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Arc layer",
+          "name": "arc_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of betweenness centrality column",
+          "name": "betweenness",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of closeness centrality column",
+          "name": "closeness",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of degree centrality column",
+          "name": "degree",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of eigenvector centrality column",
+          "name": "eigenvector",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "0.1",
+          "description": "Cumulative error tolerance for eigenvector centrality",
+          "name": "error",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1000",
+          "description": "Maximum number of iterations to compute eigenvector centrality",
+          "name": "iterations",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Node cost column (number)",
+          "name": "node_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "2",
+          "description": "Node layer",
+          "name": "node_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_net_centrality(input,  arc_layer=\"1\",  node_layer=\"2\",  output,  cats=None,  where=None,  arc_column=None,  arc_backward_column=None,  node_column=None,  degree=None,  closeness=None,  betweenness=None,  eigenvector=None,  iterations=1000,  error=0.1,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.net.centrality.md;xml:interface-description",
+      "token_estimate": 875,
+      "tool": "v.net.centrality"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.net.allpairs* computes the shortest path between each selected node\nand all other selected nodes. The output is a vector with the selected\nnodes and the shortest paths.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-g  Use geodesic calculation for longitude-latitude projects"
+      ],
+      "notes": "An attribute table is created and linked to layer *arc_layer*. The table\ncontains four columns: *cat*, *from_cat*, *to_cat*, *cost*. Each *cat*\nentry denotes the category of the shortest path from the node with\ncategory *from_cat* to the node with category *to_cat*. If points are\nspecified by **cats, layer** or **where** parameters then the table is\nfilled only for the selected points.  \nIf **arc_backward_column** is not given then then the same costs are\nused for forward and backward arcs.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Arc backward direction cost column (number)",
+          "name": "arc_backward_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Arc forward/both direction(s) cost column (number)",
+          "name": "arc_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Arc layer",
+          "name": "arc_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Node cost column (number)",
+          "name": "node_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "2",
+          "description": "Node layer",
+          "name": "node_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_net_allpairs(input,  output,  arc_layer=\"1\",  node_layer=\"2\",  cats=None,  where=None,  arc_column=None,  arc_backward_column=None,  node_column=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.net.allpairs.md;xml:interface-description",
+      "token_estimate": 501,
+      "tool": "v.net.allpairs"
+    }
+  ],
+  "omissions": [],
+  "tokens": 4924,
+  "tool": null
+}

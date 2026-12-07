@@ -1,0 +1,159 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.resamp.rst* reinterpolates the values a from given raster map (named\n*input*) to a new raster map (named *elev*). This module is intended for\nreinterpolation of continuous data to a different resolution rather than\nfor interpolation from scattered data (use the *v.surf.\\** modules for\nthat purpose).\n\nThe extent of all resulting raster maps is taken from the settings of\nthe actual computational region (which may differ from the extent of the\ninput raster map). The resolution of the computational region however\nhas to be aligned to the resolution of the input map to avoid artefacts.\n\nReinterpolation (resampling) is done to higher, same or lower resolution\nspecified by the *ew_res* and *ns_res* parameters.\n\nAll resulting raster maps are created using the settings of the current\nregion (which may be different from that of the *input* raster map).\n\nOptionally, and simultaneously with interpolation, topographic\nparameters are computed from an input raster map containing z-values of\nelevation/depth: slope, aspect, profile curvature (measured in the\ndirection of steepest slope), tangential curvature (measured in the\ndirection of a tangent to contour line) and/or mean curvature are\ncomputed from and saved as raster maps as specified by the options\n*slope, aspect, pcurv, tcurv, mcurv* respectively.\n\nIf the *-d* flag is set the program outputs partial derivatives fx, fy,\nfxx, fxy, and fyy instead of slope, aspect and curvatures.\n\nFor noisy data it is possible to define spatially variable smoothing by\nproviding a raster map named by the *smooth* option containing smoothing\nparameters. With the smoothing parameter set to zero (*smooth* is not\ngiven or contains zero data), the resulting surface passes exactly\nthrough the data points.\n\nThe user can also define a raster map (named with *maskmap*) which will\nbe used as a mask. The interpolation is skipped for cells which have\nzero or NULL value in the mask.\n\nZero values will be assigned to these cells in all output raster maps.\n\nThe *zmult* parameter allows the user to rescale the z-values which may\nbe useful, e.g., for transformation of elevations given in feet to\nmeters, so that the proper values of slopes and curvatures can be\ncomputed. The default value is 1.\n\nA regularized spline with tension method is used for the interpolation.\nThe *tension* parameter tunes the character of the resulting surface\nfrom thin plate to membrane. Higher values of tension parameter reduce\nthe overshoots that can appear in surfaces with rapid change of\ngradient.\n\nThe *-t* flag can be set to use \"dnorm independent tension\".\n\nThe interpolation is performed for overlapping rectangular segments. The\nuser can define the width of overlap (in number of cells) with the\n*overlap* option. The default value is 3.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-t  Use dnorm independent tension",
+        "-d  Output partial derivatives instead of topographic parameters"
+      ],
+      "notes": "*r.resamp.rst* uses regularized spline with tension for interpolation\n(as described in Mitasova and Mitas, 1993).\n\nThe region is temporarily changed while writing output files with\ndesired resolution. Topographic parameters are computed in the same way\nas in the *v.surf.rst* module. (See also Mitasova and Hofierka, 1993)\n\nThe raster map used with the *smooth* option should contain variable\nsmoothing parameters. These can be derived from errors, slope, etc.\nusing the *r.mapcalc* module.\n\nThe program gives warning when significant overshoots appear and higher\ntension should be used. However, with tension set too high the resulting\nsurface changes its behavior to a membrane (rubber sheet stretched over\nthe data points resulting in a peak or pit in each given point and\neverywhere else the surface goes rapidly to trend). Smoothing can be\nused to reduce the overshoots. When overshoots occur the resulting\n*elev* file will have white color in the locations of overshoots since\nthe color table for the output file is the same as colortable for raster\ninput file.\n\nThe program checks the numerical stability of the algorithm by\ncomputation of values at given points, and prints the maximum difference\nfound into the history file of raster map *elev* (view with *r.info*).\nAn increase in tension is suggested if the difference is unacceptable.\nFor computations with smoothing set to 0 this difference should be 0.\nWith a smoothing parameter greater than zero the surface will not pass\nthrough the data points exactly, and the higher the parameter the closer\nthe surface will be to the trend.\n\nThe program writes the values of parameters used in computation into the\ncomment part of the *elev* map history file. Additionally the following\nvalues are also written to assist in the evaluation of results and\nchoosing of suitable parameters:\n\n- minimum and maximum z values in the data file (zmin_data, zmax_data)\n  and in the interpolated raster map (zmin_int, zmax_int),\n- maximum difference between the given and interpolated z value at a\n  given point (errtotal),\n- rescaling parameter used for normalization (dnorm), which influences\n  the tension.\n\nThe program gives a warning when the user wants to interpolate outside\nthe region given by the *input* raster map's header data. Zooming into\nthe area where the points are is suggested in this case.\n\nWhen a mask is used, the program uses all points in the given region for\ninterpolation, including those in the area which is masked out, to\nensure proper interpolation along the border of the mask. It therefore\ndoes not mask out the data points; if this is desirable, it must be done\noutside *r.resamp.rst* before processing.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output aspect map (or fy)",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Desired east-west resolution",
+          "name": "ew_res",
+          "options": [],
+          "required": true,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map to be used as mask",
+          "name": "maskmap",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output mean curvature map (or fxy)",
+          "name": "mcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Desired north-south resolution",
+          "name": "ns_res",
+          "options": [],
+          "required": true,
+          "type": "float"
+        },
+        {
+          "default": "3",
+          "description": "Rows/columns overlap for segmentation",
+          "name": "overlap",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output profile curvature map (or fxx)",
+          "name": "pcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Anisotropy scaling factor",
+          "name": "scalex",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope map (or fx)",
+          "name": "slope",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map containing smoothing",
+          "name": "smooth",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output tangential curvature map (or fyy)",
+          "name": "tcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "40.",
+          "description": "Spline tension value",
+          "name": "tension",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Anisotropy angle (in degrees counterclockwise from East)",
+          "name": "theta",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "1.0",
+          "description": "Multiplier for z-values",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_resamp_rst(input,  ew_res,  ns_res,  elevation=None,  slope=None,  aspect=None,  pcurvature=None,  tcurvature=None,  mcurvature=None,  smooth=None,  maskmap=None,  overlap=3,  zscale=1.0,  tension=40.,  theta=None,  scalex=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.resamp.rst.md;xml:interface-description",
+      "token_estimate": 2330,
+      "tool": "r.resamp.rst"
+    }
+  ],
+  "omissions": [],
+  "tokens": 2330,
+  "tool": null
+}

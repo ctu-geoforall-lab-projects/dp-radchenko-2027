@@ -1,0 +1,307 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.topidx* creates topographic index (wetness index), ln(a/tan(beta)),\nmap from elevation map where\n\n- a: the area of the hillslope per unit contour length that drains\n  through any point,\n- tan(beta): the local surface topographic slope (delta vertical) /\n  (delta horizontal).\n\nInput maps may have NULL values. For example, if you have a raster mask\nset for a watershed (using basin map from *r.water.outlet*), the\nfollowing command will create a masked elevation map (belev):\n\n```sh\nr.mapcalc \"belev = if(isnull(basin), basin, elev)\"\n```\n\n*r.stats -Anc* prints out averaged statistics for topographic index.\n\nLat/long projects are not supported. If data is not projected, please\ncreate a new project with a projected coordinate reference system and\nreproject the data there. Please run *r.topidx* from that project.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output topographic index raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_topidx(input,  output,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.topidx.md;xml:interface-description",
+      "token_estimate": 369,
+      "tool": "r.topidx"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.rast3elev* creates a 3D volume map based on 2D elevation and value\nraster maps. If the 2d and 3d region settings are different, the 2d\nresolution will be adjust to the 3d resolution.\n\n![How r.to.rast3elev works](r.to.rast3elev.png)  \n*How r.to.rast3elev works*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "Simple Spearfish sample data set example\n\n```sh\ng.region raster=elevation.10m -p\ng.region res=200 res3=200 t=2000 b=0 tbres=20 -p\n\n# Write the values of raster map soils based on the elevation of elevation.10m\n# to the 3D map volev\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_l and fill the lower cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_l -l\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_u and fill the upper cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_u -u\n\n# Example with multiple elevation maps."
+      ],
+      "flags": [
+        "-u  Use the input map values to fill the upper cells",
+        "-l  Use the input map values to fill the lower cells",
+        "-m  Use 3D raster mask (if exists) with input map"
+      ],
+      "notes": "The height of the 2D elevation maps will be used to verify the position\nwithin the 3D region. If the cell value of the elevation raster maps is\nlocated within the 3D region, the cell value of the appropriate 2D input\nraster maps will be written to the associated 3D cell. There are flags\nand options to fill the upper and lower 3D cells with a specific value,\nor the input raster maps values.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map(s)",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the lower cells, default is null",
+          "name": "lower",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output 3D raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "32",
+          "description": "The maximum tile size in kilo bytes. Default is 32KB.",
+          "name": "tilesize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the upper cells, default is null",
+          "name": "upper",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_rast3elev(input,  elevation,  output,  upper=None,  lower=None,  tilesize=32,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.rast3elev.md;xml:interface-description",
+      "token_estimate": 714,
+      "tool": "r.to.rast3elev"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.li.edgedensity* calculates:\n\n- the density of all edges of patch type *k* ![r.li.edgedensity formula\n  1](r_li_edgedensity_formula_1.png) , or\n- the density of all edges in the sampling area if *k* is not specified,\n  ![r.li.edgedensity formula 2](r_li_edgedensity_formula_2.png)\n\nwith:\n\n- **k**: patch type\n- **m**: number of patch types\n- **n**: number of edge segments of patch type k\n- **e_ik** :total edge length in the landscape involving patch type *k*\n- **Area**: total landscape area\n\nThe unit is meters per hectare.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "r.li.edgedensity input=my_map conf=my_conf output=my_out",
+        "r.li.edgedensity input=my_map conf=my_conf output=my_out patch_type=34"
+      ],
+      "flags": [
+        "-b  Exclude border edges"
+      ],
+      "notes": "Do not use absolute path names for the **config** and **output**\nfile/map parameters. If the \"moving window\" method was selected in\n**g.gui.rlisetup**, then the output will be a raster map, otherwise an\nASCII file will be generated in the folder\n`C:\\Users\\userxy\\AppData\\Roaming\\GRASS8\\r.li\\output\\` (MS-Windows) or\n`$HOME/.grass8/r.li/output/` (GNU/Linux).\n\nIf the input raster map contains only NULL values then\n*r.li.edgedensity* consider to have 0 patches.  \nIf area is 0 *r.li.edgedensity* returns NULL; this is only possible if\ninput raster is masked.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Configuration file Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "config",
+          "options": [],
+          "required": true,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "The value of the patch type",
+          "name": "patch_type",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_li_edgedensity(input,  config,  output,  patch_type=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.li.edgedensity.md;xml:interface-description",
+      "token_estimate": 598,
+      "tool": "r.li.edgedensity"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.relief* creates a raster shaded relief map based on current\nresolution settings and on sun altitude, azimuth, and z-exaggeration\nvalues entered by the user.\n\nThe parameters controlling the shading are:\n\n1. An **input** raster map to provide elevation values for the shaded\n    relief map. Typically, this would be a map layer of elevation;\n    however, any raster map layer can be named.\n2. The **altitude** of the sun in degrees above the horizon (a value\n    between 0 and 90 degrees).\n3. The **azimuth** of the sun in degrees to the east of north (a value\n    between 0 and 360 degrees; clockwise from north)\n4. The scaling parameter, which compensates for a different horizontal\n    **scale** than vertical scale. If **scale** is a number, then the\n    ewres and nsres are multiplied by that scale to calculate the\n    shading. (Default=1.0 for equivalent horizontal and vertical\n    scales.)\n5. The **zscale** exaggeration factor that changes the apparent relief\n    for the shaded relief map. This can be any positive (or negative)\n    floating point value. (default=1.0)\n6. Horizontal distances are calculated in meters, using geodesic\n    distances for a latitude-longitude projection. With an elevation map\n    measured in feet, the **units** option can be set to automatically\n    convert meters to international feet (0.3048 meters = 1 foot) or\n    survey feet (1200 / 3937 meters = 1 foot). The **units** parameter\n    overrides the **scale** parameter.\n\n*r.relief* assigns a grey-scale color table to the new shaded relief\nmap.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\nr.relief input=elevation output=elevation_shade",
+        "r.shade shade=elevation_shade color=elevation output=elevation_shaded"
+      ],
+      "flags": [],
+      "notes": "To visually improve the result of shade maps from low resolution\nelevation models, use *[r.resamp.interp](r.resamp.interp.md)* with\nbilinear or bicubic method to resample the DEM at higher resolution.\n*r.relief* is then run on the resampled DEM.\n\nThe current mask is ignored.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "30",
+          "description": "Altitude of the sun in degrees above the horizon",
+          "name": "altitude",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "270",
+          "description": "Azimuth of the sun in degrees to the east of north",
+          "name": "azimuth",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster (typically elevation) map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output shaded relief map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1",
+          "description": "Scale factor for converting meters to elevation units",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Elevation units (overrides scale factor)",
+          "name": "units",
+          "options": [
+            "intl",
+            "survey"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Factor for exaggerating relief",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_relief(input,  output,  altitude=30,  azimuth=270,  zscale=1,  scale=1,  units=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.relief.md;xml:interface-description",
+      "token_estimate": 892,
+      "tool": "r.relief"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.surf.idw* fills a grid cell (raster) matrix with interpolated values\ngenerated from input raster data points. It uses a numerical\napproximation technique based on distance squared weighting of the\nvalues of nearest data points. The number of nearest data points used to\ndetermined the interpolated value of a cell can be specified by the user\n(default: 12 nearest data points).\n\nIf there is a current working mask, it applies to the output raster map.\nOnly those cells falling within the mask will be assigned interpolated\nvalues. The search procedure for the selection of nearest neighboring\npoints will consider all input data, without regard to the mask. The\n**-e** flag is the error analysis option that interpolates values only\nfor those cells of the input raster map which have non-zero values and\noutputs the difference (see [NOTES](#surface-generation-error-analysis) below).\n\nThe **npoints** parameter defines the number of nearest data points used\nto determine the interpolated value of an output raster cell.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-e  Output is the interpolation error"
+      ],
+      "notes": "*r.surf.idw* is a surface generation utility which uses inverse distance\nsquared weighting (as described in *Applied Geostatistics* by E. H.\nIsaaks and R. M. Srivastava, Oxford University Press, 1989) to assign\ninterpolated values. The implementation includes a customized data\nstructure somewhat akin to a sparse matrix which enhances the efficiency\nwith which nearest data points are selected. For latitude/longitude\nprojections, distances are calculated from point to point along a\ngeodesic.\n\nUnlike\n*[r.surf.idw2](https://grass.osgeo.org/grass8/manuals/addons/r.surf.idw2.html)*\n(addon), which processes all input data points in each interpolation\ncycle, *r.surf.idw* attempts to minimize the number of input data for\nwhich distances must be calculated. Execution speed is therefore a\nfunction of the search effort, and does not increase appreciably with\nthe number of input data points.\n\n*r.surf.idw* will generally outperform *r.surf.idw2* except when the\ninput data layer contains few non-zero data, i.e. when the cost of the\nsearch exceeds the cost of the additional distance calculations\nperformed by *r.surf.idw2*. The relative performance of these utilities\nwill depend on the comparative speed of boolean, integer and floating\npoint operations on a particular platform.\n\nWorst case search performance by *r.surf.idw* occurs when the\ninterpolated cell is located outside of the region in which input data\nare distributed. It therefore behooves the user to employ a mask when\ngeographic region boundaries include large areas outside the general\nextent of the input data.\n\nThe degree of smoothing produced by the interpolation will increase\nrelative to the number of nearest data points considered. The utility\nmay be used with regularly or irregularly spaced input data. However,\nthe output result for the former may include unacceptable\nnonconformities in the surface pattern.\n\n### Surface-generation error analysis\n\nThe **-e** flag option provides a standard surface-generation error\nanalysis facility. It produces an output raster map of the difference of\ninterpolated values minus input values for those cells whose input data\nare non-zero. For each interpolation cycle, the known value of the cell\nunder consideration is ignored, and the remaining input values are used\nto interpolate a result. The output raster map may be compared to the\ninput raster map to analyze the distribution of interpolation error.\nThis procedure may be helpful in choosing the number of nearest\nneighbors considered for surface generation.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "12",
+          "description": "Number of interpolation points",
+          "name": "npoints",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_surf_idw(input,  output,  npoints=12,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.surf.idw.md;xml:interface-description",
+      "token_estimate": 1268,
+      "tool": "r.surf.idw"
+    }
+  ],
+  "omissions": [],
+  "tokens": 3841,
+  "tool": null
+}

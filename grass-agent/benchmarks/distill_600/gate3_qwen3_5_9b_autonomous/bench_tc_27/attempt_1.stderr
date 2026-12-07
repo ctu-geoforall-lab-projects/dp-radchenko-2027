@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/distill_600/gate3_qwen3_5_9b_autonomous/bench_tc_27/attempt_1.py", line 1, in <module>
+    from grass.modules import Tools
+ModuleNotFoundError: No module named 'grass.modules'

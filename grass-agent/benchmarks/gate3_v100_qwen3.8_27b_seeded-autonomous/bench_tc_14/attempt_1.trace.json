@@ -1,0 +1,72 @@
+{
+  "autonomous_fallback": true,
+  "duplicate_tool_calls": 1,
+  "fallback_reason": "no_progress_stall",
+  "inspected_maps": [
+    "streets"
+  ],
+  "manual_omissions": [
+    "v.net: EXAMPLES",
+    "v.net: DESCRIPTION (truncated)"
+  ],
+  "manual_tokens": 7166,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 747,
+  "react_prompt_tokens": 8168,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "v.clean",
+    "v.net.path",
+    "v.net",
+    "v.net.flow",
+    "v.net.allpairs"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "v.clean",
+      "v.net.path",
+      "v.net",
+      "v.net.flow",
+      "v.net.allpairs"
+    ],
+    "layers": [
+      "roadsmajor",
+      "streets"
+    ],
+    "manual_tokens": 7166,
+    "matched_layers": [
+      "roadsmajor",
+      "streets"
+    ],
+    "omissions": [
+      "v.net: EXAMPLES",
+      "v.net: DESCRIPTION (truncated)"
+    ],
+    "retrieved_cards": [
+      "v.clean",
+      "v.net.path",
+      "v.net",
+      "v.net.flow",
+      "v.net.allpairs"
+    ]
+  },
+  "synthesis_completion_tokens": 639,
+  "synthesis_prompt_tokens": 7112,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "map_name": "roadsmajor"
+      },
+      "cached": null,
+      "canonical_key": "describe_vector:{\"map_name\": \"roadsmajor\"}",
+      "observation": "Duplicate tool call rejected: describe_vector({\"map_name\": \"roadsmajor\"}) was already pre-fetched in Step 0. Refer to the earlier result above or emit the final executable Python script now.",
+      "status": "duplicate",
+      "tokens": 60,
+      "tool": "describe_vector",
+      "turn": 1
+    }
+  ]
+}

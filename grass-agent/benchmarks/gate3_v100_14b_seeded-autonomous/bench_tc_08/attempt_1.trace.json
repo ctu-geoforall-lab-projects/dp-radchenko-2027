@@ -1,0 +1,59 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "r.viewshed: EXAMPLES",
+    "r.horizon: EXAMPLES",
+    "r.geomorphon: EXAMPLES",
+    "r.geomorphon: DESCRIPTION (truncated)"
+  ],
+  "manual_tokens": 7062,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.viewshed",
+    "r.horizon",
+    "r.sunhours",
+    "r.geomorphon",
+    "r.relief"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.viewshed",
+      "r.horizon",
+      "r.sunhours",
+      "r.geomorphon",
+      "r.relief"
+    ],
+    "layers": [
+      "elevation"
+    ],
+    "manual_tokens": 7062,
+    "matched_layers": [
+      "elevation"
+    ],
+    "omissions": [
+      "r.viewshed: EXAMPLES",
+      "r.horizon: EXAMPLES",
+      "r.geomorphon: EXAMPLES",
+      "r.geomorphon: DESCRIPTION (truncated)"
+    ],
+    "retrieved_cards": [
+      "r.viewshed",
+      "r.horizon",
+      "r.sunhours",
+      "r.geomorphon",
+      "r.relief"
+    ]
+  },
+  "synthesis_completion_tokens": 63,
+  "synthesis_prompt_tokens": 7412,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

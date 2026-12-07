@@ -1,0 +1,67 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "r.univar: EXAMPLES",
+    "r.univar: DESCRIPTION (truncated)",
+    "r.drain: EXAMPLES",
+    "r.drain: DESCRIPTION (truncated)",
+    "r.watershed: EXAMPLES",
+    "r.watershed: DESCRIPTION (truncated)",
+    "r.watershed: NOTES (truncated)"
+  ],
+  "manual_tokens": 7144,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "v.rast.stats",
+    "r.univar",
+    "r.drain",
+    "r.watershed",
+    "r.to.vect"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "v.rast.stats",
+      "r.univar",
+      "r.drain",
+      "r.watershed",
+      "r.to.vect"
+    ],
+    "layers": [
+      "basins",
+      "elevation"
+    ],
+    "manual_tokens": 7144,
+    "matched_layers": [
+      "basins",
+      "elevation"
+    ],
+    "omissions": [
+      "r.univar: EXAMPLES",
+      "r.univar: DESCRIPTION (truncated)",
+      "r.drain: EXAMPLES",
+      "r.drain: DESCRIPTION (truncated)",
+      "r.watershed: EXAMPLES",
+      "r.watershed: DESCRIPTION (truncated)",
+      "r.watershed: NOTES (truncated)"
+    ],
+    "retrieved_cards": [
+      "v.rast.stats",
+      "r.univar",
+      "r.drain",
+      "r.watershed",
+      "r.to.vect"
+    ]
+  },
+  "synthesis_completion_tokens": 1564,
+  "synthesis_prompt_tokens": 7782,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

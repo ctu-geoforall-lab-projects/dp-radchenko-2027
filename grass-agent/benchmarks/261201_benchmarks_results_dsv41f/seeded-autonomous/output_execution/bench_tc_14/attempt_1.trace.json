@@ -1,0 +1,59 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [
+    "streets"
+  ],
+  "manual_omissions": [
+    "v.net: EXAMPLES",
+    "v.net: DESCRIPTION (truncated)"
+  ],
+  "manual_tokens": 7166,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "v.clean",
+    "v.net.path",
+    "v.net",
+    "v.net.flow",
+    "v.net.allpairs"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "v.clean",
+      "v.net.path",
+      "v.net",
+      "v.net.flow",
+      "v.net.allpairs"
+    ],
+    "layers": [
+      "roadsmajor",
+      "streets"
+    ],
+    "manual_tokens": 7166,
+    "matched_layers": [
+      "roadsmajor",
+      "streets"
+    ],
+    "omissions": [
+      "v.net: EXAMPLES",
+      "v.net: DESCRIPTION (truncated)"
+    ],
+    "retrieved_cards": [
+      "v.clean",
+      "v.net.path",
+      "v.net",
+      "v.net.flow",
+      "v.net.allpairs"
+    ]
+  },
+  "synthesis_completion_tokens": 521,
+  "synthesis_prompt_tokens": 8235,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

@@ -1,0 +1,76 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The 'elevation' raster is the best available surrogate for a DEM; no dedicated DEM name exists in the inventory.",
+      "r.fill.dir produces two rasters (depressionless elevation + flow direction); both are stored as intermediate outputs.",
+      "r.water.outlet requires only the flow direction map and the outlet coordinate to trace the upstream contributing area."
+    ],
+    "plan_repair_count": 1,
+    "planner_invocations": 2,
+    "replan_count": 0,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Generate a depressionless elevation surface and a drainage direction (flow direction) map from the elevation raster",
+        "output_types": [
+          "raster",
+          "raster"
+        ],
+        "outputs": [
+          "elev_filled",
+          "flowdir"
+        ],
+        "tool": "r.fill.dir"
+      },
+      {
+        "constraints": [
+          "outlet coordinates: easting=640000, northing=220000"
+        ],
+        "id": 2,
+        "inputs": [
+          "flowdir"
+        ],
+        "intent": "Delineate the subwatershed basin that drains to the specified outlet coordinate",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_basin"
+        ],
+        "tool": "r.water.outlet"
+      }
+    ]
+  },
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 1397,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1597,
+  "replan_count": 0,
+  "revision": 1,
+  "shortlist": [
+    "r.drain",
+    "r.watershed",
+    "r.water.outlet",
+    "r.horizon",
+    "r.basins.fill",
+    "r.flow",
+    "r.sunhours",
+    "r.sun",
+    "r.fill.dir",
+    "r.surf.area",
+    "r.region",
+    "r.grow.distance"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}
