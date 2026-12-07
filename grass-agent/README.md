@@ -329,6 +329,23 @@ All commands assume the virtualenv is active; from an unactivated checkout use `
 .venv/bin/python generate.py --print "compute slope from the elevation raster and generate 10m contour lines"
 ```
 
+`--pipeline` selects the same grounding modes the benchmark runners use. The
+`autonomous` and `seeded-autonomous` modes run bounded read-only ReAct
+inspection against the project resolved by `--dataset` /
+`GRASS_DATASET_PROJECT` (auto-detected by default):
+
+```bash
+.venv/bin/python generate.py \
+  --prompt "compute slope from the elevation raster and write it to custom_slope" \
+  --pipeline autonomous \
+  --model qwen2.5-coder-grass:7b-q4_K_M \
+  --print
+```
+
+`--prompt` is interchangeable with the positional request. Use
+`--max-tool-calls`, `--num-ctx`, `--manual-context-tokens`, and
+`--doc-sections` to tune the documentation budget, mirroring the Gate 3 flags.
+
 ```python
 from grass.tools import Tools
 tools = Tools()
@@ -425,14 +442,30 @@ with per-mode tables in `benchmarks/feature004_ablation_14b.md` and
 ### CLI reference
 
 ```text
-usage: generate.py [-h] [-o OUTPUT] [--model MODEL] [--print] request
+usage: generate.py [-h] [-p PROMPT] [-o OUTPUT] [--model MODEL]
+                   [--pipeline {no-rag,manual-kb,planned,autonomous,seeded-autonomous}]
+                   [--dataset DATASET] [--num-ctx NUM_CTX]
+                   [--manual-context-tokens MANUAL_CONTEXT_TOKENS]
+                   [--doc-sections DOC_SECTIONS] [--max-tool-calls MAX_TOOL_CALLS]
+                   [--planner-model PLANNER_MODEL] [--planner-timeout PLANNER_TIMEOUT]
+                   [--print] [request]
 
 positional arguments:
   request               Natural language description of the GRASS task
 
 options:
+  -p, --prompt PROMPT   Task prompt (alternative to the positional request)
   -o, --output OUTPUT   Output file path (default: generated/<slug>.py)
   --model MODEL         Override the Ollama model
+  --pipeline MODE       no-rag, manual-kb (default), planned, autonomous, or
+                        seeded-autonomous
+  --dataset DATASET     GRASS project for inventory/inspection (default: auto-detect)
+  --num-ctx N           Model context used for the documentation budget
+  --manual-context-tokens N  Explicit documentation budget
+  --doc-sections LIST   schema,description,notes,examples subset (default: all)
+  --max-tool-calls N    Autonomous ReAct tool-call ceiling (default 6)
+  --planner-model MODEL Planner model (planned mode only)
+  --planner-timeout N   Planner timeout in seconds (planned mode)
   --print               Print code to stdout instead of writing a file
 
 usage: run_gate1.py [-h] [--model MODEL] [-s SUITE] [--audit]

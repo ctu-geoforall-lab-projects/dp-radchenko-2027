@@ -51,6 +51,7 @@ class GenerationConfig:
 
     @classmethod
     def from_env(cls) -> "GenerationConfig":
+        manual_budget = os.environ.get("GRASS_MANUAL_CONTEXT_TOKENS") or None
         return cls(
             model=os.environ.get("GRASS_OLLAMA_MODEL", "qwen2.5-coder:7b"),
             embedding_model=os.environ.get("GRASS_OLLAMA_EMBED_MODEL", "nomic-embed-text"),
@@ -58,8 +59,12 @@ class GenerationConfig:
             rag_db_path=os.environ.get("GRASS_RAG_DB", "data/grass_knowledge.db"),
             rag_top_k=int(os.environ.get("GRASS_RAG_TOP_K", os.environ.get("RAG_TOP_K", "5"))),
             output_dir=os.environ.get("GRASS_OUTPUT_DIR", "generated"),
+            pipeline=os.environ.get("GRASS_PIPELINE", "manual-kb"),
             num_ctx=int(os.environ.get("GRASS_NUM_CTX", "16384")),
+            manual_context_tokens=int(manual_budget) if manual_budget else None,
             doc_sections=os.environ.get("GRASS_DOC_SECTIONS", "all"),
+            planner_model=os.environ.get("GRASS_PLANNER_MODEL") or None,
+            planner_timeout=int(os.environ.get("GRASS_PLANNER_TIMEOUT", "60")),
             max_tool_calls=int(os.environ.get("GRASS_MAX_TOOL_CALLS", "6")),
             tool_timeout_s=int(os.environ.get("GRASS_TOOL_TIMEOUT", "15")),
             provider=os.environ.get("GRASS_PROVIDER", "ollama"),
