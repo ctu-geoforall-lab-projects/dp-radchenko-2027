@@ -1,0 +1,12 @@
+{
+  "batch": 32,
+  "model": "gemini-4-argon",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "category_counts": {
+    "single_tool": 1,
+    "multi_step": 2
+  },
+  "focus_minimums": {},
+  "reasoning_effort": "medium",
+  "response": "{\n  \"cases\": [\n    {\n      \"category\": \"single_tool\",\n      \"prompt\": \"Compute the Euclidean distance in meters from every cell to the nearest non-null cell in the lakes raster on its native grid, and save the distance raster as distill_lakes_euclid_dist_m.\",\n      \"expected_tools\": [\n        \"r.grow.distance\"\n      ],\n      \"auxiliary_inputs\": [],\n      \"outputs\": [\n        {\n          \"name\": \"distill_lakes_euclid_dist_m\",\n          \"type\": \"raster\"\n        }\n      ]\n    },\n    {\n      \"category\": \"multi_step\",\n      \"prompt\": \"On the native grid of the elevation raster, derive the profile curvature raster as distill_elev_prof_curv, then compute the mean profile curvature within a 5x5 moving window and save the smoothed result as distill_elev_prof_curv_mean5x5.\",\n      \"expected_tools\": [\n        \"r.slope.aspect\",\n        \"r.neighbors\"\n      ],\n      \"auxiliary_inputs\": [],\n      \"outputs\": [\n        {\n          \"name\": \"distill_elev_prof_curv\",\n          \"type\": \"raster\"\n        },\n        {\n          \"name\": \"distill_elev_prof_curv_mean5x5\",\n          \"type\": \"raster\"\n        }\n      ]\n    },\n    {\n      \"category\": \"multi_step\",\n      \"prompt\": \"Import the staged dense_forest.geojson file as a vector polygon layer named distill_dense_forest_areas, then select all points from the schools vector layer that fall inside those forest polygons and save the matching points as distill_schools_in_dense_forest.\",\n      \"expected_tools\": [\n        [\n          \"v.import\",\n          \"v.in.ogr\"\n        ],\n        \"v.select\"\n      ],\n      \"auxiliary_inputs\": [\n        \"dense_forest.geojson\"\n      ],\n      \"outputs\": [\n        {\n          \"name\": \"distill_dense_forest_areas\",\n          \"type\": \"vector\",\n          \"geometry\": \"area\"\n        },\n        {\n          \"name\": \"distill_schools_in_dense_forest\",\n          \"type\": \"vector\",\n          \"geometry\": \"point\"\n        }\n      ]\n    }\n  ]\n}"
+}

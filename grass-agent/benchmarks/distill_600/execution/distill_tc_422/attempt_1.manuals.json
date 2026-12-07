@@ -1,0 +1,575 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.select* allows the user to select features from a vector map by\nfeatures from another one.\n\nSupported operators (without GEOS; using GRASS' own algorithm):\n\n- **overlap** - features partially or completely overlap (GEOS\n  equivalent: intersects)\n\nSupported operators (internally using\n[GEOS](https://trac.osgeo.org/geos/) - Geometry Engine, Open Source):\n\n- **equals** - features are spatially equals\n- **disjoint** - features do not spatially intersect\n- **intersects** - features spatially intersect (equivalent to native\n  'overlap')\n- **touches** - features spatially touches\n- **crosses** - features spatially crosses\n- **within** - feature A is completely inside feature B\n- **contains** - feature B is completely inside feature A\n- **overlaps** - features spatially overlap\n- **relate** - feature A is spatially related to feature B",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# Create an grid for overlaying to ZIP code vector map\nv.mkgrid map=boxgrid grid=10,10 position=coor \\\n         coordinates=583600,201500 box=5000,5000\n\n# set region to ZIP codes and boxgrid vector maps\ng.region vector=zipcodes_wake,boxgrid -p res=100 -a\n# enlarge region a bit for \"white border\" around map in monitor\ng.region n=n+1000 s=s-1000 w=w-1000 e=e+1000 -p\nd.mon wx0",
+        "d.vect map=zipcodes_wake fill_color=0:128:0\nd.vect map=boxgrid fill_color=85:130:176\nv.select ainput=boxgrid binput=zipcodes_wake output=v_select_OVERLAP operator=overlap\nd.vect map=v_select_OVERLAP\nd.vect map=zipcodes_wake type=boundary color=255:255:50"
+      ],
+      "flags": [
+        "-t  Do not create attribute table",
+        "-c  Do not skip features without category",
+        "-r  Reverse selection"
+      ],
+      "notes": "Only features with category numbers will be considered. If required the\n*[v.category](v.category.md)* module can be used to add them. Typically\nboundaries do not need to be given a category number, as an area's\nattributes are inherited from the centroid. Typically points, lines, and\ncentroids will always want to have a cat number. E.g. take a road which\nseparates two farms. It is ambiguous as to which farm an attribute that\nis attached to the road belongs to. The boundary only needs a cat number\nif it will hold its own attributes, such as road name or pavement form.\nA centroid in each paddock holds the information with respect to\nownership, area, etc.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "ainput",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number (vector map A)",
+          "name": "alayer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Feature type (vector map A)",
+          "name": "atype",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "binput",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number (vector map B)",
+          "name": "blayer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Feature type (vector map B)",
+          "name": "btype",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "overlap",
+          "description": "Operator defines required relation between features",
+          "name": "operator",
+          "options": [
+            "overlap",
+            "equals",
+            "disjoint",
+            "intersects",
+            "touches",
+            "crosses",
+            "within",
+            "contains",
+            "overlaps",
+            "relate"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Intersection Matrix Pattern used for 'relate' operator",
+          "name": "relate",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_select(ainput,  alayer=\"1\",  atype=\"point,line,area\",  binput,  blayer=\"1\",  btype=\"point,line,area\",  output,  operator=\"overlap\",  relate=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.select.md;xml:interface-description",
+      "token_estimate": 1082,
+      "tool": "v.select"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\nA true vector tracing of the area edges might appear blocky, since the\nvectors outline the edges of raster data that are stored in rectangular\ncells. To produce a better-looking vector map, *r.to.vect* smoothes the\ncorners of the vector data as they are being extracted. At each change\nin direction (i.e., each corner), the two midpoints of the corner cell\n(half the cell's height and width) are taken, and the line segment\nconnecting them is used to outline this corner in the resultant vector\nmap. (The cell's cornermost node is ignored.) Because vectors are\nsmoothed by this program, the resulting vector map will not be \"true\" to\nthe raster map from which it was created. The user should check the\nresolution of the geographic region (and the original data) to estimate\nthe possible error introduced by smoothing.\n\n*r.to.vect* extracts only area edges from the named raster input file.\nIf the raster map contains other data (i.e., line edges, or point data)\nthe output may be wrong.\n\nBy default, area centroids are often located close to boundaries and not\nin the middle of an area. Centroids can be more centrally located with\nthe *-c* flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\n# random sampling of points (note that r.random also writes vector points)\nr.random elevation raster_output=elevrand1000 n=1000\nr.to.vect input=elevrand1000 output=elevrand1000 type=point\n# univariate statistics of sample points\nv.univar elevrand1000 column=value type=point\n# compare to univariate statistics on original full raster map\nr.univar elevation",
+        "g.region raster=elevation -p\nr.watershed elev=elevation stream=elev.streams thresh=50000\nr.to.vect -s input=elev.streams output=elev_streams type=line\n# drop \"label\" column which is superfluous in this example\nv.db.dropcolumn map=elev_streams column=label\nv.db.renamecolumn map=elev_streams column=value,basin_id\n# report length per basin ID\nv.report map=elev_streams option=length units=meters sort=asc"
+      ],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 1235,
+      "tool": "r.to.vect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "This module makes each cell value a function of the attribute values\nassigned to the vector points or centroids in an area around the cell\nwith a diameter of *size* around it, and stores the new cell values in\nthe *output* raster map layer. By default, the module just counts the\nnumber of points. The user can also choose amongst a variety of\naggregate statistics using the parameter *method*. These statistics are\ncalculated on the attributes in the *point_column*. Using the usual\n*cats* and *where* parameters the user can chose to take only a subset\nof the points into account.\n\nNote that *size* is defined as the diameter, and so has to be twice the\nwanted search radius, and that the module works within the current\ncomputational region which can be adjusted using\n[g.region](g.region.md). If the vector map falls completely outside the\ncurrent region, the module will stop with an error.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "count",
+          "description": "Method for aggregate statistics (count if non given)",
+          "name": "method",
+          "options": [
+            "count",
+            "sum",
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "maximum",
+            "range",
+            "stddev",
+            "variance",
+            "diversity"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Column name of points map to use for statistics",
+          "name": "points_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Neighborhood diameter in map units",
+          "name": "size",
+          "options": [],
+          "required": true,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_neighbors(input,  layer=\"1\",  output,  method=\"count\",  size,  points_column=None,  cats=None,  where=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.neighbors.md;xml:interface-description",
+      "token_estimate": 579,
+      "tool": "v.neighbors"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.extract* allows a user to select vector objects from an existing\nvector map and creates a new map containing only the selected objects.\nDatabase tables can be queried with SQL statements, if a connection is\nestablished. Dissolving (optional) is based on the output categories. If\n2 adjacent areas have the same output category, the boundary is removed.\n\nIf **cats**, **file**, **random** or **where** options are not\nspecified, all features of given type and layer are extracted.\nCategories are not changed in that case.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.extract -d cats=1,2,3,4 input=soils_wake output=soil_groupa type=area new=0",
+        "v.extract -d cats=1-4 input=soils_wake output=soil_groupa type=area new=-1"
+      ],
+      "flags": [
+        "-d  Dissolve common boundaries (default is no)",
+        "-t  Do not copy attributes (see also 'new' parameter)",
+        "-r  Reverse selection"
+      ],
+      "notes": "Only features with a category number in the selected layer will be\nextracted. So if you want to extract boundaries (which are usually\nwithout category, as that information is normally held in the area's\ncentroid) you must first use *[v.category](v.category.md)* to add them,\nor use **layer=-1**.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column for dissolving areas",
+          "name": "dissolve_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Input text file with category numbers/number ranges to be extracted Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Desired new category value (enter -1 to keep original categories)",
+          "name": "new",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of random categories matching vector objects to extract",
+          "name": "random",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "point,line,boundary,centroid,area,face",
+          "description": "Types to be extracted",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area",
+            "face"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_extract(input,  layer=\"1\",  type=\"point,line,boundary,centroid,area,face\",  cats=None,  where=None,  output,  file=None,  random=None,  new=-1,  dissolve_column=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.extract.md;xml:interface-description",
+      "token_estimate": 763,
+      "tool": "v.extract"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.vect.stats* counts the number of points in vector map *points*\nfalling into each area in vector map *areas*. Optionally statistics on\npoint attributes in *points* are calculated for each area. The results\nare either uploaded to the attribute table of the vector map *areas* or\nprinted to stdout.\n\n### Statistical methods\n\nUsing numeric attribute values of all points falling into a given area,\na new value is determined with the selected method. *v.vect.stats* can\nperform the following operations:\n\n**sum**  \nThe sum of values.\n\n**average**  \nThe average value of all point attributes (sum / count).\n\n**median**  \nThe value found half-way through a list of the attribute values, when\nthese are ranged in numerical order.\n\n**mode**  \nThe most frequently occurring value.\n\n**minimum**  \nThe minimum observed value.\n\n**min_cat**  \nThe point category corresponding to the minimum observed value.\n\n**maximum**  \nThe maximum observed value.\n\n**max_cat**  \nThe point category corresponding to the maximum observed value.\n\n**range**  \nThe range of the observed values.\n\n**stddev**  \nThe statistical standard deviation of the attribute values.\n\n**variance**  \nThe statistical variance of the attribute values.\n\n**diversity**  \nThe number of different attribute values.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# work on map copy for attribute editing\ng.copy vector=zipcodes_wake,myzipcodes_wake\n\n# set computational region: extent of ZIP code map, raster pixels\n# aligned to raster map\ng.region vector=myzipcodes_wake align=elev_state_500m -p\n#  generate random elevation points\nr.random elev_state_500m vector=rand5000 n=5000\nv.colors rand5000 color=elevation\n\n# visualization\nd.mon wx0\nd.vect myzipcodes_wake -c\nd.vect rand5000",
+        "v.vect.stats points=rand5000 area=myzipcodes_wake -p"
+      ],
+      "flags": [
+        "-p  First column is always area category"
+      ],
+      "notes": "Points not falling into any area are ignored. Areas without category (no\ncentroid attached or centroid without category) are ignored. If no\npoints are falling into a given area, the point count is set to 0 (zero)\nand the statistics result to \"null\".\n\nThe columns *count_column* and *stats_column* are created if not yet\nexisting. If they do already exist, the *count_column* must be of type\ninteger and the *stats_column* of type double precision.\n\nIn case that *v.vect.stats* complains about the *points_column* of the\ninput points vector map not being numeric, the module *v.db.update* can\nbe used to perform type casting, i.e. adding and populating an\nadditional numeric column with the values type converted from string\nattributes to floating point numbers.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of existing vector map with areas",
+          "name": "areas",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values for area map",
+          "name": "areas_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number for area map",
+          "name": "areas_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword for area map",
+          "name": "areas_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name to upload points count",
+          "name": "count_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "csv",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Method for aggregate statistics",
+          "name": "method",
+          "options": [
+            "sum",
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "min_cat",
+            "maximum",
+            "max_cat",
+            "range",
+            "stddev",
+            "variance",
+            "diversity"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of existing vector map with points",
+          "name": "points",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values for points map",
+          "name": "points_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name of points map to use for statistics",
+          "name": "points_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number for points map",
+          "name": "points_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword for points map",
+          "name": "points_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name to upload statistics",
+          "name": "stats_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point",
+          "description": "Feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_vect_stats(points,  areas,  type=\"point\",  points_layer=\"1\",  points_cats=None,  points_where=None,  areas_layer=\"1\",  areas_cats=None,  areas_where=None,  method=None,  points_column=None,  count_column=None,  stats_column=None,  separator=None,  format=\"plain\",  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.vect.stats.md;xml:interface-description",
+      "token_estimate": 1326,
+      "tool": "v.vect.stats"
+    }
+  ],
+  "omissions": [],
+  "tokens": 4985,
+  "tool": null
+}

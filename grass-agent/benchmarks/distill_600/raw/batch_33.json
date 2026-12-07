@@ -1,0 +1,12 @@
+{
+  "batch": 33,
+  "model": "gemini-4-argon",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "category_counts": {
+    "single_tool": 1,
+    "multi_step": 2
+  },
+  "focus_minimums": {},
+  "reasoning_effort": "medium",
+  "response": "{\n  \"cases\": [\n    {\n      \"category\": \"single_tool\",\n      \"prompt\": \"Find all contiguous patches of identical categories in the soils raster on its native grid, including diagonally connected cells, and save the labeled patch grid as distill_soils_diag_clumps.\",\n      \"expected_tools\": [\n        \"r.clump\"\n      ],\n      \"auxiliary_inputs\": [],\n      \"outputs\": [\n        {\n          \"name\": \"distill_soils_diag_clumps\",\n          \"type\": \"raster\"\n        }\n      ]\n    },\n    {\n      \"category\": \"multi_step\",\n      \"prompt\": \"Generate 25-meter elevation contour lines from the elevation raster across its native grid as distill_elev_contours_25m, then create a dissolved 40-meter buffer zone around those contour lines named distill_elev_contours_buf40m.\",\n      \"expected_tools\": [\n        \"r.contour\",\n        \"v.buffer\"\n      ],\n      \"auxiliary_inputs\": [],\n      \"outputs\": [\n        {\n          \"name\": \"distill_elev_contours_25m\",\n          \"type\": \"vector\",\n          \"geometry\": \"line\"\n        },\n        {\n          \"name\": \"distill_elev_contours_buf40m\",\n          \"type\": \"vector\",\n          \"geometry\": \"area\"\n        }\n      ]\n    },\n    {\n      \"category\": \"multi_step\",\n      \"prompt\": \"Import the staged dense_forest.geojson file as a vector polygon layer named distill_dense_forest_polys, then select all lines from the streams vector layer that intersect those forest polygons and save them as distill_streams_in_dense_forest.\",\n      \"expected_tools\": [\n        [\n          \"v.import\",\n          \"v.in.ogr\"\n        ],\n        \"v.select\"\n      ],\n      \"auxiliary_inputs\": [\n        \"dense_forest.geojson\"\n      ],\n      \"outputs\": [\n        {\n          \"name\": \"distill_dense_forest_polys\",\n          \"type\": \"vector\",\n          \"geometry\": \"area\"\n        },\n        {\n          \"name\": \"distill_streams_in_dense_forest\",\n          \"type\": \"vector\",\n          \"geometry\": \"line\"\n        }\n      ]\n    }\n  ]\n}"
+}

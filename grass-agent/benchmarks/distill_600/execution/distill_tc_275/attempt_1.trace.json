@@ -1,0 +1,73 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "r.path: EXAMPLES",
+    "r.slope.aspect: EXAMPLES",
+    "r.cost: EXAMPLES",
+    "v.surf.rst: DESCRIPTION (truncated)",
+    "v.surf.rst: NOTES (truncated)",
+    "r.import: ALTERNATIVES",
+    "r.import: EXAMPLES",
+    "r.import: DESCRIPTION (truncated)",
+    "r.import: NOTES (truncated)"
+  ],
+  "manual_tokens": 7236,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.path",
+    "r.slope.aspect",
+    "r.cost",
+    "v.surf.rst",
+    "r.import"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.path",
+      "r.slope.aspect",
+      "r.cost",
+      "v.surf.rst",
+      "r.import"
+    ],
+    "layers": [
+      "elevation",
+      "firestations",
+      "hospitals"
+    ],
+    "manual_tokens": 7236,
+    "matched_layers": [
+      "elevation",
+      "firestations",
+      "hospitals"
+    ],
+    "omissions": [
+      "r.path: EXAMPLES",
+      "r.slope.aspect: EXAMPLES",
+      "r.cost: EXAMPLES",
+      "v.surf.rst: DESCRIPTION (truncated)",
+      "v.surf.rst: NOTES (truncated)",
+      "r.import: ALTERNATIVES",
+      "r.import: EXAMPLES",
+      "r.import: DESCRIPTION (truncated)",
+      "r.import: NOTES (truncated)"
+    ],
+    "retrieved_cards": [
+      "r.path",
+      "r.slope.aspect",
+      "r.cost",
+      "v.surf.rst",
+      "r.import"
+    ]
+  },
+  "synthesis_completion_tokens": 726,
+  "synthesis_prompt_tokens": 8262,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

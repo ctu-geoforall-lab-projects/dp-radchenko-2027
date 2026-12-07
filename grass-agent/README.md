@@ -1,4 +1,4 @@
-# Autonomous Code Generation Agent for GRASS GIS 8.6 (`grass.tools`)
+# Autonomous Code Generation Agent for GRASS GIS 8.5 (`grass.tools`)
 
 ## Project Description
 
@@ -10,7 +10,7 @@ This project implements a fully offline autonomous agent that translates unconst
 2. **Signature hallucination.** They invent plausible but non-existent method signatures and parameter names that never existed in any GRASS release.
 3. **Interface-convention confusion.** They conflate the CLI calling convention — where `output=` is always written explicitly — with the Python wrapper convention, where many tools *return* their result and therefore have no `output` parameter at all. This is the single most persistent error class observed during development.
 
-**Objective.** Close that gap with a deterministic, fully offline pipeline that grounds generation in the official GRASS 8.6 manual, optimises the context supplied to the model, and then *verifies* the result statically against the same source of truth. No inference-time network access, no cloud API, no human in the loop. The guarantee is narrow and deliberately so: the system produces scripts that are syntactically valid, schema-conformant, and free of hallucinated modules — it does not claim their numerical results are correct.
+**Objective.** Close that gap with a deterministic, fully offline pipeline that grounds generation in the installed local GRASS 8.5 manual, optimises the context supplied to the model, and then *verifies* the result statically against the same source of truth. No inference-time network access, no cloud API, no human in the loop. The guarantee is narrow and deliberately so: the system produces scripts that are syntactically valid, schema-conformant, and free of hallucinated modules — it does not claim their numerical results are correct.
 
 **Current state:** Gate 1 complete. 36/40 (90.0%) zero-shot static verification across a two-tier benchmark suite on `qwen2.5-coder:7b`. Tier 1 alone scores 10/10 on discrete GPU hardware and 9–10/10 on integrated graphics across repeated runs; see [Hardware & Latency](#hardware--latency).
 
@@ -41,8 +41,8 @@ The agent executes four sequential stages. Each is deterministic, and stages 1, 
                       ┌─────────────────────────────────────────────┐
   "Buffer the streams │  STAGE 1  Knowledge Extraction (offline)    │
    by 200 metres"     │  scripts/build_knowledge_base.py           │
-                      │  GRASS 8.6 manual  →  SQLite + sqlite-vec │
-                      │  543 tools · signatures · schemas · 768-d  │
+                      │  local GRASS 8.5   →  SQLite + sqlite-vec │
+                      │  541 tools · signatures · schemas · 768-d  │
                       └──────────────────┬──────────────────────────┘
                                          │  data/grass_knowledge.db
                                          v
@@ -74,7 +74,7 @@ The agent executes four sequential stages. Each is deterministic, and stages 1, 
 
 ### Stage 1 — Knowledge Extraction & Offline Database
 
-`scripts/build_knowledge_base.py` ingests the official GRASS 8.6 manual and produces `data/grass_knowledge.db`. For each of **543 tools** it stores the name, category, description, the exact `grass.tools` method signature, parsed parameter schema (type, required flag, default), a usage example, and a **768-dimensional** `float32` embedding generated locally by `nomic-embed-text` and indexed in a `sqlite-vec` virtual table.
+`scripts/build_knowledge_base.py` ingests the installed local GRASS 8.5 Markdown manuals plus XML interface descriptions and produces `data/grass_knowledge.db`. For each of **541 tools** it stores the name, category, description, the exact `grass.tools` method signature, parsed parameter schema (type, required flag, default), a usage example, and a **768-dimensional** `float32` embedding generated locally by `nomic-embed-text` and indexed in a `sqlite-vec` virtual table.
 
 The database is **committed to the repository** (3.8 MB), so a fresh clone runs without a network round-trip. Scraped HTML is cached in `data/cache/` (gitignored), which makes a rebuild network-free.
 
@@ -262,7 +262,7 @@ Gate 2 requires GRASS 8.4+ and the North Carolina sample dataset, provisioned on
 .venv/bin/python -m benchmarks.run_gate2 \
   --model qwen2.5-coder:7b \
   --max-retries 2 \
-  --timeout 120
+  --timeout 180
 ```
 
 Use `--clean` to resample from scratch, `-k tc_01,tc_02` to run selected cases, and `--report-only` to regenerate the report from persisted results.
@@ -286,7 +286,13 @@ ollama pull qwen2.5-coder:7b
 ollama pull nomic-embed-text
 ```
 
-`data/grass_knowledge.db` ships with the repository — no build step is required. To rebuild it from the GRASS 8.6 manual, run `.venv/bin/python scripts/build_knowledge_base.py`.
+`data/grass_knowledge.db` ships with the repository when it is at most 50 MB; otherwise generate it during setup with the offline builder and commit only `data/kb_build_report.json` plus its checksums. The builder reads the installed GRASS 8.5 tree — no network access:
+
+```bash
+.venv/bin/python scripts/build_knowledge_base.py \
+  --gisbase "$(grass --config path)" \
+  --db data/grass_knowledge.db --source local --rebuild
+```
 
 For GPU execution, `benchmarks/run_remote.sh` provisions a Colab instance end to end: Ollama and the models, GRASS GIS (`grass-core` from the UbuntuGIS PPA — 8.4+, since the harness needs `--tmp-mapset`), the North Carolina sample dataset with its `PERMANENT` write guard, and the Python dependencies. It then runs the test suite (or, with `bash benchmarks/run_remote.sh eval`, the Gate 1 evaluation). It installs `zstd` first, because the Ollama installer refuses to extract without it and stock Colab images do not ship it.
 
@@ -308,8 +314,9 @@ Run all three from the repository root. The `python -m` form is canonical for th
 | Ad-hoc custom prompt | `python generate.py "prompt"` | Generates one script for an arbitrary request | `generated/<slug>.py`, or stdout with `--print` |
 | Gate 1 — static evaluation | `python -m benchmarks.run_gate1` | Generates every benchmark case and applies AST/API/zero-chat validation | `benchmarks/output/` |
 | Gate 2 — runtime execution | `python -m benchmarks.run_gate2` | Executes every case in headless GRASS and repairs failures within `--max-retries` | `benchmarks/output_execution/`, `benchmarks/execution_report.md` |
+| Gate 3 — semantic validation | `python -m benchmarks.run_gate3` | Runs the 40-case semantic benchmark by default (use `-s` for the pilot) with stateful healing and ablation reporting | `benchmarks/output_execution/`, `benchmarks/gate3_report.md` |
 
-All commands assume the virtualenv is active; from an unactivated checkout use `.venv/bin/python`. Direct invocation (`python benchmarks/run_gate1.py`, `python benchmarks/run_gate2.py`) also works. The old `benchmarks/run_eval.py` and `benchmarks/run_execution.py` names remain as deprecated wrappers that print a warning and forward to the new modules.
+All commands assume the virtualenv is active; from an unactivated checkout use `.venv/bin/python`. Direct invocation (`python benchmarks/run_gate1.py`, `python benchmarks/run_gate2.py`) also works. The deprecated `benchmarks/run_eval.py` and `benchmarks/run_execution.py` aliases have been removed.
 
 ### Single-query generation
 
@@ -360,6 +367,61 @@ Gate 2 executes those scripts against a real GRASS dataset and retries failures:
 
 Per-case artifacts are written to `benchmarks/output_execution/` (gitignored); the aggregate report is tracked at `benchmarks/execution_report.md`.
 
+### Pipeline modes (Feature 004)
+
+`--pipeline` selects how generation is grounded. `manual-kb` is the default.
+`legacy` is no longer an active mode; it is retained only so historical
+`case_result.json` artifacts remain loadable.
+
+| Mode | Grounding |
+|---|---|
+| `no-rag` | Pure zero-documentation baseline: system prompt, task, and dataset map names only |
+| `manual-kb` | Retrieval + budgeted local-manual cards (flags, parameters, closed enums, top-3 NOTES) |
+| `planned` | Up-to-12-module shortlist → validated JSON plan → per-step manual cards + alternatives |
+| `autonomous` | Bounded read-only ReAct inspection before synthesis |
+
+```bash
+# Pure zero-documentation baseline
+.venv/bin/python -m benchmarks.run_gate3 --pipeline no-rag \
+  --model qwen2.5-coder:7b -k bench_tc_08,bench_tc_14,bench_tc_32
+
+# Step A MVP
+.venv/bin/python -m benchmarks.run_gate3 --pipeline manual-kb \
+  --model qwen2.5-coder:7b --num-ctx 8192 -k bench_tc_08,bench_tc_14,bench_tc_32
+
+# Step B
+.venv/bin/python -m benchmarks.run_gate3 --pipeline planned \
+  --model qwen2.5-coder:7b --planner-timeout 60 -k bench_tc_32,bench_tc_33
+```
+
+Shared flags:
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `--pipeline` | `manual-kb` | `no-rag`, `manual-kb`, `planned`, or `autonomous` |
+| `--num-ctx` | `16384` | Context used for the manual budget (8192 remains supported) |
+| `--manual-context-tokens` | `int(0.45 * num_ctx)` | Global documentation budget (3686 at 8K, 7372 at 16K) |
+| `--doc-sections` | `all` | `all` or a comma-separated subset of `schema,description,notes,examples` |
+| `--planner-model` | synthesis model | Validated only in `planned`; an unapproved value exits 2 before inference |
+| `--planner-timeout` | `60` | Planner timeout in seconds; a timeout is treated as an invalid plan |
+| `--ablation-dirs` | none | With `--report-only`, render a per-mode ablation from each directory's `run_summary.json` |
+
+Environment equivalents are `GRASS_PIPELINE`, `GRASS_NUM_CTX`, `GRASS_MANUAL_CONTEXT_TOKENS`, `GRASS_DOC_SECTIONS`, and `GRASS_PLANNER_TIMEOUT` (CLI > env > default).
+
+```bash
+# Combined per-mode ablation without inference, GRASS, or network
+.venv/bin/python -m benchmarks.run_gate3 --report-only \
+  --ablation-dirs benchmarks/output_no_rag,benchmarks/output_manual_kb,benchmarks/output_planned,benchmarks/output_autonomous \
+  --report-path benchmarks/gate3_ablation.md
+```
+
+Distribution policy: commit `data/grass_knowledge.db` only when it is at most 50 MB. Otherwise generate it during setup and commit the build report/checksums. Pre-flight verifies `db_meta` schema, GRASS version, and provenance (`source`, `built_at`, `content_hash`, `gisbase`) in every active mode.
+
+GPU pilot evidence at 14B/32B (2026-11-23) is recorded in
+[`benchmarks/feature004_pilot_report.md`](benchmarks/feature004_pilot_report.md),
+with per-mode tables in `benchmarks/feature004_ablation_14b.md` and
+`benchmarks/feature004_ablation_32b.md`.
+
 ### CLI reference
 
 ```text
@@ -395,7 +457,7 @@ options:
   -k, --case CASE       Comma-separated case ids, e.g. tc_01,tc_11
   --dataset DATASET     GRASS project directory (default: auto-detect)
   --max-retries N       Repair budget per case (default: 2; 0 disables healing)
-  --timeout N           Per-attempt wall-clock bound in seconds (default: 120)
+  --timeout N           Per-attempt wall-clock bound in seconds (default: 180)
   --resume              Skip completed cases (default)
   --no-resume           Rerun every case, reusing nothing
   --clean               Wipe output_execution/ and run from scratch
@@ -415,13 +477,12 @@ grass-agent/
 ├── rag_retriever.py                  Stage 2: hybrid retrieval
 ├── llm_provider.py                   Ollama chat + embeddings
 ├── config.py                         Environment-driven settings
-├── data/grass_knowledge.db           543 tools + 768-d embeddings (committed)
+├── data/grass_knowledge.db           541 tools + 768-d embeddings (committed when ≤50 MB)
 ├── grass_agent/                      Gate 2: executor, classifier, healing, fixtures, reporting
 ├── benchmarks/
 │   ├── run_gate1.py                  Gate 1 static evaluation runner
 │   ├── run_gate2.py                  Gate 2 execution + self-healing harness
-│   ├── run_eval.py                   Deprecated alias for run_gate1.py
-│   ├── run_execution.py              Deprecated alias for run_gate2.py
+│   ├── run_gate3.py                  Gate 3 semantic benchmark runner
 │   ├── execution_report.md           Gate 2 aggregate report (tracked)
 │   ├── leakage_report.md             Benchmark contamination audit
 │   ├── benchmark_prompts_tier1.json  10-case smoke suite
@@ -430,15 +491,12 @@ grass-agent/
 │   ├── run_remote.sh                 Colab provisioning
 │   ├── output/                       Gate 1 artifacts (gitignored)
 │   └── output_execution/             Gate 2 per-case artifacts (gitignored)
-├── scripts/                          Knowledge-base build and leakage audit
-├── presentations/                    Slide decks: Gate 1 (ODP), Gate 2 (PDF, LaTeX)
+├── scripts/                          Knowledge-base build, leakage audit, figures
 ├── tests/                            Unit + integration tests (pytest)
 ├── specs/001-pure-script-generation/ Gate 1 specification and research
-└── specs/002-runtime-self-healing-harness/  Gate 2 specification and tasks
+├── specs/002-runtime-self-healing-harness/  Gate 2 specification and tasks
+└── thesis/                           Thesis sources
 ```
-
-The thesis sources live in the repository root under `text/`; they are not
-duplicated in this snapshot.
 
 ---
 
@@ -455,7 +513,8 @@ All settings are environment variables, resolved by `GenerationConfig.from_env()
 | `GRASS_RAG_TOP_K` / `RAG_TOP_K` | `5` | Tool documents supplied to the model |
 | `GRASS_OUTPUT_DIR` | `generated` | Output directory for generated scripts |
 | `GRASS_MAX_RETRIES` | `2` | Gate 2 unified repair budget per case |
-| `GRASS_EXEC_TIMEOUT` | `120` | Gate 2 per-attempt execution timeout (seconds) |
+| `GRASS_EXEC_TIMEOUT` | `180` | Gate 2 per-attempt execution timeout (seconds) |
+| `GRASS_DOC_SECTIONS` | `all` | Manual-card sections (`all` or `schema,description,notes,examples` subset) |
 | `GRASS_DATASET_PROJECT` | auto-detect | GRASS project used for Gate 2 execution |
 | `GRASS_FIXTURES_DIR` | `benchmarks/fixtures` | Auxiliary input directory |
 | `GRASS_OUTPUT_EXEC_DIR` | `benchmarks/output_execution` | Gate 2 per-case artifact directory |

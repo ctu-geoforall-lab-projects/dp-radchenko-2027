@@ -1,0 +1,193 @@
+{
+  "cards": [
+    {
+      "alternatives": [
+        "r.buffer \u2014 raster buffer"
+      ],
+      "constraints": [],
+      "description": "*v.buffer* creates a buffer around features of given **type**, which\nhave a category in the given **layer**. The **tolerance** controls the\nnumber of vector segments being generated (the smaller the value, the\nmore vector segments are generated).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.buffer input=roadsmajor output=roadsmajor_buffer type=line distance=100",
+        "v.buffer input=hospitals output=hospitals_circled type=point distance=2000"
+      ],
+      "flags": [
+        "-s  Make outside corners straight",
+        "-c  Do not make caps at the ends of polylines",
+        "-t  Transfer categories and attributes"
+      ],
+      "notes": "Internal buffers for areas can be generated with negative distance\nvalues (\"inward buffer\" or \"negative buffer\" or \"shrinking\").\n\n*v.buffer* fusions the geometries of buffers by default. Categories and\nattribute table will not be transferred (this would not make sense as\none buffer geometry can be the result of many different input\ngeometries). To transfer the categories and attributes the user can set\nthe **-t** flag. This will result in buffers being cut up where buffers\nof individual input geometries overlap. Each part that is the result of\noverlapping buffers of multiple geometries will have multiple categories\ncorresponding to those geometries, and multiple buffer areas can have\nthe same category. The buffer for the input feature with category X can\nthus be retrieved by selecting all buffer areas with category X (see\nexample below).\n\nBuffers for lines and areas are generated using the algorithms from the\nGEOS library.\n\n*For advanced users:* the built-in buffer algorithm is no longer used,\nas we use GEOS instead. If GRASS was not compiled with GEOS support or\nthe [environmental variable](variables.md) `GRASS_VECTOR_BUFFER` is\ndefined, then GRASS generates buffers using the built-in buffering\nalgorithm (which is still buggy for some input data).\n\nThe options **minordistance**, **angle**, **tolerance** are kept for\nbackward compatibility and have no effect with GEOS buffering.\n\n### Corner settings\n\nThe following vector line related corners (also called \"cap\") exist:\n\n- no cap: \u00a0\u00a0\u00a0\u00a0\u00a0 ![line buffer: no cap](v_buffer_no_cap.png)\n- rounded cap: ![line buffer: rounded cap](v_buffer_rounded_cap.png)\n- square cap: ![line buffer: square cap](v_buffer_square_cap.png)\n\nBy default *v.buffer* creates rounded buffers (blue color on figure\nbelow):\n\n![v_buffer_line](v_buffer_line.png)\n\nStraight corners with caps are created using the **-s** flag (red color\non the figure below), while the **-c** flag doesn't make caps at the\nends of polylines (green color on the figure below):\n\n![v_buffer_line_s](v_buffer_line_s.png)\n\nWith a point vector map as input data, square buffers are created\ninstead of round buffers by using the **-s** flag.\n\n![v_buffer_point_s](v_buffer_point_s.png)",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "0",
+          "description": "Angle of major axis in degrees",
+          "name": "angle",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of column to use for buffer distances",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Buffer distance along major axis in map units",
+          "name": "distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Buffer distance along minor axis in map units",
+          "name": "minordistance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Scaling factor for attribute column values",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Maximum distance between theoretical arc and polygon segments as multiple of buffer (default 0.01)",
+          "name": "tolerance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_buffer(input,  layer=\"-1\",  cats=None,  where=None,  type=\"point,line,area\",  output,  distance=None,  minordistance=None,  angle=0,  column=None,  scale=1.0,  tolerance=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.buffer.md;xml:interface-description",
+      "token_estimate": 1277,
+      "tool": "v.buffer"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.patch* allows the user to combine any number of vector maps together\nto create one composite vector map. If the table structures are\nidentical, attributes are transferred to the new table.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.patch input=geology,streams out=geol_streams",
+        "g.copy vect=roads,transport\n   v.patch -a input=railroads output=transport --overwrite"
+      ],
+      "flags": [
+        "-n  Applicable when input is points without topology",
+        "-z  Applicable when input is points with z coordinate but without topology",
+        "-e  Only the table of layer 1 is currently supported",
+        "-a  Append files to existing file (overwriting existing files must be activated)",
+        "-b  Advantageous when handling a large number of points"
+      ],
+      "notes": "Any vectors that are duplicated among the maps being patched together\n(e.g., border lines) will have to be edited or removed after *v.patch*\nis run. Such editing can be done automatically using\n*[v.clean](v.clean.md)*.\n\nLines may need to be snapped with *[v.clean](v.clean.md)\ntool=snap,break,rmdupl*.\n\nBoundaries may need to be cleaned with *[v.clean](v.clean.md)\ntool=break,rmdupl,rmsa* repeatedly until the *rmsa* tool (Remove small\nangles at nodes) no longer modifies any boundaries. If vector topology\nis still not clean, boundaries may also need to be snapped with\n*[v.clean](v.clean.md) tool=snap,break,rmdupl*.\n\nWhen using the *-e* flag, *v.patch* shifts category (cat) values in the\noutput so that category numbers from the different input maps do not\noverlap. This shift is applied to both the category values of the\nfeatures and the category values in the attribute tables. Hence, there\nis no need to run *[v.category](v.category.md)* and\n*[v.db.update](v.db.update.md)* beforehand.\n\nWhen using the *-a* flag, the user has to make sure that the features in\nthe different maps added to the output map do not have overlapping\ncategory numbers, unless identical category numbers reflect identical\nattributes, otherwise the attributes of the added maps are lost. To\navoid this, the user can use *v.category option=sum* to change category\nvalues of some of the maps before patching.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output vector map where bounding boxes of input vector maps are written to",
+          "name": "bbox",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_patch(input,  output,  bbox=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.patch.md;xml:interface-description",
+      "token_estimate": 778,
+      "tool": "v.patch"
+    }
+  ],
+  "omissions": [],
+  "tokens": 2055,
+  "tool": null
+}

@@ -1,0 +1,191 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=2019304 (minimum 1)",
+          "expected": 1,
+          "observed": 2019304,
+          "output": "distill_aspect_deg_raw",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_aspect_deg_raw",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=810 (minimum 1)",
+          "expected": 1,
+          "observed": 810,
+          "output": "distill_aspect_cardinal",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_aspect_cardinal",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=928 (minimum 1)",
+          "expected": 1,
+          "observed": 928,
+          "output": "distill_aspect_cardinal_smooth",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_aspect_cardinal_smooth",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "4ba2f6d376c48399bb5ee109e7a1a0742392c8c90a8038b5774b3b5030b2bee2",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "1461425de7245224e4df9f4ad3cff53f19743d3a1948494c65ed4e8fc001f62d",
+      "completion_tokens": 4385,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 89.91092491299969,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7062,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.import: DESCRIPTION (truncated)",
+        "r.slope.aspect: EXAMPLES",
+        "r.slope.aspect: DESCRIPTION (truncated)",
+        "r.slope.aspect: NOTES (truncated)",
+        "r.horizon: EXAMPLES",
+        "r.horizon: DESCRIPTION (truncated)",
+        "r.horizon: NOTES (truncated)",
+        "r.geomorphon: EXAMPLES",
+        "r.geomorphon: DESCRIPTION (truncated)",
+        "r.neighbors: EXAMPLES",
+        "r.neighbors: DESCRIPTION (truncated)",
+        "r.neighbors: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_aspect_cardinal",
+          "distill_aspect_cardinal_smooth",
+          "distill_aspect_deg_raw"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6879,
+      "react_completion_tokens": 351,
+      "react_prompt_tokens": 7846,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.extract",
+        "r.import",
+        "r.slope.aspect",
+        "r.horizon",
+        "r.geomorphon"
+      ],
+      "seeded_layers": [
+        "elevation"
+      ],
+      "seeded_matched_layers": [
+        "elevation"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "r.recode"
+          },
+          "status": "ok",
+          "tokens": 801,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "r.neighbors"
+          },
+          "status": "ok",
+          "tokens": 970,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "edge_case",
+  "completed_at": "2026-12-02T16:18:50+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Derive aspect in degrees from the elevation raster as distill_aspect_deg_raw, recode the continuous aspect values into four cardinal direction classes (0.0 to 45.0 = 1, 45.0 to 135.0 = 2, 135.0 to 225.0 = 3, 225.0 to 315.0 = 4, 315.0 to 360.0 = 1) as distill_aspect_cardinal, and filter out isolated noise by taking the 3x3 neighborhood mode as distill_aspect_cardinal_smooth.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_066",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

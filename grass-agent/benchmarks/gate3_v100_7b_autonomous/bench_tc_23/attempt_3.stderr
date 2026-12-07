@@ -1,0 +1,55 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/gate3_v100_7b_autonomous/bench_tc_23/attempt_3.py", line 5, in <module>
+    tools.r_drain(input="elevation", output="bench_flow_direction", start_coordinates="0,0")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/support.py", line 188, in wrapper
+    return self._run_function(tool_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 415, in run
+    result = self._run_cmd(
+        args,
+    ...<3 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 505, in _run_cmd
+    result = self.call_cmd(
+        command,
+    ...<2 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 591, in call_cmd
+    return gs.handle_errors(
+           ~~~~~~~~~~~~~~~~^
+        returncode,
+        ^^^^^^^^^^^
+    ...<6 lines>...
+        env=popen_options["env"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.tools.session_tools.ToolError: Run `r.drain input=elevation output=bench_flow_direction start_coordinates=0,0` ended with an error (return code 1):
+Reading input elevation raster map...
+   0%   3%   6%   9%  12%  15%  18%  21%  24%  27%  30%  33%  36%  39%  42%  45%  48%  51%  54%  57%  60%  63%  66%  69%  72%  75%  78%  81%  84%  87%  90%  93%  96%  99% 100%
+Filling sinks...
+Determining flow directions for ambiguous cases...
+Found 37 unresolved areas
+Writing output raster maps...
+   0%   6%  12%  18%  24%  30%  36%  42%  48%  54%  60%  66%  72%  78%  84%  90%  96% 100%
+WARNING: Starting point 1 is outside the current region
+ERROR: No start point(s) specified
+Traceback (most recent call last):
+  File "/usr/lib/grass85/scripts/r.drain", line 189, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/lib/grass85/scripts/r.drain", line 182, in main
+    gs.run_command("r.path", flags=pathflags, **kwargs)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/script/core.py", line 621, in run_command
+    return handle_errors(returncode, result=None, args=args, kwargs=kwargs)
+  File "/usr/lib/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.exceptions.CalledModuleError: Module run `r.path input=elevation_dir_lincalc_04_937 format=degree start_coordinates=0,0 raster_path=bench_flow_direction` ended with an error.
+The subprocess ended with a non-zero return code: 1. See errors above the traceback or in the error output.
+

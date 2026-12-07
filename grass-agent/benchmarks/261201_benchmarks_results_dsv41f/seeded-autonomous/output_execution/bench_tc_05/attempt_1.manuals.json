@@ -1,0 +1,513 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.contour* produces a vector map of specified contours from input\nraster map. Contours can be produced using a comma-separated list of\nvalues in **levels**, or at some regular increment using the **step**\nparameter, using **minlevel** and **maxlevel** as minimum and maximum\ncontour values, respectively. If no **minlevel** or **maxlevel** is\nspecified, the minimum and maximum cell values in the **input** raster\nmap will be used.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "r.contour input=elevation.dem output=elevation_dem_contours \\\n          minlevel=1000 maxlevel=2000 step=100 cut=200",
+        "g.region raster=elevation\nr.contour in=elevation out=contours levels=60,90,120,150 --o\nd.mon wx0\nd.rast elevation_shade\nd.vect contours color=red"
+      ],
+      "flags": [
+        "-t  Do not create attribute table"
+      ],
+      "notes": "*r.contour* will either step through incremental contours or produce\ncontours from a list of levels, not both. If both a list of levels and a\nstep are specified, the list will be produced and the step will be\nignored.\n\nZero is treated as a valid data value by *r.contour*.\n\nIf a contour level exactly matches a category value in the raster map,\nthe contour line may backtrack on itself, causing illegal arcs to be\nproduced in the output vector map.\n\nThe optional **cut** parameter allows the user to specify a minimum\nnumber of raster cells eligilble to be included in a contour line\nwritten to the **output** vector map. It acts like a filter, omitting\nspurs, single points, etc., making the output more generalized.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "2",
+          "description": "Minimum number of points for a contour line (0 -> no limit)",
+          "name": "cut",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "List of contour levels",
+          "name": "levels",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": "None",
+          "description": "Maximum contour level",
+          "name": "maxlevel",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Minimum contour level",
+          "name": "minlevel",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Increment between contour levels",
+          "name": "step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_contour(input,  output,  step=None,  levels=None,  minlevel=None,  maxlevel=None,  cut=2,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.contour.md;xml:interface-description",
+      "token_estimate": 679,
+      "tool": "r.contour"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.slope.aspect* generates raster maps of slope, aspect, curvatures and\nfirst and second order partial derivatives from a raster map of true\nelevation values. The user must specify the input **elevation** raster\nmap and at least one output raster maps. The user can also specify the\n**format** for slope (degrees, percent; default=degrees), and the\n**zscale**: multiplicative factor to convert elevation units to\nhorizontal units; (default 1.0).\n\nThe **elevation** input raster map specified by the user must contain\ntrue elevation values, *not* rescaled or categorized data. If the\nelevation values are in other units than in the horizontal units, they\nmust be converted to horizontal units using the parameter **zscale**.\n*In GRASS, vertical units are not assumed to be meters any more.\nFor example, if both your vertical and horizontal units are feet,\nparameter **zscale** must not be used*.\n\nThe **aspect** output raster map indicates the direction that slopes are\nfacing counterclockwise from East: 90 degrees is North, 180 is West, 270\nis South, 360 is East. Zero aspect indicates flat areas with zero slope.\nCategory and color table files are also generated for the aspect raster\nmap.  \nNote: These values can be transformed to azimuth values (90 is East, 180\nis South, 270 is West, 360 is North) using [r.mapcalc](r.mapcalc.md):\n\n```sh\n# convert angles from CCW from East to CW from North\n# modulus (%) can not be used with floating point aspect values\nr.mapcalc \"azimuth_aspect = if(ccw_aspect == 0, 0, \\\n                            if(ccw_aspect < 90, 90 - ccw_aspect, \\\n                            450 - ccw_aspect)))\"\n```\n\nAlternatively, the **-n** flag can be used to produce aspect as degrees\nCW from North. Aspect for flat areas is then set to -9999 (default: 0).\nNote: The reason for using -9999 is to be compliant with **gdaldem**\nwhich uses -9999 by default as the nodata value.\n\nThe aspect for slope equal to zero (flat areas) is set to zero (-9999\nwith **-n** flag). Thus, most cells with a very small slope end up\nhaving category 0, 45, ..., 360 in **aspect** output. It is possible to\nreduce the bias in these directions by filtering out the aspect in areas\nwhere the terrain is almost flat. A option **min_slope** can be used to\nspecify the minimum slope for which aspect is computed. For all cells\nwith slope\u00a0\\<\u00a0**min_slope**, both slope and aspect are set to zero.\n\n![aspect_diagram](aspect_diagram.png)\n\nThe **slope** output raster map contains slope values, stated in degrees\nof inclination from the horizontal if **format**=degrees option (the\ndefault) is chosen, and in percent rise if **format**=percent option is\nchosen. Category and color table files are generated.\n\nProfile and tangential curvatures are the curvatures in the direction of\nsteepest slope and in the direction of the contour tangent respectively.\nThe curvatures are expressed as 1/metres, e.g. a curvature of 0.05\ncorresponds to a radius of curvature of 20m. Convex form values are\npositive and concave form values are negative.\n\n![dem](dem.png)  \n*Example DEM*\n\n![slope](slope.png)  \n*Slope (degree) from example DEM*\n\n![aspect](aspect.png)  \n*Aspect (degree) from example DEM*\n\n![tcurv](tcurv.png)  \n*Tangential curvature (1/m) from example DEM*\n\n![pcurv](pcurv.png)  \n*Profile curvature (1/m) from example DEM*\n\nFor some applications, the user will wish to use a reclassified raster\nmap of slope that groups slope values into ranges of slope. This can be\ndone using *[r.reclass](r.reclass.md)*. An example of a useful\nreclassification is given below:\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-a  Do not align the current region to the raster elevation map",
+        "-e  Compute output at edges and near NULL values",
+        "-n  Default: degrees counter-clockwise from East, with flat = 0"
+      ],
+      "notes": "To ensure that the raster elevation map is not inappropriately\nresampled, the settings for the current region are modified slightly\n(for the execution of the program only): the resolution is set to match\nthe resolution of the elevation raster map and the edges of the region\n(i.e. the north, south, east and west) are shifted, if necessary, to\nline up along edges of the nearest cells in the elevation map. If the\nuser really wants the raster elevation map resampled to the current\nregion resolution, the **-a** flag should be specified.\n\nThe current mask is ignored.\n\nThe algorithm used to determine slope and aspect uses a 3x3 neighborhood\naround each cell in the raster elevation map. Thus, slope and aspect are\nnot determineed for cells adjacent to the edges and NULL cells in the\nelevation map layer. These cells are by default set to nodata in output\nraster maps. With the **-e** flag, output values are estimated for these\ncells, avoiding cropping along the edges.\n\nHorn's formula is used to find the first order derivatives in x and y\ndirections.\n\nOnly when using integer elevation models, the aspect is biased in 0, 45,\n90, 180, 225, 270, 315, and 360 directions; i.e., the distribution of\naspect categories is very uneven, with peaks at 0, 45,..., 360\ncategories. When working with floating point elevation models, no such\naspect bias occurs.\n\n### PERFORMANCE\n\nTo enable parallel processing, the user can specify the number of\nthreads to be used with the **nprocs** parameter (default 1). The\n**memory** parameter (default 300) can also be provided to determine the\nsize of the buffer for computation.\n\n![benchmark for number of cells](r_slope_aspect_benchmark_size.png)\n![benchmark for memory size](r_slope_aspect_benchmark_memory.png)  \n*Figure: Benchmark on the left shows execution time for different number\nof cells, benchmark on the right shows execution time for different\nmemory size for 5000x5000 raster. See benchmark scripts in source code.\n(Intel Core i9-10940X CPU @ 3.30GHz x 28)*\n\nTo reduce the memory requirements to minimum, set option **memory** to\nzero. To take advantage of the parallelization, GRASS needs to\ncompiled with OpenMP enabled.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output aspect raster map",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output first order partial derivative dx (E-W slope) raster map",
+          "name": "dx",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output second order partial derivative dxx raster map",
+          "name": "dxx",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output second order partial derivative dxy raster map",
+          "name": "dxy",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output first order partial derivative dy (N-S slope) raster map",
+          "name": "dy",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output second order partial derivative dyy raster map",
+          "name": "dyy",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "degrees",
+          "description": "Format for reporting the slope",
+          "name": "format",
+          "options": [
+            "degrees",
+            "percent"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0.0",
+          "description": "Minimum slope value (in percent) for which aspect is computed",
+          "name": "min_slope",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output profile curvature raster map",
+          "name": "pcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "FCELL",
+          "description": "Type of output aspect and slope maps",
+          "name": "precision",
+          "options": [
+            "CELL",
+            "FCELL",
+            "DCELL"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope raster map",
+          "name": "slope",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output tangential curvature raster map",
+          "name": "tcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1.0",
+          "description": "Multiplicative factor to convert elevation units to horizontal units",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_slope_aspect(elevation,  slope=None,  aspect=None,  format=\"degrees\",  precision=\"FCELL\",  pcurvature=None,  tcurvature=None,  dx=None,  dy=None,  dxx=None,  dyy=None,  dxy=None,  zscale=1.0,  min_slope=0.0,  nprocs=0,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.slope.aspect.md;xml:interface-description",
+      "token_estimate": 2585,
+      "tool": "r.slope.aspect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.surf.contour* creates a raster elevation map from a rasterized\ncontour map. Elevation values are determined using procedures similar to\na manual methods. To determine the elevation of a point on a contour\nmap, an individual might interpolate its value from those of the two\nnearest contour lines (uphill and downhill).\n\n*r.surf.contour* works in a similar way. Initially, a vector map of the\ncontour lines is made with the elevation of each line as an attribute.\nWhen the program *[v.to.rast](v.to.rast.md)* is run on the vector map,\ncontinuous \"lines\" of rasters containing the contour line values will be\nthe input for *r.surf.contour*. For each cell in the input map, either\nthe cell is a contour line cell (which is given that value), or a flood\nfill is generated from that spot until the fill comes to two unique\nvalues. So the *r.surf.contour* algorithm **linearly interpolates**\nbetween contour lines. The flood fill is not allowed to cross over the\nrasterized contour lines, thus ensuring that an uphill and downhill\ncontour value will be the two values chosen. *r.surf.contour*\ninterpolates from the uphill and downhill values by the true distance.\n\n### Parameters\n\n**input**=*name*  \nName of an existing raster map that contains a set of initial category\nvalues (i.e., some cells contain known elevation values (denoting\ncontours) while the rest contain NULL values).\n\n**output**=*name*  \nName to be assigned to new output raster map that represents a smooth\n(e.g., elevation) surface generated from the known category values in\nthe input raster map layer.\n\nAn existing mask raster map is respected for both reading *input* and\nwriting *output*.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "*r.surf.contour* works well under the following circumstances: 1) the\ncontour lines extend to the edge of the current region, 2) the\nprogram is run at the same resolution as that of the input map, 3) there\nare no disjointed contour lines, and 4) no spot elevation data BETWEEN\ncontour lines exist. Spot elevations at the tops of hills and the\nbottoms of depressions, on the other hand, improve the output greatly.\nViolating these constraints will cause non-intuitive anomalies to appear\nin the output map. Run *[r.slope.aspect](r.slope.aspect.md)* on\n*r.surf.contour* results to locate potential anomalies.\n\nThe running of *r.surf.contour* is very sensitive to the resolution of\nrasterized vector map. If multiple contour lines go through the same\nraster, slight anomalies may occur. The speed of *r.surf.contour* is\ndependent on how far \"apart\" the contour lines are from each other (as\nmeasured in raster cells). Since a flood fill algorithm is used, the\nprogram's running time will grow exponentially with the distance between\ncontour lines.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map containing contours",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_surf_contour(input,  output,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.surf.contour.md;xml:interface-description",
+      "token_estimate": 965,
+      "tool": "r.surf.contour"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.flow* generates flowlines using a combined raster-vector approach\n(see [Mitasova and Hofierka\n1993](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/hmg.rev1.ps) and\n[Mitasova et al.\n1995](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/ijgis.html)) from\nan input **elevation** raster map (integer or floating point), and\noptionally an input **aspect** raster map and/or an input **barrier**\nraster map.\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-u  Compute upslope flowlines instead of default downhill flowlines",
+        "-3  3D lengths instead of 2D",
+        "-m  Use less memory, at a performance penalty"
+      ],
+      "notes": "Aspect used for input must follow the same rules as aspect computed in\nother modules (see *[v.surf.rst](v.surf.rst.md)* or\n*[r.slope.aspect](r.slope.aspect.md)*).\n\nOutput **flowline** is generated downhill. The line segments of flowline\nvectors have endpoints on edges of a grid formed by drawing imaginary\nlines through the centers of the cells in the elevation map. Flowlines\nare generated from each cell downhill by default; they can be generated\nuphill using the flag **-u**. A flowline stops if its next segment would\nreverse the direction of flow (from up to down or vice-versa), cross a\nbarrier, or arrive at a cell with undefined elevation or aspect. Another\noption, **skip**, indicates that only the flowlines from every val-th\ncell are to be included in **flowline**. The default **skip** is\n`max(1,\u00a0<rows in elevation>/50,\u00a0<cols in elevation>/50)`. A high\n**skip** usually speeds up processing time and often improves the\nreadability of a visualization of **flowline**.\n\nFlowpath length output is given in a raster map **flowlength**. The\nvalue in each grid cell is the sum of the planar lengths of all segments\nof the flowline generated from that cell. If the flag **-3** is given,\nelevation is taken into account in calculating the length of each\nsegment.\n\nFlowline density downhill or uphill output is given in a raster map\n**flowaccumulation.** The value in each grid cell is the number of\nflowlines which pass through that grid cell, that means the number of\nflowlines from the entire map which have segment endpoints within that\ncell. With the **-m** flag less memory is used as aspect at each cell is\ncomputed on the fly. This option incurs a severe performance penalty. If\nthis flag is given, the **aspect** input map (if any) will be ignored.\nThe **barrier** parameter is a raster map name with non-zero values\nrepresenting barriers as input.\n\nFor best results, use input elevation maps with high precision units\n(e.g., centimeters) so that flowlines do not terminate prematurely in\nflat areas. To prevent the creation of tiny flowline segments with\nimperceivable changes in elevation, an endpoint which would land very\nclose to the center of a grid cell is quantized to the exact center of\nthat cell. The maximum distance between the intercepts along each axis\nof a single diagonal segment and another segment of 1/2 degree different\naspect is taken to be \"very close\" for that axis. Note that this\ndistance (the so-called \"quantization error\") is about 1-2% of the\nresolution on maps with square cells.\n\nThe values in length maps computed using the **-u** flag represent the\ndistances from each cell to an upland flat or singular point. Such\ndistances are useful in water erosion modeling for computation of the LS\nfactor in the standard form of USLE. Uphill flowlines merge on ridge\nlines; by redirecting the order of the flowline points in the output\nvector map, dispersed waterflow can be simulated. The density map can be\nused for the extraction of ridge lines.\n\nComputing the flowlines downhill simulates the actual flow (also known\nas the raindrop method). These flowlines tend to merge in valleys; they\ncan be used for localization of areas with waterflow accumulation and\nfor the extraction of channels. The downslope flowline density\nmultiplied by the resolution can be used as an approximation of the\nupslope contributing area per unit contour width. This area is a measure\nof potential water flux for the steady state conditions and can be used\nin the modeling of water erosion for the computation of the unit stream\npower based LS factor or sediment transport capacity.\n\n*r.flow* has been designed for modeling erosion on hillslopes and has\nrather strict conditions for ending flowlines. It is therefore not very\nsuitable for the extraction of stream networks or delineation of\nwatersheds unless a DEM without pits or flat areas is available\n(*[r.fill.dir](r.fill.dir.md)* can be used to fill pits).\n\nTo label the vector flowlines automatically, the user can use\n*[v.category](v.category.md)* (add categories).\n\n### Algorithm background\n\n*r.flow* uses an original vector-grid algorithm which uses an infinite\nnumber of directions between 0.0000... and 360.0000... and traces the\nflow as a line (vector) in the direction of gradient (rather than from\ncell to cell in one of the 8 directions = D-infinity algorithm). They\nare traced in any direction using aspect (so there is no limitation to 8\ndirections here). The D8 algorithm produces zig-zag lines. The value in\nthe outlet is very similar for *r.flow* algorithm (because it is\nessentially the watershed area), however the spatial distribution of\nflow, especially on hillslopes is quite different. It is still a 1D flow\nrouting so the dispersal flow is not accurately described, but still\nbetter than D8.\n\n*r.flow* uses a single flow algorithm, i.e. all flow is transported to a\nsingle cell downslope.\n\n### Diagnostics\n\n```sh\nElevation raster map resolution differs from current region resolution\n```\n\nThe resolutions of all input raster maps and the current region must\nmatch (see *[g.region](g.region.md)*).\n\n```sh\nResolution too unbalanced\n```\n\nThe difference in length between the two axes of a grid cell is so great\nthat quantization error is larger than one of the dimensions. Resample\nthe map and try again.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of input aspect raster map",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input barrier raster map",
+          "name": "barrier",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Maximum number of segments per flowline",
+          "name": "bound",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow accumulation raster map",
+          "name": "flowaccumulation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow path length raster map",
+          "name": "flowlength",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow line vector map",
+          "name": "flowline",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of cells between flowlines",
+          "name": "skip",
+          "options": [],
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_flow(elevation,  aspect=None,  barrier=None,  skip=None,  bound=None,  flowline=None,  flowlength=None,  flowaccumulation=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.flow.md;xml:interface-description",
+      "token_estimate": 2151,
+      "tool": "r.flow"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.extrude* creates faces, kernels or 3D lines based on input 2D vector\nfeatures. Points are converted to 3D vertical lines, lines to faces and\nareas to volumes (composition of closed set of faces and kernel).\n\nIf **elevation** parameter is used then 3D vector features follow the\nelevation model by using individual elevation values for the vertices.\nHeight for vertices is interpolated from elevation raster map using\ngiven interpolation **method**.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.extrude input=houses output=houses3D height=5 type=area",
+        "v.extrude input=houses output=houses3D elevation=dem height_column=height type=area"
+      ],
+      "flags": [
+        "-t  Trace elevation"
+      ],
+      "notes": "*v.extrude* extrudes vector features which means that points are\nconverted to vertical lines. Lines and area boundaries are extruded to a\nset of faces, each segment defines one face. Area centroids are written\nas kernels. Area as a composition of boundaries and centroid is stored\nas a closed set of faces and kernel which define a volume.\n\nFor conversion of 2D points or lines to 3D can be used\n*[v.to.3d](v.to.3d.md)* or *[v.drape](v.drape.md)*. In opposite to\n*v.extrude*, these modules do not extrude vector features, they defines\nz-coordinate for the features from given parameters or by sampling\nelevation raster map values. It means that no feature type conversion is\napplied, points remain still points in the output vector map. Same\napplies for the lines.\n\n*v.extrude* modifies only features geometry. Feature categories remain\nuntouched and attribute data is copied from input vector map to the\noutput.\n\nBy default, all features (including features without category) from\ninput vector map are processed (**layer=-1**). Feature selection can be\napplied by **layer**, **cats** or **where** parameter.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Elevation raster map for height extraction",
+          "name": "elevation",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Fixed height for 3D vector features",
+          "name": "height",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column with feature height",
+          "name": "height_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "nearest",
+          "description": "Sampling interpolation method",
+          "name": "method",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Height for sampled raster NULL values",
+          "name": "null_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Scale factor sampled raster values",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "0",
+          "description": "Shifting value for z coordinates",
+          "name": "zshift",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_extrude(input,  layer=\"-1\",  cats=None,  where=None,  type=\"point,line,area\",  output,  zshift=0,  height=None,  height_column=None,  elevation=None,  method=\"nearest\",  scale=1.0,  null_value=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.extrude.md;xml:interface-description",
+      "token_estimate": 969,
+      "tool": "v.extrude"
+    }
+  ],
+  "omissions": [],
+  "tokens": 7349,
+  "tool": null
+}

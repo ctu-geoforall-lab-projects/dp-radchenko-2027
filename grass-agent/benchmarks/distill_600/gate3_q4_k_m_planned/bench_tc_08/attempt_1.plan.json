@@ -1,0 +1,53 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Calculate binary viewshed visibility from the elevation raster starting at coordinate 635000,216500.",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_viewshed"
+        ],
+        "tool": "r.viewshed"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 100,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 1254,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.viewshed",
+    "r.horizon",
+    "r.sunhours",
+    "r.object.geometry",
+    "r.geomorphon",
+    "r.slope.aspect",
+    "r.topidx",
+    "r.li.cwed",
+    "r.relief",
+    "r.to.rast3elev",
+    "r.sun",
+    "r.surf.area"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=81000 (minimum 1)",
+          "expected": 1,
+          "observed": 81000,
+          "output": "distill_elev_cubic_50m",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_elev_cubic_50m",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=79864 (minimum 1)",
+          "expected": 1,
+          "observed": 79864,
+          "output": "distill_slope_from_cubic_50m",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_slope_from_cubic_50m",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "ff6d9f966c241d0d8e8eab69df1ddb4f64f672e0d43365da22e63c9a134aec6e",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "4a12b22587743b4e8395c28f39147cf339f896193f3ff525911dcdb9cfbd3221",
+      "completion_tokens": 389,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 9.35486654000124,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7296,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.slope.aspect: EXAMPLES",
+        "r.slope.aspect: DESCRIPTION (truncated)",
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.resamp.rst: DESCRIPTION (truncated)",
+        "r.resamp.rst: NOTES (truncated)",
+        "r.horizon: EXAMPLES",
+        "r.horizon: DESCRIPTION (truncated)",
+        "r.walk: EXAMPLES",
+        "r.walk: DESCRIPTION (truncated)",
+        "r.walk: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_elev_cubic_50m",
+          "distill_slope_from_cubic_50m"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6952,
+      "react_completion_tokens": 154,
+      "react_prompt_tokens": 7868,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.slope.aspect",
+        "r.import",
+        "r.resamp.rst",
+        "r.horizon",
+        "r.walk"
+      ],
+      "seeded_layers": [
+        "elevation"
+      ],
+      "seeded_matched_layers": [
+        "elevation"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 6,
+            "query": "resample raster with cubic convolution to new resolution"
+          },
+          "status": "ok",
+          "tokens": 356,
+          "tool": "search_modules",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "r.resamp.interp"
+          },
+          "status": "ok",
+          "tokens": 820,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T19:53:39+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Use the extent of the elevation raster at a 50 m cell size to resample the elevation raster with cubic convolution into distill_elev_cubic_50m, then compute the terrain slope in degrees from that 50-meter elevation grid as distill_slope_from_cubic_50m.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_485",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

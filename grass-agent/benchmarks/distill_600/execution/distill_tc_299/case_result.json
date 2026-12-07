@@ -1,0 +1,255 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [],
+      "ast_sha256": "837ababd6dad8000ff503604738b52be76bf92f0620a728d9bac41ebd7c1d7c9",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "7bd223f605f2c0c1ff9e733c087bf0d12c2d061e190f45e4b8ddcad6e29fcc55",
+      "completion_tokens": 717,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": "ERROR: There is no table connected to <distill_emergency_service_500m_buf>.\n       Run v.db.connect or v.db.addtable first.",
+      "exit_code": 1,
+      "failing_tool": "v.db.addcolumn",
+      "failure_mode": "general_exception",
+      "inspected_maps": [
+        "hospitals"
+      ],
+      "latency_s": 23.37190199500037,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7292,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "v.dissolve: EXAMPLES",
+        "v.dissolve: DESCRIPTION (truncated)",
+        "v.to.points: EXAMPLES"
+      ],
+      "new_maps": {
+        "raster": [],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "runtime_failed",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7099,
+      "react_completion_tokens": 1271,
+      "react_prompt_tokens": 7981,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.buffer",
+        "v.dissolve",
+        "r.import",
+        "v.to.points",
+        "v.patch"
+      ],
+      "seeded_layers": [
+        "firestations",
+        "hospitals"
+      ],
+      "seeded_matched_layers": [
+        "firestations",
+        "hospitals"
+      ],
+      "semantic_evaluated": false,
+      "semantic_passed": null,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "runtime",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "v.db.addcolumn"
+          },
+          "status": "ok",
+          "tokens": 338,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "v.db.update"
+          },
+          "status": "ok",
+          "tokens": 564,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    },
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=231 (minimum 1)",
+          "expected": 1,
+          "observed": 231,
+          "output": "distill_emergency_facilities",
+          "passed": true,
+          "query": "v.info -t map=distill_emergency_facilities",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=point, expected point",
+          "expected": "point",
+          "observed": "point",
+          "output": "distill_emergency_facilities",
+          "passed": true,
+          "query": "v.info -t map=distill_emergency_facilities",
+          "tolerance": null
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=212 (minimum 1)",
+          "expected": 1,
+          "observed": 212,
+          "output": "distill_emergency_service_500m",
+          "passed": true,
+          "query": "v.info -t map=distill_emergency_service_500m",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "distill_emergency_service_500m",
+          "passed": true,
+          "query": "v.info -t map=distill_emergency_service_500m",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "557c58cb56f597f5a7f7ac9efd07f37b9c1d15770bfa2ff78d6325766328c05f",
+      "autonomous_fallback": false,
+      "budget_tier": "runtime",
+      "code_sha256": "6caf4d441e7d00f29cbe8f5f01640f4332707ca678e7ff2b8c307cac7d230743",
+      "completion_tokens": 746,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 10.187207540999225,
+      "log_path": "attempt_2.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_emergency_facilities",
+          "distill_emergency_service_500m"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 2,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7761,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_2.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_2.stderr",
+      "stdout_path": "attempt_2.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 1,
+    "runtime_used": 1,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T18:14:01+00:00",
+  "failure_mode_transitions": [
+    "general_exception",
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": false,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Combine the hospitals and firestations vector point layers into a single emergency facilities map named distill_emergency_facilities, then create a 500-meter dissolved service buffer around all facilities as distill_emergency_service_500m.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_299",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

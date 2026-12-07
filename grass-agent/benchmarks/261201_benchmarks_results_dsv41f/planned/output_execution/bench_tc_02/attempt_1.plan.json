@@ -1,0 +1,57 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The elevation raster is the DEM to use for slope and aspect calculation."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Calculate slope and aspect from the elevation raster",
+        "output_types": [
+          "raster",
+          "raster"
+        ],
+        "outputs": [
+          "bench_slope",
+          "bench_aspect"
+        ],
+        "tool": "r.slope.aspect"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 315,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 617,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.slope.aspect",
+    "r.geomorphon",
+    "r.flow",
+    "r.sunhours",
+    "r.relief",
+    "r.carve",
+    "r.watershed",
+    "r.plane",
+    "r.shade",
+    "r.sun",
+    "r.fill.dir",
+    "r.walk"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

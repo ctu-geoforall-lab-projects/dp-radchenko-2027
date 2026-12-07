@@ -1,0 +1,180 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=514196 (minimum 1)",
+          "expected": 1,
+          "observed": 514196,
+          "output": "distill_state_grid_500m",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_state_grid_500m",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=868 (minimum 1)",
+          "expected": 1,
+          "observed": 868,
+          "output": "distill_state_elev_median_500m",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_state_elev_median_500m",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "ceacab96d5e5cdb87450a89497cc37aff985fa8bd61153884e740163cbbc12cc",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "b4f52766a13896433f8023f951e77c598eb88862506db0b63e2ef771554b571a",
+      "completion_tokens": 217,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "boundary_state"
+      ],
+      "latency_s": 36.55953662899992,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7214,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "v.to.rast: ALTERNATIVES",
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.import: DESCRIPTION (truncated)",
+        "r.import: NOTES (truncated)",
+        "v.surf.rst: DESCRIPTION (truncated)",
+        "v.surf.rst: NOTES (truncated)",
+        "g.region: EXAMPLES",
+        "g.region: DESCRIPTION (truncated)",
+        "g.region: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_state_elev_median_500m",
+          "distill_state_grid_500m"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6962,
+      "react_completion_tokens": 156,
+      "react_prompt_tokens": 7684,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.to.rast",
+        "r.to.vect",
+        "r.import",
+        "v.surf.rst",
+        "r.region"
+      ],
+      "seeded_layers": [
+        "elevation",
+        "boundary_state"
+      ],
+      "seeded_matched_layers": [
+        "elevation",
+        "boundary_state"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "r.resamp.stats"
+          },
+          "status": "ok",
+          "tokens": 526,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "g.region"
+          },
+          "status": "ok",
+          "tokens": 1455,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T16:10:02+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Set the working grid to the extent of the boundary_state vector layer with a 500-meter resolution, rasterize the boundary_state polygons by category into distill_state_grid_500m, and aggregate the elevation raster to this 500-meter grid using the median method as distill_state_elev_median_500m.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_051",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

@@ -1,0 +1,65 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "r.cost: EXAMPLES",
+    "v.surf.rst: DESCRIPTION (truncated)",
+    "v.surf.rst: NOTES (truncated)",
+    "r.walk: EXAMPLES",
+    "r.walk: DESCRIPTION (truncated)"
+  ],
+  "manual_tokens": 6997,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.path",
+    "r.cost",
+    "v.surf.rst",
+    "r.walk",
+    "r.spreadpath"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.path",
+      "r.cost",
+      "v.surf.rst",
+      "r.walk",
+      "r.spreadpath"
+    ],
+    "layers": [
+      "elevation",
+      "firestations",
+      "hospitals"
+    ],
+    "manual_tokens": 6997,
+    "matched_layers": [
+      "elevation",
+      "firestations",
+      "hospitals"
+    ],
+    "omissions": [
+      "r.cost: EXAMPLES",
+      "v.surf.rst: DESCRIPTION (truncated)",
+      "v.surf.rst: NOTES (truncated)",
+      "r.walk: EXAMPLES",
+      "r.walk: DESCRIPTION (truncated)"
+    ],
+    "retrieved_cards": [
+      "r.path",
+      "r.cost",
+      "v.surf.rst",
+      "r.walk",
+      "r.spreadpath"
+    ]
+  },
+  "synthesis_completion_tokens": 479,
+  "synthesis_prompt_tokens": 8063,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

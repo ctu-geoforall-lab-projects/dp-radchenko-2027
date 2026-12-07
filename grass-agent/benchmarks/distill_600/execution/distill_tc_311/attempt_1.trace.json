@@ -1,0 +1,65 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "r.geomorphon: EXAMPLES",
+    "r.geomorphon: DESCRIPTION (truncated)",
+    "r.walk: EXAMPLES",
+    "r.walk: DESCRIPTION (truncated)",
+    "r.walk: NOTES (truncated)",
+    "r.fill.dir: EXAMPLES",
+    "r.fill.dir: DESCRIPTION (truncated)"
+  ],
+  "manual_tokens": 6832,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.geomorphon",
+    "r.clump",
+    "r.to.rast3elev",
+    "r.walk",
+    "r.fill.dir"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.geomorphon",
+      "r.clump",
+      "r.to.rast3elev",
+      "r.walk",
+      "r.fill.dir"
+    ],
+    "layers": [
+      "elevation"
+    ],
+    "manual_tokens": 6832,
+    "matched_layers": [
+      "elevation"
+    ],
+    "omissions": [
+      "r.geomorphon: EXAMPLES",
+      "r.geomorphon: DESCRIPTION (truncated)",
+      "r.walk: EXAMPLES",
+      "r.walk: DESCRIPTION (truncated)",
+      "r.walk: NOTES (truncated)",
+      "r.fill.dir: EXAMPLES",
+      "r.fill.dir: DESCRIPTION (truncated)"
+    ],
+    "retrieved_cards": [
+      "r.geomorphon",
+      "r.clump",
+      "r.to.rast3elev",
+      "r.walk",
+      "r.fill.dir"
+    ]
+  },
+  "synthesis_completion_tokens": 379,
+  "synthesis_prompt_tokens": 7619,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

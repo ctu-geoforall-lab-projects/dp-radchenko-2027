@@ -1,0 +1,1006 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-k  Use the 'Knight's move'; slower, but more accurate",
+        "-n  Keep null values in output raster map",
+        "-r  Start with values in raster map",
+        "-i  Print info about disk space and memory requirements and exit",
+        "-b  Create bitmask encoded directions"
+      ],
+      "notes": "Paths from any point to the nearest starting point of *r.cost* can be\nextracted with *[r.path](r.path.md)* by using the direction output map\nof *r.cost*.\n\n### Algorithm notes\n\nThe fundamental approach to calculating minimum travel cost is as\nfollows:\n\nThe user generates a raster map indicating the cost of traversing each\ncell in the north-south and east-west directions. This map, along with a\nset of starting points are submitted to *r.cost*. The starting points\nare put into a heap of cells from which costs to the adjacent cells are\nto be calculated. The cell on the heap with the lowest cumulative cost\nis selected for computing costs to the neighboring cells. Costs are\ncomputed and those cells are put on the heap and the originating cell is\nfinalized. This process of selecting the lowest cumulative cost cell,\ncomputing costs to the neighbors, putting the neighbors on the heap and\nremoving the originating cell from the heap continues until the heap is\nempty.\n\nThe most time consuming aspect of this algorithm is the management of\nthe heap of cells for which cumulative costs have been at least\ninitially computed. *r.cost* uses a minimum heap for efficiently\ntracking the next cell with the lowest cumulative costs.\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map containing grid cell cost information",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "0",
+          "description": "Maximum cumulative cost",
+          "name": "max_cost",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map with nearest start point",
+          "name": "nearest",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Cost assigned to null cells. By default, null cells are excluded",
+          "name": "null_cost",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map to contain movement directions",
+          "name": "outdir",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map solving equal costs",
+          "name": "solver",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of starting point(s) (E,N)",
+          "name": "start_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting vector points map",
+          "name": "start_points",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting raster points map",
+          "name": "start_raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of stopping point(s) (E,N)",
+          "name": "stop_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of stopping vector points map",
+          "name": "stop_points",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_cost(input,  output,  solver=None,  nearest=None,  outdir=None,  start_points=None,  stop_points=None,  start_raster=None,  start_coordinates=None,  stop_coordinates=None,  max_cost=0,  null_cost=None,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.cost.md;xml:interface-description",
+      "token_estimate": 980,
+      "tool": "r.cost"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-c  Perform cross-validation procedure without raster approximation",
+        "-t  Use scale dependent tension",
+        "-d  Output partial derivatives instead of topographic parameters"
+      ],
+      "notes": "*v.surf.rst* uses regularized spline with tension for approximation from\nvector data. The module does not require input data with topology,\ntherefore both level1 (no topology) and level2 (with topology) vector\npoint data are supported. Additional points are used for approximation\nbetween each 2 points on a line if the distance between them is greater\nthan specified **dmax**. If **dmax** is small (less than cell size) the\nnumber of added data points can be vary large and slow down\napproximation significantly. The implementation has a segmentation\nprocedure based on quadtrees which enhances the efficiency for large\ndata sets. Special color tables are created by the program for output\nraster maps.\n\nTopographic parameters are computed directly from the approximation\nfunction so that the important relationships between these parameters\nare preserved. The equations for computation of these parameters and\ntheir interpretation is described in [Mitasova and Hofierka,\n1993](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/hmg.rev1.ps) or\nNeteler and Mitasova, 2004. Slopes and aspect are computed in degrees\n(0-90 and 1-360 respectively). The aspect raster map has value 0\nassigned to flat areas (with slope less than 0.1%) and to singular\npoints with undefined aspect. Aspect points downslope and is 90 to the\nNorth, 180 to the West, 270 to the South and 360 to the East, the values\nincrease counterclockwise. Curvatures are positive for convex and\nnegative for concave areas. Singular points with undefined curvatures\nhave assigned zero values.\n\n[...]",
+      "omissions": [
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output aspect raster map",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output cross-validation errors vector point map",
+          "name": "cvdev",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output deviations vector point map",
+          "name": "deviations",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Maximum distance between points on isoline (to insert additional points)",
+          "name": "dmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Minimum distance between points (to remove almost identical points). Default value is half of the smaller resolution of the current region",
+          "name": "dmin",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output surface elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of raster map used as mask",
+          "name": "mask",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output mean curvature raster map",
+          "name": "mcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "300",
+          "description": "Minimum number of points for approximation in a segment (>segmax)",
+          "name": "npmin",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "1",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map showing overlapping windows",
+          "name": "overwin",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output profile curvature raster map",
+          "name": "pcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Anisotropy scaling factor",
+          "name": "scalex",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "40",
+          "description": "Maximum number of points in a segment",
+          "name": "segmax",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope raster map",
+          "name": "slope",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Smoothing parameter",
+          "name": "smooth",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of the attribute column with smoothing parameters",
+          "name": "smooth_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output tangential curvature raster map",
+          "name": "tcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "40.",
+          "description": "Tension parameter",
+          "name": "tension",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Anisotropy angle (in degrees counterclockwise from East)",
+          "name": "theta",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map showing quadtree segmentation",
+          "name": "treeseg",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of the attribute column with values to be used for approximation",
+          "name": "zcolumn",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Conversion factor for values used for approximation",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_surf_rst(input,  layer=\"1\",  zcolumn=None,  where=None,  elevation=None,  slope=None,  aspect=None,  pcurvature=None,  tcurvature=None,  mcurvature=None,  deviations=None,  cvdev=None,  treeseg=None,  overwin=None,  nprocs=1,  mask=None,  tension=40.,  smooth=None,  smooth_column=None,  segmax=40,  npmin=300,  dmin=None,  dmax=None,  zscale=1.0,  theta=None,  scalex=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.surf.rst.md;xml:interface-description",
+      "token_estimate": 1484,
+      "tool": "v.surf.rst"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-k  Use the 'Knight's move'; slower, but more accurate",
+        "-n  Keep null values in output raster map",
+        "-r  Start with values in raster map",
+        "-i  Print info about disk space and memory requirements and exit",
+        "-b  Create bitmask encoded directions"
+      ],
+      "notes": "The formula from Aitken 1977/Langmuir 1984 (based on Naismith's rule for\nwalking times) has been used to estimate the cost parameters of specific\nslope intervals:\n\n```sh\nT = a*delta_S + b*delta_H_uphill + c*delta_H_moderate_downhill + d*delta_H_steep_downhill\n```\n\nwhere:\n\n- `T` is time of movement in seconds,\n- `delta S` is the horizontal distance covered in meters,\n- `delta H` is the altitude difference in meters.\n\nThe a, b, c, d **walk_coeff** parameters take in account movement speed\nin the different conditions and are linked to:\n\n- a: time in seconds it takes to walk for 1 meter a flat surface\n  (1/walking speed)\n- b: additional walking time in seconds, per meter of elevation gain on\n  uphill slopes\n- c: additional walking time in seconds, per meter of elevation loss on\n  moderate downhill slopes (use positive value for decreasing cost)\n- d: additional walking time in seconds, per meter of elevation loss on\n  steep downhill slopes (use negative value for increasing cost)\n\nIt has been proved that moving downhill is favourable up to a specific\nslope value threshold, after that it becomes unfavourable. The default\nslope value threshold (**slope_factor**) is -0.2125, corresponding to\ntan(-12), calibrated on human behaviour (\\>5 and \\<12 degrees: moderate\ndownhill; \\>12 degrees: steep downhill). The default values for a, b, c,\nd **walk_coeff** parameters are those proposed by Langmuir (0.72, 6.0,\n1.9998, -1.9998), based on man walking effort in standard conditions.\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map containing friction costs",
+          "name": "friction",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "1.0",
+          "description": "Lambda coefficients for combining walking energy and friction cost",
+          "name": "lambda",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0",
+          "description": "Maximum cumulative cost",
+          "name": "max_cost",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map with nearest start point",
+          "name": "nearest",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Cost assigned to null cells. By default, null cells are excluded",
+          "name": "null_cost",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map to contain movement directions",
+          "name": "outdir",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map to contain walking costs",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "-0.2125",
+          "description": "Slope factor determines travel energy cost per height step",
+          "name": "slope_factor",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map solving equal costs",
+          "name": "solver",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of starting point(s) (E,N)",
+          "name": "start_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting vector points map",
+          "name": "start_points",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting raster points map",
+          "name": "start_raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of stopping point(s) (E,N)",
+          "name": "stop_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of stopping vector points map",
+          "name": "stop_points",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "0.72,6.0,1.9998,-1.9998",
+          "description": "Coefficients for walking energy formula parameters a,b,c,d",
+          "name": "walk_coeff",
+          "options": [],
+          "required": false,
+          "type": "a,b,c,d"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_walk(elevation,  friction,  output,  solver=None,  nearest=None,  outdir=None,  start_points=None,  stop_points=None,  start_raster=None,  start_coordinates=None,  stop_coordinates=None,  max_cost=0,  null_cost=None,  memory=300,  walk_coeff=\"0.72,6.0,1.9998,-1.9998\",  lambda=1.0,  slope_factor=-0.2125,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.walk.md;xml:interface-description",
+      "token_estimate": 1224,
+      "tool": "r.walk"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-u  Compute upslope flowlines instead of default downhill flowlines",
+        "-3  3D lengths instead of 2D",
+        "-m  Use less memory, at a performance penalty"
+      ],
+      "notes": "Aspect used for input must follow the same rules as aspect computed in\nother modules (see *[v.surf.rst](v.surf.rst.md)* or\n*[r.slope.aspect](r.slope.aspect.md)*).\n\nOutput **flowline** is generated downhill. The line segments of flowline\nvectors have endpoints on edges of a grid formed by drawing imaginary\nlines through the centers of the cells in the elevation map. Flowlines\nare generated from each cell downhill by default; they can be generated\nuphill using the flag **-u**. A flowline stops if its next segment would\nreverse the direction of flow (from up to down or vice-versa), cross a\nbarrier, or arrive at a cell with undefined elevation or aspect. Another\noption, **skip**, indicates that only the flowlines from every val-th\ncell are to be included in **flowline**. The default **skip** is\n`max(1,\u00a0<rows in elevation>/50,\u00a0<cols in elevation>/50)`. A high\n**skip** usually speeds up processing time and often improves the\nreadability of a visualization of **flowline**.\n\nFlowpath length output is given in a raster map **flowlength**. The\nvalue in each grid cell is the sum of the planar lengths of all segments\nof the flowline generated from that cell. If the flag **-3** is given,\nelevation is taken into account in calculating the length of each\nsegment.\n\n[...]",
+      "omissions": [
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of input aspect raster map",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input barrier raster map",
+          "name": "barrier",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Maximum number of segments per flowline",
+          "name": "bound",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow accumulation raster map",
+          "name": "flowaccumulation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow path length raster map",
+          "name": "flowlength",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output flow line vector map",
+          "name": "flowline",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of cells between flowlines",
+          "name": "skip",
+          "options": [],
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_flow(elevation,  aspect=None,  barrier=None,  skip=None,  bound=None,  flowline=None,  flowlength=None,  flowaccumulation=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.flow.md;xml:interface-description",
+      "token_estimate": 771,
+      "tool": "r.flow"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-c  Continue if upload column(s) already exist",
+        "-d  All cells touched by the line will be set, not only those on the render path"
+      ],
+      "notes": "*v.rast.stats* is only meaningful for lines or polygons.\n\nThe module may take a long time to run if the raster region contains a\nlarge number of cells. In this case the **--verbose** flag may be used\nto track progress.\n\nThe script stops if a (prefixed) upload column is already present in the\nvector map attribute table, unless otherwise instructed with the **-c**\ncontinue flag. The column prefix will be separated from the statistic\nname with an underscore. For example with a prefix of \"`elev`\" the sum\ncolumn will be named `elev_sum`.\n\nIf a DBF database is being used, note that column names are restricted\nby the DBF specification to 10 characters. Therefore it is advised to be\neconomical in the use of the column prefix when using DBF as any\nadditional characters will be chopped off.\n\nThe script internally aligns the raster grid cells to the grid of the\nfirst input raster map.\n\nIf an area has several categories in the selected layer (equivalent to\noverlapping polygons in Simple Features), only one category will be kept\nduring the rasterization process. Statistics for the skipped categories\nwill thus be partial.\n\nFor example, if there are three areas: area 1 with cat 1, area 2 with\ncat 2, area 3 with cats 1, 2. Only one category value of area 3 will be\nused for rasterization, the other category value will be skipped. Thus\nstatistics for the used category value will be complete, while\nstatistics for the skipped category value will be incomplete.\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Column prefix for new attribute columns",
+          "name": "column_prefix",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "number,null_cells,minimum,maximum,range,average,stddev,variance,coeff_var,sum,first_quartile,median,third_quartile,percentile",
+          "description": "The methods to use",
+          "name": "method",
+          "options": [
+            "number",
+            "null_cells",
+            "minimum",
+            "maximum",
+            "range",
+            "average",
+            "stddev",
+            "variance",
+            "coeff_var",
+            "sum",
+            "first_quartile",
+            "median",
+            "third_quartile",
+            "percentile"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "90",
+          "description": "Percentile to calculate",
+          "name": "percentile",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map to calculate statistics from",
+          "name": "raster",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "point,line,boundary,centroid,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_rast_stats(map,  layer=\"1\",  type=\"point,line,boundary,centroid,area\",  where=None,  raster,  column_prefix,  method=\"number,null_cells,minimum,maximum,range,average,stddev,variance,coeff_var,sum,first_quartile,median,third_quartile,percentile\",  percentile=90,  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.rast.stats.md;xml:interface-description",
+      "token_estimate": 953,
+      "tool": "v.rast.stats"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-d  Set from default region",
+        "-s  Only possible from the PERMANENT mapset",
+        "-p  Print the current region",
+        "-l  Print the current region in lat/long using the current ellipsoid/datum",
+        "-e  Print the current region extent",
+        "-c  Print the current region map center coordinates",
+        "-t  Print the current region in GMT style",
+        "-w  Print the current region in WMS style",
+        "-m  Print region resolution in meters (geodesic)",
+        "-n  The difference between the projection's grid north and true north, measured at the center coordinates of the current region.",
+        "-3  Print also 3D settings",
+        "-b  Print the maximum bounding box in lat/long on WGS84",
+        "-g  This flag is deprecated and will be removed in a future release. Use format=shell instead.",
+        "-f  Print in one line (flat) in shell script style (ignores format parameter)",
+        "-a  Align region to resolution (default = align to bounds, works only for 2D resolution)",
+        "-u  Do not update the current region",
+        "-o  Force update of the current region"
+      ],
+      "notes": "After all updates have been applied, the current region's southern and\nwestern boundaries are (silently) adjusted so that the north/south\ndistance is a multiple of the north/south resolution and that the\neast/west distance is a multiple of the east/west resolution.\n\nWith the **-a** flag all four boundaries are adjusted to be even\nmultiples of the resolution, aligning the region to the resolution\nsupplied by the user. The default is to align the region resolution to\nmatch the region boundaries.\n\nThe **-m** flag will report the region resolution in meters. The\nresolution is calculated by averaging the resolution at the region\nboundaries. This resolution is calculated by dividing the geodesic\ndistance in meters at the boundary by the number of rows or columns. For\nexample the east / west resolution (ewres) is determined from an average\nof the geodesic distances at the North and South boundaries divided by\nthe number of columns.\n\nThe **-p** (or **-g**) option is recognized last. This means that all\nchanges are applied to the region settings before printing occurs.\n\nThe ****format=shell** parameter prints the current region settings in shell\nscript style. This format can be given back to *g.region* on its command line.\nThis may also be used to save region settings as shell environment\nvariables with the UNIX eval command, \"`` eval `g.region -p format=shell` ``\".\n\nThe **-g** flag is deprecated and will be removed in a future release. Please\nuse **format=shell** instead.\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Adjust region cells to cleanly align with this raster map",
+          "name": "align",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Value for the bottom edge",
+          "name": "b",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of columns in the new region",
+          "name": "cols",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Value for the eastern edge",
+          "name": "e",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "East-west 2D grid resolution",
+          "name": "ewres",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "East-west 3D grid resolution",
+          "name": "ewres3",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "shell",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of cells to add to each side of the current region extent",
+          "name": "grow",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Value for the northern edge",
+          "name": "n",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "North-south 2D grid resolution",
+          "name": "nsres",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "North-south 3D grid resolution",
+          "name": "nsres3",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Set region to match raster map(s)",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Set region to match 3D raster map(s) (both 2D and 3D values)",
+          "name": "raster_3d",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Set current region from named region",
+          "name": "region",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "2D grid resolution (north-south and east-west)",
+          "name": "res",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "3D grid resolution (north-south, east-west and top-bottom)",
+          "name": "res3",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of rows in the new region",
+          "name": "rows",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Value for the southern edge",
+          "name": "s",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Save current region settings in named region file",
+          "name": "save",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Value for the top edge",
+          "name": "t",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Top-bottom 3D grid resolution",
+          "name": "tbres",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Set region to match vector map(s)",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Value for the western edge",
+          "name": "w",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Shrink region until it meets non-NULL data from this raster map",
+          "name": "zoom",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        }
+      ],
+      "signature": "grass.tools.Tools.g_region(region=None,  raster=None,  raster_3d=None,  vector=None,  n=None,  s=None,  e=None,  w=None,  t=None,  b=None,  rows=None,  cols=None,  res=None,  res3=None,  nsres=None,  ewres=None,  nsres3=None,  ewres3=None,  tbres=None,  zoom=None,  align=None,  grow=None,  save=None,  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/g.region.md;xml:interface-description",
+      "token_estimate": 1455,
+      "tool": "g.region"
+    }
+  ],
+  "omissions": [
+    "r.cost: EXAMPLES",
+    "r.cost: DESCRIPTION (truncated)",
+    "r.cost: NOTES (truncated)",
+    "v.surf.rst: DESCRIPTION (truncated)",
+    "v.surf.rst: NOTES (truncated)",
+    "r.walk: EXAMPLES",
+    "r.walk: DESCRIPTION (truncated)",
+    "r.walk: NOTES (truncated)",
+    "r.flow: DESCRIPTION (truncated)",
+    "r.flow: NOTES (truncated)",
+    "v.rast.stats: EXAMPLES",
+    "v.rast.stats: DESCRIPTION (truncated)",
+    "v.rast.stats: NOTES (truncated)",
+    "g.region: EXAMPLES",
+    "g.region: DESCRIPTION (truncated)",
+    "g.region: NOTES (truncated)"
+  ],
+  "tokens": 6868,
+  "tool": null
+}

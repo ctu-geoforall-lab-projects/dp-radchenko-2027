@@ -1,0 +1,53 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/distill_600/gate3_qwen3_5_9b_seeded-autonomous/bench_tc_23/attempt_1.py", line 5, in <module>
+    tools.r_fill_dir(input="elevation", output="bench_flow_direction", direction=None)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/support.py", line 188, in wrapper
+    return self._run_function(tool_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 415, in run
+    result = self._run_cmd(
+        args,
+    ...<3 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 505, in _run_cmd
+    result = self.call_cmd(
+        command,
+    ...<2 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 591, in call_cmd
+    return gs.handle_errors(
+           ~~~~~~~~~~~~~~~~^
+        returncode,
+        ^^^^^^^^^^^
+    ...<6 lines>...
+        env=popen_options["env"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.tools.session_tools.ToolError: Run `r.fill.dir input=elevation output=bench_flow_direction` ended with an error (return code 1):
+Filters and generates a depressionless elevation map and a flow direction map from a given elevation raster map.
+
+Usage:
+ r.fill.dir [-f] input=name output=name direction=name [areas=name]
+   [format=string] [--overwrite] [--help] [--verbose] [--quiet] [--ui]
+
+Flags:
+  -f   Find unresolved areas only
+
+Parameters:
+      input   Name of input elevation raster map
+     output   Name for output depressionless elevation raster map
+  direction   Name for output flow direction map for depressionless elevation raster map
+      areas   Name for output raster map of problem areas
+     format   Aspect direction format
+              options: agnps,answers,grass
+              default: grass
+
+ERROR: Required parameter <direction> not set:
+	(Name for output flow direction map for depressionless elevation raster map)
+

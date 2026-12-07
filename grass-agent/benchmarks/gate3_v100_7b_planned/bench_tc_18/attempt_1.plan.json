@@ -1,0 +1,55 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "GEO_NAME attribute"
+        ],
+        "id": 1,
+        "inputs": [
+          "geology"
+        ],
+        "intent": "Dissolve adjacent geology polygons that share the same GEO_NAME attribute",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "geology_dissolved"
+        ],
+        "tool": "v.dissolve"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 99,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 597,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.dissolve",
+    "r.to.vect",
+    "v.db.join",
+    "v.lidar.growing",
+    "v.neighbors",
+    "v.mkgrid",
+    "v.vol.rst",
+    "v.net.steiner",
+    "v.to.rast",
+    "v.to.rast3",
+    "v.to.lines",
+    "v.net.salesman"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

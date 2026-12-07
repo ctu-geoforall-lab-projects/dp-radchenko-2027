@@ -1,0 +1,51 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [],
+  "manual_tokens": 5368,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.import",
+    "r.composite",
+    "r.cross",
+    "r.category",
+    "r.what"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.import",
+      "r.composite",
+      "r.cross",
+      "r.category",
+      "r.what"
+    ],
+    "layers": [
+      "basins",
+      "landuse"
+    ],
+    "manual_tokens": 5368,
+    "matched_layers": [
+      "basins",
+      "landuse"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "r.import",
+      "r.composite",
+      "r.cross",
+      "r.category",
+      "r.what"
+    ]
+  },
+  "synthesis_completion_tokens": 1231,
+  "synthesis_prompt_tokens": 6617,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

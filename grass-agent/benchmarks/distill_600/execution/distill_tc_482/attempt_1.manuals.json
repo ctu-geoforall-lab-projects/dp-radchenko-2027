@@ -1,0 +1,450 @@
+{
+  "cards": [
+    {
+      "alternatives": [
+        "r.buffer \u2014 raster buffer"
+      ],
+      "constraints": [],
+      "description": "*v.buffer* creates a buffer around features of given **type**, which\nhave a category in the given **layer**. The **tolerance** controls the\nnumber of vector segments being generated (the smaller the value, the\nmore vector segments are generated).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.buffer input=roadsmajor output=roadsmajor_buffer type=line distance=100",
+        "v.buffer input=hospitals output=hospitals_circled type=point distance=2000"
+      ],
+      "flags": [
+        "-s  Make outside corners straight",
+        "-c  Do not make caps at the ends of polylines",
+        "-t  Transfer categories and attributes"
+      ],
+      "notes": "Internal buffers for areas can be generated with negative distance\nvalues (\"inward buffer\" or \"negative buffer\" or \"shrinking\").\n\n*v.buffer* fusions the geometries of buffers by default. Categories and\nattribute table will not be transferred (this would not make sense as\none buffer geometry can be the result of many different input\ngeometries). To transfer the categories and attributes the user can set\nthe **-t** flag. This will result in buffers being cut up where buffers\nof individual input geometries overlap. Each part that is the result of\noverlapping buffers of multiple geometries will have multiple categories\ncorresponding to those geometries, and multiple buffer areas can have\nthe same category. The buffer for the input feature with category X can\nthus be retrieved by selecting all buffer areas with category X (see\nexample below).\n\nBuffers for lines and areas are generated using the algorithms from the\nGEOS library.\n\n*For advanced users:* the built-in buffer algorithm is no longer used,\nas we use GEOS instead. If GRASS was not compiled with GEOS support or\nthe [environmental variable](variables.md) `GRASS_VECTOR_BUFFER` is\ndefined, then GRASS generates buffers using the built-in buffering\nalgorithm (which is still buggy for some input data).\n\nThe options **minordistance**, **angle**, **tolerance** are kept for\nbackward compatibility and have no effect with GEOS buffering.\n\n### Corner settings\n\nThe following vector line related corners (also called \"cap\") exist:\n\n- no cap: \u00a0\u00a0\u00a0\u00a0\u00a0 ![line buffer: no cap](v_buffer_no_cap.png)\n- rounded cap: ![line buffer: rounded cap](v_buffer_rounded_cap.png)\n- square cap: ![line buffer: square cap](v_buffer_square_cap.png)\n\nBy default *v.buffer* creates rounded buffers (blue color on figure\nbelow):\n\n![v_buffer_line](v_buffer_line.png)\n\nStraight corners with caps are created using the **-s** flag (red color\non the figure below), while the **-c** flag doesn't make caps at the\nends of polylines (green color on the figure below):\n\n![v_buffer_line_s](v_buffer_line_s.png)\n\nWith a point vector map as input data, square buffers are created\ninstead of round buffers by using the **-s** flag.\n\n![v_buffer_point_s](v_buffer_point_s.png)",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "0",
+          "description": "Angle of major axis in degrees",
+          "name": "angle",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of column to use for buffer distances",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Buffer distance along major axis in map units",
+          "name": "distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Buffer distance along minor axis in map units",
+          "name": "minordistance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Scaling factor for attribute column values",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Maximum distance between theoretical arc and polygon segments as multiple of buffer (default 0.01)",
+          "name": "tolerance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_buffer(input,  layer=\"-1\",  cats=None,  where=None,  type=\"point,line,area\",  output,  distance=None,  minordistance=None,  angle=0,  column=None,  scale=1.0,  tolerance=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.buffer.md;xml:interface-description",
+      "token_estimate": 1277,
+      "tool": "v.buffer"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The *v.dissolve* module is used to merge adjacent or overlapping\nfeatures in a vector map that share the same category value. The\nresulting merged feature(s) retain this category value.\n\n![Areas with the same attribute value (first image) are merged\ninto one (second image)](v_dissolve_zipcodes.png)\n![Areas with the same attribute value (first image) are merged\ninto one (second image)](v_dissolve_towns.png)  \n*Figure: Areas with the same attribute value (first image) are merged\ninto one (second image).*\n\nInstead of dissolving features based on the category values, the user\ncan define an integer or string column using the **column** parameter.\nIn that case, features that share the same value in that column are\ndissolved. Note, the newly created layer does not retain the category\n(cat) values from the input layer.\n\nNote that multiple areas with the same category or the same attribute\nvalue that are not adjacent are merged into one entity, which consists\nof multiple features, i.e., a multipart feature.\n\n### Attribute aggregation\n\nThe attributes of merged areas can be aggregated using various\naggregation methods. The specific methods available depend on the\nbackend used for aggregation. Two aggregate backends (specified with the\n**aggregate_backend** parameter) are available, *univar* and *sql*. The\nbackend is determined automatically based on the requested methods. When\nthe function is one of the *SQL* build-in aggregate functions, the *sql*\nbackend is used. Otherwise, the *univar* backend is used.\n\nThe default behavior is intended for interactive use and testing. For\nscripting and other automated usage, explicitly specifying the backend\nwith the **aggregate_backend** parameter is strongly recommended. When\nchoosing, note that the *sql* aggregate backend, regardless of the\nunderlying database, will typically perform significantly better than\nthe *univar* backend.\n\n#### Aggregation using univar backend\n\nWhen *univar* is used, the methods available are the ones which\n*v.db.univar* uses by default, i.e., *n*, *min*, *max*, *range*, *mean*,\n*mean_abs*, *variance*, *stddev*, *coef_var*, and *sum*.\n\n#### Aggregation using sql backend\n\nWhen the *sql* backend is used, the methods depend on the SQL database\nbackend used for the attribute table of the input vector. For SQLite,\nthere are at least the following [built-in aggregate\nfunctions](https://www.sqlite.org/lang_aggfunc.html): *count*, *min*,\n*max*, *avg*, *sum*, and *total*. For PostgreSQL, the list of [aggregate\nfunctions](https://www.postgresql.org/docs/current/functions-aggregate.html)\nis much longer and includes, e.g., *count*, *min*, *max*, *avg*, *sum*,\n*stddev*, and *variance*.\n\n#### Defining the aggregation method\n\nIf only the parameter **aggregate_columns** is provided, all the\nfollowing aggregation statistics are calculated: *n*, *min*, *max*,\n*mean*, and *sum*. If the *univar* backend is specified, all the\navailable methods for the *univar* backend are used.\n\nThe **aggregate_methods** parameter can be used to specify which\naggregation statistics should be computed. Alternatively, the parameter\n**aggregate_columns** can be used to specify the method using SQL\nsyntax. This provides the highest flexibility, and it is suitable for\nscripting. The SQL statement should specify both the column and the\nfunctions applied, e.g.,\n\n```sh\naggregate_columns=\"sum(cows) / sum(animals)\".\n```\n\nNote that when the **aggregate_columns** parameter is used, the *sql*\nbackend should be used. In addition, the **aggregate_columns** and\n**aggregate_methods** cannot be used together.\n\nFor convenience, certain methods, namely *n*, *count*, *mean*, and\n*avg*, are automatically converted to the appropriate name for the\nselected backend. However, for scripting, it is recommended to specify\nthe appropriate method (function) name for the backend, as the\nconversion is a heuristic that may change in the future.\n\nIf the **result_columns** is not provided, each method is applied to\neach column specified by **aggregate_columns**. This results in a column\nfor each of the combinations. These result columns have auto-generated\nnames based on the aggregate column and method. For example, setting the\nfollowing parameters:\n\n```sh\naggregate_columns=A,B\naggregate_methods=sum,n\n```\n\nresults in the following columns: A_sum, A_n, B_sum, B_n. See the\nExamples section.\n\nIf the **result_column** is provided, each method is applied only once\nto the matching column in the aggregate column list, and the result will\nbe available under the name of the matching result column. For example,\nsetting the following parameter:\n\n```sh\naggregate_columns=A,B\naggregate_methods=sum,max\nresult_column=sum_a, n_b\n```\n\nresults in the column *sum_a* with the sum of the values of *A* and the\ncolumn *n_b* with the max of *B*. Note that the number of items in\n**aggregate_columns**, **aggregate_methods** (unless omitted), and\n**result_column** needs to match, and no combinations are created on the\nfly. See the Examples section.\n\nFor scripting, it is recommended to specify all resulting column names,\nwhile for interactive use, automatically created combinations are\nexpected to be beneficial, especially for exploratory analysis.\n\nThe type of the result column is determined based on the method\nselected. For *n* and *count*, the type is INTEGER and for all other\nmethods, it is DOUBLE. Aggregate methods that produce other types\nrequire the type to be specified as part of the **result_columns**. A\ntype can be provided in **result_columns** using the SQL syntax\n`name type`, e.g., `sum_of_values double precision`. Type specification\nis mandatory when SQL syntax is used in **aggregate_columns** (and\n**aggregate_methods** is omitted).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.dissolve input=undissolved output=dissolved",
+        "g.copy vect=soils_general,mysoils_general\nv.dissolve mysoils_general output=mysoils_general_families column=GSL_NAME"
+      ],
+      "flags": [],
+      "notes": "GRASS defines a vector area as a composite entity consisting of a set of\nclosed boundaries and a centroid. The centroids must contain a category\nnumber (see *v.centroids*), this number is linked to area attributes and\ndatabase links.\n\nMultiple attributes may be linked to a single vector entity through\nnumbered fields referred to as layers. Refer to *v.category* for more\ndetails.\n\nMerging of areas can also be accomplished using `v.extract -d` which\nprovides some additional options. In fact, *v.dissolve* is simply a\nfront-end to that module. The use of the *column* parameter adds a call\nto *v.reclass* before.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Backend for attribute aggregation",
+          "name": "aggregate_backend",
+          "options": [
+            "sql",
+            "univar"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Names of attribute columns to get aggregate statistics for",
+          "name": "aggregate_columns",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Aggregate statistics method (e.g., sum)",
+          "name": "aggregate_methods",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column used to dissolve features",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name.",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "New attribute column names for aggregate statistics results",
+          "name": "result_columns",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_dissolve(input,  layer=\"1\",  column=None,  output,  aggregate_columns=None,  aggregate_methods=None,  result_columns=None,  aggregate_backend=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.dissolve.md;xml:interface-description",
+      "token_estimate": 2338,
+      "tool": "v.dissolve"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\nA true vector tracing of the area edges might appear blocky, since the\nvectors outline the edges of raster data that are stored in rectangular\ncells. To produce a better-looking vector map, *r.to.vect* smoothes the\ncorners of the vector data as they are being extracted. At each change\nin direction (i.e., each corner), the two midpoints of the corner cell\n(half the cell's height and width) are taken, and the line segment\nconnecting them is used to outline this corner in the resultant vector\nmap. (The cell's cornermost node is ignored.) Because vectors are\nsmoothed by this program, the resulting vector map will not be \"true\" to\nthe raster map from which it was created. The user should check the\nresolution of the geographic region (and the original data) to estimate\nthe possible error introduced by smoothing.\n\n*r.to.vect* extracts only area edges from the named raster input file.\nIf the raster map contains other data (i.e., line edges, or point data)\nthe output may be wrong.\n\nBy default, area centroids are often located close to boundaries and not\nin the middle of an area. Centroids can be more centrally located with\nthe *-c* flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\n# random sampling of points (note that r.random also writes vector points)\nr.random elevation raster_output=elevrand1000 n=1000\nr.to.vect input=elevrand1000 output=elevrand1000 type=point\n# univariate statistics of sample points\nv.univar elevrand1000 column=value type=point\n# compare to univariate statistics on original full raster map\nr.univar elevation",
+        "g.region raster=elevation -p\nr.watershed elev=elevation stream=elev.streams thresh=50000\nr.to.vect -s input=elev.streams output=elev_streams type=line\n# drop \"label\" column which is superfluous in this example\nv.db.dropcolumn map=elev_streams column=label\nv.db.renamecolumn map=elev_streams column=value,basin_id\n# report length per basin ID\nv.report map=elev_streams option=length units=meters sort=asc"
+      ],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 1235,
+      "tool": "r.to.vect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.segment* generates segments or points from input lines and from\npositions read from a text file or '`stdin`'. It includes the creation\nof parallel lines or points in given destination from the line.\n\nThe format is:\n\n```sh\nP <point id>   <line cat> <offset> [<side offset>]\nL <segment id> <line cat> <start offset> <end offset> [<side offset>]\n```\n\nThe offsets can be percent values of the line length. If the offsets are\nnegative, they start from the end node of the line. -0 means the end of\nthe line.\n\nThe user could send to `stdin` something like:\n\n```sh\nP 1 356 24.56\nP 2 495 12.31\nP 3 500 -12.31\nP 4 510 -20%\n...\n```\n\n(pipe or redirect from file into the command).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# extract lines from railroad map:\nv.extract input=railroads output=myrr cats=1\n\n# join segments into polyline and reassign category numbers\nv.build.polylines myrr out=myrr_pol\nv.category input=myrr_pol output=myrailroads option=add\n\n# zoom to an area of interest\ng.region vector=myrailroads -p\n\n# show line, category, direction (to find the beginning)\nd.mon wx0\nd.vect map=myrailroads display=shape,cat,dir lsize=12\n\n# extract line segment from 400m to 5000m from beginning of line 1\necho \"L 1 1 400 5000\" | v.segment input=myrailroads output=myrailroads_segl\nd.erase\nd.vect map=myrailroads\nd.vect map=myrailroads_segl col=green width=2\n\n# set node at 5000m from beginning of line 1\necho \"P 1 1 5000\" | v.segment input=myrailroads output=myrailroads_segp\nd.vect map=myrailroads_segp icon=basic/circle color=red fcolor=red size=5",
+        "v.segment input=myrailroads output=myrailroads_segl_side << EOF\nL 1 1 1000 2000 -500\nL 2 1 3000 4000 -500\nL 3 1 5000 6000 -500\nL 4 1 7000 8000 -500\nEOF\nd.erase\nd.vect map=myrailroads display=shape,dir\nd.vect -c map=myrailroads_segl_side width=2"
+      ],
+      "flags": [],
+      "notes": "A segment is only created for the first line found of the specified\ncategory.\n\nPoints are generated along the lines at the given distance(s) or\npercent(s) of the line length from the beginning or end, if offsets are\nnegative, of the vector line.\n\nThe side offset is the orthogonal distance from the line. Positive side\noffsets are to the right side of the line going forward, negative\noffsets are to the left (*d.vect* with *display=shape,dir* shows the\ndirection of vector lines). As the segment distance is measured along\nthe original line, side-offset lines will be longer than the start-end\nsegment distance for outside corners of curving lines, and shorter for\ninside corners.\n\nAll offsets are measured in map units (see \"*g.proj -p*\") or percents of\nthe line length, if followed by a % character.\n\nTo place a point in the middle of a line, 50% offset can be used or the\n*v.to.db* module may be used to find the line's length. Then half of\nthat distance can be used as the along-line offset.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector lines map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of file containing segment rules Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "rules",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_segment(input,  layer=\"1\",  output,  rules=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.segment.md;xml:interface-description",
+      "token_estimate": 1042,
+      "tool": "v.segment"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "This module makes each cell value a function of the attribute values\nassigned to the vector points or centroids in an area around the cell\nwith a diameter of *size* around it, and stores the new cell values in\nthe *output* raster map layer. By default, the module just counts the\nnumber of points. The user can also choose amongst a variety of\naggregate statistics using the parameter *method*. These statistics are\ncalculated on the attributes in the *point_column*. Using the usual\n*cats* and *where* parameters the user can chose to take only a subset\nof the points into account.\n\nNote that *size* is defined as the diameter, and so has to be twice the\nwanted search radius, and that the module works within the current\ncomputational region which can be adjusted using\n[g.region](g.region.md). If the vector map falls completely outside the\ncurrent region, the module will stop with an error.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "count",
+          "description": "Method for aggregate statistics (count if non given)",
+          "name": "method",
+          "options": [
+            "count",
+            "sum",
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "maximum",
+            "range",
+            "stddev",
+            "variance",
+            "diversity"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Column name of points map to use for statistics",
+          "name": "points_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Neighborhood diameter in map units",
+          "name": "size",
+          "options": [],
+          "required": true,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_neighbors(input,  layer=\"1\",  output,  method=\"count\",  size,  points_column=None,  cats=None,  where=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.neighbors.md;xml:interface-description",
+      "token_estimate": 579,
+      "tool": "v.neighbors"
+    }
+  ],
+  "omissions": [],
+  "tokens": 6471,
+  "tool": null
+}

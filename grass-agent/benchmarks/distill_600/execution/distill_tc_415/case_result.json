@@ -1,0 +1,160 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=2025000 (minimum 1)",
+          "expected": 1,
+          "observed": 2025000,
+          "output": "distill_elev_stddev_5x5",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_elev_stddev_5x5",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "87a92fc95a8a0efdf9e9a914f356b87c2accd4763d9b533c2fc7456bd169b365",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "b046fb6d5a99f2e055f3ca4be58aa5e7212aa8ffa5c14a5c595353bf0a5f41b7",
+      "completion_tokens": 617,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 9.85206966899932,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7332,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.slope.aspect: EXAMPLES",
+        "r.slope.aspect: DESCRIPTION (truncated)",
+        "r.neighbors: EXAMPLES",
+        "r.neighbors: DESCRIPTION (truncated)",
+        "r.neighbors: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_elev_stddev_5x5"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6973,
+      "react_completion_tokens": 179,
+      "react_prompt_tokens": 7194,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.li.padsd",
+        "r.grow.distance",
+        "r.colors.stddev",
+        "r.relief",
+        "r.slope.aspect"
+      ],
+      "seeded_layers": [
+        "elevation"
+      ],
+      "seeded_matched_layers": [
+        "elevation"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "r.neighbors"
+          },
+          "status": "ok",
+          "tokens": 2094,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "neighborhood moving window statistics standard deviation filter"
+          },
+          "status": "ok",
+          "tokens": 439,
+          "tool": "search_modules",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "single_tool",
+  "completed_at": "2026-12-02T19:21:31+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Compute a 5x5 neighborhood standard deviation raster from the elevation raster on its native grid and save it as distill_elev_stddev_5x5.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_415",
+  "tier": 1,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

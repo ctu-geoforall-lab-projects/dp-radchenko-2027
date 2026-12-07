@@ -1,0 +1,460 @@
+{
+  "cards": [
+    {
+      "alternatives": [
+        "r.buffer \u2014 raster buffer"
+      ],
+      "constraints": [],
+      "description": "*v.buffer* creates a buffer around features of given **type**, which\nhave a category in the given **layer**. The **tolerance** controls the\nnumber of vector segments being generated (the smaller the value, the\nmore vector segments are generated).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.buffer input=roadsmajor output=roadsmajor_buffer type=line distance=100",
+        "v.buffer input=hospitals output=hospitals_circled type=point distance=2000"
+      ],
+      "flags": [
+        "-s  Make outside corners straight",
+        "-c  Do not make caps at the ends of polylines",
+        "-t  Transfer categories and attributes"
+      ],
+      "notes": "Internal buffers for areas can be generated with negative distance\nvalues (\"inward buffer\" or \"negative buffer\" or \"shrinking\").\n\n*v.buffer* fusions the geometries of buffers by default. Categories and\nattribute table will not be transferred (this would not make sense as\none buffer geometry can be the result of many different input\ngeometries). To transfer the categories and attributes the user can set\nthe **-t** flag. This will result in buffers being cut up where buffers\nof individual input geometries overlap. Each part that is the result of\noverlapping buffers of multiple geometries will have multiple categories\ncorresponding to those geometries, and multiple buffer areas can have\nthe same category. The buffer for the input feature with category X can\nthus be retrieved by selecting all buffer areas with category X (see\nexample below).\n\nBuffers for lines and areas are generated using the algorithms from the\nGEOS library.\n\n*For advanced users:* the built-in buffer algorithm is no longer used,\nas we use GEOS instead. If GRASS was not compiled with GEOS support or\nthe [environmental variable](variables.md) `GRASS_VECTOR_BUFFER` is\ndefined, then GRASS generates buffers using the built-in buffering\nalgorithm (which is still buggy for some input data).\n\nThe options **minordistance**, **angle**, **tolerance** are kept for\nbackward compatibility and have no effect with GEOS buffering.\n\n### Corner settings\n\nThe following vector line related corners (also called \"cap\") exist:\n\n- no cap: \u00a0\u00a0\u00a0\u00a0\u00a0 ![line buffer: no cap](v_buffer_no_cap.png)\n- rounded cap: ![line buffer: rounded cap](v_buffer_rounded_cap.png)\n- square cap: ![line buffer: square cap](v_buffer_square_cap.png)\n\nBy default *v.buffer* creates rounded buffers (blue color on figure\nbelow):\n\n![v_buffer_line](v_buffer_line.png)\n\nStraight corners with caps are created using the **-s** flag (red color\non the figure below), while the **-c** flag doesn't make caps at the\nends of polylines (green color on the figure below):\n\n![v_buffer_line_s](v_buffer_line_s.png)\n\nWith a point vector map as input data, square buffers are created\ninstead of round buffers by using the **-s** flag.\n\n![v_buffer_point_s](v_buffer_point_s.png)",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "0",
+          "description": "Angle of major axis in degrees",
+          "name": "angle",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of column to use for buffer distances",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Buffer distance along major axis in map units",
+          "name": "distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Buffer distance along minor axis in map units",
+          "name": "minordistance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Scaling factor for attribute column values",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Maximum distance between theoretical arc and polygon segments as multiple of buffer (default 0.01)",
+          "name": "tolerance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_buffer(input,  layer=\"-1\",  cats=None,  where=None,  type=\"point,line,area\",  output,  distance=None,  minordistance=None,  angle=0,  column=None,  scale=1.0,  tolerance=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.buffer.md;xml:interface-description",
+      "token_estimate": 1277,
+      "tool": "v.buffer"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.to.points* creates points along input 2D or 3D lines, boundaries and\nfaces. Point features including centroids and kernels are copied from\ninput vector map to the output. For details see notes about **type**\nparameter.\n\nThe output is a vector map with 2 layers. Layer 1 holds the category of\nthe input features; all points created along the same line have the same\ncategory, equal to the category of that line. In layer 2 each point has\nits unique category; other attributes stored in layer 2 are *lcat* - the\ncategory of the input line and *along* - the distance from line's start.\n\nBy default only features with category are processed, see **layer**\nparameter for details.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# The North Carolina data are metric.\n# 200m distance for points (maximum limit but not an exact distance)\nv.to.points input=railroads output=railroads_points dmax=200\n\n# verify the two layers in the resulting map\nv.category input=railroads_points option=report\n\n# vector info\nv.info map=railroads_points",
+        "v.to.points input=railroads output=railroads_nodes use=node"
+      ],
+      "flags": [
+        "-i  Interpolate points between line vertices (only for use=vertex)",
+        "-p  Use dmax as percentage of line length",
+        "-r  Start from the end node",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "The **dmax** parameter is the maximum limit but not an exact distance.\nTo place points with exact distance from the beginning of the vector\nline the user should use *[v.segment](v.segment.md)*.\n\nSet **layer** to -1 to process features from all layers including\nfeatures without category. Features will be assigned new unique\ncategories at layer 1. Option **layer=-1** should be used to convert\nboundaries, as in most of cases boundaries lack category values.\n\nThe **type** parameter is used to control which input vector geometry\ntypes to convert into points. Some caveats to consider about this\nparameter:\n\n- Points and centroids can be considered as \"lines\" with only one node.\n  Consequently, the result of selecting *point* or *centroid* as the\n  type parameter is that all points/centroids get written into the\n  output vector map. The original category numbers of the input\n  points/centroids get written to the '*lcat*' attribute in layer 2 of\n  the output vector map. All values for *along* are zero in the output\n  vector map, as only point geometry was used for input (there is no\n  linear distance to calculate *along*, as each point/centroid is the\n  start *and* end of its own \"line\").\n- Boundaries are treated as lines, with points getting interpolated\n  along the boundary perimeter according to **dmax**. If two adjoining\n  polygons share a topological boundary, the boundary only gets\n  converted to points once.\n- If the **type** parameter is set to *area*, the boundary of each area\n  is converted to points *regardless* of whether or not there is a\n  topological boundary between adjacent areas. In other words, the\n  common boundary of two adjoining areas, for example, gets converted to\n  points twice. The centroid is not converted to a point in the output\n  vector for *type=area*.\n\nThe **use=vertex** option is used to digitize points that fall on the\nline's vertices *only*. Parameter **dmax** is ignored in this case.\nSimilarly to **use=node** when only line's node are used. To filter only\nstarting/ending nodes use **use=start/end**.\n\nIf the **-i** flag is used in conjunction with the **use=vertex**\noption, *v.to.points* will digitize points on the line vertices, as well\nas interpolate points between line vertices using **dmax** as the\nmaximum allowable spacing.\n\nUse the **-p** flag to treat **dmax** as a percentage of each line\nlength. For example, to get points created for the beginning, middle and\nend only, use the **-p** flag and set **dmax** so that:\n\n```sh\n 50 < dmax <= 100\n```\n\nHence, if **dmax** is between 0.5x and 1.0x the line length, you will\nalways get points created at exactly the beginning, middle and end of\nthe input line.\n\nUse the **-r** flag to create points starting from the end node.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "100",
+          "description": "Maximum distance between points in map units or percentage with -p",
+          "name": "dmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Line layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "point,line,boundary,centroid,face",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area",
+            "face",
+            "kernel"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Use line nodes (start/end) or vertices only",
+          "name": "use",
+          "options": [
+            "node",
+            "start",
+            "end",
+            "vertex"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_points(input,  layer=\"1\",  type=\"point,line,boundary,centroid,face\",  output,  use=None,  dmax=100,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.points.md;xml:interface-description",
+      "token_estimate": 1510,
+      "tool": "v.to.points"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.segment* generates segments or points from input lines and from\npositions read from a text file or '`stdin`'. It includes the creation\nof parallel lines or points in given destination from the line.\n\nThe format is:\n\n```sh\nP <point id>   <line cat> <offset> [<side offset>]\nL <segment id> <line cat> <start offset> <end offset> [<side offset>]\n```\n\nThe offsets can be percent values of the line length. If the offsets are\nnegative, they start from the end node of the line. -0 means the end of\nthe line.\n\nThe user could send to `stdin` something like:\n\n```sh\nP 1 356 24.56\nP 2 495 12.31\nP 3 500 -12.31\nP 4 510 -20%\n...\n```\n\n(pipe or redirect from file into the command).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# extract lines from railroad map:\nv.extract input=railroads output=myrr cats=1\n\n# join segments into polyline and reassign category numbers\nv.build.polylines myrr out=myrr_pol\nv.category input=myrr_pol output=myrailroads option=add\n\n# zoom to an area of interest\ng.region vector=myrailroads -p\n\n# show line, category, direction (to find the beginning)\nd.mon wx0\nd.vect map=myrailroads display=shape,cat,dir lsize=12\n\n# extract line segment from 400m to 5000m from beginning of line 1\necho \"L 1 1 400 5000\" | v.segment input=myrailroads output=myrailroads_segl\nd.erase\nd.vect map=myrailroads\nd.vect map=myrailroads_segl col=green width=2\n\n# set node at 5000m from beginning of line 1\necho \"P 1 1 5000\" | v.segment input=myrailroads output=myrailroads_segp\nd.vect map=myrailroads_segp icon=basic/circle color=red fcolor=red size=5",
+        "v.segment input=myrailroads output=myrailroads_segl_side << EOF\nL 1 1 1000 2000 -500\nL 2 1 3000 4000 -500\nL 3 1 5000 6000 -500\nL 4 1 7000 8000 -500\nEOF\nd.erase\nd.vect map=myrailroads display=shape,dir\nd.vect -c map=myrailroads_segl_side width=2"
+      ],
+      "flags": [],
+      "notes": "A segment is only created for the first line found of the specified\ncategory.\n\nPoints are generated along the lines at the given distance(s) or\npercent(s) of the line length from the beginning or end, if offsets are\nnegative, of the vector line.\n\nThe side offset is the orthogonal distance from the line. Positive side\noffsets are to the right side of the line going forward, negative\noffsets are to the left (*d.vect* with *display=shape,dir* shows the\ndirection of vector lines). As the segment distance is measured along\nthe original line, side-offset lines will be longer than the start-end\nsegment distance for outside corners of curving lines, and shorter for\ninside corners.\n\nAll offsets are measured in map units (see \"*g.proj -p*\") or percents of\nthe line length, if followed by a % character.\n\nTo place a point in the middle of a line, 50% offset can be used or the\n*v.to.db* module may be used to find the line's length. Then half of\nthat distance can be used as the along-line offset.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector lines map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of file containing segment rules Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "rules",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_segment(input,  layer=\"1\",  output,  rules=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.segment.md;xml:interface-description",
+      "token_estimate": 1042,
+      "tool": "v.segment"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.parallel* creates parallel lines to the input vector lines which can\nbe used as half-buffers.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-r  Make outside corners round",
+        "-b  Create buffer-like parallel lines"
+      ],
+      "notes": "Usage of **-b** flag will overrule the **side** parameter.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "0",
+          "description": "Angle of major axis in degrees",
+          "name": "angle",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Offset along major axis in map units",
+          "name": "distance",
+          "options": [],
+          "required": true,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Offset along minor axis in map units",
+          "name": "minordistance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "right",
+          "description": "Side",
+          "name": "side",
+          "options": [
+            "left",
+            "right",
+            "both"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Tolerance of arc polylines in map units",
+          "name": "tolerance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_parallel(input,  layer=\"-1\",  output,  distance,  minordistance=None,  angle=0,  side=\"right\",  tolerance=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.parallel.md;xml:interface-description",
+      "token_estimate": 327,
+      "tool": "v.parallel"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.split* splits vector lines into shorter segments using a maximal\ndistance between nodes. The resulting length of all segments is expected\nto be equal and not higher than the given **length** parameter.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# extract one railroad line for this example\nv.extract input=railroads output=myrr cats=1\n\n# show line, category, direction (to find the beginning)\ng.region vector=myrr\nd.erase\nd.vect myrr display=shape,cat,dir\n\n# insert nodes at a distance not longer than 1000m\nv.split input=myrr output=myrr_split_1km length=1000\n\nd.vect myrr_split_1km display=shape,topo",
+        "# join segments into polyline\nv.build.polylines input=myrr output=myrr_polylines\n# regenerate categories\nv.category input=myrr_polylines output=myrailroads option=add"
+      ],
+      "flags": [
+        "-n  Applies only to 'length' option",
+        "-f  Applies only to 'length' option"
+      ],
+      "notes": "*v.split* does not change the layer, nor the category information, nor\nthe attribute table links of the original file. It just splits each line\nin segments and attributes the same category to all segments of the same\noriginal line. As the attribute table is linked to the features with\ntheir category as key, all segments originating from the same original\nline are linked to the same line in the original attribute table which\nis just copied to the new map.\n\n### Notes on individual segment information\n\nWhen running *v.to.db* on a map produced by *v.split*, *v.to.db* will\nadd length information for each segment in its respective attribute\nline, but since all the segments of the same original line share the\nsame attribute table line, it only gets updated once.\n\nTo obtain the length of each segment, the user will have to attribute\ndifferent category values to each of them. The best way to do this on a\nseparate layer, using *v.category*\n\n```sh\nv.category v_split op=add layer=2 output=v_split_2\n```\n\nand then run the following commands on the new layer 2:\n\n```sh\nv.db.addtable v_split_2 layer=2\nv.db.addcolumn map=v_split_2 column=\"length double precision\" layer=2\nv.to.db map=v_split_2 type=line option=length columns=length units=meters layer=2\n```\n\nTo link the new segments in the new layer to the original segments, use:\n\n```sh\nv.db.addcolumn map=v_split_2 layer=2 column=\"cat_1 int\"\nv.to.db map=v_split_2 layer=2 option=query query_layer=1 query_column=cat columns=cat_1\n```",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Maximum segment length",
+          "name": "length",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "map",
+          "description": "Length units",
+          "name": "units",
+          "options": [
+            "map",
+            "meters",
+            "kilometers",
+            "feet",
+            "surveyfeet",
+            "miles",
+            "nautmiles"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Maximum number of vertices in segment",
+          "name": "vertices",
+          "options": [],
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_split(input,  layer=\"-1\",  output,  length=None,  units=\"map\",  vertices=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.split.md;xml:interface-description",
+      "token_estimate": 937,
+      "tool": "v.split"
+    }
+  ],
+  "omissions": [],
+  "tokens": 5093,
+  "tool": null
+}

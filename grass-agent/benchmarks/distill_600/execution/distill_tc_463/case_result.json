@@ -1,0 +1,196 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=57 (minimum 1)",
+          "expected": 1,
+          "observed": 57,
+          "output": "distill_dense_forest_areas",
+          "passed": true,
+          "query": "v.info -t map=distill_dense_forest_areas",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "distill_dense_forest_areas",
+          "passed": true,
+          "query": "v.info -t map=distill_dense_forest_areas",
+          "tolerance": null
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=0 (minimum 1)",
+          "expected": 1,
+          "observed": 0,
+          "output": "distill_census_in_dense_forest",
+          "passed": false,
+          "query": "v.info -t map=distill_census_in_dense_forest",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=empty, expected area",
+          "expected": "area",
+          "observed": "empty",
+          "output": "distill_census_in_dense_forest",
+          "passed": false,
+          "query": "v.info -t map=distill_census_in_dense_forest",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "a452658dbd86c82867569ad3fad6dbd3006b442ef4c19a04f74652c153f8cad9",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "c5507a0562090b1026208d267d1fcea6cf7e224b760218c5a005ef50c6bd2bf3",
+      "completion_tokens": 215,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 11.035991980003018,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7158,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "v.import: ALTERNATIVES",
+        "v.import: DESCRIPTION (truncated)",
+        "v.to.db: EXAMPLES",
+        "v.to.db: DESCRIPTION (truncated)",
+        "r.to.vect: EXAMPLES",
+        "r.to.vect: DESCRIPTION (truncated)",
+        "v.overlay: EXAMPLES",
+        "v.in.ogr: EXAMPLES"
+      ],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_census_in_dense_forest",
+          "distill_dense_forest_areas"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7492,
+      "react_completion_tokens": 370,
+      "react_prompt_tokens": 7096,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.import",
+        "v.to.db",
+        "r.to.vect",
+        "v.drape",
+        "v.select"
+      ],
+      "seeded_layers": [
+        "census"
+      ],
+      "seeded_matched_layers": [
+        "census"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": false,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "v.overlay"
+          },
+          "status": "ok",
+          "tokens": 1160,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "v.in.ogr"
+          },
+          "status": "ok",
+          "tokens": 1390,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [
+    "dense_forest.geojson"
+  ],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T19:36:57+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": false,
+  "prompt": "Import the staged dense_forest.geojson polygon file as a vector map named distill_dense_forest_areas, then clip the census vector polygons to the imported forest polygons and save the clipped census areas as distill_census_in_dense_forest.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_463",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

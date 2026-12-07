@@ -1,0 +1,159 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=1832 (minimum 1)",
+          "expected": 1,
+          "observed": 1832,
+          "output": "bench_geology_copy",
+          "passed": true,
+          "query": "v.info -t map=bench_geology_copy",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "bench_geology_copy",
+          "passed": true,
+          "query": "v.info -t map=bench_geology_copy",
+          "tolerance": null
+        },
+        {
+          "check": "required_columns",
+          "detail": "all required columns present",
+          "expected": [
+            "cat",
+            "GEO_NAME"
+          ],
+          "observed": [
+            "cat",
+            "onemap_pro",
+            "PERIMETER",
+            "GEOL250_",
+            "GEOL250_ID",
+            "GEO_NAME",
+            "SHAPE_area",
+            "SHAPE_len"
+          ],
+          "output": "bench_geology_copy",
+          "passed": true,
+          "query": "v.info -c map=bench_geology_copy",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "00f69b16d149e957814d343dc424f00cb5c2a02a2bb2d07befb0be0415efcde8",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "fccf1da4955d37986653017129ddcbb757005e4383fb2e05cb92827ce5288ca5",
+      "completion_tokens": 50,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 10.485149959999035,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 763,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "bench_geology_copy"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "planned",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [
+        "v.extract"
+      ],
+      "planner_completion_tokens": 521,
+      "planner_invocations": 1,
+      "planner_prompt_tokens": 578,
+      "prompt_tokens": 1663,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "single_tool",
+  "completed_at": "2026-12-01T15:00:18+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Copy the geology vector to the new vector map bench_geology_copy.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "planned",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_25",
+  "tier": 1,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

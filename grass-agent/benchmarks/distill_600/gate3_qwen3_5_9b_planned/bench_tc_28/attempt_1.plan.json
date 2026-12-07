@@ -1,0 +1,58 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The v.to.db command uses the -c flag (copy) to rename the output map from 'geology' to 'bench_geology_metrics'.",
+      "The attributes area_sqm and perimeter_m are added by specifying them in the command string within the v.to.db tool parameters."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "type=vect:polygons"
+        ],
+        "id": 1,
+        "inputs": [
+          "geology"
+        ],
+        "intent": "Populate vector attributes for geology polygons",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_geology_metrics"
+        ],
+        "tool": "v.to.db"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 167,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 598,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.to.db",
+    "r.to.vect",
+    "r.import",
+    "v.vect.stats",
+    "v.neighbors",
+    "v.lidar.growing",
+    "v.in.region",
+    "v.rast.stats",
+    "v.vol.rst",
+    "v.what.rast",
+    "v.mkgrid",
+    "v.to.rast"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

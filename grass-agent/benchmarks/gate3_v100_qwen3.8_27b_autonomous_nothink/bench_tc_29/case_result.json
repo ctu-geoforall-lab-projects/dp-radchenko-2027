@@ -1,0 +1,195 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=1 (minimum 1)",
+          "expected": 1,
+          "observed": 1,
+          "output": "bench_school_buffers",
+          "passed": true,
+          "query": "v.info -t map=bench_school_buffers",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "bench_school_buffers",
+          "passed": true,
+          "query": "v.info -t map=bench_school_buffers",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "7fb98e75e29336a87937673463432b7c9a02efea3f8c0f058a8e98c18f20bbaa",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "8c30e7c462ea8f0ce41346f13ee204e1326f205a9ef4db9fd2d6ae1e851f69a5",
+      "completion_tokens": 58,
+      "duplicate": false,
+      "duplicate_tool_calls": 1,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "schools"
+      ],
+      "latency_s": 17.280867712106556,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 2428,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "bench_school_buffers",
+          "schools_imported"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 3967,
+      "react_completion_tokens": 174,
+      "react_prompt_tokens": 8646,
+      "react_turns": 4,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 6,
+      "tool_calls": [
+        {
+          "args": {
+            "query": "import shapefile vector from file"
+          },
+          "status": "ok",
+          "tokens": 342,
+          "tool": "search_modules",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "create buffer around vector points"
+          },
+          "status": "ok",
+          "tokens": 396,
+          "tool": "search_modules",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "v.import"
+          },
+          "status": "ok",
+          "tokens": 1151,
+          "tool": "get_manual_card",
+          "turn": 2
+        },
+        {
+          "args": {
+            "module_name": "v.buffer"
+          },
+          "status": "ok",
+          "tokens": 1277,
+          "tool": "get_manual_card",
+          "turn": 2
+        },
+        {
+          "args": {
+            "map_name": "schools"
+          },
+          "status": "ok",
+          "tokens": 258,
+          "tool": "describe_vector",
+          "turn": 3
+        },
+        {
+          "args": {
+            "module_name": "v.import"
+          },
+          "status": "duplicate",
+          "tokens": 59,
+          "tool": "get_manual_card",
+          "turn": 3
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [
+    "schools.shp"
+  ],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T18:39:52+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Import schools.shp and create 500-meter buffers around the schools. Write the buffers to bench_school_buffers.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "qwen3.8:27b",
+    "num_ctx": 16384,
+    "pipeline": "autonomous",
+    "provider": "ollama",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_29",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

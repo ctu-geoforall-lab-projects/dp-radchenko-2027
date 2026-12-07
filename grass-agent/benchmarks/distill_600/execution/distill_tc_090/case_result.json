@@ -1,0 +1,248 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [],
+      "ast_sha256": "ad2e13b69c4fc1fda46413f740f426fc1793cfc6d6da8d226ba619f1aef48be7",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "completion_tokens": 8192,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": "empty script: the model returned no executable code",
+      "exit_code": null,
+      "failing_tool": null,
+      "failure_mode": "schema_misuse",
+      "inspected_maps": [
+        "census"
+      ],
+      "latency_s": 109.1371947509997,
+      "log_path": "",
+      "manual_card_tokens": 6074,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "static_rejected",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6464,
+      "react_completion_tokens": 744,
+      "react_prompt_tokens": 12613,
+      "react_turns": 2,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.db.addcolumn",
+        "r.to.vect",
+        "v.db.univar",
+        "v.rast.stats",
+        "v.neighbors"
+      ],
+      "seeded_layers": [
+        "census"
+      ],
+      "seeded_matched_layers": [
+        "census"
+      ],
+      "semantic_evaluated": false,
+      "semantic_passed": null,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "static",
+      "static_issues": [
+        "empty script: the model returned no executable code"
+      ],
+      "static_passed": false,
+      "stderr_path": "",
+      "stdout_path": "",
+      "timed_out": false,
+      "tool_call_count": 4,
+      "tool_calls": [
+        {
+          "args": {
+            "query": "fractal dimension index raster landscape"
+          },
+          "status": "ok",
+          "tokens": 349,
+          "tool": "search_modules",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "vector polygon area perimeter compute attributes"
+          },
+          "status": "ok",
+          "tokens": 307,
+          "tool": "search_modules",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "v.to.db"
+          },
+          "status": "ok",
+          "tokens": 1218,
+          "tool": "get_manual_card",
+          "turn": 2
+        },
+        {
+          "args": {
+            "module_name": "v.db.update"
+          },
+          "status": "ok",
+          "tokens": 564,
+          "tool": "get_manual_card",
+          "turn": 2
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "",
+      "wind_hash_before": "",
+      "wind_unchanged": true
+    },
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=2547 (minimum 1)",
+          "expected": 1,
+          "observed": 2547,
+          "output": "distill_census_fractal",
+          "passed": true,
+          "query": "v.info -t map=distill_census_fractal",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "distill_census_fractal",
+          "passed": true,
+          "query": "v.info -t map=distill_census_fractal",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "8202c91870f4a883a79d91d3aa8ecefecbcc8fc108c6e1b76b28644a4f44b15f",
+      "autonomous_fallback": false,
+      "budget_tier": "static",
+      "code_sha256": "d31eab244960b84eafbc572eea76c87964ec2c82f4530691c1aacd5ddc9db36b",
+      "completion_tokens": 3682,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 48.13245304600059,
+      "log_path": "attempt_2.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_census_fractal"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 2,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6611,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_2.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_2.stderr",
+      "stdout_path": "attempt_2.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 1,
+    "static_used": 1
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T16:30:31+00:00",
+  "failure_mode_transitions": [
+    "schema_misuse",
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": false,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Copy the census vector polygons to distill_census_fractal, add a double-precision column named fd_index to its attribute table, and populate fd_index with the fractal dimension of each polygon.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_090",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

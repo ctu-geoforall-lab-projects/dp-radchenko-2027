@@ -1,0 +1,61 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "r.watershed: EXAMPLES",
+    "r.watershed: DESCRIPTION (truncated)",
+    "r.import: ALTERNATIVES",
+    "r.import: secondary EXAMPLES"
+  ],
+  "manual_tokens": 7319,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.watershed",
+    "r.to.vect",
+    "r.import",
+    "v.to.rast",
+    "r.to.rast3elev"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.watershed",
+      "r.to.vect",
+      "r.import",
+      "v.to.rast",
+      "r.to.rast3elev"
+    ],
+    "layers": [
+      "basins",
+      "elevation"
+    ],
+    "manual_tokens": 7319,
+    "matched_layers": [
+      "basins",
+      "elevation"
+    ],
+    "omissions": [
+      "r.watershed: EXAMPLES",
+      "r.watershed: DESCRIPTION (truncated)",
+      "r.import: ALTERNATIVES",
+      "r.import: secondary EXAMPLES"
+    ],
+    "retrieved_cards": [
+      "r.watershed",
+      "r.to.vect",
+      "r.import",
+      "v.to.rast",
+      "r.to.rast3elev"
+    ]
+  },
+  "synthesis_completion_tokens": 625,
+  "synthesis_prompt_tokens": 8004,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

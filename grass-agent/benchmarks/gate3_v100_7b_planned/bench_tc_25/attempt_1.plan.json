@@ -1,0 +1,30 @@
+{
+  "fallback": true,
+  "pipeline": "planned",
+  "plan": null,
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 202,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1288,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.import",
+    "v.patch",
+    "v.extract",
+    "v.db.reconnect.all",
+    "v.db.update",
+    "v.proj",
+    "v.in.db",
+    "v.db.renamecolumn",
+    "v.select",
+    "v.external",
+    "v.what.rast",
+    "v.db.join"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": false
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [
+    "elevation",
+    "firestations"
+  ],
+  "manual_omissions": [
+    "r.cost: EXAMPLES",
+    "r.cost: DESCRIPTION (truncated)",
+    "r.slope.aspect: EXAMPLES",
+    "r.slope.aspect: DESCRIPTION (truncated)",
+    "r.slope.aspect: NOTES (truncated)",
+    "v.surf.rst: DESCRIPTION (truncated)",
+    "v.surf.rst: NOTES (truncated)",
+    "r.walk: EXAMPLES",
+    "r.sun: EXAMPLES",
+    "r.sun: DESCRIPTION (truncated)",
+    "r.sun: NOTES (truncated)"
+  ],
+  "manual_tokens": 7187,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.cost",
+    "r.slope.aspect",
+    "v.surf.rst",
+    "r.walk",
+    "r.sun"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.cost",
+      "r.slope.aspect",
+      "v.surf.rst",
+      "r.walk",
+      "r.sun"
+    ],
+    "layers": [
+      "elevation",
+      "firestations"
+    ],
+    "manual_tokens": 7187,
+    "matched_layers": [
+      "elevation",
+      "firestations"
+    ],
+    "omissions": [
+      "r.cost: EXAMPLES",
+      "r.cost: DESCRIPTION (truncated)",
+      "r.slope.aspect: EXAMPLES",
+      "r.slope.aspect: DESCRIPTION (truncated)",
+      "r.slope.aspect: NOTES (truncated)",
+      "v.surf.rst: DESCRIPTION (truncated)",
+      "v.surf.rst: NOTES (truncated)",
+      "r.walk: EXAMPLES",
+      "r.sun: EXAMPLES",
+      "r.sun: DESCRIPTION (truncated)",
+      "r.sun: NOTES (truncated)"
+    ],
+    "retrieved_cards": [
+      "r.cost",
+      "r.slope.aspect",
+      "v.surf.rst",
+      "r.walk",
+      "r.sun"
+    ]
+  },
+  "synthesis_completion_tokens": 607,
+  "synthesis_prompt_tokens": 8185,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

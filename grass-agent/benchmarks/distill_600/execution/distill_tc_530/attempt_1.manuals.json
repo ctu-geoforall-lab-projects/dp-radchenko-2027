@@ -1,0 +1,782 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-i  Create inverse mask",
+        "-r  Remove existing mask (overrides other options)"
+      ],
+      "notes": "The above method for specifying a \"mask\" may seem counterintuitive.\nAreas inside the mask are not hidden; areas outside the mask will be\nignored until the mask is removed.\n\n*r.mask* uses *r.reclass* to create a reclassification of an existing\nraster map and names it `MASK` by default. A reclass map takes up less\nspace, but is affected by any changes to the underlying map from which\nit was created. The user can select category values from the input\nraster to use in the mask with the *maskcats* parameter; if *r.mask* is\nrun from the command line, the category values listed in *maskcats* must\nbe quoted (see example below). Note that the *maskcats* can only be used\nif the input map is an integer map.\n\n### Different ways to create a mask\n\nMask can be created using *r.mask* or by creating a mask raster map\ndirectly.\n\nThe *r.mask* tool creates a mask with values 1 and NULL. By default,\n*r.mask* converts all non-NULL cells to 1. If a raster with ones (1) and\nNULLs values is used with *r.mask*, all raster cells with value 1 will\nbe included in the computation, while those with NULL will be masked\nout.\n\n```sh\nr.mapcalc -s \"map1 = if(row() < col(), 1, null())\"\nr.mask raster=map1\n```\n\nIf a binary map with zeros and ones as values is used with *r.mask*, and\nboth NULLs and zeros should be masked out, the **maskcats** parameter\ncan be used to specify the values that should be masked out:\n\n```sh\nr.mapcalc -s \"map2 = if(row() < col(), 1, 0)\"\nr.mask raster=map2 maskcats=\"0\"\n```\n\nMask can also be created directly using any tools that have a raster as\noutput, by naming the output raster `MASK` (or whatever the `GRASS_MASK`\nenvironment variable is set to). Both NULLs and zeros will be masked out\nin the raster mask. This allows for creation of a simple binary raster\nwith only ones and zeros where cells with zeros in the mask raster are\nexcluded from the computation (behaving as if they were NULL). A raster\nwith zeros and ones can be created and used directly as a mask by naming\nthe output raster `MASK`, e.g., using raster algebra:\n\n```sh\nr.mapcalc -s \"MASK = if(row() < col(), 1, 0)\"\n```\n\n### Handling of floating-point maps\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values (vector)",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (vector)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "\\\"*",
+          "description": "Raster values to use for mask",
+          "name": "maskcats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of raster map to use as mask",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of vector map to use as mask",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword (vector)",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_mask(raster=None,  maskcats=\"\\\"*,  vector=None,  layer=\"1\",  cats=None,  where=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.mask.md;xml:interface-description",
+      "token_estimate": 925,
+      "tool": "r.mask"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.rast3elev* creates a 3D volume map based on 2D elevation and value\nraster maps. If the 2d and 3d region settings are different, the 2d\nresolution will be adjust to the 3d resolution.\n\n![How r.to.rast3elev works](r.to.rast3elev.png)  \n*How r.to.rast3elev works*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "Simple Spearfish sample data set example\n\n```sh\ng.region raster=elevation.10m -p\ng.region res=200 res3=200 t=2000 b=0 tbres=20 -p\n\n# Write the values of raster map soils based on the elevation of elevation.10m\n# to the 3D map volev\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_l and fill the lower cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_l -l\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_u and fill the upper cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_u -u\n\n# Example with multiple elevation maps."
+      ],
+      "flags": [
+        "-u  Use the input map values to fill the upper cells",
+        "-l  Use the input map values to fill the lower cells",
+        "-m  Use 3D raster mask (if exists) with input map"
+      ],
+      "notes": "The height of the 2D elevation maps will be used to verify the position\nwithin the 3D region. If the cell value of the elevation raster maps is\nlocated within the 3D region, the cell value of the appropriate 2D input\nraster maps will be written to the associated 3D cell. There are flags\nand options to fill the upper and lower 3D cells with a specific value,\nor the input raster maps values.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map(s)",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the lower cells, default is null",
+          "name": "lower",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output 3D raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "32",
+          "description": "The maximum tile size in kilo bytes. Default is 32KB.",
+          "name": "tilesize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the upper cells, default is null",
+          "name": "upper",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_rast3elev(input,  elevation,  output,  upper=None,  lower=None,  tilesize=32,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.rast3elev.md;xml:interface-description",
+      "token_estimate": 714,
+      "tool": "r.to.rast3elev"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.cost* determines the cumulative cost of moving to each cell on a\n*cost surface* (the **input** raster map) from other user-specified\ncell(s) whose locations are specified by their geographic coordinate(s).\n\nEach cell in the original cost surface map will contain a category value\nwhich represents the cost of traversing that cell.\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-k  Use the 'Knight's move'; slower, but more accurate",
+        "-n  Keep null values in output raster map",
+        "-r  Start with values in raster map",
+        "-i  Print info about disk space and memory requirements and exit",
+        "-b  Create bitmask encoded directions"
+      ],
+      "notes": "Paths from any point to the nearest starting point of *r.cost* can be\nextracted with *[r.path](r.path.md)* by using the direction output map\nof *r.cost*.\n\n### Algorithm notes\n\nThe fundamental approach to calculating minimum travel cost is as\nfollows:\n\nThe user generates a raster map indicating the cost of traversing each\ncell in the north-south and east-west directions. This map, along with a\nset of starting points are submitted to *r.cost*. The starting points\nare put into a heap of cells from which costs to the adjacent cells are\nto be calculated. The cell on the heap with the lowest cumulative cost\nis selected for computing costs to the neighboring cells. Costs are\ncomputed and those cells are put on the heap and the originating cell is\nfinalized. This process of selecting the lowest cumulative cost cell,\ncomputing costs to the neighbors, putting the neighbors on the heap and\nremoving the originating cell from the heap continues until the heap is\nempty.\n\nThe most time consuming aspect of this algorithm is the management of\nthe heap of cells for which cumulative costs have been at least\ninitially computed. *r.cost* uses a minimum heap for efficiently\ntracking the next cell with the lowest cumulative costs.\n\n*r.cost*, like most all GRASS raster programs, is also made to be run on\nmaps larger that can fit in available computer memory. As the algorithm\nworks through the dynamic heap of cells it can move almost randomly\naround the entire area. *r.cost* divides the entire area into a number\nof pieces and swaps these pieces in and out of memory (to and from disk)\nas needed. This provides a virtual memory approach optimally designed\nfor 2-D raster maps. The amount of memory to be used by *r.cost* can be\ncontrolled with the **memory** option, default is 300 MB. For systems\nwith less memory this value will have to be set to a lower value.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map containing grid cell cost information",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "0",
+          "description": "Maximum cumulative cost",
+          "name": "max_cost",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map with nearest start point",
+          "name": "nearest",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Cost assigned to null cells. By default, null cells are excluded",
+          "name": "null_cost",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map to contain movement directions",
+          "name": "outdir",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map solving equal costs",
+          "name": "solver",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of starting point(s) (E,N)",
+          "name": "start_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting vector points map",
+          "name": "start_points",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting raster points map",
+          "name": "start_raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of stopping point(s) (E,N)",
+          "name": "stop_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of stopping vector points map",
+          "name": "stop_points",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_cost(input,  output,  solver=None,  nearest=None,  outdir=None,  start_points=None,  stop_points=None,  start_raster=None,  start_coordinates=None,  stop_coordinates=None,  max_cost=0,  null_cost=None,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.cost.md;xml:interface-description",
+      "token_estimate": 1280,
+      "tool": "r.cost"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.relief* creates a raster shaded relief map based on current\nresolution settings and on sun altitude, azimuth, and z-exaggeration\nvalues entered by the user.\n\nThe parameters controlling the shading are:\n\n1. An **input** raster map to provide elevation values for the shaded\n    relief map. Typically, this would be a map layer of elevation;\n    however, any raster map layer can be named.\n2. The **altitude** of the sun in degrees above the horizon (a value\n    between 0 and 90 degrees).\n3. The **azimuth** of the sun in degrees to the east of north (a value\n    between 0 and 360 degrees; clockwise from north)\n4. The scaling parameter, which compensates for a different horizontal\n    **scale** than vertical scale. If **scale** is a number, then the\n    ewres and nsres are multiplied by that scale to calculate the\n    shading. (Default=1.0 for equivalent horizontal and vertical\n    scales.)\n5. The **zscale** exaggeration factor that changes the apparent relief\n    for the shaded relief map. This can be any positive (or negative)\n    floating point value. (default=1.0)\n6. Horizontal distances are calculated in meters, using geodesic\n    distances for a latitude-longitude projection. With an elevation map\n    measured in feet, the **units** option can be set to automatically\n    convert meters to international feet (0.3048 meters = 1 foot) or\n    survey feet (1200 / 3937 meters = 1 foot). The **units** parameter\n    overrides the **scale** parameter.\n\n*r.relief* assigns a grey-scale color table to the new shaded relief\nmap.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\nr.relief input=elevation output=elevation_shade",
+        "r.shade shade=elevation_shade color=elevation output=elevation_shaded"
+      ],
+      "flags": [],
+      "notes": "To visually improve the result of shade maps from low resolution\nelevation models, use *[r.resamp.interp](r.resamp.interp.md)* with\nbilinear or bicubic method to resample the DEM at higher resolution.\n*r.relief* is then run on the resampled DEM.\n\nThe current mask is ignored.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "30",
+          "description": "Altitude of the sun in degrees above the horizon",
+          "name": "altitude",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "270",
+          "description": "Azimuth of the sun in degrees to the east of north",
+          "name": "azimuth",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster (typically elevation) map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output shaded relief map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1",
+          "description": "Scale factor for converting meters to elevation units",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Elevation units (overrides scale factor)",
+          "name": "units",
+          "options": [
+            "intl",
+            "survey"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Factor for exaggerating relief",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_relief(input,  output,  altitude=30,  azimuth=270,  zscale=1,  scale=1,  units=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.relief.md;xml:interface-description",
+      "token_estimate": 892,
+      "tool": "r.relief"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.contour* produces a vector map of specified contours from input\nraster map. Contours can be produced using a comma-separated list of\nvalues in **levels**, or at some regular increment using the **step**\nparameter, using **minlevel** and **maxlevel** as minimum and maximum\ncontour values, respectively. If no **minlevel** or **maxlevel** is\nspecified, the minimum and maximum cell values in the **input** raster\nmap will be used.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "r.contour input=elevation.dem output=elevation_dem_contours \\\n          minlevel=1000 maxlevel=2000 step=100 cut=200",
+        "g.region raster=elevation\nr.contour in=elevation out=contours levels=60,90,120,150 --o\nd.mon wx0\nd.rast elevation_shade\nd.vect contours color=red"
+      ],
+      "flags": [
+        "-t  Do not create attribute table"
+      ],
+      "notes": "*r.contour* will either step through incremental contours or produce\ncontours from a list of levels, not both. If both a list of levels and a\nstep are specified, the list will be produced and the step will be\nignored.\n\nZero is treated as a valid data value by *r.contour*.\n\nIf a contour level exactly matches a category value in the raster map,\nthe contour line may backtrack on itself, causing illegal arcs to be\nproduced in the output vector map.\n\nThe optional **cut** parameter allows the user to specify a minimum\nnumber of raster cells eligilble to be included in a contour line\nwritten to the **output** vector map. It acts like a filter, omitting\nspurs, single points, etc., making the output more generalized.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "2",
+          "description": "Minimum number of points for a contour line (0 -> no limit)",
+          "name": "cut",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "List of contour levels",
+          "name": "levels",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": "None",
+          "description": "Maximum contour level",
+          "name": "maxlevel",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Minimum contour level",
+          "name": "minlevel",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Increment between contour levels",
+          "name": "step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_contour(input,  output,  step=None,  levels=None,  minlevel=None,  maxlevel=None,  cut=2,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.contour.md;xml:interface-description",
+      "token_estimate": 679,
+      "tool": "r.contour"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-s  This flag is deprecated and will be removed in a future release. Seeding is automatic or use parameter seed.",
+        "-l  List input and output maps"
+      ],
+      "notes": "### Usage from command line\n\nExtra care must be taken if the expression is given on the command line.\nSome characters have special meaning to the UNIX shell. These include,\namong others:\n\n```sh\n* ( ) > & |\n```\n\nIt is advisable to put single quotes around the expression; e.g.:\n\n```sh\n'result = elevation * 2'\n```\n\nWithout the quotes, the `*`, which has special meaning to the UNIX\nshell, would be altered and *r.mapcalc* would see something other than\nthe `*`.\n\n### Multiple computations\n\nIn general, it's preferable to do as much as possible in each r.mapcalc\ncommand. E.g. rather than:\n\n```sh\n        r.mapcalc \"$GIS_OPT_OUTPUT.r = r#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * r#$GIS_OPT_SECOND\"\n        r.mapcalc \"$GIS_OPT_OUTPUT.g = g#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * g#$GIS_OPT_SECOND\"\n        r.mapcalc \"$GIS_OPT_OUTPUT.b = b#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * b#$GIS_OPT_SECOND\"\n```\n\nuse:\n\n```sh\n    r.mapcalc <<EOF\n        $GIS_OPT_OUTPUT.r = r#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * r#$GIS_OPT_SECOND\n        $GIS_OPT_OUTPUT.g = g#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * g#$GIS_OPT_SECOND\n        $GIS_OPT_OUTPUT.b = b#$GIS_OPT_FIRST * .$GIS_OPT_PERCENT + (1.0 - .$GIS_OPT_PERCENT) * b#$GIS_OPT_SECOND\n        EOF\n```\n\nas the latter will read each input map only once.\n\n### Backwards compatibility\n\nFor the backwards compatibility with GRASS 6, if no options are given,\nit manufactures `file=-` (which reads from stdin), so you can continue\nto use e.g.:\n\n```sh\nr.mapcalc < file\n```\n\nor:\n\n```sh\nr.mapcalc <<EOF\nfoo = 1\nEOF\n```\n\nBut unless you need compatibility with previous GRASS versions, use\n`file=` explicitly, as stated above.\n\nWhen the map name contains uppercase letter(s) or a dot which are not\nallowed to be in module option names, the *r.mapcalc* command will be\nvalid also without quotes:\n\n```sh\nr.mapcalc elevation_A=1\nr.mapcalc elevation.1=1\n```\n\nHowever, this syntax is not recommended as quotes as stated above more\nsafe. Using quotes is both backwards compatible and valid in future.\n\n### Interactive input in command line\n\n[...]",
+      "omissions": [
+        "ALTERNATIVES",
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Expression to evaluate",
+          "name": "expression",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "File containing expression(s) to evaluate Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "current",
+          "description": "The computational region that should be used.",
+          "name": "region",
+          "options": [
+            "current",
+            "intersect",
+            "union"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Seed value for the random number generator",
+          "name": "seed",
+          "options": [],
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_mapcalc(expression=None,  region=\"current\",  file=None,  seed=None,  nprocs=0,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.mapcalc.md;xml:interface-description",
+      "token_estimate": 1008,
+      "tool": "r.mapcalc"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-d  Set from default region",
+        "-s  Only possible from the PERMANENT mapset",
+        "-p  Print the current region",
+        "-l  Print the current region in lat/long using the current ellipsoid/datum",
+        "-e  Print the current region extent",
+        "-c  Print the current region map center coordinates",
+        "-t  Print the current region in GMT style",
+        "-w  Print the current region in WMS style",
+        "-m  Print region resolution in meters (geodesic)",
+        "-n  The difference between the projection's grid north and true north, measured at the center coordinates of the current region.",
+        "-3  Print also 3D settings",
+        "-b  Print the maximum bounding box in lat/long on WGS84",
+        "-g  This flag is deprecated and will be removed in a future release. Use format=shell instead.",
+        "-f  Print in one line (flat) in shell script style (ignores format parameter)",
+        "-a  Align region to resolution (default = align to bounds, works only for 2D resolution)",
+        "-u  Do not update the current region",
+        "-o  Force update of the current region"
+      ],
+      "notes": "After all updates have been applied, the current region's southern and\nwestern boundaries are (silently) adjusted so that the north/south\ndistance is a multiple of the north/south resolution and that the\neast/west distance is a multiple of the east/west resolution.\n\nWith the **-a** flag all four boundaries are adjusted to be even\nmultiples of the resolution, aligning the region to the resolution\nsupplied by the user. The default is to align the region resolution to\nmatch the region boundaries.\n\nThe **-m** flag will report the region resolution in meters. The\nresolution is calculated by averaging the resolution at the region\nboundaries. This resolution is calculated by dividing the geodesic\ndistance in meters at the boundary by the number of rows or columns. For\nexample the east / west resolution (ewres) is determined from an average\nof the geodesic distances at the North and South boundaries divided by\nthe number of columns.\n\nThe **-p** (or **-g**) option is recognized last. This means that all\nchanges are applied to the region settings before printing occurs.\n\nThe ****format=shell** parameter prints the current region settings in shell\nscript style. This format can be given back to *g.region* on its command line.\nThis may also be used to save region settings as shell environment\nvariables with the UNIX eval command, \"`` eval `g.region -p format=shell` ``\".\n\nThe **-g** flag is deprecated and will be removed in a future release. Please\nuse **format=shell** instead.\n\nWith **-u** flag current region is not updated even if one or more\noptions for changing region is used (**res=**, **raster=**, etc). This\ncan be used for example to print modified region values for further use\nwithout actually modifying the current region. Similarly, **-o** flag\nforces to update current region file even when e.g., only printing was\nspecified. Flag **-o** was added in GRASS version 8 to simulate\n*g.region* behavior in prior versions when current region file was\nalways updated unless **-u** was specified.\n\n### Additional parameter information\n\nOption **zoom** shrinks current region settings to the smallest region\nencompassing all non-NULL data in the named raster map layer that fall\ninside the user's current region. In this way you can tightly zoom in on\nisolated clumps within a bigger map.\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Adjust region cells to cleanly align with this raster map",
+          "name": "align",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Value for the bottom edge",
+          "name": "b",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of columns in the new region",
+          "name": "cols",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Value for the eastern edge",
+          "name": "e",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "East-west 2D grid resolution",
+          "name": "ewres",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "East-west 3D grid resolution",
+          "name": "ewres3",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "shell",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of cells to add to each side of the current region extent",
+          "name": "grow",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Value for the northern edge",
+          "name": "n",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "North-south 2D grid resolution",
+          "name": "nsres",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "North-south 3D grid resolution",
+          "name": "nsres3",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Set region to match raster map(s)",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Set region to match 3D raster map(s) (both 2D and 3D values)",
+          "name": "raster_3d",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Set current region from named region",
+          "name": "region",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "2D grid resolution (north-south and east-west)",
+          "name": "res",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "3D grid resolution (north-south, east-west and top-bottom)",
+          "name": "res3",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of rows in the new region",
+          "name": "rows",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Value for the southern edge",
+          "name": "s",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Save current region settings in named region file",
+          "name": "save",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Value for the top edge",
+          "name": "t",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Top-bottom 3D grid resolution",
+          "name": "tbres",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Set region to match vector map(s)",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Value for the western edge",
+          "name": "w",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Shrink region until it meets non-NULL data from this raster map",
+          "name": "zoom",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        }
+      ],
+      "signature": "grass.tools.Tools.g_region(region=None,  raster=None,  raster_3d=None,  vector=None,  n=None,  s=None,  e=None,  w=None,  t=None,  b=None,  rows=None,  cols=None,  res=None,  res3=None,  nsres=None,  ewres=None,  nsres3=None,  ewres3=None,  tbres=None,  zoom=None,  align=None,  grow=None,  save=None,  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/g.region.md;xml:interface-description",
+      "token_estimate": 1712,
+      "tool": "g.region"
+    }
+  ],
+  "omissions": [
+    "r.mask: EXAMPLES",
+    "r.mask: DESCRIPTION (truncated)",
+    "r.mask: NOTES (truncated)",
+    "r.cost: EXAMPLES",
+    "r.cost: DESCRIPTION (truncated)",
+    "r.mapcalc: ALTERNATIVES",
+    "r.mapcalc: EXAMPLES",
+    "r.mapcalc: DESCRIPTION (truncated)",
+    "r.mapcalc: NOTES (truncated)",
+    "g.region: EXAMPLES",
+    "g.region: DESCRIPTION (truncated)",
+    "g.region: NOTES (truncated)"
+  ],
+  "tokens": 7210,
+  "tool": null
+}

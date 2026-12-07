@@ -1,0 +1,55 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Calculate slope and aspect from elevation",
+        "output_types": [
+          "raster",
+          "raster"
+        ],
+        "outputs": [
+          "slope",
+          "aspect"
+        ],
+        "tool": "r.slope.aspect"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 86,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 606,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.slope.aspect",
+    "r.geomorphon",
+    "r.flow",
+    "r.relief",
+    "r.sunhours",
+    "r.plane",
+    "r.carve",
+    "r.watershed",
+    "r.shade",
+    "r.sun",
+    "r.fill.dir",
+    "r.walk"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

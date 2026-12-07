@@ -1,0 +1,102 @@
+{
+  "cards": [
+    {
+      "alternatives": [
+        "r.import \u2014 modern raster import wrapper",
+        "v.in.ogr \u2014 low-level vector OGR import"
+      ],
+      "constraints": [],
+      "description": "*v.import* imports vector data from files and database connections\nsupported by the [OGR](https://gdal.org/) library into the current\nproject (previously called location) and mapset. If the coordinate\nreference system (CRS) of the input does not match the CRS of the\nproject, the input is reprojected into the current project. In case that\nthe CRS of the input map does match the CRS of the project, the input is\nimported directly.\n\n### Supported Vector Formats\n\n*v.import* uses the OGR library which supports various vector data\nformats including [ESRI\nShapefile](https://gdal.org/en/stable/drivers/vector/shapefile.html),\n[Mapinfo File](https://gdal.org/en/stable/drivers/vector/mitab.html), UK\n.NTF, SDTS, TIGER, IHO S-57 (ENC), DGN, GML, GPX, AVCBin, REC, Memory,\nOGDI, and PostgreSQL, depending on the local OGR installation. For\ndetails see the [OGR web\nsite](https://gdal.org/en/stable/drivers/vector/). The OGR (Simple\nFeatures Library) is part of the [GDAL](https://gdal.org) library, hence\nGDAL needs to be installed to use *v.import*.\n\nThe list of actually supported formats can be printed by **-f** flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-f  List supported OGR formats and exit",
+        "-l  List available OGR layers in data source and exit",
+        "-o  Assume that the dataset has the same coordinate reference system (CRS) as the current project"
+      ],
+      "notes": "*v.import* checks the CRS metadata of the dataset to be imported against\nthat of the current project. If not identical a related error message is\nshown.  \nTo override this CRS check (i.e. to use current project's CRS) by\nassuming that the dataset has the same CRS as the current project the\n**-o** flag can be used. This is also useful when geodata to be imported\ndo not contain any CRS metadata at all. The user must be sure that the\nCRS is identical in order to avoid introducing data errors.\n\n### Topology cleaning\n\nWhen importing polygons, non-topological polygons are converted to\ntopological areas. If the input polygons contain errors (unexpected\noverlapping areas, small gaps between polygons, or warnings about being\nunable to calculate centroids), the import might need to be repeated\nusing a *snap* value as suggested in the output messages. The default\nvalue of `snap=-1` means that no snapping will be done.\n\nThe *snap* threshold defines the maximal distance from one to another\nvertex in map units (for latitude-longitude projects in degrees). If\nthere is no other vertex within *snap* distance, no snapping will be\ndone. Note that a too large value can severely damage area topology,\nbeyond repair.\n\n*Post-processing:* Snapped boundaries may need to be cleaned with\n*v.clean*, using its tools *break,rmdupl,rmsa*. For details, refer to\nthe *v.clean* manual page.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Index number of datum transform parameters",
+          "name": "datum_trans",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Encoding value for attribute data",
+          "name": "encoding",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "EPSG projection code",
+          "name": "epsg",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "input",
+          "description": "Output vector map extent",
+          "name": "extent",
+          "options": [
+            "input",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of OGR datasource to be imported",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "OGR layer name. If not given, all available layers are imported",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map (default: input)",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Snapping threshold for boundaries (map units)",
+          "name": "snap",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_import(input,  layer=None,  output=None,  extent=\"input\",  encoding=None,  snap=-1,  epsg=None,  datum_trans=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.import.md;xml:interface-description",
+      "token_estimate": 1151,
+      "tool": "v.import"
+    }
+  ],
+  "omissions": [],
+  "tokens": 1151,
+  "tool": null
+}

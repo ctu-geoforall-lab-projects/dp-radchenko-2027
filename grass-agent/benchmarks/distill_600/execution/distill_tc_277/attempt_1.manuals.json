@@ -1,0 +1,409 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The GRASS program *r.patch* allows the user to build a new raster map\nthe size and resolution of the current region by assigning known data\nvalues from input raster maps to the cells in this region.  \nIn case of overlapping input raster maps this is done by filling in \"no\ndata\" cells, those that do not yet contain data, contain NULL data, or,\noptionally contain 0 data, with the data from the first input map. Once\nthis is done the remaining holes are filled in by the next input map,\nand so on.  \nIn case of adjacent input raster maps the output map contains the map\nmosaic.\n\nHence this command is useful for\n\n- making a composite raster map layer from two or more adjacent map\n  layers,\n- for filling in \"holes\" in a raster map layer's data (e.g., in digital\n  elevation data), or\n- for updating an older map layer with more recent data.\n\nThe current geographic region definition and mask settings are\nrespected.\n\n![Result of patching of two raster maps containing NULLs](r_patch.png)  \n*Figure: Result of patching of two raster maps containing NULLs using\nthe default settings.*\n\n### Stacking order\n\nThe first *name* listed in the string **input**=*name*,*name*,*name*,...\nis the name of the first map whose data values will be used to fill in\ncells in the current region. Then, the second through the last input\nmaps (..., *name*, *name*, ...) will be used, in order, to supply data\nvalues for the remaining \"no data\" cells (or cells with value 0 with\n**-z** flag).\n\nIn other words, the first raster map is used first and if it had some\n\"no data\" cells, then second raster map is used for these cells, then\nthe third and so on. So the formal command line syntax can be also\nwritten as **input**=*primary*,*secondary*,*tertiary*,... For two raster\nmaps, the first one can be viewed as the primary one or the default one\nand the second one as the secondary one or a fallback.\n\n![Result of patching of two raster maps using the z flag](r_patch_zeros_as_nulls.png)  \n*Figure: Result of patching of two raster maps using the **-z** flag to\ntreat zeros as NULLs. Note the value 1 being preserved from the first\nraster while the value 6 is taken from the second raster instead of the\nvalue 0 from the first raster because zeros are replaced with the **-z**\nflag active.*\n\n### Relation to SQL COALESCE() function\n\nThe module is corresponds to the SQL COALESCE() function. This function\ntakes two or more arguments and returns a copy of its first non-NULL\nargument. If all arguments are NULL, the function returns NULL.\n\nThe *r.patch* module iterates over all cells and for each cell of the\noutput raster map uses the first corresponding non-NULL cell in the\nseries of the input raster maps.\n\n### Example of filling areas\n\nBelow, the raster map layer on the far left is **patched** with the\nmiddle (*patching*) raster map layer, to produce the *composite* raster\nmap layer on the right. The example assumes zero values to be treated as\nNULLs (**-z** flag).\n\n```sh\n  1 1 1 0 2 2 0 0    0 0 1 1 0 0 0 0    1 1 1 1 2 2 0 0\n  1 1 0 2 2 2 0 0    0 0 1 1 0 0 0 0    1 1 1 2 2 2 0 0\n  3 3 3 3 2 2 0 0    0 0 0 0 0 0 0 0    3 3 3 3 2 2 0 0\n  3 3 3 3 0 0 0 0    4 4 4 4 4 4 4 4    3 3 3 3 4 4 4 4\n  3 3 3 0 0 0 0 0    4 4 4 4 4 4 4 4    3 3 3 4 4 4 4 4\n  0 0 0 0 0 0 0 0    4 4 4 4 4 4 4 4    4 4 4 4 4 4 4 4\n```\n\nSwitching the *patched* and the *patching* raster map layers produces\nthe following results:\n\n```sh\n  0 0 1 1 0 0 0 0    1 1 1 0 2 2 0 0    1 1 1 1 2 2 0 0\n  0 0 1 1 0 0 0 0    1 1 0 2 2 2 0 0    1 1 1 1 2 2 0 0\n  0 0 0 0 0 0 0 0    3 3 3 3 2 2 0 0    3 3 3 3 2 2 0 0\n  4 4 4 4 4 4 4 4    3 3 3 3 0 0 0 0    4 4 4 4 4 4 4 4\n  4 4 4 4 4 4 4 4    3 3 3 0 0 0 0 0    4 4 4 4 4 4 4 4\n  4 4 4 4 4 4 4 4    0 0 0 0 0 0 0 0    4 4 4 4 4 4 4 4\n```",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=roads\nr.patch input=roads,water,forest output=result"
+      ],
+      "flags": [
+        "-z  Use zero (0) for transparency instead of NULL",
+        "-s  Do not create color and category files"
+      ],
+      "notes": "Frequently, this program is used to patch together adjacent map layers\nwhich have been digitized separately. The program\n*[v.mkgrid](v.mkgrid.md)* can be used to make adjacent maps align\nneatly.\n\nThe user should check the current geographic region settings before\nrunning *r.patch*, to ensure that the region boundaries encompass all of\nthe data desired to be included in the composite map and to ensure that\nthe region resolution is the resolution of the desired data. To set the\ngeographic region settings to one or several raster maps, the *g.region*\nprogram can be used:\n\n```sh\ng.region raster=map1[,map2[,...]]\n```\n\nUse of *r.patch* is generally followed by use of the GRASS programs\n*[g.remove](g.remove.md)* and *[g.rename](g.rename.md)*; *g.remove* is\nused to remove the original (un-patched) raster map layers, while\n*g.rename* is used to then assign to the newly-created composite\n(patched) raster map layer the name of the original raster map layer.\n\n*r.patch* reads the existing category label files and color tables from\nthe *input* maps and creates these files for the patched, composite\n*output* map. This can be quite time consuming for certain maps,\nespecially if there are many different category values across the\npatched maps. The *-s* flag allows disabling the reading and creation of\nthese support files, meaning that the *output* map will have no category\nlabels and no explicit color table.\n\nNumber of raster maps to be processed is given by the limit of the\noperating system. For example, both the hard and soft limits are\ntypically 1024. The soft limit can be changed with e.g. `ulimit -n 1500`\n(UNIX-based operating systems) but not higher than the hard limit. If it\nis too low, you can as superuser add an entry in\n\n```sh\n/etc/security/limits.conf\n# <domain>      <type>  <item>         <value>\nyour_username  hard    nofile          1500\n```\n\nThis would raise the hard limit to 1500 file. Be warned that more files\nopen need more RAM. See also the Wiki page [Hints for large raster data\nprocessing](https://grasswiki.osgeo.org/wiki/Large_raster_data_processing).\n\nOperating systems usually limit the length of the command line which\nlimits the number of input raster maps user can pass to the module using\nthe option **input**. In that case, *[r.series](r.series.md)* can be\nused instead of *r.patch*.\n\n### PERFORMANCE\n\nBy specifying the number of parallel processes with **nprocs** option,\n*r.patch* can run significantly faster, see benchmarks below.\n\n![benchmark for number of cells](r_patch_benchmark_size.png)\n![benchmark for memory size](r_patch_benchmark_memory.png)  \n*Figure: Benchmark on the left shows execution time for different number\nof cells, benchmark on the right shows execution time for different\nmemory size for 5000x5000 raster. See benchmark scripts in source code.\n(Intel Core i9-10940X CPU @ 3.30GHz x 28)*\n\nTo reduce the memory requirements to minimum, set option **memory** to\nzero. To take advantage of the parallelization, GRASS needs to\ncompiled with OpenMP enabled.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of raster maps to be patched together",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for resultant raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_patch(input,  output,  nprocs=0,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.patch.md;xml:interface-description",
+      "token_estimate": 2352,
+      "tool": "r.patch"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.clump* finds all areas of contiguous cell category values (connected\ncomponents) in the input raster map. NULL values in the input are\nignored. It assigns a unique category value to each such area (\"clump\")\nin the resulting output raster map.\n\nCategory distinctions in the input raster map are preserved. This means\nthat if distinct category values are adjacent, they will NOT be clumped\ntogether. The user can run *[r.reclass](r.reclass.md)* prior to\n*r.clump* to recategorize cells and reassign cell category values.\n\n*r.clump* can also perform \"fuzzy\" clumping where neighboring cells that\nare not identical but similar to each other are clumped together. Here,\nthe spectral distance between two cells is scaled to the range \\[0, 1\\]\nand compared to the *threshold* value. Cells are clumped together if\ntheir spectral distance is \u2264 *threshold*. The result is very sensitive\nto this *threshold* value, a recommended start value is 0.01, then\nincreasing or decreasing this value according to the desired output.\nOnce a suitable threshold has been determined, noise can be reduced by\nmerging small clumps with the *minsize* option.\n\n*r.clump* can also use multiple raster maps of any kind (CELL, FCELL,\nDCELL) as input. In this case, the spectral distance between cells is\nused to determine the similarity of two cells. This means that input\nmaps must be metric: the difference cell 1 - cell 2 must make sense.\nCategorical maps, e.g. land cover, can not be used in this case.\nExamples for valid input maps are satellite imagery, vegetation indices,\nelevation, climatic parameters etc.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=lakes -p\n\n# report sizes by waterbody type\nr.report lakes units=h\n\n# clump per raster polygon\nr.clump lakes out=lakes_individual\n\n# report sizes by individual waterbody\nr.report lakes_individual units=h",
+        "g.region raster=lsat7_2002_10 -p\nr.clump in=lsat7_2002_10,lsat7_2002_20,lsat7_2002_30,lsat7_2002_40,lsat7_2002_50,lsat7_2002_70 \\\n        out=lsat7_2002_clump threshold=0.045\n\n# reduce noise\nr.clump in=lsat7_2002_10,lsat7_2002_20,lsat7_2002_30,lsat7_2002_40,lsat7_2002_50,lsat7_2002_70 \\\n        out=lsat7_2002_clump_min10 threshold=0.045 minsize=10"
+      ],
+      "flags": [
+        "-d  Clumps are also traced along diagonal neighboring cells",
+        "-g"
+      ],
+      "notes": "By default, the resulting clumps are connected only by their four direct\nneighbors (left, right, top, bottom). The *-d* flag activates also\ndiagonal clump tracing.\n\n*r.clump* works properly with raster map that contains only \"fat\" areas\n(more than a single cell in width). Linear elements (lines that are a\nsingle cell wide) may or may not be clumped together depending on the\ndirection of the line - horizontal and vertical lines of cells are\nconsidered to be contiguous, but diagonal lines of cells are not\nconsidered to be contiguous and are broken up into separate clumps\nunless the *-d* flag is used.\n\nA random color table and other support files are generated for the\noutput raster map.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Minimum clump size in cells",
+          "name": "minsize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "0",
+          "description": "Threshold to identify similar cells",
+          "name": "threshold",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Title for output raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_clump(input,  output=None,  title=None,  threshold=0,  minsize=1,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.clump.md;xml:interface-description",
+      "token_estimate": 1106,
+      "tool": "r.clump"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\nA true vector tracing of the area edges might appear blocky, since the\nvectors outline the edges of raster data that are stored in rectangular\ncells. To produce a better-looking vector map, *r.to.vect* smoothes the\ncorners of the vector data as they are being extracted. At each change\nin direction (i.e., each corner), the two midpoints of the corner cell\n(half the cell's height and width) are taken, and the line segment\nconnecting them is used to outline this corner in the resultant vector\nmap. (The cell's cornermost node is ignored.) Because vectors are\nsmoothed by this program, the resulting vector map will not be \"true\" to\nthe raster map from which it was created. The user should check the\nresolution of the geographic region (and the original data) to estimate\nthe possible error introduced by smoothing.\n\n*r.to.vect* extracts only area edges from the named raster input file.\nIf the raster map contains other data (i.e., line edges, or point data)\nthe output may be wrong.\n\nBy default, area centroids are often located close to boundaries and not\nin the middle of an area. Centroids can be more centrally located with\nthe *-c* flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\n# random sampling of points (note that r.random also writes vector points)\nr.random elevation raster_output=elevrand1000 n=1000\nr.to.vect input=elevrand1000 output=elevrand1000 type=point\n# univariate statistics of sample points\nv.univar elevrand1000 column=value type=point\n# compare to univariate statistics on original full raster map\nr.univar elevation",
+        "g.region raster=elevation -p\nr.watershed elev=elevation stream=elev.streams thresh=50000\nr.to.vect -s input=elev.streams output=elev_streams type=line\n# drop \"label\" column which is superfluous in this example\nv.db.dropcolumn map=elev_streams column=label\nv.db.renamecolumn map=elev_streams column=value,basin_id\n# report length per basin ID\nv.report map=elev_streams option=length units=meters sort=asc"
+      ],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 1235,
+      "tool": "r.to.vect"
+    },
+    {
+      "alternatives": [
+        "v.import \u2014 modern vector import wrapper",
+        "v.in.ogr \u2014 low-level vector OGR import"
+      ],
+      "constraints": [],
+      "description": "*r.import* imports a map or selected bands from a GDAL raster datasource\ninto the current project (previously called location) and mapset. If the\ncoordinate reference system (CRS) of the input does not match the CRS of\nthe project, the input is reprojected into the current project. If the\nCRS of the input does match the CRS of the project, the input is\nimported directly with [r.in.gdal](r.in.gdal.md).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# set computational region to e.g. 10m elevation model:\ng.region raster=elevation -p\n\n# Import with reprojection on the fly. Recommended parameters:\n# resample   Resampling method to use for reprojection - bilinear\n# extent     Output raster map extent - region: extent of current region\n# resolution Resolution of output raster map\n#  - region: current region resolution - limit to g.region setting from above\nr.import input=n35_w079_1arc_v3.tif output=srtmv3_resamp10m resample=bilinear \\\n  extent=region resolution=region title=\"SRTM V3 resampled to 10m resolution\"\n\n# beautify colors:\nr.colors srtmv3_resamp10m color=elevation",
+        "# download selected Bioclim data (2.5 arc-minutes resolution)\n# optionally tiles are available for the 30 arc-sec resolution\nwget https://geodata.ucdavis.edu/climate/worldclim/1_4/grid/cur/bio_2-5m_bil.zip\n\n# extract BIO1 from package (BIO1 = Annual Mean Temperature):\nunzip bio_2-5m_bil.zip bio1.bil bio1.hdr\n\n# prior to import, fix broken WorldClim extent using GDAL tool\ngdal_translate -a_ullr -180 90 180 -60 bio1.bil bio1_fixed.tif\n\n# set computational region to North Carolina, 4000 m target pixel resolution\ng.region -d res=4000 -ap\n\n# subset to current region and reproject on the fly to current project CRS,\n# using -n since whole-world map is imported:\nr.import input=bio1_fixed.tif output=bioclim01 resample=bilinear \\\n         extent=region resolution=region -n\n\n# temperature data are in \u00b0C * 10\nr.info bioclim01\nr.univar -e bioclim01"
+      ],
+      "flags": [
+        "-e  Estimate resolution only",
+        "-n  Do not perform region cropping optimization",
+        "-l  Force Lat/Lon maps to fit into geographic coordinates (90N,S; 180E,W)",
+        "-o  Assume that the dataset has the same coordinate reference system (CRS) as the current project"
+      ],
+      "notes": "*r.import* checks the CRS metadata of the dataset to be imported against\nthe current project's CRS. If not identical a related error message is\nshown.  \nTo override this projection check (i.e. to use current project's CRS) by\nassuming that the dataset has the same CRS as the current project the\n**-o** flag can be used. This is also useful when geodata to be imported\ndo not contain any CRS metadata at all. The user must be sure that the\nCRS is identical in order to avoid introducing data errors.\n\n### Resolution\n\n*r.import* reports the estimated target resolution for each input band.\nThe estimated resolution will usually be some floating point number,\ne.g. 271.301. In case option **resolution** is set to *estimated*\n(default), this floating point number will be used as target resolution.\nSince the target resolution should be typically the rounded estimated\nresolution, e.g. 250 or 300 instead of 271.301, flag **-e** can be used\nfirst to obtain the estimate without importing the raster bands. Then\nthe desired resolution is set with option **resolution_value** and\noption **resolution**=*value*. For latlong projects, the resolution\nmight be set to arc seconds, e.g. 1, 3, 7.5, 15, and 30 arc seconds are\ncommonly used resolutions.\n\n### Resampling methods\n\nWhen reprojecting a map to a new spatial reference system, the projected\ndata is resampled with one of four different methods: nearest neighbor,\nbilinear, bicubic interpolation or lanczos.\n\nIn the following, common use cases are:\n\n**nearest** is the simplest method and the only possible method for\ncategorical data.\n\n**bilinear** does linear interpolation and provides smoother output than\n**nearest**. **bilinear** is recommended when reprojecting a DEM for\nhydrological analysis or for surfaces where overshoots must be avoided,\ne.g. precipitation should not become negative.\n\n**bicubic** produces smoother output than **bilinear**, at the cost of\novershoots. Here, valid pixels that are adjacent to NULL pixels or edge\npixels are set to NULL.\n\n**lanczos** produces the smoothest output of all methods and preserves\ncontrast best. **lanczos** is recommended for imagery. Both **bicubic**\nand **lanczos** preserve linear features. With **nearest** or\n**bilinear**, linear features can become zigzag features after\nreprojection.\n\nIn the bilinear, bicubic and lanczos methods, if any of the surrounding\ncells used to interpolate the new cell value are NULL, the resulting\ncell will be NULL, even if the nearest cell is not NULL. This will cause\nsome thinning along NULL borders, such as the coasts of land areas in a\nDEM. The bilinear_f, bicubic_f and lanczos_f interpolation methods can\nbe used if thinning along NULL edges is not desired. These methods \"fall\nback\" to simpler interpolation methods along NULL borders. That is, from\nlanczos to bicubic to bilinear to nearest.\n\nFor explanation of the **-l** flag, please refer to the\n[r.in.gdal](r.in.gdal.md) manual.\n\nWhen importing whole-world maps the user should disable map-trimming\nwith the **-n** flag. For further explanations of **-n** flag, please\nrefer the to [r.proj](r.proj.md) manual.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Input band(s) to select (default is all bands)",
+          "name": "band",
+          "options": [],
+          "required": false,
+          "type": "int | list[int] | str"
+        },
+        {
+          "default": "input",
+          "description": "Output raster map extent",
+          "name": "extent",
+          "options": [
+            "input",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of GDAL dataset to be imported",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "nearest",
+          "description": "Resampling method to use for reprojection",
+          "name": "resample",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic",
+            "lanczos",
+            "bilinear_f",
+            "bicubic_f",
+            "lanczos_f"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "estimated",
+          "description": "Resolution of output raster map (default: estimated)",
+          "name": "resolution",
+          "options": [
+            "estimated",
+            "value",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Resolution of output raster map (use with option resolution=value)",
+          "name": "resolution_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Title for resultant raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_import(input,  band=None,  memory=300,  output=None,  resample=\"nearest\",  extent=\"input\",  resolution=\"estimated\",  resolution_value=None,  title=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.import.md;xml:interface-description",
+      "token_estimate": 2076,
+      "tool": "r.import"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "This program combines three raster maps to form a composite RGB map. For\neach input map layer, the corresponding component from the map's color\ntable is used (e.g. for the red map, the red component is used, and so\non). In general, the maps should use a grey-scale color table.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=lsat7_2002_10\nr.composite blue=lsat7_2002_10 green=lsat7_2002_20 red=lsat7_2002_30 \\\n            output=lsat7_2002_rgb",
+        "r.composite -d red=elevation.r green=elevation.g blue=elevation.b \\\n            output=elev.composite"
+      ],
+      "flags": [
+        "-d  Dither",
+        "-c  Use closest color"
+      ],
+      "notes": "The default number of intensity levels for each component is 32,\nresulting in a total of 32768 possible colors (equivalent to 15 bits per\npixel). If significantly more levels than this are used, not only will\n*r.composite* take longer to run, but displaying the resulting layer\nwith *[d.rast](d.rast.md)* will also be significantly slower.\n\nFloyd-Steinberg dithering is optionally used with the **-d** flag.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of raster map to be used for <blue>",
+          "name": "blue",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name of raster map to be used for <green>",
+          "name": "green",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Number of levels to be used for <blue>",
+          "name": "level_blue",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Number of levels to be used for <green>",
+          "name": "level_green",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Number of levels to be used for <red>",
+          "name": "level_red",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "32",
+          "description": "Number of levels to be used for each component",
+          "name": "levels",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of raster map to be used for <red>",
+          "name": "red",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_composite(red,  green,  blue,  levels=32,  level_red=None,  level_green=None,  level_blue=None,  output,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.composite.md;xml:interface-description",
+      "token_estimate": 592,
+      "tool": "r.composite"
+    }
+  ],
+  "omissions": [],
+  "tokens": 7362,
+  "tool": null
+}

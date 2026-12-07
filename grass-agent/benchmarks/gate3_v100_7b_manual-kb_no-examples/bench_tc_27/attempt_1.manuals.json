@@ -1,0 +1,544 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.drain* traces a flow through a least-cost path in an elevation model\nor cost surface. For cost surfaces, a movement direction map must be\nspecified with the **direction** option and the **-d** flag to trace a\nflow path following the given directions. Such a movement direction map\ncan be generated with *[r.walk](r.walk.md)*, *[r.cost](r.cost.md)*,\n*[r.slope.aspect](r.slope.aspect.md)* or *[r.watershed](r.watershed.md)*\nprovided that the direction is in degrees, measured counterclockwise\nfrom east.\n\nThe **output** raster map will show one or more least-cost paths between\neach user-provided location(s) and the minima (low category values) in\nthe raster **input** map. If the **-d** flag is used the output\nleast-cost paths will be found using the direction raster map. By\ndefault, the **output** will be an integer CELL map with category 1\nalong the least cost path, and null cells elsewhere.\n\nWith the **-c** (*copy*) flag, the input raster map cell values are\ncopied verbatim along the path. With the **-a** (*accumulate*) flag, the\naccumulated cell value from the starting point up to the current cell is\nwritten on output. With either the **-c** or the **-a** flags, the\n**output** map is created with the same cell type as the **input**\nraster map (integer, float or double). With the **-n** (*number*) flag,\nthe cells are numbered consecutively from the starting point to the\nfinal point. The **-c**, **-a**, and **-n** flags are mutually\nincompatible.\n\nFor an elevation surface, the path is calculated by choosing the steeper\n\"slope\" between adjacent cells. The slope calculation accurately\naccounts for the variable scale in lat-lon projections. For a cost\nsurface, the path is calculated by following the movement direction\nsurface back to the start point given in *[r.walk](r.walk.md)* or\n*[r.cost](r.cost.md)*. The path search stops as soon as a region border\nor a neighboring NULL cell is encountered, because in these cases the\ndirection can not be determined (the path could continue outside the\ncurrent region).\n\nThe **start_coordinates** parameter consists of map E and N grid\ncoordinates of a starting point. Each x,y pair is the easting and\nnorthing (respectively) of a starting point from which a least-cost\ncorridor will be developed. The **start_points** parameter can take\nmultiple vector maps containing additional starting points. Up to 1024\nstarting points can be input from a combination of the\n**start_coordinates** and **start_points** parameters.\n\n### Explanation of output values\n\nConsider the following example:\n\n```sh\nInput:                          Output:\n  ELEVATION SURFACE               LEAST COST PATH\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 19. 20. 18. 19. 16. 15. 15.    .   .   .   .   .   .   .   .\n. .  ---  . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 20| 19| 17. 16. 17. 16. 16.    .   . 1 . 1 . 1 .   .   .   .\n. .  ---  . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 18. 18. 24. 18. 15. 12. 11.    .   .   .   .   . 1 .   .   .\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 22. 16. 16. 18. 10. 10. 10.    .   .   .   .   . 1 .   .   .\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 17. 15. 15. 15. 10. 8 . 8 .    .   .   .   .   .   . 1 .   .\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 24. 16. 8 . 7 . 8 . 0 . 12.    .   .   .   .   .   . 1 .   .\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n. 17. 9 . 8 . 7 . 8 . 6 . 12.    .   .   .   .   .   .   .   .\n. . . . . . . . . . . . . . .    . . . . . . . . . . . . . . .\n```\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "v.in.ascii input=- output=start format=point separator=comma <<EOF\n638667.15686275,220610.29411765\n638610.78431373,220223.03921569\nEOF",
+        "r.drain input=elev_lid792_1m output=drain_path drain=drain start_points=start"
+      ],
+      "flags": [
+        "-c  Copy input cell values on output",
+        "-a  Accumulate input values along the path",
+        "-n  Count cell numbers along the path",
+        "-d  The input raster map is a cost surface (direction surface must also be specified)"
+      ],
+      "notes": "If no direction input map is given, *r.drain* currently finds only the\nlowest point (the cell having the smallest category value) in the input\nfile that can be reached through directly adjacent cells that are less\nthan or equal in value to the cell reached immediately prior to it;\ntherefore, it will not necessarily reach the lowest point in the input\nfile. It currently finds *pits* in the data, rather than the lowest\npoint in the entire input map. The *[r.fill.dir](r.fill.dir.md)*,\n*[r.terraflow](r.terraflow.md)*, and *[r.basins.fill](r.basins.fill.md)*\nmodules can be used to fill in subbasins prior to processing with\n*r.drain*.\n\n*r.drain* will not give sane results at the region boundary. On outer\nrows and columns bordering the edge of the region, the flow direction is\nalways directly out of the map. In this case, the user could try\nadjusting the region extents slightly with *g.region* to allow\nadditional outlet paths for *r.drain*.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of input movement direction map associated with the cost surface",
+          "name": "direction",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output drain vector map",
+          "name": "drain",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation or cost surface raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of starting point(s) (E,N)",
+          "name": "start_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting vector points map(s)",
+          "name": "start_points",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_drain(input,  direction=None,  output,  drain=None,  start_coordinates=None,  start_points=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.drain.md;xml:interface-description",
+      "token_estimate": 1765,
+      "tool": "r.drain"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "r.watershed elev=elevation.dem stream=rwater.stream\n  r.to.vect -v in=rwater.stream out=rwater_stream",
+        "MAP=rwater.accum\n  r.watershed elev=elevation.dem accum=$MAP\n\n  eval `r.univar -g \"$MAP\"`\n  stddev_x_2=`echo $stddev | awk '{print $1 * 2}'`\n  stddev_div_2=`echo $stddev | awk '{print $1 / 2}'`\n\n  r.colors $MAP col=rules << EOF\n    0% red\n    -$stddev_x_2 red\n    -$stddev yellow\n    -$stddev_div_2 cyan\n    -$mean_of_abs blue\n    0 white\n    $mean_of_abs blue\n    $stddev_div_2 cyan\n    $stddev yellow\n    $stddev_x_2 red\n    100% red\n  EOF"
+      ],
+      "flags": [
+        "-s  SFD: single flow direction, MFD: multiple flow direction",
+        "-4  Allow only horizontal and vertical flow of water",
+        "-m  Only needed if memory requirements exceed available RAM; see manual on how to calculate memory requirements",
+        "-a  See manual for a detailed description of flow accumulation output",
+        "-b  Flow direction in flat areas is modified to look prettier"
+      ],
+      "notes": "Without flag **-m** set, the entire analysis is run in memory maintained\nby the operating system. This can be limiting, but is very fast. Setting\nthis flag causes the program to manage memory on disk which allows very\nlarge maps to be processed but is slower.\n\nFlag **-s** force the module to use single flow direction (SFD, D8)\ninstead of multiple flow direction (MFD). MFD is enabled by default.\n\nBy **-4** flag the user allow only horizontal and vertical flow of\nwater. Stream and slope lengths are approximately the same as outputs\nfrom default surface flow (allows horizontal, vertical, and diagonal\nflow of water). This flag will also make the drainage basins look more\nhomogeneous.\n\nWhen **-a** flag is specified the module will use positive flow\naccumulation even for likely underestimates. When this flag is not set,\ncells with a flow accumulation value that is likely to be an\nunderestimate are converted to the negative. See below for a detailed\ndescription of flow accumulation output.\n\nOption **convergence** specifies convergence factor for MFD. Lower\nvalues result in higher divergence, flow is more widely distributed.\nHigher values result in higher convergence, flow is less widely\ndistributed, becoming more similar to SFD.\n\nOption **elevation** specifies the elevation data on which entire\nanalysis is based. NULL (nodata) cells are ignored, zero and negative\nvalues are valid elevation data. Gaps in the elevation map that are\nlocated within the area of interest must be filled beforehand, e.g. with\n*[r.fillnulls](r.fillnulls.md)*, to avoid distortions. The elevation map\nneed not be sink-filled because the module uses a least-cost algorithm.\n\nOption **depression** specifies the optional map of actual depressions\nor sinkholes in the landscape that are large enough to slow and store\nsurface runoff from a storm event. All cells that are not NULL and not\nzero indicate depressions. Water will flow into but not out of\ndepressions.\n\nRaster **flow** map specifies amount of overland flow per cell. This map\nindicates the amount of overland flow units that each cell will\ncontribute to the watershed basin model. Overland flow units represent\nthe amount of overland flow each cell contributes to surface flow. If\nomitted, a value of one (1) is assumed.\n\nRaster **retention** map specifies correction factors per cell for flow\ndistribution. This map indicates the percentage of overland flow units\nleaving each cell. Values should be between zero and 100. If omitted, a\nvalue of 100 is assumed.\n\nInput Raster map or value containing the percent of disturbed land\n(i.e., croplands, and construction sites) where the raster or input\nvalue of 17 equals 17%. If no map or value is given, *r.watershed*\nassumes no disturbed land. This input is used for the RUSLE\ncalculations.\n\nOption **blocking** specifies terrain that will block overland surface\nflow. Blocking cells and streams stop the slope length for the RUSLE.\nAll cells that are not NULL and not zero indicate blocking terrain.\n\nOption **threshold** specifies the minimum size of an exterior watershed\nbasin in cells, if no flow map is input, or overland flow units when a\nflow map is given. Warning: low threshold values will dramactically\nincrease run time and generate difficult to read basin and half_basin\nresults. This parameter also controls the level of detail in the\n**stream** segments map.\n\nValue given by **max_slope_length** option indicates the maximum length\nof overland surface flow in meters. If overland flow travels greater\nthan the maximum length, the program assumes the maximum length (it\nassumes that landscape characteristics not discernible in the digital\nelevation model exist that maximize the slope length). This input is\nused for the RUSLE calculations and is a sensitive parameter.\n\nOutput **accumulation** map contains the absolute value of the amount of\noverland flow that traverses each cell. This value will be the number of\nupland cells plus one if no overland flow map is given. If the overland\nflow map is given, the value will be in overland flow units. Negative\nnumbers indicate that those cells possibly have surface runoff from\noutside of the current geographic region. Thus, any cells with negative\nvalues cannot have their surface runoff and sedimentation yields\ncalculated accurately.\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output accumulation raster map",
+          "name": "accumulation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output basins raster map",
+          "name": "basin",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map blocking overland surface flow",
+          "name": "blocking",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "5",
+          "description": "Convergence factor for MFD (1-10)",
+          "name": "convergence",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name of input depressions raster map",
+          "name": "depression",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map percent of disturbed land",
+          "name": "disturbed_land",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output drainage direction raster map",
+          "name": "drainage",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster representing amount of overland flow per cell",
+          "name": "flow",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output half basins raster map",
+          "name": "half_basin",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope length raster map",
+          "name": "length_slope",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Maximum length of surface flow in map units",
+          "name": "max_slope_length",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map with percentages for flow accumulation.",
+          "name": "retention",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope steepness raster map",
+          "name": "slope_steepness",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output stream power index a \\* tan(b)",
+          "name": "spi",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output stream segments raster map",
+          "name": "stream",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output topographic index ln(a / tan(b)) map",
+          "name": "tci",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Minimum size of exterior watershed basin",
+          "name": "threshold",
+          "options": [],
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_watershed(elevation,  depression=None,  flow=None,  disturbed_land=None,  blocking=None,  retention=None,  threshold=None,  max_slope_length=None,  accumulation=None,  tci=None,  spi=None,  drainage=None,  basin=None,  stream=None,  half_basin=None,  length_slope=None,  slope_steepness=None,  convergence=5,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.watershed.md;xml:interface-description",
+      "token_estimate": 2289,
+      "tool": "r.watershed"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.water.outlet* generates a watershed basin from a drainage direction\nmap and a set of coordinates representing the outlet point of the watershed.\n\nInput drainage direction map indicates the \"aspect\" for each cell.\nMultiplying positive values by 45 will give the direction in degrees\nthat the surface runoff will travel from that cell. The value -1\nindicates that the cell is a depression area. Other negative values\nindicate that surface runoff is leaving the boundaries of the current\ngeographic region. The absolute value of these negative cells indicates\nthe direction of flow. This raster map is generated from\n*[r.watershed](r.watershed.md)*.\n\nOutput raster map values of one (1) indicate the watershed basin. Values\nof zero (0) are not in the watershed basin.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "In the context of this program, a watershed basin is the region upstream\nof an outlet point. Thus, if the user chooses an outlet point on a hill\nslope, the resulting map will be a thin sliver of land representing the\noverland slope uphill of the point.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Coordinates of outlet point",
+          "name": "coordinates",
+          "options": [],
+          "required": true,
+          "type": "east,north"
+        },
+        {
+          "default": null,
+          "description": "Name of input drainage direction map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output watershed basin map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_water_outlet(input,  output,  coordinates,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.water.outlet.md;xml:interface-description",
+      "token_estimate": 463,
+      "tool": "r.water.outlet"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "**r.horizon** computes the angular height of terrain horizon in radians.\nIt reads a raster of elevation data and outputs the horizon outline in\none of two modes:\n\n- point: as a series of horizon heights in the specified directions from\n  the given point(s). The results are written to the stdout.\n- raster: in this case the output is one or more raster maps, with each\n  point in a raster giving the horizon height in a specific direction.\n  One raster is created for each direction.\n\nThe directions are given as azimuthal angles (in degrees), with the\nangle starting with 0 towards East and moving counterclockwise (North is\n90, etc.). The calculation takes into account the actual projection, so\nthe angles are corrected for direction distortions imposed by it. The\ndirections are thus aligned to those of the geographic projection and\nnot the coordinate system given by the rows and columns of the raster\nmap. This correction implies that the resulting cardinal directions\nrepresent true orientation towards the East, North, West and South. The\nonly exception of this feature is x,y coordinate system, where this\ncorrection is not applied.\n\nUsing the **-c** flag, the azimuthal angles will be printed in compass\norientation (North=0, clockwise).\n\nActivating the **-l** flag allows additionally printing the distance to\neach horizon angle.\n\n### Input parameters\n\nThe *elevation* parameter is an input elevation raster map. If the\nbuffer options are used (see below), this raster should extend over the\narea that accommodate the presently defined region plus defined buffer\nzones.\n\nThe *step* parameter gives the angle step (in degrees) between\nsuccessive azimuthal directions for the calculation of the horizon.\nThus, a value of 5 for the *step* will give a total of 360/5=72\ndirections (72 raster maps if used in the raster map mode).\n\nThe *start* parameter gives the angle start (in degrees) for the\ncalculation of the horizon. The default value is 0 (East with North\nbeing 90 etc.).\n\nThe *end* parameter gives the angle end (in degrees) for the calculation\nof the horizon. The end point is omitted! So for example if we run\nr.horizon with step=10, start=30 and end=70 the raster maps generated by\nr.horizon will be only for angles: 30, 40, 50, 60. The default value is\n360.\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\nr.horizon elevation=elevation direction=215 step=0 bufferzone=200 \\\n    coordinates=638871.6,223384.4 maxdistance=5000",
+        "r.horizon elevation=elevation direction=90 step=5 bufferzone=200 \\\n    coordinates=638871.6,223384.4 maxdistance=5000 file=horizon.csv"
+      ],
+      "flags": [
+        "-l  Include horizon distance in the plain output",
+        "-d  Write output in degrees (default is radians)",
+        "-c  Write output in compass orientation (default is CCW, East=0)"
+      ],
+      "notes": "### Method\n\nThe calculation method is based on the method used in **r.sun** to\ncalculate shadows. It starts at a very shallow angle and walks along the\nline of sight and asks at each step whether the line of sight \"hits\" the\nterrain. If so, the angle is increased to allow the line of sight to\npass just above the terrain at that point. This is continued until the\nline of sight reaches a height that is higher than any point in the\nregion or until it reaches the border of the region (see also the\n*bufferzone,e_buff*, *n_buff*, *s_buff*, and *w_buff*). The number of\nlines of sight (azimuth directions) is determined from the *direction*\nand *step* parameters. The method takes into account the curvature of\nthe Earth whereby remote features will seem to be lower than they\nactually are. It also accounts for the changes of angles towards\ncardinal directions caused by the projection (see above).\n\nThe output with the **-d** flag is azimuth degree (-90 to 90, where 0 is\nparallel with the focal cell).\n\nAll horizon values are positive (or zero). While negative values are in\ntheory possible, **r.horizon** currently does not support them.\n\n### Performance\n\nParallel processing is implemented for the raster mode. To enable\nparallel processing, the user can specify the number of threads to be\nused with the **nprocs** parameter. Figures below show benchmark results\nrunning on Intel\u00ae Core\u2122 i5-13600K CPU @ 3.5GHz. See benchmark scripts in\nthe source code for more details.\n\nThe iterations of the algorithm used in **r.horizon** depends on the\ntopography. As a result, the benchmark results may vary depending on the\ntopography of the study area.\n\n![time for r.horizon with different map sizes](rhorizon_raster_time.png)\n![speedup for r.horizon with different map sizes](rhorizon_raster_speedup.png)\n![efficiency for r.horizon with different map sizes](rhorizon_raster_efficiency.png)  \n*Figure: Benchmark shows execution time, parallel speedup and efficiency\nfor different numbers of cells (1M, 2M, 4M, and 8M).*",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer around the present region",
+          "name": "bufferzone",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Coordinate(s) for which you want to calculate the horizon",
+          "name": "coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Direction in which you want to know the horizon height",
+          "name": "direction",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "1.0",
+          "description": "Sampling distance step coefficient (0.5-1.5)",
+          "name": "distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer eastward the present region",
+          "name": "e_buff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "360.0",
+          "description": "End angle for multidirectional horizon [degrees]",
+          "name": "end",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "-",
+          "description": "Name of file for output (use output=- for stdout)",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "The maximum distance to consider when finding the horizon height",
+          "name": "maxdistance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer northward the present region",
+          "name": "n_buff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output basename raster map(s)",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer southward the present region",
+          "name": "s_buff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0.0",
+          "description": "Start angle for multidirectional horizon [degrees]",
+          "name": "start",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Angle step size for multidirectional horizon [degrees]",
+          "name": "step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "For horizon rasters, read from the DEM an extra buffer westward the present region",
+          "name": "w_buff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_horizon(elevation,  direction=None,  step=None,  start=0.0,  end=360.0,  bufferzone=None,  e_buff=None,  w_buff=None,  n_buff=None,  s_buff=None,  maxdistance=None,  output=None,  coordinates=None,  distance=1.0,  format=\"plain\",  file=\"-\",  nprocs=0,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.horizon.md;xml:interface-description",
+      "token_estimate": 2063,
+      "tool": "r.horizon"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.basins.fill* generates a raster map layer depicting subbasins, based\non input raster map layers for the coded stream network (where each\nchannel segment has been \"coded\" with a unique category value) and for\nthe ridges within a given watershed. The raster map layer depicting\nridges should include the ridge which defines the perimeter of the\nwatershed. The coded stream network can be generated as part of the\n*[r.watershed](r.watershed.md)* program, but the map layer of ridges\nwill need to be created by hand (for example, through digitizing done in\n*[wxGUI vector digitizer](wxGUI.vdigit.md)*).\n\nThe resulting output raster map layer will code the subbasins with\ncategory values matching those of the channel segments passing through\nthem. A user-supplied number of passes through the data is made in an\nattempt to fill in these subbasins. If the resulting map layer from this\nprogram appears to have holes within a subbasin, the program should be\nrerun with a higher number of passes.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "The current geographic region setting is ignored. Instead, the\ngeographic region for the entire input stream's map layer is used.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input coded stream network raster map",
+          "name": "cnetwork",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Number of passes through the dataset",
+          "name": "number",
+          "options": [],
+          "required": true,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input thinned ridge network raster map",
+          "name": "tnetwork",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_basins_fill(cnetwork,  tnetwork,  output,  number,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.basins.fill.md;xml:interface-description",
+      "token_estimate": 525,
+      "tool": "r.basins.fill"
+    }
+  ],
+  "omissions": [
+    "r.drain: EXAMPLES",
+    "r.drain: DESCRIPTION (truncated)",
+    "r.watershed: EXAMPLES",
+    "r.watershed: DESCRIPTION (truncated)",
+    "r.watershed: NOTES (truncated)",
+    "r.horizon: EXAMPLES",
+    "r.horizon: DESCRIPTION (truncated)"
+  ],
+  "tokens": 7106,
+  "tool": null
+}

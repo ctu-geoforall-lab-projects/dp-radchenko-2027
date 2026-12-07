@@ -1,0 +1,58 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "elevation is the DEM raster to use for shaded relief"
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "azimuth=315",
+          "altitude=45"
+        ],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Compute shaded relief from the elevation raster using specified sun azimuth and altitude",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_relief"
+        ],
+        "tool": "r.relief"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 293,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 670,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.relief",
+    "r.import",
+    "r.sunhours",
+    "r.sun",
+    "r.shade",
+    "r.horizon",
+    "r.resamp.rst",
+    "r.his",
+    "r.flow",
+    "r.sunmask",
+    "r.plane",
+    "r.geomorphon"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

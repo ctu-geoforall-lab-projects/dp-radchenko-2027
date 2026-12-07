@@ -1,0 +1,615 @@
+{
+  "cards": [
+    {
+      "alternatives": [
+        "r.buffer \u2014 raster buffer"
+      ],
+      "constraints": [],
+      "description": "*v.buffer* creates a buffer around features of given **type**, which\nhave a category in the given **layer**. The **tolerance** controls the\nnumber of vector segments being generated (the smaller the value, the\nmore vector segments are generated).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.buffer input=roadsmajor output=roadsmajor_buffer type=line distance=100",
+        "v.buffer input=hospitals output=hospitals_circled type=point distance=2000"
+      ],
+      "flags": [
+        "-s  Make outside corners straight",
+        "-c  Do not make caps at the ends of polylines",
+        "-t  Transfer categories and attributes"
+      ],
+      "notes": "Internal buffers for areas can be generated with negative distance\nvalues (\"inward buffer\" or \"negative buffer\" or \"shrinking\").\n\n*v.buffer* fusions the geometries of buffers by default. Categories and\nattribute table will not be transferred (this would not make sense as\none buffer geometry can be the result of many different input\ngeometries). To transfer the categories and attributes the user can set\nthe **-t** flag. This will result in buffers being cut up where buffers\nof individual input geometries overlap. Each part that is the result of\noverlapping buffers of multiple geometries will have multiple categories\ncorresponding to those geometries, and multiple buffer areas can have\nthe same category. The buffer for the input feature with category X can\nthus be retrieved by selecting all buffer areas with category X (see\nexample below).\n\nBuffers for lines and areas are generated using the algorithms from the\nGEOS library.\n\n*For advanced users:* the built-in buffer algorithm is no longer used,\nas we use GEOS instead. If GRASS was not compiled with GEOS support or\nthe [environmental variable](variables.md) `GRASS_VECTOR_BUFFER` is\ndefined, then GRASS generates buffers using the built-in buffering\nalgorithm (which is still buggy for some input data).\n\nThe options **minordistance**, **angle**, **tolerance** are kept for\nbackward compatibility and have no effect with GEOS buffering.\n\n### Corner settings\n\nThe following vector line related corners (also called \"cap\") exist:\n\n- no cap: \u00a0\u00a0\u00a0\u00a0\u00a0 ![line buffer: no cap](v_buffer_no_cap.png)\n- rounded cap: ![line buffer: rounded cap](v_buffer_rounded_cap.png)\n- square cap: ![line buffer: square cap](v_buffer_square_cap.png)\n\nBy default *v.buffer* creates rounded buffers (blue color on figure\nbelow):\n\n![v_buffer_line](v_buffer_line.png)\n\nStraight corners with caps are created using the **-s** flag (red color\non the figure below), while the **-c** flag doesn't make caps at the\nends of polylines (green color on the figure below):\n\n![v_buffer_line_s](v_buffer_line_s.png)\n\nWith a point vector map as input data, square buffers are created\ninstead of round buffers by using the **-s** flag.\n\n![v_buffer_point_s](v_buffer_point_s.png)",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "0",
+          "description": "Angle of major axis in degrees",
+          "name": "angle",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of column to use for buffer distances",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Buffer distance along major axis in map units",
+          "name": "distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Buffer distance along minor axis in map units",
+          "name": "minordistance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Scaling factor for attribute column values",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Maximum distance between theoretical arc and polygon segments as multiple of buffer (default 0.01)",
+          "name": "tolerance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_buffer(input,  layer=\"-1\",  cats=None,  where=None,  type=\"point,line,area\",  output,  distance=None,  minordistance=None,  angle=0,  column=None,  scale=1.0,  tolerance=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.buffer.md;xml:interface-description",
+      "token_estimate": 1277,
+      "tool": "v.buffer"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.overlay* allows the user to overlay two vector maps. Features in\n**ainput** can be lines or areas and are cut with areas in **binput**.\nSimple *clipping* can be performed with the **and** operator.\n\nIf areas in **ainput** are overlaid with areas in **binput**, it is\nsometimes necessary to snap areas of **binput** to those of **ainput**,\notherwise areas can go missing or many sliver areas can be created.\nSnapping is enabled by default and can be disabled by setting the\n**snap** option to a negative value. Recommended values are between\n0.00000001 and 0.0001. Using larger values for snapping can have\nundesired side-effects, but may sometimes be necessary to get a clean\noutput (see example below). In general, it is recommended to start with\na small snapping threshold, gradually increasing the threshold until the\nresult is reasonably clean. Snapping modifies only boundaries in binput,\nwhich are snapped to boundaries in ainput. Boundaries in **ainput** are\nnot modified.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# Create an empty box for overlaying to ZIP code vector map\nv.mkgrid map=box grid=1,1 position=coor coordinates=584037,201970 box=50000,50000\n\n# set region to ZIP codes and box vector maps\ng.region vector=zipcodes_wake,box -p res=100 -a\n# enlarge region a bit for \"white border\" around map in monitor\ng.region n=n+1000 s=s-1000 w=w-1000 e=e+1000 -p\nd.mon wx0",
+        "d.vect map=zipcodes_wake fill_color=0:128:0\nd.vect map=box fill_color=85:130:176\nv.overlay -t ainput=box binput=zipcodes_wake operator=and output=v_overlay_AND\nd.vect map=v_overlay_AND"
+      ],
+      "flags": [
+        "-t  Do not create attribute table"
+      ],
+      "notes": "Currently only areas in **ainput** are supported for the operators *or*\nand *xor*! See also *[v.select](v.select.md)*. The operator defines what\nkind of operation will be done. Features are written to output, if the\nresult of an operation **ainput** operator **binput** is true.\n\nIf the *first* number of the **olayer** option is greater than 0, then\nthe resulting output map has a merged attribute table in the given layer\nnumber. The original column names have a prefix (*a\\_* and *b\\_*)\ncorresponding to **ainput** and **binput** map.\n\nIf the *second* number of the **olayer** option is greater than 0, then\nthe categories of **ainput** in layer **alayer** are transferred to the\noutput layer with the second number.\n\nIf the *third* number of the **olayer** option is greater than 0, then\nthe categories of **binput** in layer *blayer* are transferred to the\noutput layer with the third number.\n\nIf **atype**=auto is given than *v.overlay* determines feature type for\n**ainput** from the first found feature.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map (A)",
+          "name": "ainput",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (vector map A)",
+          "name": "alayer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "auto",
+          "description": "Feature type (vector map A)",
+          "name": "atype",
+          "options": [
+            "line",
+            "area",
+            "auto"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map (B)",
+          "name": "binput",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (vector map B)",
+          "name": "blayer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "area",
+          "description": "Feature type (vector map B)",
+          "name": "btype",
+          "options": [
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1,0,0",
+          "description": "Output layer for new category, ainput and binput",
+          "name": "olayer",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Operator defines features written to output vector map",
+          "name": "operator",
+          "options": [
+            "and",
+            "or",
+            "not",
+            "xor"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1e-8",
+          "description": "Snapping threshold for boundaries",
+          "name": "snap",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_overlay(ainput,  alayer=\"1\",  atype=\"auto\",  binput,  blayer=\"1\",  btype=\"area\",  operator,  output,  olayer=\"1,0,0\",  snap=1e-8,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.overlay.md;xml:interface-description",
+      "token_estimate": 1160,
+      "tool": "v.overlay"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.clean* allows the user to automatically fix topology of vector maps.\nSeveral tools may be listed to be executed sequentially. In this case,\nalso the threshold parameter requires several values to be listed\naccordingly. An error map is optionally written which stores the\nerroneous geometries.\n\n### Break lines/boundaries\n\nSetting *tool=break* breaks lines/boundaries at intersections and it also\nbreaks lines/boundaries forming a collapsed loop. For example,\n0.0;1.0;0.0 is broken at 1.0.\n\nThreshold does not apply (it is ignored), use an arbitrary value (e.g.,\n0) if *v.clean* is run with several tools.\n\nHint: Breaking lines should be followed by removing duplicates, e.g.\n*v.clean ... tool=break,rmdupl*. If the *-c* flag is used with *v.clean\n... tool=break*, duplicates are automatically removed.\n\n### Remove duplicate geometry features\n\nSetting *tool=rmdupl* removes geometry features with identical coordinates.\nCategories are merged. If a point and a centroid have identical\ncoordinates, one of them will be removed if both points and centroids\nare selected with *v.clean ... type=point,centroid*. The same applies\nfor lines and boundaries.\n\nThreshold does not apply (it is ignored), use an arbitrary value (e.g.,\n0) if *v.clean* is run with several tools.\n\nThe *rmdupl* tool should be used after breaking lines and breaking\npolygons.\n\n### Remove dangles or change boundary dangles to type line\n\nA line/boundary is considered to be a dangle if no other line of given\n*type* is on at least one end node. If a dangle is formed by several\nlines, such a string of lines is taken as one dangle and line lengths\nare summarized. Setting *tool=rmdangle* deletes a dangle if the (combined)\nlength is shorter than *thresh* or *thresh* \\< 0. If the combined length\nis larger than *thresh*, nothing is deleted.\n\nThreshold has to be given as maximum line/boundary length in map units;\nfor latitude-longitude projects in degrees. Dangles shorter than\n*thresh* are removed sequentially. All dangles will be removed if\n*thresh* \\< 0.\n\nWith *thresh* \\< 0, only closed loops and lines connecting loops will\nremain. This is useful to remove all incorrect boundaries after other\ncleaning operations with *thres* is \\< 0. Areas can then be successfully\nbuilt.\n\nTo preferentially remove shortest dangles first, a first pass with a\nsmall *thresh* value can be followed by subsequent passes with higher\n*thresh* values. This can be done as one *v.clean* job by listing the\ntool several times and by defining a list of increasing *thresh* values.\n\nSetting *tool=chdangle* is similar to the *rmdangle* tool, but works only on\nboundaries and changes dangling boundaries to lines instead of removing\nthem.\n\n### Remove or change bridges connecting an area and an island or two islands\n\nA bridge is an area type connection of an island (polygon in a polygon)\nto the outer polygon. This is topologically incorrect (but OGC Simple\nFeatures allow it). Setting *tool=rmbridge* removes bridges and setting\n*tool=chbridge* changes bridges to type line:\n\n```sh\n    +-------------+             +-------------+   +-------------+\n    |            P|  P: polygon |            P|   |            P|\n    |    +---+    |  I: island  |    +---+    |   |    +---+    |\n    |    | I |    |  B: bridge  |    | I |    |   |    | I |    |\n    |    |   |    |  L: line    |    |   |    |   |    |   |    |\n    |    +-+-+    |             |    +---+    |   |    +-.-+    |\n    |      |      |             |             |   |      .      |\n    |      | B    |             |             |   |      . L    |\n    |      |      |             |             |   |      .      |\n    +------+------+             +-------------+   +-------------+\n```\n\nIslands and areas must be already clean, i.e. without dangles or small\nangles, e.g. *v.clean ... type=boundary\ntool=rmdangle,rmsa,break,rmdupl,rmbridge thresh=-1,0,0,0,0*.\n\nThreshold does not apply (it is ignored), use an arbitrary value (e.g.,\n0) if *v.clean* is run with several tools.\n\n### Snap lines to vertex in threshold\n\nSetting *tool=snap* snaps vertices to another vertex not farther away than\n*thresh*. If there is no other vertex within *thresh*, no snapping will\nbe done. The *type* option can have a strong influence on the result. A\ntoo large threshold and *type=boundary* can severely damage area\ntopology, beyond repair.\n\nThreshold gives maximum distance to another vertex in map units, for\nlatitude-longitude projects in degrees.\n\nSnapped boundaries may need to be cleaned with *break,rmdupl,rmsa*. If\nthe *-c* flag is used with *v.clean tool=snap*, the sequence of\n*break,rmdupl,rmsa* is automatically repeated after snapping until no\nmore small angles a left. Additional cleaning with e.g.\n*tool=rmdangle*may be necessary.\n\n### Remove duplicate area centroids\n\nSetting *tool=rmdac* removes duplicate area centroids that can result from\ndeleting boundaries.\n\nThreshold does not apply (it is ignored), use an arbitrary value (e.g.,\n0) if *v.clean* is run with several tools.\n\n### Break (topologically clean) areas (imported from a non topological format)\n\nSetting *tool=bpol* breaks boundaries on each point shared between 2 and\nmore areas where angles of boundary segments are different and on all\nboundary nodes (start and end points of each boundary). The *bpol* tool\nbehaves similar to *break* for boundaries, but does not break collapsed\nloops. The *bpol* tool is faster than the *break* tool but needs more\nmemory.\n\nThreshold does not apply (it is ignored), use an arbitrary value (e.g.,\n0) if *v.clean* is run with several tools.\n\nThe *bpol* tool should be followed by *rmdupl*. If the *-c* flag is used\nwith *v.clean ... tool=bpol*, duplicates are automatically removed.\n\n### Remove vertices in threshold from lines and boundaries\n\nSetting *tool=prune* simplifies lines and boundaries by removing vertices\naccording to threshold. This tool preserves area topology, areas are\nnever deleted and centroid attachment is never changed.\n*[v.generalize](v.generalize.md)* offers much more functionality for\nline simplification but does not preserve area topology.\n\n### Remove small areas\n\nSetting *tool=rmarea* removes all areas \\<= *thresh*. The longest boundary\nwith an adjacent area is removed or all boundaries if there is no\nadjacent area. Area categories are not combined when a small area is\nmerged with a larger area.\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-b  Do not build topology for the output vector",
+        "-c  Combine tools with recommended follow-up tools"
+      ],
+      "notes": "The user does **not** have to run *[v.build](v.build.md)* on the\n*output* vector, unless the *-b* flag was used. The *-b* flag affects\n**only** the *output* vector - topology is always built for *error*\nvector.",
+      "omissions": [
+        "ALTERNATIVES",
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of output map where errors are written",
+          "name": "error",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "One value for each tool; for threshold units, see each tool",
+          "name": "threshold",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": null,
+          "description": "Cleaning tool",
+          "name": "tool",
+          "options": [
+            "break",
+            "snap",
+            "rmdangle",
+            "chdangle",
+            "rmbridge",
+            "chbridge",
+            "rmdupl",
+            "rmdac",
+            "bpol",
+            "prune",
+            "rmarea",
+            "rmline",
+            "rmsa"
+          ],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "point,line,boundary,centroid,area,face,kernel",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area",
+            "face",
+            "kernel"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_clean(input,  layer=\"-1\",  type=\"point,line,boundary,centroid,area,face,kernel\",  output,  error=None,  tool,  threshold=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.clean.md;xml:interface-description",
+      "token_estimate": 2445,
+      "tool": "v.clean"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.db.addcolumn* adds one or more column(s) to the attribute table\nconnected to a given vector map. It automatically checks the connection\nfor the specified layer.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.copy vect=roadsmajor,myroads\nv.db.addcolumn myroads columns=\"slope double precision\"\nv.info -c myroads",
+        "g.copy vect=roadsmajor,myroads\nv.db.addcolumn myroads columns=\"slope double precision,myname varchar(15)\"\nv.info -c myroads"
+      ],
+      "flags": [],
+      "notes": "*v.db.addcolumn* is a front-end to *db.execute* to allow easier usage.\nThe supported types of columns depend on the database backend. However,\nall backends should support VARCHAR, INT, DOUBLE PRECISION and DATE.\n\nThe existing database connection(s) can be verified with *v.db.connect*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name and type of the new column(s) ('name type [,name type, ...]')",
+          "name": "columns",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Layer number where to add column(s)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_db_addcolumn(map,  layer=\"1\",  columns,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.db.addcolumn.md;xml:interface-description",
+      "token_estimate": 338,
+      "tool": "v.db.addcolumn"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.to.db* loads vector map features or metrics into a database table, or\nprints them (or the SQL queries used to obtain them) in a form of a\nhuman-readable report. For uploaded/printed category values '-1' is used\nfor 'no category' and 'null'/'-' if category cannot be found or multiple\ncategories were found. For line azimuths '-1' is used for closed lines\n(start equals end).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.to.db map=soils type=centroid option=cat",
+        "v.to.db map=soils type=centroid option=area columns=area_size unit=h"
+      ],
+      "flags": [
+        "-p  Print only",
+        "-h  Print header",
+        "-s  Only print SQL statements",
+        "-c  Print also totals for option length, area, or count"
+      ],
+      "notes": "Measures of lengths and areas are always reported in meters, unless the\n*unit* parameter is set. The units *miles*, *feet*, *meters* and\n*kilometers* are square for *option=area*.\n\nFeet and acre units are always reported in their common versions (i.e.\nthe International Foot, exactly 5280 feet in a mile), even when the\ncoordinate reference system's standard map unit is the US Survey foot.\n\nWhen calculating perimeters in Latitude-Longitude CRS, the geodesic\ndistance between the vertices is used.\n\nWhen using *option=coor* on a vector area map, only coordinates of\ncentroids with unique category will be reported.\n\nWhen using *option=bbox* on a vector area map with more than one feature\nper category value, the results corresponds to the bounding box of all\nfeatures of same category taken together.\n\nLine azimuth is calculated as angle from the North direction to the line\nendnode direction at the line statnode. By default it's reported in\ndecimal degrees (0-360, CW) but it also may be reported in radians with\n*unit=radians*. Azimuth value **-1** is used to report closed line with\nit's startnode and endnode being in same place. Azimuth values make\nsense only if every vector line has only one entry in database (unique\nCAT value).\n\nIf the module is apparently slow *and* the map attributes are stored in\nan external DBMS such as PostgreSQL, it is highly recommended to create\nan index on the key (category) column.\n\nUploading the vector map attributes to a database requires a table\nattached to a given input vector *layer*. The **print only** (**-p**)\nmode doesn't require a table. Use *[db.execute](db.execute.md)* or\n*[v.db.addtable](v.db.addtable.md)* to create a table if needed.\n\nUpdating the table has to be done column-wise. The *column* will be\ncreated in the table if it doesn't already exist, except when using the\n**print only** (**-p**) mode. If the *column* exists, the\n**--overwrite** flag is required to overwrite it.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of attribute column(s) to populate",
+          "name": "columns",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (write to)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Value to upload",
+          "name": "option",
+          "options": [
+            "cat",
+            "area",
+            "compact",
+            "fd",
+            "perimeter",
+            "length",
+            "count",
+            "coor",
+            "start",
+            "end",
+            "sides",
+            "query",
+            "slope",
+            "sinuous",
+            "azimuth",
+            "bbox"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column used for 'query' option",
+          "name": "query_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Query layer number or name (read from)",
+          "name": "query_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "pipe",
+          "description": "Field separator for print mode",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,boundary,centroid",
+          "description": "Feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Units",
+          "name": "units",
+          "options": [
+            "miles",
+            "feet",
+            "meters",
+            "kilometers",
+            "acres",
+            "hectares",
+            "radians",
+            "degrees"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_db(map,  layer=\"1\",  type=\"point,line,boundary,centroid\",  option,  columns,  units=None,  query_layer=\"1\",  query_column=None,  separator=\"pipe\",  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.db.md;xml:interface-description",
+      "token_estimate": 1218,
+      "tool": "v.to.db"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The *v.info* tool reports basic information about a\nvector map, including its topology status.\n\nWhen the attribute database connection is defined, the\ninformation about it is included in the JSON and *shell* outputs.\nIf the connection is not defined for the given layer,\nno fields related to attribute database are included in the output\nexcept `num_dblinks`. To work with multiple layers within one vector map or\nattribute tables connected to other layer than the first layer,\nuse *v.info* together with the *v.db.connect* tool.\n\nIf the vector map is connected to one or more attribute tables, the **-c**\nflag can be used to obtain the names and types of the attribute columns.\nThe columns are always printed for the attribute table linked to the layer\nspecified as a parameter. If the given layer is not connected to attribute table\ndatabase, the tools produces and error.\nThe current attribute database connections can be displayed or configured using\n*v.db.connect*.\n\nIf the topology information is unavailable (i.e., the vector map cannot be\nopened at level 2), the spatial extent and number of features must be\ncalculated on the fly, which may take some time with large amounts of data.\n\nFlags **-g**, **-e**, **-t** can be used to retrieve only a subset of\ninformation. Use one or more of these flags together with the *format* set to\n\"json\" or \"shell\". For example, you can retrieve non-spatial metadata with\nthe **-g** flag without calculating the spatial extent and number of features\nwhen they are unavailable (see above).\nProviding all three of these flags is the same as not providing any.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "import grass.script as gs\n\ndata = gs.parse_command(\"v.info\", map=\"geology\", flags=\"g\", format=\"json\")\nprint(data)"
+      ],
+      "flags": [
+        "-c  Column names and types are printed for the specified layer if it has an attribute table database connection",
+        "-h  Print data history instead of info",
+        "-e  Print only metadata info",
+        "-g  Print only region info",
+        "-t  Print only topology info"
+      ],
+      "notes": "For backwards compatibility reasons,\nusing flags **-g**, **-e**, **-t**, **-c**, **-h** without *format*,\nautomatically switches to the *shell* format. In the next major release, this may\nbe changed to keep the *plain* format output to best serve interactive use.\nSpecify format *shell* or *json* explicitly for scripting.\n\nFor history (**-h** flag), always use JSON output (`format=\"json\"`).\nDo not rely on parsing the *shell* format output which is currently\nfully dependent on the internal storage format. In the next major release, the\n*shell* format may be changed dramatically.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "shell",
+            "json",
+            "csv"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_info(map,  layer=\"1\",  format=None,  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.info.md;xml:interface-description",
+      "token_estimate": 917,
+      "tool": "v.info"
+    }
+  ],
+  "omissions": [
+    "v.clean: ALTERNATIVES",
+    "v.clean: EXAMPLES",
+    "v.clean: DESCRIPTION (truncated)"
+  ],
+  "tokens": 7355,
+  "tool": null
+}

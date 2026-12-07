@@ -1,0 +1,172 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=81000 (minimum 1)",
+          "expected": 1,
+          "observed": 81000,
+          "output": "distill_geonames_kde_1500m",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_geonames_kde_1500m",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "06550b2747d1ebb361aae1ce8e8a62e053cc242aeba5bcb9eb36615f5c481d7d",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "deba48d79c4c61a5411c96648a7b7a704940807018b5af83104a63cffcda3284",
+      "completion_tokens": 496,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "landuse",
+        "geonames"
+      ],
+      "latency_s": 11.33977347399923,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7175,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "v.surf.rst: DESCRIPTION (truncated)",
+        "v.surf.rst: NOTES (truncated)",
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.import: DESCRIPTION (truncated)",
+        "r.import: NOTES (truncated)",
+        "v.what.rast: EXAMPLES",
+        "v.what.rast: DESCRIPTION (truncated)",
+        "v.vol.rst: EXAMPLES",
+        "g.region: EXAMPLES",
+        "g.region: DESCRIPTION (truncated)",
+        "g.region: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_geonames_kde_1500m"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7019,
+      "react_completion_tokens": 308,
+      "react_prompt_tokens": 7780,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.surf.rst",
+        "r.import",
+        "v.kernel",
+        "v.what.rast",
+        "v.vol.rst"
+      ],
+      "seeded_layers": [
+        "landuse",
+        "geonames"
+      ],
+      "seeded_matched_layers": [
+        "landuse",
+        "geonames"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "g.region"
+          },
+          "status": "ok",
+          "tokens": 1455,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "kernel density estimation from vector points to raster"
+          },
+          "status": "ok",
+          "tokens": 401,
+          "tool": "search_modules",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "single_tool",
+  "completed_at": "2026-12-02T18:36:57+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Estimate the point density of the geonames vector points across the extent and 50-meter grid resolution of the landuse raster using a Gaussian kernel with a 1500-meter radius, saving the density surface as distill_geonames_kde_1500m.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_337",
+  "tier": 1,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

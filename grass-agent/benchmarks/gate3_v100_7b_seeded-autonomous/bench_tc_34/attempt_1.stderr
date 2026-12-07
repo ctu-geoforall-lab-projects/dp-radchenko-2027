@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/gate3_v100_7b_seeded-autonomous/bench_tc_34/attempt_1.py", line 4, in <module>
+    with grass.script.RegionManager():
+         ^^^^^
+NameError: name 'grass' is not defined

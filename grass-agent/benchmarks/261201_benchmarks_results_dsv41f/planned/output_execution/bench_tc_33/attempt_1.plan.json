@@ -1,0 +1,77 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The hospitals vector map contains point features representing hospital locations.",
+      "Rasterization uses a value of 1 to mark hospital cells.",
+      "The current GRASS computational region and resolution are used for the output rasters."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "use=val",
+          "value=1"
+        ],
+        "id": 1,
+        "inputs": [
+          "hospitals"
+        ],
+        "intent": "Rasterize hospital point features to a presence raster.",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_hospitals_raster"
+        ],
+        "tool": "v.to.rast"
+      },
+      {
+        "constraints": [
+          "metric=euclidean"
+        ],
+        "id": 2,
+        "inputs": [
+          "bench_hospitals_raster"
+        ],
+        "intent": "Calculate Euclidean distance from each cell to the nearest hospital raster cell.",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_distance"
+        ],
+        "tool": "r.grow.distance"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 911,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 671,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.distance",
+    "v.surf.rst",
+    "r.grow.distance",
+    "r.import",
+    "r.walk",
+    "v.net.distance",
+    "r.distance",
+    "v.rast.stats",
+    "v.neighbors",
+    "r.cost",
+    "v.to.rast",
+    "r.to.rast3"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

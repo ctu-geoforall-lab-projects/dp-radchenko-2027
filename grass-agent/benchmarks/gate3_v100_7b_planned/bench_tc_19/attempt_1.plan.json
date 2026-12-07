@@ -1,0 +1,74 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The elevation map contains elevation values in meters"
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "set null to values > 200"
+        ],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Filter elevation values below or equal to 200 meters",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "elevation_filtered"
+        ],
+        "tool": "r.null"
+      },
+      {
+        "constraints": [
+          "create a 3D volume map based on the filtered elevation values"
+        ],
+        "id": 2,
+        "inputs": [
+          "elevation_filtered"
+        ],
+        "intent": "Create the final raster with elevation values below or equal to 200 meters",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_elevation_below_200"
+        ],
+        "tool": "r.to.rast3elev"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 217,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 584,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.null",
+    "r.to.rast3elev",
+    "r.grow.distance",
+    "r.buffer",
+    "r.relief",
+    "r.walk",
+    "r.what",
+    "r.cost",
+    "r.viewshed",
+    "r.surf.area",
+    "r.topidx",
+    "r.profile"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "fallback": true,
+  "pipeline": "planned",
+  "plan": null,
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 855,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1730,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.to.vect",
+    "r.geomorphon",
+    "v.rast.stats",
+    "r.sunhours",
+    "v.univar",
+    "v.db.univar",
+    "v.vect.stats",
+    "r.horizon",
+    "r.slope.aspect",
+    "v.extrude",
+    "v.lidar.growing",
+    "r.relief"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": false
+  }
+}

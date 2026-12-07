@@ -1,0 +1,11 @@
+{
+  "batch": 35,
+  "model": "gemini-4-argon",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "category_counts": {
+    "multi_step": 1
+  },
+  "focus_minimums": {},
+  "reasoning_effort": "medium",
+  "response": "{\n  \"cases\": [\n    {\n      \"category\": \"multi_step\",\n      \"prompt\": \"Import the staged parcels.gpkg file as a vector polygon layer named distill_parcels_imported_polys, then extract all polygons from distill_parcels_imported_polys that are crossed by or touch the streams vector lines and save them as distill_parcels_touching_streams.\",\n      \"expected_tools\": [\n        [\n          \"v.import\",\n          \"v.in.ogr\"\n        ],\n        \"v.select\"\n      ],\n      \"auxiliary_inputs\": [\n        \"parcels.gpkg\"\n      ],\n      \"outputs\": [\n        {\n          \"name\": \"distill_parcels_imported_polys\",\n          \"type\": \"vector\",\n          \"geometry\": \"area\"\n        },\n        {\n          \"name\": \"distill_parcels_touching_streams\",\n          \"type\": \"vector\",\n          \"geometry\": \"area\"\n        }\n      ]\n    }\n  ]\n}"
+}

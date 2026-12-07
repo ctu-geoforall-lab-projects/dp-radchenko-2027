@@ -1,0 +1,64 @@
+{
+  "autonomous_fallback": true,
+  "duplicate_tool_calls": 1,
+  "fallback_reason": "no_progress_stall",
+  "inspected_maps": [
+    "census"
+  ],
+  "manual_omissions": [],
+  "manual_tokens": 6483,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 217,
+  "react_prompt_tokens": 7926,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "v.select",
+    "v.extract",
+    "r.to.vect",
+    "r.import",
+    "v.vect.stats"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "v.select",
+      "v.extract",
+      "r.to.vect",
+      "r.import",
+      "v.vect.stats"
+    ],
+    "layers": [
+      "census"
+    ],
+    "manual_tokens": 6483,
+    "matched_layers": [
+      "census"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "v.select",
+      "v.extract",
+      "r.to.vect",
+      "r.import",
+      "v.vect.stats"
+    ]
+  },
+  "synthesis_completion_tokens": 847,
+  "synthesis_prompt_tokens": 6878,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "module_name": "v.extract"
+      },
+      "cached": null,
+      "canonical_key": "get_manual_card:{\"module_name\": \"v.extract\"}",
+      "observation": "Duplicate tool call rejected: get_manual_card({\"module_name\": \"v.extract\"}) was already pre-fetched in Step 0. Refer to the earlier result above or emit the final executable Python script now.",
+      "status": "duplicate",
+      "tokens": 61,
+      "tool": "get_manual_card",
+      "turn": 1
+    }
+  ]
+}

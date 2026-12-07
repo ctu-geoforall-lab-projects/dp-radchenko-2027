@@ -1,0 +1,627 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.profile* prints out distance and attributes of points/lines along a\nprofiling line. Distance is calculated from the first profiling line\ncoordinate pair or from the beginning of vector line.\nThe *buffer* (tolerance) parameter sets how far point can be located\nfrom a profiling line and still be included in the output data set.  \nThe *output* map option can be used to visually check which points are\nprofiled. The *buffer* (tolerance) setting does not affect lines. Lines\nare sampled at their crossing point with profiling line.\n\nBy default Z values are printed if input vector is a 3D map. It can be\ndisabled with the **-z** flag.  \nThe profiling line can be provided as N,E coordinate pairs or from an\ninput vector map. As a profiling line must be a single line, the user\nshould use the *profile_where* parameter to select a single line from a\nprofile input map if it contains multiple vector features.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.profile input=geonames@PERMANENT output=/home/user/NC_96_geonames.csv\\\n  separator=comma dp=3 buffer=500 profile_map=roadsmajor@PERMANENT profile_where=cat=56\n\n# Now lets see the output:\ncat NC_96_geonames.csv\nNumber,Distance,cat,GEONAMEID,NAME,ASCIINAME,ALTERNATEN,FEATURECLA,FEATURECOD,COUNTRYCOD,CC2,ADMIN1,POPULATION,ELEVATION,GTOPO30,TIMEZONE,MODIFICATI,PPLKEY,SRC_ID,MAINT_ID\n1,360.719,26881,4482019,\"New Zebulon Elementary School\",\"New Zebulon Elementary School\",\"\",\"S\",\"SCH\",\"US\",\"\",\"NC\",0,106,91,\"America/Iqaluit\",\"2006-01-15 00:00:00\",0,0,0\n2,846.806,22026,4476596,\"Little River, Township of\",\"Little River, Township of\",\"\",\"A\",\"ADMD\",\"US\",\"\",\"NC\",0,0,91,\"America/Iqaluit\",\"2006-01-15 00:00:00\",0,0,0\n3,2027.918,16681,4470608,\"Hendricks Pond\",\"Hendricks Pond\",\"\",\"H\",\"RSV\",\"US\",\"\",\"NC\",0,0,91,\"America/Iqaluit\",\"2006-01-15 00:00:00\",0,0,0\n4,2027.918,16690,4470622,\"Hendricks Dam\",\"Hendricks Dam\",\"\",\"S\",\"DAM\",\"US\",\"\",\"NC\",0,0,91,\"America/Iqaluit\",\"2006-01-15 00:00:00\",0,0,0\n5,2999.214,39338,4496159,\"Union Chapel\",\"Union Chapel\",\"\",\"\",\"\",\"US\",\"\",\"NC\",0,0,96,\"America/Iqaluit\",\"2006-01-15 00:00:00\",0,0,0\n6,3784.992,43034,4500325,\"Zebulon Airport\",\"Zebulon Airport\",\"\",\"S\",\"AIRP\",\"US\",\"\",\"NC\",0,108,98,\"America/Iqaluit\",\"2006-01-15 00:00:00\",0,0,0",
+        "# Take elevation samples\nr.profile input=elevation.dem@PERMANENT output=/home/user/elevation.profile \\\n  profile=600570.27364,4920613.41838,600348.034348,4920840.38617\n\n# Now get distance to place where river marker should be set\nv.profile input=streams@PERMANENT output=/home/user/river_profile.csv \\\n  east_north=600570.27364,4920613.41838,600348.034348,4920840.38617"
+      ],
+      "flags": [
+        "-c  Do not print column names",
+        "-z  Only affects 3D vectors"
+      ],
+      "notes": "Currently the module can profile only points and lines (including 3D\nones). Areas and other complex features are not supported. If in future\nusers can provide reasonable examples how area sampling should work and\nwhy it is important, area (or any other feature type) sampling can be\nadded.\n\nDue to bugs in GRASS native buffering algorithms, this module for now\ndepends on GEOS and will not function if GRASS is compiled without GEOS.\nThis restriction will be removed as soon as GRASS native buffer\ngeneration is fixed.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "10",
+          "description": "Buffer (tolerance) for points in map units",
+          "name": "buffer",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates for profiling line nodes",
+          "name": "coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "2",
+          "description": "Number of significant digits",
+          "name": "dp",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "csv",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for profile line and buffer output map",
+          "name": "map_output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-",
+          "description": "Path to output text file or - for stdout",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Profiling line map layer",
+          "name": "profile_layer",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Profiling line map",
+          "name": "profile_map",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions for input profile line map",
+          "name": "profile_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "pipe",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_profile(input,  type=\"point,line\",  where=None,  layer=\"1\",  output=\"-\",  separator=\"pipe\",  dp=2,  format=\"plain\",  buffer=10,  map_output=None,  coordinates=None,  profile_map=None,  profile_where=None,  profile_layer=1,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.profile.md;xml:interface-description",
+      "token_estimate": 1417,
+      "tool": "v.profile"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.geomorphon* calculates terrain forms using machine-vison technique\ncalled geomorphons.\n\n### What is geomorphon\n\n![What is geomorphon](geomorphon.png)\n\nGeomorphon is a new concept of presentation and analysis of terrain\nforms. This concept utilises 8-tuple pattern of the visibility\nneighbourhood and breaks well known limitation of standard calculus\napproach where all terrain forms cannot be detected in a single window\nsize. The pattern arises from a comparison of a focus pixel with its\neight neighbors starting from the one located to the east and continuing\ncounterclockwise producing ternary operator. For example, a tuple\n{+,-,-,-,0,+,+,+} describes one possible pattern of relative measures\n{higher, lower, lower, lower, equal, higher, higher, higher} for pixels\nsurrounding the focus pixel. It is important to stress that the\nvisibility neighbors are **not necessarily an immediate neighbors** of\nthe focus pixel in the grid, but the pixels determined from **the\nline-of-sight** principle along the eight principal directions. This\nprinciple relates surface relief and horizontal distance by means of\nso-called zenith and nadir angles along the eight principal compass\ndirections. The ternary operator converts the information contained in\nall the pairs of zenith and nadir angles into the ternary pattern\n(8-tuple). The result depends on the values of two parameters: search\nradius (L) and relief threshold (d). The search radius is the maximum\nallowable distance for calculation of zenith and nadir angles. The\nrelief threshold is a minimum value of difference between LOSs angle\n(zenith and nadir) that is considered significantly different from the\nhorizon. Two lines-of-sight are necessary due to zenith LOS only, does\nnot detect positive forms correctly.\n\nThere are 3\\*\\*8 = 6561 possible ternary patterns (8-tuples). By\nremoving all patterns that are the result of either rotation or\nreflection of other patterns, a set of 498 patterns remains, referred to\nas geomorphons. This is a comprehensive and exhaustive set of idealized\nlandforms that are independent of the size, relief, and orientation of\nthe actual landform.\n\nForm recognition depends on two free parameters: **Search radius** and\n**flatness threshold**. Using larger values of L and is tantamount to\nterrain classification from a higher and wider perspective, whereas\nusing smaller values of L and is tantamount to terrain classification\nfrom a local point of view. A character of the map depends on the value\nof L. Using small value of L results in the map that correctly\nidentifies landforms if their size is smaller than L; landforms having\nlarger sizes are broken down into components. Using larger values of L\nallows simultaneous identification of landforms on variety of sizes in\nexpense of recognition smaller, second-order forms. There are two\nadditional parameters: **skip radius** used to eliminate impact of small\nirregularities. On the contrary **flatness distance** eliminates the\nimpact of very high distance (in meters) of search radius which may not\ndetect elevation difference if this is at very far distance. Important\nespecially with low resolution DEMS.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=eu_dem_25m -p\nr.geomorphon elevation=eu_dem_25m forms=eu_dem_25m_geomorph\n\n# verify terrestrial landforms found in DEM\nr.category eu_dem_25m_geomorph\n 1  flat\n 2  peak\n 3  ridge\n 4  shoulder\n 5  spur\n 6  slope\n 7  hollow\n 8  footslope\n 9  valley\n 10 pit"
+      ],
+      "flags": [
+        "-m  Use meters to define search units (default is cells)",
+        "-e  Use extended form correction"
+      ],
+      "notes": "From computational point of view there are no limitations of input DEM\nand free parameters used in calculation. However, in practice there are\nsome issues on DEM resolution and search radius. Low resolution DEM\nespecially above 1 km per cell requires smaller than default flatness\nthreshold. On the other hand, only forms with high local elevation\ndifference will be detected correctly. It results from fact that on very\nhigh distance (of order of kilometers or higher) even relatively high\nelevation difference will be recognized as flat. For example at the\ndistance of 8 km (8 cells with 1 km resolution DEM) an relative\nelevation difference of at least 136 m is required to be noticed as\nnon-flat. Flatness distance threshold may be helpful to avoid this\nproblem.",
+      "omissions": [
+        "secondary EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Rasters containing local azimuth of the elongation",
+          "name": "azimuth",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "anglev1",
+          "description": "Comparison mode for zenith/nadir line-of-sight search",
+          "name": "comparison",
+          "options": [
+            "anglev1",
+            "anglev2",
+            "anglev2_distance"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates to profile",
+          "name": "coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "0",
+          "description": "Flatness distance, zero for none",
+          "name": "dist",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing local elongation",
+          "name": "elongation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing maximum difference between extend and central cell",
+          "name": "exposition",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing local extend (area) of the form",
+          "name": "extend",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1",
+          "description": "Flatness threshold (degrees)",
+          "name": "flat",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Most common geomorphic forms",
+          "name": "forms",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing mean relative elevation of the form",
+          "name": "intensity",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Code of binary negative patterns",
+          "name": "negative",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Code of binary positive patterns",
+          "name": "positive",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Profile output file name (\"-\" for stdout)",
+          "name": "profiledata",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Profile output format",
+          "name": "profileformat",
+          "options": [
+            "json",
+            "yaml",
+            "xml"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing difference between max and min elevation of the form extend",
+          "name": "range",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "3",
+          "description": "Outer search radius",
+          "name": "search",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0",
+          "description": "Inner search radius",
+          "name": "skip",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Code of ternary patterns",
+          "name": "ternary",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing variance of form boundary",
+          "name": "variance",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Rasters containing local width of the form",
+          "name": "width",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_geomorphon(elevation,  forms=None,  ternary=None,  positive=None,  negative=None,  intensity=None,  exposition=None,  range=None,  variance=None,  elongation=None,  azimuth=None,  extend=None,  width=None,  search=3,  skip=0,  flat=1,  dist=0,  comparison=\"anglev1\",  coordinates=None,  profiledata=None,  profileformat=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.geomorphon.md;xml:interface-description",
+      "token_estimate": 2238,
+      "tool": "r.geomorphon"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "This program outputs two or four column (with **-g**) data to stdout or\nan ASCII file. The default two column output consists of cumulative\nprofile length and raster value. The optional four column output\nconsists of easting, northing, cumulative profile length, and raster\nvalue. Profile end or \"turning\" points can be set manually with the\n**coordinates** argument. The profile resolution, or distance between\nprofile points, is obtained from the current region resolution, or can\nbe manually set with the **resolution** argument.\n\nThe **coordinates** parameter can be set to comma separated geographic\ncoordinates for profile line endpoints. Alternatively the coordinate\npairs can be piped from the text file specified by **file** option, or\nif set to \"-\", from `stdin`. In these cases the coordinate pairs should\nbe given one comma separated pair per line.\n\nThe **resolution** parameter sets the distance between each profile\npoint (resolution). The resolution must be provided in GRASS database\nunits (i.e. decimal degrees for Lat Long databases and meters for UTM).\nBy default *r.profile* uses the resolution of the current GRASS region.\n\nThe **null** parameter can optionally be set to change the character\nstring representing null values.\n\nThe optional color output (with **-c**) provides the associated GRASS colour\nvalue for each profile point. The format of the color output is controlled by\nthe **color_format** option, which can be set to hex, triplet, rgb, or hsv\ncolor formats. The default color format is triplet for plain output, and hex\nfor JSON output.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\nr.profile -g input=elevation output=profile_points.csv \\\n          coordinates=641712,226095,641546,224138,641546,222048,641049,221186",
+        "r.profile elevation resolution=1000 file=- << EOF\n641712,226095\n641546,224138\n641546,222048\n641049,221186\nEOF"
+      ],
+      "flags": [
+        "-g  Output easting and northing in first two columns of four column output",
+        "-c  Output color values for each profile point (format controlled by color_format option; default is 'triplet' for plain output, 'hex' for JSON)"
+      ],
+      "notes": "The profile resolution is measured exactly from the supplied end or\n\"turning\" point along the profile. The end of a profile segment will be\nan exact multiple of the profile resolution and will therefore not\nalways match the end point coordinates entered for the segmanet.\n\nTo extract the numbers in scripts, following parameters can be used:\n\n```sh\nr.profile input=dgm12.5 coordinates=3570631,5763556 2>/dev/null\n```\n\nThis filters out everything except the numbers.\n\nOption **units** enables to set units of the profile length output. If\nthe units are not specified, current coordinate reference system's units\nwill be used. In case of geographic CRS (latitude/longitude), meters are\nused as default unit.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Color format",
+          "name": "color_format",
+          "options": [
+            "rgb",
+            "hex",
+            "hsv",
+            "triplet"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Profile coordinate pairs",
+          "name": "coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of input file containing coordinate pairs Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "csv",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "\\\"*",
+          "description": "String representing NULL value",
+          "name": "null_value",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-",
+          "description": "Name of file for output (use output=- for stdout)",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Resolution along profile (default = current region resolution)",
+          "name": "resolution",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "comma",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Units",
+          "name": "units",
+          "options": [
+            "meters",
+            "kilometers",
+            "feet",
+            "miles"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_profile(input,  output=\"-\",  coordinates=None,  file=None,  resolution=None,  null_value=\"\\\"*,  units=None,  format=\"plain\",  color_format=None,  separator=\"comma\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.profile.md;xml:interface-description",
+      "token_estimate": 1269,
+      "tool": "r.profile"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.fill.dir* filters and generates a depressionless elevation map and a\nflow direction map from a given raster elevation map. The method adopted\nto filter the elevation map and rectify it is based on the paper titled\n\"Extracting topographic structure from digital elevation model data for\ngeographic information system analysis\" by S.K. Jenson and J.O. Domingue\n(1988).\n\nThe procedure takes an elevation layer as input and initially fills all\nthe depressions with one pass across the layer. Next, the flow direction\nalgorithm tries to find a unique direction for each cell. If the\nwatershed program detects areas with pothholes, it delineates this area\nfrom the rest of the area and once again the depressions are filled\nusing the neighborhood technique used by the flow direction routine. The\nfinal output will be a depressionless elevation layer and a unique flow\ndirection layer.\n\nThis (D8) flow algorithm performs as follows: At each raster cell the\ncode determines the slope to each of the 8 surrounding cells and assigns\nthe flow direction to the highest slope out of the cell. If there is\nmore than one equal, non-zero slope then the code picks one direction\nbased on preferences that are hard-coded into the program. If the\nhighest slope is flat and in more than one direction then the code first\ntries to select an alternative based on flow directions in the adjacent\ncells. *r.fill.dir* iterates that process, effectively propagating flow\ndirections from areas where the directions are known into the area where\nthe flow direction cannot otherwise be resolved.\n\nThe **format** parameter is the type of format at which the user wishes\nto create the flow **direction** map. The flow direction map can be\nencoded in GRASS aspect format, ANSWERS (Beasley et.al, 1982), or\nAGNPS (Young et.al, 1985) format, so that it can be readily used as\ninput to other GRASS modules or the aforementioned hydrological\nmodels. The *grass* format gives the same category values as\n*[r.slope.aspect](r.slope.aspect.md)* gives for aspect, i.e. angles in\ndegrees counter-clockwise from east in 45 degree increments. The *agnps*\nformat gives category values from 1-8, with 1 facing north and\nincreasing values in the clockwise direction. The *answers* format gives\ncategory values from 0-360 degrees, with 0 (represented as 360) facing\neast and values increasing in the counter-clockwise direction at 45\ndegree increments. In all cases, NULL (no data) values are used for\ncells where direction cannot be determined.\n\nIn case of local problems, those unfilled areas can be stored\noptionally. Each unfilled area in this maps is numbered. The **-f** flag\ninstructs the program to fill single-cell pits but otherwise to just\nfind the undrained areas and exit. With the **-f** flag set the program\nwrites an elevation map with just single-cell pits filled, a direction\nmap with unresolved problems and a map of the undrained areas that were\nfound but not filled. This option was included because filling DEMs was\noften not the best way to solve a drainage problem. These options let\nthe user get a partially-fixed elevation map, identify the remaining\nproblems and fix the problems appropriately.\n\nIn some cases it may be necessary to run *r.fill.dir* repeatedly (using\noutput from one run as input to the next run) before all of problem\nareas are filled.\n\nThe resulting depressionless elevation raster map can further be\nprocessed to derive slopes and other attributes required by other\nhydrological models.\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-f  Find unresolved areas only"
+      ],
+      "notes": "- The *r.fill.dir* module can be used not only to fill depression, but\n  also to detect water bodies or potential water bodies based on the\n  nature of the terrain and the digital elevation model used.\n- Not all depressions are errors in digital elevation models. In fact,\n  many are wetlands and as Jenkins and McCauley (2006) note careless use\n  of depression filling may lead to unintended consequences such as loss\n  of wetlands.\n- Although many hydrological algorithms require depression filling,\n  advanced algorithms such as those implemented in\n  *[r.watershed](r.watershed.md)* and *[r.sim.water](r.sim.water.md)* do\n  not require depressionless digital elevation model to work.\n- The flow direction map can be visualized with\n  *[d.rast.arrow](d.rast.arrow.md)*.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output raster map of problem areas",
+          "name": "areas",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name for output flow direction map for depressionless elevation raster map",
+          "name": "direction",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "grass",
+          "description": "Aspect direction format",
+          "name": "format",
+          "options": [
+            "agnps",
+            "answers",
+            "grass"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output depressionless elevation raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_fill_dir(input,  output,  direction,  areas=None,  format=\"grass\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.fill.dir.md;xml:interface-description",
+      "token_estimate": 1633,
+      "tool": "r.fill.dir"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.rast3elev* creates a 3D volume map based on 2D elevation and value\nraster maps. If the 2d and 3d region settings are different, the 2d\nresolution will be adjust to the 3d resolution.\n\n![How r.to.rast3elev works](r.to.rast3elev.png)  \n*How r.to.rast3elev works*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "Simple Spearfish sample data set example\n\n```sh\ng.region raster=elevation.10m -p\ng.region res=200 res3=200 t=2000 b=0 tbres=20 -p\n\n# Write the values of raster map soils based on the elevation of elevation.10m\n# to the 3D map volev\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_l and fill the lower cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_l -l\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_u and fill the upper cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_u -u\n\n# Example with multiple elevation maps."
+      ],
+      "flags": [
+        "-u  Use the input map values to fill the upper cells",
+        "-l  Use the input map values to fill the lower cells",
+        "-m  Use 3D raster mask (if exists) with input map"
+      ],
+      "notes": "The height of the 2D elevation maps will be used to verify the position\nwithin the 3D region. If the cell value of the elevation raster maps is\nlocated within the 3D region, the cell value of the appropriate 2D input\nraster maps will be written to the associated 3D cell. There are flags\nand options to fill the upper and lower 3D cells with a specific value,\nor the input raster maps values.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map(s)",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the lower cells, default is null",
+          "name": "lower",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output 3D raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "32",
+          "description": "The maximum tile size in kilo bytes. Default is 32KB.",
+          "name": "tilesize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the upper cells, default is null",
+          "name": "upper",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_rast3elev(input,  elevation,  output,  upper=None,  lower=None,  tilesize=32,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.rast3elev.md;xml:interface-description",
+      "token_estimate": 714,
+      "tool": "r.to.rast3elev"
+    }
+  ],
+  "omissions": [
+    "r.geomorphon: secondary EXAMPLES",
+    "r.fill.dir: EXAMPLES",
+    "r.fill.dir: DESCRIPTION (truncated)"
+  ],
+  "tokens": 7272,
+  "tool": null
+}

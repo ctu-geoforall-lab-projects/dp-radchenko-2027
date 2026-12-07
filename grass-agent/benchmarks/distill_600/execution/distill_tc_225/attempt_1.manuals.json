@@ -1,0 +1,642 @@
+{
+  "cards": [
+    {
+      "alternatives": [
+        "r.buffer \u2014 raster buffer"
+      ],
+      "constraints": [],
+      "description": "*v.buffer* creates a buffer around features of given **type**, which\nhave a category in the given **layer**. The **tolerance** controls the\nnumber of vector segments being generated (the smaller the value, the\nmore vector segments are generated).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.buffer input=roadsmajor output=roadsmajor_buffer type=line distance=100",
+        "v.buffer input=hospitals output=hospitals_circled type=point distance=2000"
+      ],
+      "flags": [
+        "-s  Make outside corners straight",
+        "-c  Do not make caps at the ends of polylines",
+        "-t  Transfer categories and attributes"
+      ],
+      "notes": "Internal buffers for areas can be generated with negative distance\nvalues (\"inward buffer\" or \"negative buffer\" or \"shrinking\").\n\n*v.buffer* fusions the geometries of buffers by default. Categories and\nattribute table will not be transferred (this would not make sense as\none buffer geometry can be the result of many different input\ngeometries). To transfer the categories and attributes the user can set\nthe **-t** flag. This will result in buffers being cut up where buffers\nof individual input geometries overlap. Each part that is the result of\noverlapping buffers of multiple geometries will have multiple categories\ncorresponding to those geometries, and multiple buffer areas can have\nthe same category. The buffer for the input feature with category X can\nthus be retrieved by selecting all buffer areas with category X (see\nexample below).\n\nBuffers for lines and areas are generated using the algorithms from the\nGEOS library.\n\n*For advanced users:* the built-in buffer algorithm is no longer used,\nas we use GEOS instead. If GRASS was not compiled with GEOS support or\nthe [environmental variable](variables.md) `GRASS_VECTOR_BUFFER` is\ndefined, then GRASS generates buffers using the built-in buffering\nalgorithm (which is still buggy for some input data).\n\nThe options **minordistance**, **angle**, **tolerance** are kept for\nbackward compatibility and have no effect with GEOS buffering.\n\n### Corner settings\n\nThe following vector line related corners (also called \"cap\") exist:\n\n- no cap: \u00a0\u00a0\u00a0\u00a0\u00a0 ![line buffer: no cap](v_buffer_no_cap.png)\n- rounded cap: ![line buffer: rounded cap](v_buffer_rounded_cap.png)\n- square cap: ![line buffer: square cap](v_buffer_square_cap.png)\n\nBy default *v.buffer* creates rounded buffers (blue color on figure\nbelow):\n\n![v_buffer_line](v_buffer_line.png)\n\nStraight corners with caps are created using the **-s** flag (red color\non the figure below), while the **-c** flag doesn't make caps at the\nends of polylines (green color on the figure below):\n\n![v_buffer_line_s](v_buffer_line_s.png)\n\nWith a point vector map as input data, square buffers are created\ninstead of round buffers by using the **-s** flag.\n\n![v_buffer_point_s](v_buffer_point_s.png)",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "0",
+          "description": "Angle of major axis in degrees",
+          "name": "angle",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of column to use for buffer distances",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Buffer distance along major axis in map units",
+          "name": "distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Buffer distance along minor axis in map units",
+          "name": "minordistance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Scaling factor for attribute column values",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Maximum distance between theoretical arc and polygon segments as multiple of buffer (default 0.01)",
+          "name": "tolerance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_buffer(input,  layer=\"-1\",  cats=None,  where=None,  type=\"point,line,area\",  output,  distance=None,  minordistance=None,  angle=0,  column=None,  scale=1.0,  tolerance=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.buffer.md;xml:interface-description",
+      "token_estimate": 1277,
+      "tool": "v.buffer"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.to.db* loads vector map features or metrics into a database table, or\nprints them (or the SQL queries used to obtain them) in a form of a\nhuman-readable report. For uploaded/printed category values '-1' is used\nfor 'no category' and 'null'/'-' if category cannot be found or multiple\ncategories were found. For line azimuths '-1' is used for closed lines\n(start equals end).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.to.db map=soils type=centroid option=cat",
+        "v.to.db map=soils type=centroid option=area columns=area_size unit=h"
+      ],
+      "flags": [
+        "-p  Print only",
+        "-h  Print header",
+        "-s  Only print SQL statements",
+        "-c  Print also totals for option length, area, or count"
+      ],
+      "notes": "Measures of lengths and areas are always reported in meters, unless the\n*unit* parameter is set. The units *miles*, *feet*, *meters* and\n*kilometers* are square for *option=area*.\n\nFeet and acre units are always reported in their common versions (i.e.\nthe International Foot, exactly 5280 feet in a mile), even when the\ncoordinate reference system's standard map unit is the US Survey foot.\n\nWhen calculating perimeters in Latitude-Longitude CRS, the geodesic\ndistance between the vertices is used.\n\nWhen using *option=coor* on a vector area map, only coordinates of\ncentroids with unique category will be reported.\n\nWhen using *option=bbox* on a vector area map with more than one feature\nper category value, the results corresponds to the bounding box of all\nfeatures of same category taken together.\n\nLine azimuth is calculated as angle from the North direction to the line\nendnode direction at the line statnode. By default it's reported in\ndecimal degrees (0-360, CW) but it also may be reported in radians with\n*unit=radians*. Azimuth value **-1** is used to report closed line with\nit's startnode and endnode being in same place. Azimuth values make\nsense only if every vector line has only one entry in database (unique\nCAT value).\n\nIf the module is apparently slow *and* the map attributes are stored in\nan external DBMS such as PostgreSQL, it is highly recommended to create\nan index on the key (category) column.\n\nUploading the vector map attributes to a database requires a table\nattached to a given input vector *layer*. The **print only** (**-p**)\nmode doesn't require a table. Use *[db.execute](db.execute.md)* or\n*[v.db.addtable](v.db.addtable.md)* to create a table if needed.\n\nUpdating the table has to be done column-wise. The *column* will be\ncreated in the table if it doesn't already exist, except when using the\n**print only** (**-p**) mode. If the *column* exists, the\n**--overwrite** flag is required to overwrite it.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of attribute column(s) to populate",
+          "name": "columns",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (write to)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Value to upload",
+          "name": "option",
+          "options": [
+            "cat",
+            "area",
+            "compact",
+            "fd",
+            "perimeter",
+            "length",
+            "count",
+            "coor",
+            "start",
+            "end",
+            "sides",
+            "query",
+            "slope",
+            "sinuous",
+            "azimuth",
+            "bbox"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column used for 'query' option",
+          "name": "query_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Query layer number or name (read from)",
+          "name": "query_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "pipe",
+          "description": "Field separator for print mode",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,boundary,centroid",
+          "description": "Feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Units",
+          "name": "units",
+          "options": [
+            "miles",
+            "feet",
+            "meters",
+            "kilometers",
+            "acres",
+            "hectares",
+            "radians",
+            "degrees"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_db(map,  layer=\"1\",  type=\"point,line,boundary,centroid\",  option,  columns,  units=None,  query_layer=\"1\",  query_column=None,  separator=\"pipe\",  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.db.md;xml:interface-description",
+      "token_estimate": 1218,
+      "tool": "v.to.db"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\nA true vector tracing of the area edges might appear blocky, since the\nvectors outline the edges of raster data that are stored in rectangular\ncells. To produce a better-looking vector map, *r.to.vect* smoothes the\ncorners of the vector data as they are being extracted. At each change\nin direction (i.e., each corner), the two midpoints of the corner cell\n(half the cell's height and width) are taken, and the line segment\nconnecting them is used to outline this corner in the resultant vector\nmap. (The cell's cornermost node is ignored.) Because vectors are\nsmoothed by this program, the resulting vector map will not be \"true\" to\nthe raster map from which it was created. The user should check the\nresolution of the geographic region (and the original data) to estimate\nthe possible error introduced by smoothing.\n\n*r.to.vect* extracts only area edges from the named raster input file.\nIf the raster map contains other data (i.e., line edges, or point data)\nthe output may be wrong.\n\nBy default, area centroids are often located close to boundaries and not\nin the middle of an area. Centroids can be more centrally located with\nthe *-c* flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\n# random sampling of points (note that r.random also writes vector points)\nr.random elevation raster_output=elevrand1000 n=1000\nr.to.vect input=elevrand1000 output=elevrand1000 type=point\n# univariate statistics of sample points\nv.univar elevrand1000 column=value type=point\n# compare to univariate statistics on original full raster map\nr.univar elevation",
+        "g.region raster=elevation -p\nr.watershed elev=elevation stream=elev.streams thresh=50000\nr.to.vect -s input=elev.streams output=elev_streams type=line\n# drop \"label\" column which is superfluous in this example\nv.db.dropcolumn map=elev_streams column=label\nv.db.renamecolumn map=elev_streams column=value,basin_id\n# report length per basin ID\nv.report map=elev_streams option=length units=meters sort=asc"
+      ],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 1235,
+      "tool": "r.to.vect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.segment* generates segments or points from input lines and from\npositions read from a text file or '`stdin`'. It includes the creation\nof parallel lines or points in given destination from the line.\n\nThe format is:\n\n```sh\nP <point id>   <line cat> <offset> [<side offset>]\nL <segment id> <line cat> <start offset> <end offset> [<side offset>]\n```\n\nThe offsets can be percent values of the line length. If the offsets are\nnegative, they start from the end node of the line. -0 means the end of\nthe line.\n\nThe user could send to `stdin` something like:\n\n```sh\nP 1 356 24.56\nP 2 495 12.31\nP 3 500 -12.31\nP 4 510 -20%\n...\n```\n\n(pipe or redirect from file into the command).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# extract lines from railroad map:\nv.extract input=railroads output=myrr cats=1\n\n# join segments into polyline and reassign category numbers\nv.build.polylines myrr out=myrr_pol\nv.category input=myrr_pol output=myrailroads option=add\n\n# zoom to an area of interest\ng.region vector=myrailroads -p\n\n# show line, category, direction (to find the beginning)\nd.mon wx0\nd.vect map=myrailroads display=shape,cat,dir lsize=12\n\n# extract line segment from 400m to 5000m from beginning of line 1\necho \"L 1 1 400 5000\" | v.segment input=myrailroads output=myrailroads_segl\nd.erase\nd.vect map=myrailroads\nd.vect map=myrailroads_segl col=green width=2\n\n# set node at 5000m from beginning of line 1\necho \"P 1 1 5000\" | v.segment input=myrailroads output=myrailroads_segp\nd.vect map=myrailroads_segp icon=basic/circle color=red fcolor=red size=5",
+        "v.segment input=myrailroads output=myrailroads_segl_side << EOF\nL 1 1 1000 2000 -500\nL 2 1 3000 4000 -500\nL 3 1 5000 6000 -500\nL 4 1 7000 8000 -500\nEOF\nd.erase\nd.vect map=myrailroads display=shape,dir\nd.vect -c map=myrailroads_segl_side width=2"
+      ],
+      "flags": [],
+      "notes": "A segment is only created for the first line found of the specified\ncategory.\n\nPoints are generated along the lines at the given distance(s) or\npercent(s) of the line length from the beginning or end, if offsets are\nnegative, of the vector line.\n\nThe side offset is the orthogonal distance from the line. Positive side\noffsets are to the right side of the line going forward, negative\noffsets are to the left (*d.vect* with *display=shape,dir* shows the\ndirection of vector lines). As the segment distance is measured along\nthe original line, side-offset lines will be longer than the start-end\nsegment distance for outside corners of curving lines, and shorter for\ninside corners.\n\nAll offsets are measured in map units (see \"*g.proj -p*\") or percents of\nthe line length, if followed by a % character.\n\nTo place a point in the middle of a line, 50% offset can be used or the\n*v.to.db* module may be used to find the line's length. Then half of\nthat distance can be used as the along-line offset.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector lines map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of file containing segment rules Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "rules",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_segment(input,  layer=\"1\",  output,  rules=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.segment.md;xml:interface-description",
+      "token_estimate": 1042,
+      "tool": "v.segment"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.decimate* reduces number of points in the input vector map and copies\nthem over to the output vector map. Different point decimation\ntechniques can be applied to reduce the number of points.\n\nTwo main decimation techniques are:\n\n- count-based decimation (**skip**, **preserve**, **offset** and\n  **limit** options)\n- grid-based decimation (**-g** flag)\n\nThe grid-based decimation will remove points based on:\n\n- similar z coordinates (**-z** flag and **zdiff** option)\n- same categories (**-c** flag)\n- count of points (**-f** flag and **cell_limit** option)\n\nThe grid-based decimation is currently using a 2D grid, so the points\nare placed and compared within this 2D grid. The comparison can happen\nusing z coordinates or categories. Note that although the grid is only\n2D, the module works with 3D points.\n\nThe grid-based decimation extent and resolution depend on the current\ncomputational region as set by *[g.region](g.region.md)*. As a\nconsequence, the output is limited only to computational region in this\ncase.\n\nTODO: Currently, any output is limited by the region.\n\nThe count-based decimation result highly depends on how the data are\nordered in the input. This applies especially to **offset** and\n**limit** options where the resulting shape and densities can be\nsurprising. The options **skip** and **preserve** are influenced by\norder of points in a similar way but they usually keep relative density\nof points (which may or may not be desired). On the other hand, the\ngrid-based decimation will generally result in more even density of\noutput points (see Figure 1).\n\nBesides decimation, point count can be reduced by applying different\nselections or filters, these are:\n\n- selection by category (**cats** option)\n- selection by z values (**zrange** option)",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.decimate input=points_all output=points_decimated_every_4 preserve=4",
+        "v.decimate input=points_all output=points_decimated_unique_cats layer=1 -g -c"
+      ],
+      "flags": [
+        "-g  Apply grid-based decimation",
+        "-f  Use only first point in grid cell during grid-based decimation",
+        "-c  Only one point per cat in grid cell",
+        "-z  Use z in grid decimation",
+        "-x  Do not story any categories even if they are present in input data",
+        "-b  Advantageous when handling a large number of points",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "The grid-based decimation requires all points which will be saved in\noutput to fit into the computer's memory (RAM). It is advantageous to\nhave the region only in the area with the points, otherwise unnecessary\nmemory is allocated. Higher (finer) resolutions and higher amount of\npreserved points per cell require more memory. The count-based\ndecimation has no limitation regarding the available memory.\n\nSignificant speed up can be gained using **-b** flag which disables\nbuilding of topology for the output vector map. This may limit the use\nof the vector map by some modules, but for example, this module works\nwithout topology as well.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Preserve only n points per grid cell",
+          "name": "cell_limit",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Copy only n points",
+          "name": "limit",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Skip first n points",
+          "name": "offset",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Preserve only every n-th point",
+          "name": "preserve",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Throw away every n-th point",
+          "name": "skip",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Minimal difference of z values",
+          "name": "zdiff",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Filter range for z data (min,max)",
+          "name": "zrange",
+          "options": [],
+          "required": false,
+          "type": "min,max"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_decimate(input,  layer=\"-1\",  output,  zrange=None,  cats=None,  skip=None,  preserve=None,  offset=None,  limit=None,  zdiff=None,  cell_limit=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.decimate.md;xml:interface-description",
+      "token_estimate": 1211,
+      "tool": "v.decimate"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.overlay* allows the user to overlay two vector maps. Features in\n**ainput** can be lines or areas and are cut with areas in **binput**.\nSimple *clipping* can be performed with the **and** operator.\n\nIf areas in **ainput** are overlaid with areas in **binput**, it is\nsometimes necessary to snap areas of **binput** to those of **ainput**,\notherwise areas can go missing or many sliver areas can be created.\nSnapping is enabled by default and can be disabled by setting the\n**snap** option to a negative value. Recommended values are between\n0.00000001 and 0.0001. Using larger values for snapping can have\nundesired side-effects, but may sometimes be necessary to get a clean\noutput (see example below). In general, it is recommended to start with\na small snapping threshold, gradually increasing the threshold until the\nresult is reasonably clean. Snapping modifies only boundaries in binput,\nwhich are snapped to boundaries in ainput. Boundaries in **ainput** are\nnot modified.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# Create an empty box for overlaying to ZIP code vector map\nv.mkgrid map=box grid=1,1 position=coor coordinates=584037,201970 box=50000,50000\n\n# set region to ZIP codes and box vector maps\ng.region vector=zipcodes_wake,box -p res=100 -a\n# enlarge region a bit for \"white border\" around map in monitor\ng.region n=n+1000 s=s-1000 w=w-1000 e=e+1000 -p\nd.mon wx0",
+        "d.vect map=zipcodes_wake fill_color=0:128:0\nd.vect map=box fill_color=85:130:176\nv.overlay -t ainput=box binput=zipcodes_wake operator=and output=v_overlay_AND\nd.vect map=v_overlay_AND"
+      ],
+      "flags": [
+        "-t  Do not create attribute table"
+      ],
+      "notes": "Currently only areas in **ainput** are supported for the operators *or*\nand *xor*! See also *[v.select](v.select.md)*. The operator defines what\nkind of operation will be done. Features are written to output, if the\nresult of an operation **ainput** operator **binput** is true.\n\nIf the *first* number of the **olayer** option is greater than 0, then\nthe resulting output map has a merged attribute table in the given layer\nnumber. The original column names have a prefix (*a\\_* and *b\\_*)\ncorresponding to **ainput** and **binput** map.\n\nIf the *second* number of the **olayer** option is greater than 0, then\nthe categories of **ainput** in layer **alayer** are transferred to the\noutput layer with the second number.\n\nIf the *third* number of the **olayer** option is greater than 0, then\nthe categories of **binput** in layer *blayer* are transferred to the\noutput layer with the third number.\n\nIf **atype**=auto is given than *v.overlay* determines feature type for\n**ainput** from the first found feature.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map (A)",
+          "name": "ainput",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (vector map A)",
+          "name": "alayer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "auto",
+          "description": "Feature type (vector map A)",
+          "name": "atype",
+          "options": [
+            "line",
+            "area",
+            "auto"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map (B)",
+          "name": "binput",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (vector map B)",
+          "name": "blayer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "area",
+          "description": "Feature type (vector map B)",
+          "name": "btype",
+          "options": [
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1,0,0",
+          "description": "Output layer for new category, ainput and binput",
+          "name": "olayer",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Operator defines features written to output vector map",
+          "name": "operator",
+          "options": [
+            "and",
+            "or",
+            "not",
+            "xor"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1e-8",
+          "description": "Snapping threshold for boundaries",
+          "name": "snap",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_overlay(ainput,  alayer=\"1\",  atype=\"auto\",  binput,  blayer=\"1\",  btype=\"area\",  operator,  output,  olayer=\"1,0,0\",  snap=1e-8,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.overlay.md;xml:interface-description",
+      "token_estimate": 1160,
+      "tool": "v.overlay"
+    }
+  ],
+  "omissions": [],
+  "tokens": 7144,
+  "tool": null
+}

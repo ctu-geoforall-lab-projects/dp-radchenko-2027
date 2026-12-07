@@ -1,0 +1,543 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.rast.stats* calculates basic univariate statistics from a raster map\nonly for the parts covered by the specified vector map. The vector map\nwill be rasterized according to the raster map resolution. Then\nunivariate statistics are calculated per vector category (cat) from the\nraster map and the results uploaded to the vector map attribute table. A\nnew column is generated in the attribute table for each statistic\nrequested in **method** (if not already present).\n\nThe univariate statistics include the number of raster cells counted,\nthe number of raster NULL cells counted, minimum and maximum cell\nvalues, range, average, standard deviation, variance, coefficient of\nvariation, sum, first quartile, median, third quartile, and percentile.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.copy vect=zipcodes_wake,myzipcodes_wake\n# set computational region to DEM:\ng.region raster=elevation -p\n# calculate selected DEM statistics, upload to vector map table:\nv.rast.stats myzipcodes_wake raster=elevation \\\n  column_prefix=elev method=minimum,maximum,average,range,stddev,percentile \\\n  percentile=95\n# verify results:\nv.info -c myzipcodes_wake\nv.db.select myzipcodes_wake\nv.univar myzipcodes_wake column=elev_range type=centroid"
+      ],
+      "flags": [
+        "-c  Continue if upload column(s) already exist",
+        "-d  All cells touched by the line will be set, not only those on the render path"
+      ],
+      "notes": "*v.rast.stats* is only meaningful for lines or polygons.\n\nThe module may take a long time to run if the raster region contains a\nlarge number of cells. In this case the **--verbose** flag may be used\nto track progress.\n\nThe script stops if a (prefixed) upload column is already present in the\nvector map attribute table, unless otherwise instructed with the **-c**\ncontinue flag. The column prefix will be separated from the statistic\nname with an underscore. For example with a prefix of \"`elev`\" the sum\ncolumn will be named `elev_sum`.\n\nIf a DBF database is being used, note that column names are restricted\nby the DBF specification to 10 characters. Therefore it is advised to be\neconomical in the use of the column prefix when using DBF as any\nadditional characters will be chopped off.\n\nThe script internally aligns the raster grid cells to the grid of the\nfirst input raster map.\n\nIf an area has several categories in the selected layer (equivalent to\noverlapping polygons in Simple Features), only one category will be kept\nduring the rasterization process. Statistics for the skipped categories\nwill thus be partial.\n\nFor example, if there are three areas: area 1 with cat 1, area 2 with\ncat 2, area 3 with cats 1, 2. Only one category value of area 3 will be\nused for rasterization, the other category value will be skipped. Thus\nstatistics for the used category value will be complete, while\nstatistics for the skipped category value will be incomplete.\n\nLarge amounts of system memory can be used when extended statistics\n(*first_quartile,median,third_quartile,percentile* ) are being requested\nwith a very large region setting. If the region is too large the module\nshould display memory allocation errors. Basic statistics can be\ncalculated using any size input region.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Column prefix for new attribute columns",
+          "name": "column_prefix",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "number,null_cells,minimum,maximum,range,average,stddev,variance,coeff_var,sum,first_quartile,median,third_quartile,percentile",
+          "description": "The methods to use",
+          "name": "method",
+          "options": [
+            "number",
+            "null_cells",
+            "minimum",
+            "maximum",
+            "range",
+            "average",
+            "stddev",
+            "variance",
+            "coeff_var",
+            "sum",
+            "first_quartile",
+            "median",
+            "third_quartile",
+            "percentile"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "90",
+          "description": "Percentile to calculate",
+          "name": "percentile",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map to calculate statistics from",
+          "name": "raster",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "point,line,boundary,centroid,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_rast_stats(map,  layer=\"1\",  type=\"point,line,boundary,centroid,area\",  where=None,  raster,  column_prefix,  method=\"number,null_cells,minimum,maximum,range,average,stddev,variance,coeff_var,sum,first_quartile,median,third_quartile,percentile\",  percentile=90,  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.rast.stats.md;xml:interface-description",
+      "token_estimate": 1406,
+      "tool": "v.rast.stats"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.univar* calculates the univariate statistics of one or several raster\nmap(s). This includes the number of cells counted, minimum and maximum\ncell values, range, arithmetic mean, population variance, standard\ndeviation, coefficient of variation, and sum. Statistics are calculated\nseparately for every category/zone found in the **zones** input map if\ngiven. If the **-e** extended statistics flag is given the 1st quartile,\nmedian, 3rd quartile, and given **percentile** are calculated. If the\n**format=shell** is given the results are presented in a format suitable for\nuse in a shell script. If the **format=csv** is given the results are\npresented in tabular format with the given field separator. The table\ncan immediately be converted to a vector attribute table which can then\nbe linked to a vector, e.g. the vector that was rasterized to create the\n**zones** input raster.\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-g  This flag is deprecated and will be removed in a future release. Use format=shell instead.",
+        "-e  Calculate extended statistics",
+        "-t  This flag is deprecated and will be removed in a future release. Use format=csv instead.",
+        "-r  Use the native resolution and extent of the raster map, instead of the current region"
+      ],
+      "notes": "As with most GRASS raster modules, *r.univar* operates on the raster\narray defined by the current region settings, not the original extent\nand resolution of the input map. See *[g.region](g.region.md)*, but also\n[the wiki page on the computational\nregion](https://grasswiki.osgeo.org/wiki/Computational_region#Understanding_the_impact_of_region_settings)\nto understand the impact of the region settings on the calculations.\n\nThis module can use large amounts of system memory when the **-e**\nextended statistics flag is used with a very large region setting. If\nthe region is too large the module should exit gracefully with a memory\nallocation error. Basic statistics can be calculated using any size\ninput region. Extended statistics can be calculated using\n*[r.stats.quantile](r.stats.quantile.md)*.\n\nWithout a **zones** input raster, the *r.quantile* module will be\nsignificantly more efficient for calculating percentiles with large\nmaps.\n\nFor calculating univariate statistics from a raster map based on vector\npolygon map and uploads statistics to new attribute columns, see\n*[v.rast.stats](v.rast.stats.md)*.\n\nThe **g** flag has been deprecated and replaced by the **format=shell** option.\nAlso, the **t** flag has been deprecated and replaced by the **format=csv**\noption.\n\nThe default separator will be **pipe** to maintain backward compatibility;\nhowever, if **format=csv** is given, then the default separator will be **comma**.\n\n### PERFORMANCE\n\n*r.univar* supports parallel processing using OpenMP. The user can\nspecify the number of threads to be used with the **nprocs** parameter.\nHowever, parallelization is disabled when the raster mask is set.\n\nDue to the differences in summation order, users may encounter small\nfloating points discrepancies when *r.univar* is run on very large\nraster files when different **nprocs** parameters are used. However,\nsince the work allocation among threads is static, users should expect\nto have the same results when run with the same number of threads.\n\n![benchmark for number of cells](r_univar_benchmark_size.png)  \n*Figure: Benchmark shows execution time for different number of cells\nand cores. See benchmark scripts in source code.*",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "shell",
+            "csv",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of raster map(s)",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output file (if omitted or \"-\" output to stdout)",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "90",
+          "description": "Percentile to calculate (requires extended statistics flag)",
+          "name": "percentile",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": "None",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Raster map used for zoning, must be of type CELL",
+          "name": "zones",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_univar(map,  zones=None,  output=None,  percentile=90,  nprocs=0,  separator=None,  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.univar.md;xml:interface-description",
+      "token_estimate": 1347,
+      "tool": "r.univar"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.drain* traces a flow through a least-cost path in an elevation model\nor cost surface. For cost surfaces, a movement direction map must be\nspecified with the **direction** option and the **-d** flag to trace a\nflow path following the given directions. Such a movement direction map\ncan be generated with *[r.walk](r.walk.md)*, *[r.cost](r.cost.md)*,\n*[r.slope.aspect](r.slope.aspect.md)* or *[r.watershed](r.watershed.md)*\nprovided that the direction is in degrees, measured counterclockwise\nfrom east.\n\nThe **output** raster map will show one or more least-cost paths between\neach user-provided location(s) and the minima (low category values) in\nthe raster **input** map. If the **-d** flag is used the output\nleast-cost paths will be found using the direction raster map. By\ndefault, the **output** will be an integer CELL map with category 1\nalong the least cost path, and null cells elsewhere.\n\nWith the **-c** (*copy*) flag, the input raster map cell values are\ncopied verbatim along the path. With the **-a** (*accumulate*) flag, the\naccumulated cell value from the starting point up to the current cell is\nwritten on output. With either the **-c** or the **-a** flags, the\n**output** map is created with the same cell type as the **input**\nraster map (integer, float or double). With the **-n** (*number*) flag,\nthe cells are numbered consecutively from the starting point to the\nfinal point. The **-c**, **-a**, and **-n** flags are mutually\nincompatible.\n\nFor an elevation surface, the path is calculated by choosing the steeper\n\"slope\" between adjacent cells. The slope calculation accurately\naccounts for the variable scale in lat-lon projections. For a cost\nsurface, the path is calculated by following the movement direction\nsurface back to the start point given in *[r.walk](r.walk.md)* or\n*[r.cost](r.cost.md)*. The path search stops as soon as a region border\nor a neighboring NULL cell is encountered, because in these cases the\ndirection can not be determined (the path could continue outside the\ncurrent region).\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-c  Copy input cell values on output",
+        "-a  Accumulate input values along the path",
+        "-n  Count cell numbers along the path",
+        "-d  The input raster map is a cost surface (direction surface must also be specified)"
+      ],
+      "notes": "If no direction input map is given, *r.drain* currently finds only the\nlowest point (the cell having the smallest category value) in the input\nfile that can be reached through directly adjacent cells that are less\nthan or equal in value to the cell reached immediately prior to it;\ntherefore, it will not necessarily reach the lowest point in the input\nfile. It currently finds *pits* in the data, rather than the lowest\npoint in the entire input map. The *[r.fill.dir](r.fill.dir.md)*,\n*[r.terraflow](r.terraflow.md)*, and *[r.basins.fill](r.basins.fill.md)*\nmodules can be used to fill in subbasins prior to processing with\n*r.drain*.\n\n*r.drain* will not give sane results at the region boundary. On outer\nrows and columns bordering the edge of the region, the flow direction is\nalways directly out of the map. In this case, the user could try\nadjusting the region extents slightly with *g.region* to allow\nadditional outlet paths for *r.drain*.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of input movement direction map associated with the cost surface",
+          "name": "direction",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output drain vector map",
+          "name": "drain",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation or cost surface raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of starting point(s) (E,N)",
+          "name": "start_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting vector points map(s)",
+          "name": "start_points",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_drain(input,  direction=None,  output,  drain=None,  start_coordinates=None,  start_points=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.drain.md;xml:interface-description",
+      "token_estimate": 1274,
+      "tool": "r.drain"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-s  SFD: single flow direction, MFD: multiple flow direction",
+        "-4  Allow only horizontal and vertical flow of water",
+        "-m  Only needed if memory requirements exceed available RAM; see manual on how to calculate memory requirements",
+        "-a  See manual for a detailed description of flow accumulation output",
+        "-b  Flow direction in flat areas is modified to look prettier"
+      ],
+      "notes": "Without flag **-m** set, the entire analysis is run in memory maintained\nby the operating system. This can be limiting, but is very fast. Setting\nthis flag causes the program to manage memory on disk which allows very\nlarge maps to be processed but is slower.\n\nFlag **-s** force the module to use single flow direction (SFD, D8)\ninstead of multiple flow direction (MFD). MFD is enabled by default.\n\nBy **-4** flag the user allow only horizontal and vertical flow of\nwater. Stream and slope lengths are approximately the same as outputs\nfrom default surface flow (allows horizontal, vertical, and diagonal\nflow of water). This flag will also make the drainage basins look more\nhomogeneous.\n\nWhen **-a** flag is specified the module will use positive flow\naccumulation even for likely underestimates. When this flag is not set,\ncells with a flow accumulation value that is likely to be an\nunderestimate are converted to the negative. See below for a detailed\ndescription of flow accumulation output.\n\nOption **convergence** specifies convergence factor for MFD. Lower\nvalues result in higher divergence, flow is more widely distributed.\nHigher values result in higher convergence, flow is less widely\ndistributed, becoming more similar to SFD.\n\nOption **elevation** specifies the elevation data on which entire\nanalysis is based. NULL (nodata) cells are ignored, zero and negative\nvalues are valid elevation data. Gaps in the elevation map that are\nlocated within the area of interest must be filled beforehand, e.g. with\n*[r.fillnulls](r.fillnulls.md)*, to avoid distortions. The elevation map\nneed not be sink-filled because the module uses a least-cost algorithm.\n\nOption **depression** specifies the optional map of actual depressions\nor sinkholes in the landscape that are large enough to slow and store\nsurface runoff from a storm event. All cells that are not NULL and not\nzero indicate depressions. Water will flow into but not out of\ndepressions.\n\nRaster **flow** map specifies amount of overland flow per cell. This map\nindicates the amount of overland flow units that each cell will\ncontribute to the watershed basin model. Overland flow units represent\nthe amount of overland flow each cell contributes to surface flow. If\nomitted, a value of one (1) is assumed.\n\nRaster **retention** map specifies correction factors per cell for flow\ndistribution. This map indicates the percentage of overland flow units\nleaving each cell. Values should be between zero and 100. If omitted, a\nvalue of 100 is assumed.\n\nInput Raster map or value containing the percent of disturbed land\n(i.e., croplands, and construction sites) where the raster or input\nvalue of 17 equals 17%. If no map or value is given, *r.watershed*\nassumes no disturbed land. This input is used for the RUSLE\ncalculations.\n\nOption **blocking** specifies terrain that will block overland surface\nflow. Blocking cells and streams stop the slope length for the RUSLE.\nAll cells that are not NULL and not zero indicate blocking terrain.\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output accumulation raster map",
+          "name": "accumulation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output basins raster map",
+          "name": "basin",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map blocking overland surface flow",
+          "name": "blocking",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "5",
+          "description": "Convergence factor for MFD (1-10)",
+          "name": "convergence",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name of input depressions raster map",
+          "name": "depression",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map percent of disturbed land",
+          "name": "disturbed_land",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output drainage direction raster map",
+          "name": "drainage",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster representing amount of overland flow per cell",
+          "name": "flow",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output half basins raster map",
+          "name": "half_basin",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope length raster map",
+          "name": "length_slope",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Maximum length of surface flow in map units",
+          "name": "max_slope_length",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map with percentages for flow accumulation.",
+          "name": "retention",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope steepness raster map",
+          "name": "slope_steepness",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output stream power index a \\* tan(b)",
+          "name": "spi",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output stream segments raster map",
+          "name": "stream",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output topographic index ln(a / tan(b)) map",
+          "name": "tci",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Minimum size of exterior watershed basin",
+          "name": "threshold",
+          "options": [],
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_watershed(elevation,  depression=None,  flow=None,  disturbed_land=None,  blocking=None,  retention=None,  threshold=None,  max_slope_length=None,  accumulation=None,  tci=None,  spi=None,  drainage=None,  basin=None,  stream=None,  half_basin=None,  length_slope=None,  slope_steepness=None,  convergence=5,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.watershed.md;xml:interface-description",
+      "token_estimate": 1881,
+      "tool": "r.watershed"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\nA true vector tracing of the area edges might appear blocky, since the\nvectors outline the edges of raster data that are stored in rectangular\ncells. To produce a better-looking vector map, *r.to.vect* smoothes the\ncorners of the vector data as they are being extracted. At each change\nin direction (i.e., each corner), the two midpoints of the corner cell\n(half the cell's height and width) are taken, and the line segment\nconnecting them is used to outline this corner in the resultant vector\nmap. (The cell's cornermost node is ignored.) Because vectors are\nsmoothed by this program, the resulting vector map will not be \"true\" to\nthe raster map from which it was created. The user should check the\nresolution of the geographic region (and the original data) to estimate\nthe possible error introduced by smoothing.\n\n*r.to.vect* extracts only area edges from the named raster input file.\nIf the raster map contains other data (i.e., line edges, or point data)\nthe output may be wrong.\n\nBy default, area centroids are often located close to boundaries and not\nin the middle of an area. Centroids can be more centrally located with\nthe *-c* flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\n# random sampling of points (note that r.random also writes vector points)\nr.random elevation raster_output=elevrand1000 n=1000\nr.to.vect input=elevrand1000 output=elevrand1000 type=point\n# univariate statistics of sample points\nv.univar elevrand1000 column=value type=point\n# compare to univariate statistics on original full raster map\nr.univar elevation",
+        "g.region raster=elevation -p\nr.watershed elev=elevation stream=elev.streams thresh=50000\nr.to.vect -s input=elev.streams output=elev_streams type=line\n# drop \"label\" column which is superfluous in this example\nv.db.dropcolumn map=elev_streams column=label\nv.db.renamecolumn map=elev_streams column=value,basin_id\n# report length per basin ID\nv.report map=elev_streams option=length units=meters sort=asc"
+      ],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 1235,
+      "tool": "r.to.vect"
+    }
+  ],
+  "omissions": [
+    "r.univar: EXAMPLES",
+    "r.univar: DESCRIPTION (truncated)",
+    "r.drain: EXAMPLES",
+    "r.drain: DESCRIPTION (truncated)",
+    "r.watershed: EXAMPLES",
+    "r.watershed: DESCRIPTION (truncated)",
+    "r.watershed: NOTES (truncated)"
+  ],
+  "tokens": 7144,
+  "tool": null
+}

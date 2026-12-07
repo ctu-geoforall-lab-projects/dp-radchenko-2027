@@ -1,0 +1,57 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The 'streets' vector map contains an attribute that indicates named roads, typically a column like 'name' or 'roadname'. This attribute is used to filter the features."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 1,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [
+          "Use attribute filter to select named roads"
+        ],
+        "id": 1,
+        "inputs": [
+          "streets"
+        ],
+        "intent": "Extract the named road features from the road network",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_named_roads"
+        ],
+        "tool": "v.extract"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 126,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 741,
+  "replan_count": 1,
+  "revision": 1,
+  "shortlist": [
+    "v.extract",
+    "r.import",
+    "v.net.distance",
+    "v.net.components",
+    "v.net.allpairs",
+    "v.select",
+    "v.clip",
+    "v.net.bridge",
+    "v.net.centrality",
+    "v.net.connectivity",
+    "v.net.flow",
+    "v.net.path"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

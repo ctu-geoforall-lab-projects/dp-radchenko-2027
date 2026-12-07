@@ -1,0 +1,599 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.grow.distance* generates raster maps representing the distance to the\nnearest non-null cell in the input map and/or the value of the nearest\nnon-null cell.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=streams_derived -p\nr.grow.distance input=streams_derived distance=dist_from_streams\nr.colors map=dist_from_streams color=rainbow",
+        "g.region raster=sea -p\nr.grow.distance -m input=sea distance=dist_from_sea_geodetic metric=geodesic\nr.colors map=dist_from_sea_geodetic color=rainbow"
+      ],
+      "flags": [
+        "-m  Output distances in meters instead of map units",
+        "-n  Calculate distance to nearest NULL cell"
+      ],
+      "notes": "The flag **-n** calculates the respective pixel distances to the nearest\nNULL cell.\n\nThe user has the option of specifying five different metrics which\ncontrol the geometry in which grown cells are created, (controlled by\nthe **metric** parameter): *Euclidean*, *Squared*, *Manhattan*,\n*Maximum*, and *Geodesic*.\n\nThe *Euclidean distance* or *Euclidean metric* is the \"ordinary\"\ndistance between two points that one would measure with a ruler, which\ncan be proven by repeated application of the Pythagorean theorem. The\nformula is given by:\n\n```sh\nd(dx,dy) = sqrt(dx^2 + dy^2)\n```\n\nCells grown using this metric would form isolines of distance that are\ncircular from a given point, with the distance given by the **radius**.\n\nThe *Squared* metric is the *Euclidean* distance squared, i.e. it simply\nomits the square-root calculation. This may be faster, and is sufficient\nif only relative values are required.\n\nThe *Manhattan metric*, or *Taxicab geometry*, is a form of geometry in\nwhich the usual metric of Euclidean geometry is replaced by a new metric\nin which the distance between two points is the sum of the (absolute)\ndifferences of their coordinates. The name alludes to the grid layout of\nmost streets on the island of Manhattan, which causes the shortest path\na car could take between two points in the city to have length equal to\nthe points' distance in taxicab geometry. The formula is given by:\n\n```sh\nd(dx,dy) = abs(dx) + abs(dy)\n```\n\nwhere cells grown using this metric would form isolines of distance that\nare rhombus-shaped from a given point.\n\nThe *Maximum metric* is given by the formula\n\n```sh\nd(dx,dy) = max(abs(dx),abs(dy))\n```\n\nwhere the isolines of distance from a point are squares.\n\nThe *Geodesic metric* is calculated as geodesic distance, to be used\nonly in latitude-longitude coordinate reference system. It is\nrecommended to use it along with the *-m* flag in order to output\ndistances in meters instead of map units.\n\nIf **minimum_distance** is given, all cells with a distance smaller than\n**minimum_distance** will be set to NULL.\n\nIf **maximum_distance** is given, all cells with a distance larger than\n**maximum_distance** will be set to NULL. The resultant output is\nequivalent to a buffer.\n\nIf both **minimum_distance** and **maximum_distance** are given, the\nresult will be similar to a doughnut, a restricted belt for a given\ndistance range. All cells outside this distance range will be set to\nNULL.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for distance output raster map",
+          "name": "distance",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Maximum distance threshold",
+          "name": "maximum_distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "euclidean",
+          "description": "Metric",
+          "name": "metric",
+          "options": [
+            "euclidean",
+            "squared",
+            "maximum",
+            "manhattan",
+            "geodesic"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Minimum distance threshold",
+          "name": "minimum_distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for value output raster map",
+          "name": "value",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_grow_distance(input,  distance=None,  value=None,  metric=\"euclidean\",  minimum_distance=None,  maximum_distance=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.grow.distance.md;xml:interface-description",
+      "token_estimate": 1212,
+      "tool": "r.grow.distance"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.cost* determines the cumulative cost of moving to each cell on a\n*cost surface* (the **input** raster map) from other user-specified\ncell(s) whose locations are specified by their geographic coordinate(s).\nEach cell in the original cost surface map will contain a category value\nwhich represents the cost of traversing that cell. *r.cost* will\nproduce 1) an **output** raster map in which each cell contains the\nlowest total cost of traversing the space between each cell and the\nuser-specified points (diagonal costs are multiplied by a factor that\ndepends on the dimensions of the cell) and 2) a second raster map layer\nshowing the movement direction to the next cell on the path back to the\nstart point (see [Movement Direction](#movement-direction)). This module uses the\ncurrent geographic region settings. The **output** map will be of the\nsame data format as the **input** map, integer or floating point.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "Input:\n         COST SURFACE\n       . . . . . . . . . . . . . . .\n       . 2 . 2 . 1 . 1 . 5 . 5 . 5 .\n       . . . . . . . . . . . . . . .\n       . 2 . 2 . 8 . 8 . 5 . 2 . 1 .\n       . . . . . . . . . . . . . . .\n       . 7 . 1 . 1 . 8 . 2 . 2 . 2 .\n       . . . . . . . . . . . . . . .\n       . 8 . 7 . 8 . 8 . 8 . 8 . 5 .\n       . . . . . . . . . . _____ . .\n       . 8 . 8 . 1 . 1 . 5 | 3 | 9 .\n       . . . . . . . . . . |___| . .\n       . 8 . 1 . 1 . 2 . 5 . 3 . 9 .\n       . . . . . . . . . . . . . . .\n\n\nOutput (using -k):                Output (not using -k):\n   CUMULATIVE COST SURFACE           CUMULATIVE COST SURFACE\n . . . . . . . . . . . . . . .     . . . . * * * * * . . . . . .\n . 21. 21. 20. 19. 17. 15. 14.     . 22. 21* 21* 20* 17. 15. 14.\n . . . . . . . . . . . . . . .     . . . . * * * * * . . . . . .\n . 20. 19. 22. 19. 15. 12. 11.     . 20. 19. 22* 20* 15. 12. 11.\n . . . . . . . . . . . . . . .     . . . . . . * * * * * . . . .\n . 22. 18. 17. 17. 12. 11.  9.     . 22. 18. 17* 18* 13* 11.  9.\n . . . . . . . . . . . . . . .     . . . . . . * * * * * . . . .\n . 21. 14. 13. 12.  8.  6.  6.     . 21. 14. 13. 12.  8.  6.  6.\n . . . . . . . . . .  _____. .     . . . . . . . . . . . . . . .\n . 16. 13.  8.  7.  4 | 0 | 6.     . 16. 13.  8. 7 .  4.  0.  6.\n . . . . . . . . . .  |___|. .     . . . . . . . . . . . . . . .\n . 14.  9.  8.  9.  6.  3.  8.     . 14.  9.  8. 9 .  6.  3.  8.\n . . . . . . . . . . . . . . .     . . . . . . . . . . . . . . .",
+        "g.region raster=roads -p\n  r.mapcalc \"area.one = 1\"\n  r.cost -k input=area.one output=distance start_raster=roads\n  d.rast distance\n  d.rast.num distance\n\n  #transform to metric distance from cell distance using the raster resolution:\n  r.mapcalc \"dist_meters = distance * (ewres()+nsres())/2.\"\n  d.rast dist_meters"
+      ],
+      "flags": [
+        "-k  Use the 'Knight's move'; slower, but more accurate",
+        "-n  Keep null values in output raster map",
+        "-r  Start with values in raster map",
+        "-i  Print info about disk space and memory requirements and exit",
+        "-b  Create bitmask encoded directions"
+      ],
+      "notes": "Paths from any point to the nearest starting point of *r.cost* can be\nextracted with *[r.path](r.path.md)* by using the direction output map\nof *r.cost*.\n\n### Algorithm notes\n\nThe fundamental approach to calculating minimum travel cost is as\nfollows:\n\nThe user generates a raster map indicating the cost of traversing each\ncell in the north-south and east-west directions. This map, along with a\nset of starting points are submitted to *r.cost*. The starting points\nare put into a heap of cells from which costs to the adjacent cells are\nto be calculated. The cell on the heap with the lowest cumulative cost\nis selected for computing costs to the neighboring cells. Costs are\ncomputed and those cells are put on the heap and the originating cell is\nfinalized. This process of selecting the lowest cumulative cost cell,\ncomputing costs to the neighbors, putting the neighbors on the heap and\nremoving the originating cell from the heap continues until the heap is\nempty.\n\nThe most time consuming aspect of this algorithm is the management of\nthe heap of cells for which cumulative costs have been at least\ninitially computed. *r.cost* uses a minimum heap for efficiently\ntracking the next cell with the lowest cumulative costs.\n\n*r.cost*, like most all GRASS raster programs, is also made to be run on\nmaps larger that can fit in available computer memory. As the algorithm\nworks through the dynamic heap of cells it can move almost randomly\naround the entire area. *r.cost* divides the entire area into a number\nof pieces and swaps these pieces in and out of memory (to and from disk)\nas needed. This provides a virtual memory approach optimally designed\nfor 2-D raster maps. The amount of memory to be used by *r.cost* can be\ncontrolled with the **memory** option, default is 300 MB. For systems\nwith less memory this value will have to be set to a lower value.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map containing grid cell cost information",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "0",
+          "description": "Maximum cumulative cost",
+          "name": "max_cost",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map with nearest start point",
+          "name": "nearest",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Cost assigned to null cells. By default, null cells are excluded",
+          "name": "null_cost",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map to contain movement directions",
+          "name": "outdir",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map solving equal costs",
+          "name": "solver",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of starting point(s) (E,N)",
+          "name": "start_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting vector points map",
+          "name": "start_points",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting raster points map",
+          "name": "start_raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of stopping point(s) (E,N)",
+          "name": "stop_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of stopping vector points map",
+          "name": "stop_points",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_cost(input,  output,  solver=None,  nearest=None,  outdir=None,  start_points=None,  stop_points=None,  start_raster=None,  start_coordinates=None,  stop_coordinates=None,  max_cost=0,  null_cost=None,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.cost.md;xml:interface-description",
+      "token_estimate": 2010,
+      "tool": "r.cost"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The *r.rescale.eq* program rescales the range of category values\nappearing in a raster map layer with equalized histogram. A new raster\nmap layer, and an appropriate category file and color table based upon\nthe original raster map layer, are generated with category labels that\nreflect the original category values that produced each category. This\ncommand is useful for producing representations with a reduced number of\ncategories from a raster map layer with a large range of category values\n(e.g., elevation). *Rescaled* map layers are appropriate for use in such\nGRASS commands as *[r.stats](r.stats.md)*,\n*[r.report](r.report.md)*, and *[r.coin](r.coin.md)*.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "Category values that fall beyond the input range will become NULL. This\nallows the user to select a subset of the full category value range for\nrescaling if desired. This also means that the user should know the\ncategory value range for the input raster map layer. The user can\nrequest the *r.rescale.eq* program to determine this range, or can\nobtain it using the *[r.describe](r.describe.md)* or\n*[r.info](r.info.md)* command. If the category value range is determined\nusing *r.rescale.eq*, the input raster map layer is examined, and the\nminimum and maximum non-NULL category values are selected as the input\nrange.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "The input data range to be rescaled (default: full range of input map)",
+          "name": "from",
+          "options": [],
+          "required": false,
+          "type": "min,max"
+        },
+        {
+          "default": null,
+          "description": "The name of the raster map to be rescaled",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "The resulting raster map name",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Title for new raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "The output data range",
+          "name": "to",
+          "options": [],
+          "required": true,
+          "type": "min,max"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_rescale_eq(input,  from=None,  output,  to,  title=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.rescale.eq.md;xml:interface-description",
+      "token_estimate": 591,
+      "tool": "r.rescale.eq"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.rast3elev* creates a 3D volume map based on 2D elevation and value\nraster maps. If the 2d and 3d region settings are different, the 2d\nresolution will be adjust to the 3d resolution.\n\n![How r.to.rast3elev works](r.to.rast3elev.png)  \n*How r.to.rast3elev works*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "Simple Spearfish sample data set example\n\n```sh\ng.region raster=elevation.10m -p\ng.region res=200 res3=200 t=2000 b=0 tbres=20 -p\n\n# Write the values of raster map soils based on the elevation of elevation.10m\n# to the 3D map volev\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_l and fill the lower cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_l -l\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_u and fill the upper cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_u -u\n\n# Example with multiple elevation maps."
+      ],
+      "flags": [
+        "-u  Use the input map values to fill the upper cells",
+        "-l  Use the input map values to fill the lower cells",
+        "-m  Use 3D raster mask (if exists) with input map"
+      ],
+      "notes": "The height of the 2D elevation maps will be used to verify the position\nwithin the 3D region. If the cell value of the elevation raster maps is\nlocated within the 3D region, the cell value of the appropriate 2D input\nraster maps will be written to the associated 3D cell. There are flags\nand options to fill the upper and lower 3D cells with a specific value,\nor the input raster maps values.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map(s)",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the lower cells, default is null",
+          "name": "lower",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output 3D raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "32",
+          "description": "The maximum tile size in kilo bytes. Default is 32KB.",
+          "name": "tilesize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the upper cells, default is null",
+          "name": "upper",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_rast3elev(input,  elevation,  output,  upper=None,  lower=None,  tilesize=32,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.rast3elev.md;xml:interface-description",
+      "token_estimate": 714,
+      "tool": "r.to.rast3elev"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.walk* computes anisotropic cumulative cost of moving between\ndifferent geographic locations on an input elevation raster map whose\ncell category values represent elevation combined with an input raster\nmap layer whose cell values represent friction cost.\n\n*r.walk* outputs 1) a raster map showing the lowest cumulative cost\n(time) of moving between each cell and the user-specified starting\npoints and 2) a second raster map showing the movement direction to the\nnext cell on the path back to the start point (see [Movement\nDirection](#movement-direction)). It uses an input elevation raster map whose cell\ncategory values represent elevation, combined with a second input raster\nmap whose cell values represent friction costs.\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-k  Use the 'Knight's move'; slower, but more accurate",
+        "-n  Keep null values in output raster map",
+        "-r  Start with values in raster map",
+        "-i  Print info about disk space and memory requirements and exit",
+        "-b  Create bitmask encoded directions"
+      ],
+      "notes": "The formula from Aitken 1977/Langmuir 1984 (based on Naismith's rule for\nwalking times) has been used to estimate the cost parameters of specific\nslope intervals:\n\n```sh\nT = a*delta_S + b*delta_H_uphill + c*delta_H_moderate_downhill + d*delta_H_steep_downhill\n```\n\nwhere:\n\n- `T` is time of movement in seconds,\n- `delta S` is the horizontal distance covered in meters,\n- `delta H` is the altitude difference in meters.\n\nThe a, b, c, d **walk_coeff** parameters take in account movement speed\nin the different conditions and are linked to:\n\n- a: time in seconds it takes to walk for 1 meter a flat surface\n  (1/walking speed)\n- b: additional walking time in seconds, per meter of elevation gain on\n  uphill slopes\n- c: additional walking time in seconds, per meter of elevation loss on\n  moderate downhill slopes (use positive value for decreasing cost)\n- d: additional walking time in seconds, per meter of elevation loss on\n  steep downhill slopes (use negative value for increasing cost)\n\nIt has been proved that moving downhill is favourable up to a specific\nslope value threshold, after that it becomes unfavourable. The default\nslope value threshold (**slope_factor**) is -0.2125, corresponding to\ntan(-12), calibrated on human behaviour (\\>5 and \\<12 degrees: moderate\ndownhill; \\>12 degrees: steep downhill). The default values for a, b, c,\nd **walk_coeff** parameters are those proposed by Langmuir (0.72, 6.0,\n1.9998, -1.9998), based on man walking effort in standard conditions.\n\nThe **friction** cost parameter represents a time penalty in seconds of\nadditional walking time to cross 1 meter distance. Friction cost can be\nany floating point value \u2265 0. A friction map is a required parameter; if\nno friction costs are desired, a friction map should be a raster in\nwhich all cells have a value of 0.\n\nThe **lambda** parameter is a dimensionless scaling factor of the\nfriction cost:\n\n```sh\ntotal cost = movement time cost + lambda * friction costs * delta_S\n```\n\nFor a more accurate result, the \"knight's move\" option can be used\n(although it is more time consuming). In the diagram below, the center\nlocation (O) represents a grid cell from which cumulative distances are\ncalculated. Those neighbours marked with an x are always considered for\ncumulative cost updates. With the \"knight's move\" option, the neighbours\nmarked with a K are also considered.\n\n```sh\n  K   K\nK x x x K\n  x O x\nK x x x K\n  K   K\n```\n\nThe minimum cumulative costs are computed using Dijkstra's algorithm,\nthat find an optimum solution (for more details see *r.cost*, that uses\nthe same algorithm).\n\n### Movement Direction\n\nThe movement direction surface is created to record the sequence of\nmovements that created the cost accumulation surface. This movement\ndirection surface can be used by *[r.path](r.path.md)* to recover a path\nfrom an end point back to the start point. The direction of each cell\npoints towards the next cell. The directions are recorded as degrees CCW\nfrom East:\n\n```sh\n       112.5      67.5         i.e. a cell with the value 135\n157.5  135   90   45   22.5    means the next cell is to the north-west\n       180   x   360\n202.5  225  270  315  337.5\n       247.5     292.5\n```\n\nOnce *r.walk* computes the cumulative cost map as a linear combination\nof friction cost (from friction map) and the altitude and distance\ncovered (from the digital elevation model), the associated movement\ndirection map can be used by *[r.path](r.path.md)* to find the minimum\ncost path.\n\n*r.walk*, like most all GRASS raster programs, is also made to be run on\nmaps larger that can fit in available computer memory. As the algorithm\nworks through the dynamic list of cells it can move almost randomly\naround the entire area. *r.walk* divides the entire area into a number\nof pieces and swaps these pieces in and out of memory (to and from disk)\nas needed. This provides a virtual memory approach optimally designed\nfor 2-D raster maps. The amount of memory to be used by *r.walk* can be\ncontrolled with the **memory** option, default is 300 MB. For systems\nwith less memory this value will have to be set to a lower value.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map containing friction costs",
+          "name": "friction",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "1.0",
+          "description": "Lambda coefficients for combining walking energy and friction cost",
+          "name": "lambda",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0",
+          "description": "Maximum cumulative cost",
+          "name": "max_cost",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map with nearest start point",
+          "name": "nearest",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Cost assigned to null cells. By default, null cells are excluded",
+          "name": "null_cost",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map to contain movement directions",
+          "name": "outdir",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map to contain walking costs",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "-0.2125",
+          "description": "Slope factor determines travel energy cost per height step",
+          "name": "slope_factor",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map solving equal costs",
+          "name": "solver",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of starting point(s) (E,N)",
+          "name": "start_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting vector points map",
+          "name": "start_points",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of starting raster points map",
+          "name": "start_raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates of stopping point(s) (E,N)",
+          "name": "stop_coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Name of stopping vector points map",
+          "name": "stop_points",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "0.72,6.0,1.9998,-1.9998",
+          "description": "Coefficients for walking energy formula parameters a,b,c,d",
+          "name": "walk_coeff",
+          "options": [],
+          "required": false,
+          "type": "a,b,c,d"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_walk(elevation,  friction,  output,  solver=None,  nearest=None,  outdir=None,  start_points=None,  stop_points=None,  start_raster=None,  start_coordinates=None,  stop_coordinates=None,  max_cost=0,  null_cost=None,  memory=300,  walk_coeff=\"0.72,6.0,1.9998,-1.9998\",  lambda=1.0,  slope_factor=-0.2125,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.walk.md;xml:interface-description",
+      "token_estimate": 2273,
+      "tool": "r.walk"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.resamp.stats* fills a grid cell (raster) matrix with aggregated\nvalues generated from a set of input layer data points.\n\nWithout the *-w* switch, the aggregate is computed over all of the input\ncells whose centers lie within the output cell.\n\nWith the *-w* switch, the aggregate uses the values from all input cells\nwhich intersect the output cell, weighted according to the proportion of\nthe source cell which lies inside the output cell. This is slower, but\nproduces a more accurate result.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-n  Propagate NULLs",
+        "-w  Weight according to area (slower)"
+      ],
+      "notes": "Resampling modules (*r.resample, r.resamp.stats, r.resamp.interp,\nr.resamp.rst*) resample the map to match the current region settings.\n\nThe notion of weighting doesn't make any sense for the min and max\naggregates. However, the *-w* flag still has significance in that, when\nmultiple destination cells overlap a source cell, the source cell is\nincluded in the calculation of all of the destination cells.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "average",
+          "description": "Aggregation method",
+          "name": "method",
+          "options": [
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "maximum",
+            "range",
+            "quart1",
+            "quart3",
+            "perc90",
+            "sum",
+            "variance",
+            "stddev",
+            "quantile",
+            "count",
+            "diversity"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "0.5",
+          "description": "Quantile to calculate for method=quantile",
+          "name": "quantile",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_resamp_stats(input,  output,  method=\"average\",  quantile=0.5,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.resamp.stats.md;xml:interface-description",
+      "token_estimate": 526,
+      "tool": "r.resamp.stats"
+    }
+  ],
+  "omissions": [
+    "r.walk: EXAMPLES",
+    "r.walk: DESCRIPTION (truncated)"
+  ],
+  "tokens": 7327,
+  "tool": null
+}

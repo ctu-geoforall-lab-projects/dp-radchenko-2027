@@ -1,0 +1,512 @@
+{
+  "cards": [
+    {
+      "alternatives": [
+        "r.buffer \u2014 raster buffer"
+      ],
+      "constraints": [],
+      "description": "*v.buffer* creates a buffer around features of given **type**, which\nhave a category in the given **layer**. The **tolerance** controls the\nnumber of vector segments being generated (the smaller the value, the\nmore vector segments are generated).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.buffer input=roadsmajor output=roadsmajor_buffer type=line distance=100",
+        "v.buffer input=hospitals output=hospitals_circled type=point distance=2000"
+      ],
+      "flags": [
+        "-s  Make outside corners straight",
+        "-c  Do not make caps at the ends of polylines",
+        "-t  Transfer categories and attributes"
+      ],
+      "notes": "Internal buffers for areas can be generated with negative distance\nvalues (\"inward buffer\" or \"negative buffer\" or \"shrinking\").\n\n*v.buffer* fusions the geometries of buffers by default. Categories and\nattribute table will not be transferred (this would not make sense as\none buffer geometry can be the result of many different input\ngeometries). To transfer the categories and attributes the user can set\nthe **-t** flag. This will result in buffers being cut up where buffers\nof individual input geometries overlap. Each part that is the result of\noverlapping buffers of multiple geometries will have multiple categories\ncorresponding to those geometries, and multiple buffer areas can have\nthe same category. The buffer for the input feature with category X can\nthus be retrieved by selecting all buffer areas with category X (see\nexample below).\n\nBuffers for lines and areas are generated using the algorithms from the\nGEOS library.\n\n*For advanced users:* the built-in buffer algorithm is no longer used,\nas we use GEOS instead. If GRASS was not compiled with GEOS support or\nthe [environmental variable](variables.md) `GRASS_VECTOR_BUFFER` is\ndefined, then GRASS generates buffers using the built-in buffering\nalgorithm (which is still buggy for some input data).\n\nThe options **minordistance**, **angle**, **tolerance** are kept for\nbackward compatibility and have no effect with GEOS buffering.\n\n### Corner settings\n\nThe following vector line related corners (also called \"cap\") exist:\n\n- no cap: \u00a0\u00a0\u00a0\u00a0\u00a0 ![line buffer: no cap](v_buffer_no_cap.png)\n- rounded cap: ![line buffer: rounded cap](v_buffer_rounded_cap.png)\n- square cap: ![line buffer: square cap](v_buffer_square_cap.png)\n\nBy default *v.buffer* creates rounded buffers (blue color on figure\nbelow):\n\n![v_buffer_line](v_buffer_line.png)\n\nStraight corners with caps are created using the **-s** flag (red color\non the figure below), while the **-c** flag doesn't make caps at the\nends of polylines (green color on the figure below):\n\n![v_buffer_line_s](v_buffer_line_s.png)\n\nWith a point vector map as input data, square buffers are created\ninstead of round buffers by using the **-s** flag.\n\n![v_buffer_point_s](v_buffer_point_s.png)",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "0",
+          "description": "Angle of major axis in degrees",
+          "name": "angle",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of column to use for buffer distances",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Buffer distance along major axis in map units",
+          "name": "distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Buffer distance along minor axis in map units",
+          "name": "minordistance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Scaling factor for attribute column values",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Maximum distance between theoretical arc and polygon segments as multiple of buffer (default 0.01)",
+          "name": "tolerance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_buffer(input,  layer=\"-1\",  cats=None,  where=None,  type=\"point,line,area\",  output,  distance=None,  minordistance=None,  angle=0,  column=None,  scale=1.0,  tolerance=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.buffer.md;xml:interface-description",
+      "token_estimate": 1277,
+      "tool": "v.buffer"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The function of *r.null* is to explicitly create the NULL-value bitmap\nfile. The intended usage is to update maps that do not have a NULL-value\nbitmap file (i.e. to indicate for each pixel if zero is a valid value or\nis to be considered as NULL, i.e. no data value). The module does not\nwork with reclassified or external maps.\n\nThe design is flexible. Ranges of values can be set to NULL and/or the\nNULL value can be eliminated and replace with a specified value.\n\nThe **setnull** parameter is used to specify values in the ranges to be\nset to NULL. A range is either a single value (e.g., 5.3), or a pair of\nvalues (e.g., 4.76-34.56). Existing NULL-values are left NULL, unless\nthe null argument is requested.\n\nThe **null** parameter eliminates the NULL value and replaces it with\nvalue. This argument is applied only to existing NULL values, and not to\nthe NULLs created by the setnull argument.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "r.null map=landcover.30m setnull=21,22",
+        "r.null map=fields null=99"
+      ],
+      "flags": [
+        "-f  Only do the work if the map is floating-point",
+        "-i  Only do the work if the map is integer",
+        "-n  Only do the work if the map doesn't have a NULL-value bitmap file",
+        "-c  Create NULL-value bitmap file validating all data cells",
+        "-r  Remove NULL-value bitmap file",
+        "-z  Re-create NULL-value bitmap file (to compress or uncompress)"
+      ],
+      "notes": "Note that the value is restricted to integer if the map is an integer\nmap.\n\n### r.null and reclassified maps\n\n*r.null* does not support reclassified maps because, if *r.null* was run\non the reclass raster it would alter the original and any other reclass\nrasters of the original. Therefore *r.null* does not allow recoding\nreclassified maps (products of *r.reclass*).  \nAs a workaround, the way to recode such a map is: The user creates a\nraster map out of the reclassified map by copying it:  \n\n```sh\nr.mapcalc \"newmap = reclass\"\n```\n\n### NULL data compression\n\nBy default no data files (i.e., NULL files) are not compressed unless a\nspecific environment variable is set. The NULL file compression must be\nexplicitly turned on with `export GRASS_COMPRESS_NULLS=1`.  \nWarning: such raster maps can then only be opened with GRASS GIS 7.2.0\nor later. NULL file compression can be managed with **r.null -z**.\n\n### External maps\n\nFrom the [r.external](r.external.md) documentation: GDAL-linked\n(*r.external*) maps do not have or use a NULL bitmap, hence *r.null*\ncannot manipulate them directly. Here NULL cells are those whose value\nmatches the value reported by the GDALGetRasterNoDataValue() function.\nTo introduce additional NULL values to a computation based on a\nGDAL-linked raster, the user needs to either create a mask with with\n*r.mask* and then \"apply\" it using e.g. *r.resample* or *r.mapcalc*, or\nuse *r.mapcalc* to create a copy with the appropriate categories changed\nto NULL (`if()` condition).",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of raster map for which to edit null values",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "The value to replace the null value by",
+          "name": "null",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "List of cell values to be set to NULL",
+          "name": "setnull",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_null(map,  setnull=None,  null=None,  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.null.md;xml:interface-description",
+      "token_estimate": 1013,
+      "tool": "r.null"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.distance* finds the nearest element in vector map (**to**) for\nelements in vector map (**from**). Various information about the\nvectors' relationships (distance, category, etc.) may be uploaded to the\nattribute table attached to the first vector map, or printed to\n'stdout'. A new vector map may be created where lines connecting nearest\npoints on features are written. **dmin** and/or **dmax** can be used to\nlimit the search radius (in lat-long projects to be given in meters\nsince they are calculated as geodesic distances on a sphere).\n\nFor lines to lines, say line A to line B, *v.distance* calculates the\nshortest distance of each vertex in A with each segment (not vertex) in\nB. The module then calculates the shortest distance of each vertex in B\nto each segment in A. The overall shortest distance of A points to B\nsegments and B points to A segments is used. Additionally, *v.distance*\nchecks for intersections. In case of intersections, the first\nintersection found is used and the distance set to zero.\n\nFor lines to areas, the distance is set to zero if a line is (partially)\ninside an area. The first point of the line that is inside the area is\nused as common point. The distance is also set to zero if the line\nintersects with the outer ring or any of the inner rings (isles), in\nwhich case the fist intersection is used as common point.\n\nFor areas to areas, the module checks first for overlap or if one area\nis (partially) inside the other area. This is computationally quite\nintensive. If the outer rings of the two areas do not overlap, the\ndistance is calculated as above for lines to lines, treating the outer\nrings as two lines. Again, the first point encountered falling into an\narea is used as common point, or the first intersection point.\n\nFor anything else than points to lines, there can be several common\nlocations with zero distance, and the common location would then be the\nresult of an overlay consisting of several points, lines, or areas.\n*v.distance* selects in these cases a single point, and does not create\nan overlay like *[v.overlay](v.overlay.md)*. In this implementation, any\nshared point is as good as any other. Calculating an intersection is\ncostlier than to check if a vertex is inside a polygon. For example, if\na vertex of the boundary of the 'to' area is inside the 'from' area, it\nis a common location. For speed reasons, the distance is then set to\nzero and no further tests are done.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.distance from=pnt to=ln upload=cat column=linecat",
+        "v.distance from=pnt to=ar upload=cat column=areacat"
+      ],
+      "flags": [
+        "-p  First column is always category of 'from' feature called from_cat",
+        "-a  Output may be written to stdout using the '-p' flag or uploaded to a new table created by the 'table' option; multiple 'upload' options may be used.",
+        "-s"
+      ],
+      "notes": "If a nearest feature does not have a category, the attribute column is\nupdated to NULL.\n\nThe upload **column**(s) must already exist. Create one with\n*[v.db.addcolumn](v.db.addcolumn.md)*.\n\nIn lat-long projects *v.distance* gives distances (*dist*, *from_along*,\nand *to_along*) not in degrees but in meters calculated as geodesic\ndistances on a sphere.\n\nIf one or both of the input vector maps are 3D, the user is notified\naccordingly.\n\nThe *-p* flag prints the results to standard output. By default the\noutput is in form of a linear matrix. If only only variable is uploaded\nand a square matrix is desired, the user can set the *-s* flag.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Column name(s) where values specified by 'upload' option will be uploaded",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "-1",
+          "description": "Maximum distance or -1 for no limit",
+          "name": "dmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "-1",
+          "description": "Minimum distance or -1 for no limit",
+          "name": "dmin",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of existing vector map (from)",
+          "name": "from",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (from)",
+          "name": "from_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Feature type (from)",
+          "name": "from_type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map containing lines connecting nearest elements",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "pipe",
+          "description": "Field separator for printing output to stdout",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for new attribute table",
+          "name": "table",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of existing vector map (to)",
+          "name": "to",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name of nearest feature (used with upload=to_attr)",
+          "name": "to_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (to)",
+          "name": "to_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Feature type (to)",
+          "name": "to_type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Values describing the relation between two nearest features",
+          "name": "upload",
+          "options": [
+            "cat",
+            "dist",
+            "to_x",
+            "to_y",
+            "to_along",
+            "to_angle",
+            "to_attr"
+          ],
+          "required": true,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_distance(from,  from_layer=\"1\",  from_type=\"point,line,area\",  to,  to_layer=\"1\",  to_type=\"point,line,area\",  output=None,  dmax=-1,  dmin=-1,  upload,  column=None,  to_column=None,  table=None,  separator=\"pipe\",  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.distance.md;xml:interface-description",
+      "token_estimate": 1636,
+      "tool": "v.distance"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.grow.distance* generates raster maps representing the distance to the\nnearest non-null cell in the input map and/or the value of the nearest\nnon-null cell.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=streams_derived -p\nr.grow.distance input=streams_derived distance=dist_from_streams\nr.colors map=dist_from_streams color=rainbow",
+        "g.region raster=sea -p\nr.grow.distance -m input=sea distance=dist_from_sea_geodetic metric=geodesic\nr.colors map=dist_from_sea_geodetic color=rainbow"
+      ],
+      "flags": [
+        "-m  Output distances in meters instead of map units",
+        "-n  Calculate distance to nearest NULL cell"
+      ],
+      "notes": "The flag **-n** calculates the respective pixel distances to the nearest\nNULL cell.\n\nThe user has the option of specifying five different metrics which\ncontrol the geometry in which grown cells are created, (controlled by\nthe **metric** parameter): *Euclidean*, *Squared*, *Manhattan*,\n*Maximum*, and *Geodesic*.\n\nThe *Euclidean distance* or *Euclidean metric* is the \"ordinary\"\ndistance between two points that one would measure with a ruler, which\ncan be proven by repeated application of the Pythagorean theorem. The\nformula is given by:\n\n```sh\nd(dx,dy) = sqrt(dx^2 + dy^2)\n```\n\nCells grown using this metric would form isolines of distance that are\ncircular from a given point, with the distance given by the **radius**.\n\nThe *Squared* metric is the *Euclidean* distance squared, i.e. it simply\nomits the square-root calculation. This may be faster, and is sufficient\nif only relative values are required.\n\nThe *Manhattan metric*, or *Taxicab geometry*, is a form of geometry in\nwhich the usual metric of Euclidean geometry is replaced by a new metric\nin which the distance between two points is the sum of the (absolute)\ndifferences of their coordinates. The name alludes to the grid layout of\nmost streets on the island of Manhattan, which causes the shortest path\na car could take between two points in the city to have length equal to\nthe points' distance in taxicab geometry. The formula is given by:\n\n```sh\nd(dx,dy) = abs(dx) + abs(dy)\n```\n\nwhere cells grown using this metric would form isolines of distance that\nare rhombus-shaped from a given point.\n\nThe *Maximum metric* is given by the formula\n\n```sh\nd(dx,dy) = max(abs(dx),abs(dy))\n```\n\nwhere the isolines of distance from a point are squares.\n\nThe *Geodesic metric* is calculated as geodesic distance, to be used\nonly in latitude-longitude coordinate reference system. It is\nrecommended to use it along with the *-m* flag in order to output\ndistances in meters instead of map units.\n\nIf **minimum_distance** is given, all cells with a distance smaller than\n**minimum_distance** will be set to NULL.\n\nIf **maximum_distance** is given, all cells with a distance larger than\n**maximum_distance** will be set to NULL. The resultant output is\nequivalent to a buffer.\n\nIf both **minimum_distance** and **maximum_distance** are given, the\nresult will be similar to a doughnut, a restricted belt for a given\ndistance range. All cells outside this distance range will be set to\nNULL.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for distance output raster map",
+          "name": "distance",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Maximum distance threshold",
+          "name": "maximum_distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "euclidean",
+          "description": "Metric",
+          "name": "metric",
+          "options": [
+            "euclidean",
+            "squared",
+            "maximum",
+            "manhattan",
+            "geodesic"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Minimum distance threshold",
+          "name": "minimum_distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for value output raster map",
+          "name": "value",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_grow_distance(input,  distance=None,  value=None,  metric=\"euclidean\",  minimum_distance=None,  maximum_distance=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.grow.distance.md;xml:interface-description",
+      "token_estimate": 1212,
+      "tool": "r.grow.distance"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.circle* creates an output raster map centered on the *x,y* values\nspecified with the *coordinate* parameter, out to the edge of the\ncurrent region. The output cell values increase linearly from the\nspecified center. The *min* and *max* parameters control the inner and\nouter output raster map radii, respectively.\n\nThe *mult* parameter can be used to multiply the output raster cells by\na common factor. Note that this parameter does not affect the output\nraster position or size; only the z-values are changed with this\nparameter.\n\nBinary-output raster maps (solid circles of one value) can be created\nwith the **-b** flag. Raster maps so created can be used to create\nbinary filters for use in *i.ifft* (inverse Fourier transformations;\napply filter with *r.mask*).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "EASTCENTER=`g.region -c |  awk ' /center easting:/ { print $3 }'`\nNORTHCENTER=`g.region -c | awk ' /center northing:/ { print $3 }'`\nr.circle output=circle coordinate=${EASTCENTER},${NORTHCENTER} max=300",
+        "EASTCENTER=`g.region -c |  awk ' /center easting:/ { print $3 }'`\nNORTHCENTER=`g.region -c | awk ' /center northing:/ { print $3 }'`\nr.circle -b output=circle coordinate=${EASTCENTER},${NORTHCENTER} min=500 max=1000"
+      ],
+      "flags": [
+        "-b  Generate binary pattern only (useful for creating mask)"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "The coordinate of the center (east,north)",
+          "name": "coordinates",
+          "options": [],
+          "required": true,
+          "type": "east,north"
+        },
+        {
+          "default": "None",
+          "description": "Maximum radius for ring/circle map (in meters)",
+          "name": "max",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Minimum radius for ring/circle map (in meters)",
+          "name": "min",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Data value multiplier",
+          "name": "multiplier",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_circle(output,  coordinates,  min=None,  max=None,  multiplier=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.circle.md;xml:interface-description",
+      "token_estimate": 592,
+      "tool": "r.circle"
+    }
+  ],
+  "omissions": [],
+  "tokens": 5731,
+  "tool": null
+}

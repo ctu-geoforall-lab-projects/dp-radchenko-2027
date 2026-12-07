@@ -1,0 +1,177 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=2025000 (minimum 1)",
+          "expected": 1,
+          "observed": 2025000,
+          "output": "distill_flow_accum_2500",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_flow_accum_2500",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=1953626 (minimum 1)",
+          "expected": 1,
+          "observed": 1953626,
+          "output": "distill_basins_rast_2500",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_basins_rast_2500",
+          "tolerance": null
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=369 (minimum 1)",
+          "expected": 1,
+          "observed": 369,
+          "output": "distill_basins_vect_2500",
+          "passed": true,
+          "query": "v.info -t map=distill_basins_vect_2500",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "distill_basins_vect_2500",
+          "passed": true,
+          "query": "v.info -t map=distill_basins_vect_2500",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "5cb155c48817df3baef1cf05eb9bb75c5fc7d66b1cf1c5913e0c5a088f0a6a5a",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "92840493907d0a2ffc3173190fc6264d037df7aa2c3b503ea89eca0095a5660e",
+      "completion_tokens": 428,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 10.03968795399851,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7121,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.watershed: EXAMPLES",
+        "r.watershed: DESCRIPTION (truncated)",
+        "r.watershed: NOTES (truncated)",
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.flow: DESCRIPTION (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_basins_rast_2500",
+          "distill_flow_accum_2500"
+        ],
+        "vector": [
+          "distill_basins_vect_2500"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7685,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.watershed",
+        "r.to.vect",
+        "r.import",
+        "r.flow",
+        "r.basins.fill"
+      ],
+      "seeded_layers": [
+        "basins",
+        "elevation"
+      ],
+      "seeded_matched_layers": [
+        "basins",
+        "elevation"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T20:13:17+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "On the native grid of the elevation raster, run watershed analysis with a minimum basin threshold of 2500 cells to produce the flow accumulation raster distill_flow_accum_2500 and watershed basins raster distill_basins_rast_2500, then vectorize the basins into polygons named distill_basins_vect_2500.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_538",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

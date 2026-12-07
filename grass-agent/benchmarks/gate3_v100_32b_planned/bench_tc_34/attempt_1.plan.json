@@ -1,0 +1,56 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The v.rast.stats tool will calculate the mean elevation for each geology polygon and add it as an attribute to the vector map."
+    ],
+    "plan_repair_count": 1,
+    "planner_invocations": 2,
+    "replan_count": 0,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "geology",
+          "elevation"
+        ],
+        "intent": "Calculate univariate statistics from elevation raster based on geology vector",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "geology_elevation_stats"
+        ],
+        "tool": "v.rast.stats"
+      }
+    ]
+  },
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 301,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1408,
+  "replan_count": 0,
+  "revision": 1,
+  "shortlist": [
+    "r.to.vect",
+    "r.geomorphon",
+    "v.rast.stats",
+    "r.sunhours",
+    "v.univar",
+    "v.db.univar",
+    "v.vect.stats",
+    "r.horizon",
+    "r.slope.aspect",
+    "v.extrude",
+    "v.lidar.growing",
+    "r.relief"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

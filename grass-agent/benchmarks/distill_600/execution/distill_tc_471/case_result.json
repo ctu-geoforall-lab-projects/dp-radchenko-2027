@@ -1,0 +1,209 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=231 (minimum 1)",
+          "expected": 1,
+          "observed": 231,
+          "output": "distill_emergency_pts_merged",
+          "passed": true,
+          "query": "v.info -t map=distill_emergency_pts_merged",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=point, expected point",
+          "expected": "point",
+          "observed": "point",
+          "output": "distill_emergency_pts_merged",
+          "passed": true,
+          "query": "v.info -t map=distill_emergency_pts_merged",
+          "tolerance": null
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=220 (minimum 1)",
+          "expected": 1,
+          "observed": 220,
+          "output": "distill_emergency_buf250m_zones",
+          "passed": true,
+          "query": "v.info -t map=distill_emergency_buf250m_zones",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "distill_emergency_buf250m_zones",
+          "passed": true,
+          "query": "v.info -t map=distill_emergency_buf250m_zones",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "5b9bd7834505264a46c2f6311ee74ad36953910000358542c6d812e5491b452f",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "b7caf0251fd91c6d3e680c5fdb274ef87637e7776744a36a9af673f244cd8286",
+      "completion_tokens": 555,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 22.2562516149992,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7161,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "v.buffer: ALTERNATIVES",
+        "v.dissolve: EXAMPLES",
+        "v.dissolve: DESCRIPTION (truncated)",
+        "r.to.vect: EXAMPLES",
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.import: DESCRIPTION (truncated)",
+        "r.import: NOTES (truncated)",
+        "v.to.points: EXAMPLES",
+        "v.to.points: DESCRIPTION (truncated)",
+        "v.to.points: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_emergency_buf250m_raw",
+          "distill_emergency_buf250m_zones",
+          "distill_emergency_pts_merged"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6990,
+      "react_completion_tokens": 1063,
+      "react_prompt_tokens": 8012,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.buffer",
+        "v.dissolve",
+        "r.to.vect",
+        "r.import",
+        "v.to.points"
+      ],
+      "seeded_layers": [
+        "firestations",
+        "hospitals"
+      ],
+      "seeded_matched_layers": [
+        "firestations",
+        "hospitals"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 3,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "v.patch"
+          },
+          "status": "ok",
+          "tokens": 778,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "v.db.addcolumn"
+          },
+          "status": "ok",
+          "tokens": 338,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "v.db.update"
+          },
+          "status": "ok",
+          "tokens": 564,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T19:41:06+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Combine the firestations and hospitals vector point maps into a single point map named distill_emergency_pts_merged, then create a 250-meter dissolved buffer polygon map around the combined points named distill_emergency_buf250m_zones.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_471",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

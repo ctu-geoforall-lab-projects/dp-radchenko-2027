@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/gate3_v100_32b_manual-kb_no-examples/bench_tc_32/attempt_1.py", line 11, in <module>
+    tools.r_reclass(input="bench_steep_slope", output="steep_areas", rules=io.StringIO(reclass_rules))
+                                                                           ^^
+NameError: name 'io' is not defined. Did you mean: 'id'? Or did you forget to import 'io'?

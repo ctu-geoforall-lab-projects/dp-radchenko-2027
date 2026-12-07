@@ -1,0 +1,73 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/distill_600/gate3_q4_k_m_seeded-autonomous/bench_tc_33/attempt_3.py", line 11, in <module>
+    tools.v_to_rast(
+    ~~~~~~~~~~~~~~~^
+        input="hospitals",
+        ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        overwrite=True,
+        ^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/tools/support.py", line 188, in wrapper
+    return self._run_function(tool_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 415, in run
+    result = self._run_cmd(
+        args,
+    ...<3 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 505, in _run_cmd
+    result = self.call_cmd(
+        command,
+    ...<2 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 591, in call_cmd
+    return gs.handle_errors(
+           ~~~~~~~~~~~~~~~~^
+        returncode,
+        ^^^^^^^^^^^
+    ...<6 lines>...
+        env=popen_options["env"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.tools.session_tools.ToolError: Run `v.to.rast --o input=hospitals type=point use=cat value=cat output=bench_hospitals_raster` ended with an error (return code 1):
+Converts (rasterize) a vector map into a raster map.
+
+Usage:
+ v.to.rast [-d] input=name [layer=string] [type=string[,string,...]]
+   [cats=range] [where=sql_query] output=name use=string
+   [attribute_column=name] [rgb_column=name] [label_column=name]
+   [value=value] [memory=memory in MB] [--overwrite] [--help] [--verbose]
+   [--quiet] [--ui]
+
+Flags:
+  -d   Create densified lines (default: thin lines)
+
+Parameters:
+             input   Name of input vector map
+             layer   Layer number or name
+                     default: 1
+              type   Input feature type
+                     options: point,line,boundary,centroid,area
+                     default: point,line,area
+              cats   Category values
+             where   WHERE conditions of SQL statement without 'where' keyword
+            output   Name for output raster map
+               use   Source of raster values
+                     options: attr,cat,value,z,dir
+  attribute_column   Name of column for 'attr' parameter (data type must be numeric)
+        rgb_column   Name of color definition column (with RRR:GGG:BBB entries)
+      label_column   Name of column used as raster category labels
+             value   Raster value (for use=value)
+                     default: 1
+            memory   Maximum memory to be used (in MB)
+                     default: 300
+
+ERROR: Invalid value <cat> for parameter <value>
+

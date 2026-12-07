@@ -1,0 +1,63 @@
+{
+  "autonomous_fallback": true,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "no_progress_stall",
+  "inspected_maps": [],
+  "manual_omissions": [],
+  "manual_tokens": 6887,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 40,
+  "react_prompt_tokens": 8116,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.buffer",
+    "v.import",
+    "v.rast.stats",
+    "r.univar",
+    "r.to.vect"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.buffer",
+      "v.import",
+      "v.rast.stats",
+      "r.univar",
+      "r.to.vect"
+    ],
+    "layers": [
+      "elevation"
+    ],
+    "manual_tokens": 6887,
+    "matched_layers": [
+      "elevation"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "r.buffer",
+      "v.import",
+      "v.rast.stats",
+      "r.univar",
+      "r.to.vect"
+    ]
+  },
+  "synthesis_completion_tokens": 143,
+  "synthesis_prompt_tokens": 7063,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 5,
+        "query": "create buffer around vector"
+      },
+      "cached": null,
+      "canonical_key": "search_modules:{\"limit\": 5, \"query\": \"create buffer around vector\"}",
+      "observation": "Found 5 matching GRASS modules for query \"create buffer around vector\":\n1. v.buffer (tools.v_buffer) \u2014 Creates a buffer around vector features of given type. [Note: vector buffer; alternatives: r.buffer (raster buffer)]\n2. d.vect (tools.d_vect) \u2014 Displays user-specified vector map in the active graphics frame.\n3. v.parallel (tools.v_parallel) \u2014 Creates parallel line to input vector lines.\n4. v.patch (tools.v_patch) \u2014 Creates a new vector map by combining other vector maps.\n5. v.extract (tools.v_extract) \u2014 Selects vector features from an existing vector map and creates a new vector map containing only the selected features.\nUse get_manual_card(module_name=\"...\") to inspect full parameters, flags, closed enums, and NOTES constraints before calling a tool.",
+      "status": "ok",
+      "tokens": 240,
+      "tool": "search_modules",
+      "turn": 1
+    }
+  ]
+}

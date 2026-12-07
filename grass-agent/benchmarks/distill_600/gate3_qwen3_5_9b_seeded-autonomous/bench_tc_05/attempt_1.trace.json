@@ -1,0 +1,76 @@
+{
+  "autonomous_fallback": true,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "no_progress_stall",
+  "inspected_maps": [],
+  "manual_omissions": [],
+  "manual_tokens": 7349,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 88,
+  "react_prompt_tokens": 7974,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.contour",
+    "r.slope.aspect",
+    "r.surf.contour",
+    "r.flow",
+    "v.extrude"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.contour",
+      "r.slope.aspect",
+      "r.surf.contour",
+      "r.flow",
+      "v.extrude"
+    ],
+    "layers": [
+      "elevation"
+    ],
+    "manual_tokens": 7349,
+    "matched_layers": [
+      "elevation"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "r.contour",
+      "r.slope.aspect",
+      "r.surf.contour",
+      "r.flow",
+      "v.extrude"
+    ]
+  },
+  "synthesis_completion_tokens": 114,
+  "synthesis_prompt_tokens": 6918,
+  "tool_call_count": 2,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": "5",
+        "query": "generate contours from raster elevation"
+      },
+      "cached": null,
+      "canonical_key": "grass.tools.search_modules:{\"limit\": \"5\", \"query\": \"generate contours from raster elevation\"}",
+      "observation": "Error: Unknown tool 'grass.tools.search_modules'. Allowed read-only tools are: search_modules, get_manual_card, describe_vector, describe_raster.",
+      "status": "unknown_tool",
+      "tokens": 46,
+      "tool": "grass.tools.search_modules",
+      "turn": 1
+    },
+    {
+      "args": {
+        "limit": "5",
+        "query": "compute slope from elevation raster"
+      },
+      "cached": null,
+      "canonical_key": "grass.tools.search_modules:{\"limit\": \"5\", \"query\": \"compute slope from elevation raster\"}",
+      "observation": "Error: Unknown tool 'grass.tools.search_modules'. Allowed read-only tools are: search_modules, get_manual_card, describe_vector, describe_raster.",
+      "status": "unknown_tool",
+      "tokens": 46,
+      "tool": "grass.tools.search_modules",
+      "turn": 1
+    }
+  ]
+}

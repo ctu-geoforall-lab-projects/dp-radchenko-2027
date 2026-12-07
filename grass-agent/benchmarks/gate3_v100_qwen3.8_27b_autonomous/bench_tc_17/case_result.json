@@ -1,0 +1,247 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [],
+      "ast_sha256": "37f9e1f863c645b0fa69a513a9ba94f2bf7fdb166aaf4494c597ed80aa1b57c2",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "72e16a6857b837ce0aa3909be38b18eb1854307a8c382a5fce1b56eb945520fd",
+      "completion_tokens": 556,
+      "duplicate": false,
+      "duplicate_tool_calls": 1,
+      "error_excerpt": "grass.tools.session_tools.ToolError: Cannot open filter file '-'",
+      "exit_code": 1,
+      "failing_tool": "r.mfilter",
+      "failure_mode": "general_exception",
+      "inspected_maps": [],
+      "latency_s": 33.92769671464339,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 1843,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "runtime_failed",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 2514,
+      "react_completion_tokens": 882,
+      "react_prompt_tokens": 11776,
+      "react_turns": 4,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": false,
+      "semantic_passed": null,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "runtime",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 5,
+      "tool_calls": [
+        {
+          "args": {
+            "map_name": "elevation"
+          },
+          "status": "ok",
+          "tokens": 107,
+          "tool": "describe_raster",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "moving average smooth raster filter window"
+          },
+          "status": "ok",
+          "tokens": 441,
+          "tool": "search_modules",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "r.mfilter"
+          },
+          "status": "ok",
+          "tokens": 1843,
+          "tool": "get_manual_card",
+          "turn": 2
+        },
+        {
+          "args": {
+            "module_name": "r.mfilter"
+          },
+          "status": "duplicate",
+          "tokens": 59,
+          "tool": "get_manual_card",
+          "turn": 3
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "moving average smooth raster filter"
+          },
+          "status": "ok",
+          "tokens": 270,
+          "tool": "search_modules",
+          "turn": 4
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    },
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=598 (minimum 1)",
+          "expected": 1,
+          "observed": 598,
+          "output": "bench_elevation_smoothed",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_elevation_smoothed",
+          "tolerance": null
+        },
+        {
+          "check": "value_range",
+          "detail": "observed [77.5545654296875, 144.350402832031], expected [0, 500]",
+          "expected": [
+            0,
+            500
+          ],
+          "observed": "77.5545654296875\u2013144.350402832031",
+          "output": "bench_elevation_smoothed",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_elevation_smoothed",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "1ce2d12cc5bffbc1f08bad41fdff04062ddb11f11dea171a3bd261d6d5ee3292",
+      "autonomous_fallback": false,
+      "budget_tier": "runtime",
+      "code_sha256": "66c4966f85a8e001e63ca34a29f9550f1af23db427bb385f69b4f1dea8b7ebc5",
+      "completion_tokens": 440,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 11.620689962990582,
+      "log_path": "attempt_2.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [
+          "bench_elevation_smoothed"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 2,
+      "outcome": "executed_ok",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 3017,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_2.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_2.stderr",
+      "stdout_path": "attempt_2.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 1,
+    "runtime_used": 1,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "single_tool",
+  "completed_at": "2026-12-02T15:17:03+00:00",
+  "failure_mode_transitions": [
+    "general_exception",
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": false,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Smooth the elevation raster with a 5x5 moving average window and write the result to bench_elevation_smoothed.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "qwen3.8:27b",
+    "num_ctx": 16384,
+    "pipeline": "autonomous",
+    "provider": "ollama",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_17",
+  "tier": 1,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

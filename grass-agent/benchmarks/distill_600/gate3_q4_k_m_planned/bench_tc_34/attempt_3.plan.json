@@ -1,0 +1,58 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The 'geology' vector map is available and contains polygon features.",
+      "The 'elevation' raster map is available and provides elevation values.",
+      "The output vector map 'bench_geology_elevation' will have the original geology attribute table plus new columns for mean elevation statistics."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 1,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "geology",
+          "elevation"
+        ],
+        "intent": "Calculate mean elevation for each geology polygon",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_geology_elevation"
+        ],
+        "tool": "v.rast.stats"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 151,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 1435,
+  "replan_count": 1,
+  "revision": 1,
+  "shortlist": [
+    "r.to.vect",
+    "r.geomorphon",
+    "v.rast.stats",
+    "r.sunhours",
+    "v.univar",
+    "v.db.univar",
+    "v.vect.stats",
+    "r.horizon",
+    "r.slope.aspect",
+    "v.extrude",
+    "v.lidar.growing",
+    "r.relief"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

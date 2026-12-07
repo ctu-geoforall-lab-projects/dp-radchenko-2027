@@ -1,0 +1,633 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.rast.stats* calculates basic univariate statistics from a raster map\nonly for the parts covered by the specified vector map. The vector map\nwill be rasterized according to the raster map resolution. Then\nunivariate statistics are calculated per vector category (cat) from the\nraster map and the results uploaded to the vector map attribute table. A\nnew column is generated in the attribute table for each statistic\nrequested in **method** (if not already present).\n\nThe univariate statistics include the number of raster cells counted,\nthe number of raster NULL cells counted, minimum and maximum cell\nvalues, range, average, standard deviation, variance, coefficient of\nvariation, sum, first quartile, median, third quartile, and percentile.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-c  Continue if upload column(s) already exist",
+        "-d  All cells touched by the line will be set, not only those on the render path"
+      ],
+      "notes": "*v.rast.stats* is only meaningful for lines or polygons.\n\nThe module may take a long time to run if the raster region contains a\nlarge number of cells. In this case the **--verbose** flag may be used\nto track progress.\n\nThe script stops if a (prefixed) upload column is already present in the\nvector map attribute table, unless otherwise instructed with the **-c**\ncontinue flag. The column prefix will be separated from the statistic\nname with an underscore. For example with a prefix of \"`elev`\" the sum\ncolumn will be named `elev_sum`.\n\nIf a DBF database is being used, note that column names are restricted\nby the DBF specification to 10 characters. Therefore it is advised to be\neconomical in the use of the column prefix when using DBF as any\nadditional characters will be chopped off.\n\nThe script internally aligns the raster grid cells to the grid of the\nfirst input raster map.\n\nIf an area has several categories in the selected layer (equivalent to\noverlapping polygons in Simple Features), only one category will be kept\nduring the rasterization process. Statistics for the skipped categories\nwill thus be partial.\n\nFor example, if there are three areas: area 1 with cat 1, area 2 with\ncat 2, area 3 with cats 1, 2. Only one category value of area 3 will be\nused for rasterization, the other category value will be skipped. Thus\nstatistics for the used category value will be complete, while\nstatistics for the skipped category value will be incomplete.\n\nLarge amounts of system memory can be used when extended statistics\n(*first_quartile,median,third_quartile,percentile* ) are being requested\nwith a very large region setting. If the region is too large the module\nshould display memory allocation errors. Basic statistics can be\ncalculated using any size input region.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Column prefix for new attribute columns",
+          "name": "column_prefix",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "number,null_cells,minimum,maximum,range,average,stddev,variance,coeff_var,sum,first_quartile,median,third_quartile,percentile",
+          "description": "The methods to use",
+          "name": "method",
+          "options": [
+            "number",
+            "null_cells",
+            "minimum",
+            "maximum",
+            "range",
+            "average",
+            "stddev",
+            "variance",
+            "coeff_var",
+            "sum",
+            "first_quartile",
+            "median",
+            "third_quartile",
+            "percentile"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "90",
+          "description": "Percentile to calculate",
+          "name": "percentile",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map to calculate statistics from",
+          "name": "raster",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "point,line,boundary,centroid,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_rast_stats(map,  layer=\"1\",  type=\"point,line,boundary,centroid,area\",  where=None,  raster,  column_prefix,  method=\"number,null_cells,minimum,maximum,range,average,stddev,variance,coeff_var,sum,first_quartile,median,third_quartile,percentile\",  percentile=90,  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.rast.stats.md;xml:interface-description",
+      "token_estimate": 1270,
+      "tool": "v.rast.stats"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-g  This flag is deprecated and will be removed in a future release. Use format=shell instead.",
+        "-e  Calculate extended statistics",
+        "-t  This flag is deprecated and will be removed in a future release. Use format=csv instead.",
+        "-r  Use the native resolution and extent of the raster map, instead of the current region"
+      ],
+      "notes": "As with most GRASS raster modules, *r.univar* operates on the raster\narray defined by the current region settings, not the original extent\nand resolution of the input map. See *[g.region](g.region.md)*, but also\n[the wiki page on the computational\nregion](https://grasswiki.osgeo.org/wiki/Computational_region#Understanding_the_impact_of_region_settings)\nto understand the impact of the region settings on the calculations.\n\nThis module can use large amounts of system memory when the **-e**\nextended statistics flag is used with a very large region setting. If\nthe region is too large the module should exit gracefully with a memory\nallocation error. Basic statistics can be calculated using any size\ninput region. Extended statistics can be calculated using\n*[r.stats.quantile](r.stats.quantile.md)*.\n\nWithout a **zones** input raster, the *r.quantile* module will be\nsignificantly more efficient for calculating percentiles with large\nmaps.\n\nFor calculating univariate statistics from a raster map based on vector\npolygon map and uploads statistics to new attribute columns, see\n*[v.rast.stats](v.rast.stats.md)*.\n\nThe **g** flag has been deprecated and replaced by the **format=shell** option.\nAlso, the **t** flag has been deprecated and replaced by the **format=csv**\noption.\n\nThe default separator will be **pipe** to maintain backward compatibility;\nhowever, if **format=csv** is given, then the default separator will be **comma**.\n\n### PERFORMANCE\n\n*r.univar* supports parallel processing using OpenMP. The user can\nspecify the number of threads to be used with the **nprocs** parameter.\nHowever, parallelization is disabled when the raster mask is set.\n\nDue to the differences in summation order, users may encounter small\nfloating points discrepancies when *r.univar* is run on very large\nraster files when different **nprocs** parameters are used. However,\nsince the work allocation among threads is static, users should expect\nto have the same results when run with the same number of threads.\n\n![benchmark for number of cells](r_univar_benchmark_size.png)  \n*Figure: Benchmark shows execution time for different number of cells\nand cores. See benchmark scripts in source code.*",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "shell",
+            "csv",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of raster map(s)",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output file (if omitted or \"-\" output to stdout)",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "90",
+          "description": "Percentile to calculate (requires extended statistics flag)",
+          "name": "percentile",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": "None",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Raster map used for zoning, must be of type CELL",
+          "name": "zones",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_univar(map,  zones=None,  output=None,  percentile=90,  nprocs=0,  separator=None,  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.univar.md;xml:interface-description",
+      "token_estimate": 1063,
+      "tool": "r.univar"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.relief* creates a raster shaded relief map based on current\nresolution settings and on sun altitude, azimuth, and z-exaggeration\nvalues entered by the user.\n\nThe parameters controlling the shading are:\n\n1. An **input** raster map to provide elevation values for the shaded\n    relief map. Typically, this would be a map layer of elevation;\n    however, any raster map layer can be named.\n2. The **altitude** of the sun in degrees above the horizon (a value\n    between 0 and 90 degrees).\n3. The **azimuth** of the sun in degrees to the east of north (a value\n    between 0 and 360 degrees; clockwise from north)\n4. The scaling parameter, which compensates for a different horizontal\n    **scale** than vertical scale. If **scale** is a number, then the\n    ewres and nsres are multiplied by that scale to calculate the\n    shading. (Default=1.0 for equivalent horizontal and vertical\n    scales.)\n5. The **zscale** exaggeration factor that changes the apparent relief\n    for the shaded relief map. This can be any positive (or negative)\n    floating point value. (default=1.0)\n6. Horizontal distances are calculated in meters, using geodesic\n    distances for a latitude-longitude projection. With an elevation map\n    measured in feet, the **units** option can be set to automatically\n    convert meters to international feet (0.3048 meters = 1 foot) or\n    survey feet (1200 / 3937 meters = 1 foot). The **units** parameter\n    overrides the **scale** parameter.\n\n*r.relief* assigns a grey-scale color table to the new shaded relief\nmap.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\nr.relief input=elevation output=elevation_shade",
+        "r.shade shade=elevation_shade color=elevation output=elevation_shaded"
+      ],
+      "flags": [],
+      "notes": "To visually improve the result of shade maps from low resolution\nelevation models, use *[r.resamp.interp](r.resamp.interp.md)* with\nbilinear or bicubic method to resample the DEM at higher resolution.\n*r.relief* is then run on the resampled DEM.\n\nThe current mask is ignored.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "30",
+          "description": "Altitude of the sun in degrees above the horizon",
+          "name": "altitude",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "270",
+          "description": "Azimuth of the sun in degrees to the east of north",
+          "name": "azimuth",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster (typically elevation) map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output shaded relief map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "1",
+          "description": "Scale factor for converting meters to elevation units",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Elevation units (overrides scale factor)",
+          "name": "units",
+          "options": [
+            "intl",
+            "survey"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Factor for exaggerating relief",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_relief(input,  output,  altitude=30,  azimuth=270,  zscale=1,  scale=1,  units=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.relief.md;xml:interface-description",
+      "token_estimate": 892,
+      "tool": "r.relief"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.db.addcolumn* adds one or more column(s) to the attribute table\nconnected to a given vector map. It automatically checks the connection\nfor the specified layer.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.copy vect=roadsmajor,myroads\nv.db.addcolumn myroads columns=\"slope double precision\"\nv.info -c myroads",
+        "g.copy vect=roadsmajor,myroads\nv.db.addcolumn myroads columns=\"slope double precision,myname varchar(15)\"\nv.info -c myroads"
+      ],
+      "flags": [],
+      "notes": "*v.db.addcolumn* is a front-end to *db.execute* to allow easier usage.\nThe supported types of columns depend on the database backend. However,\nall backends should support VARCHAR, INT, DOUBLE PRECISION and DATE.\n\nThe existing database connection(s) can be verified with *v.db.connect*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name and type of the new column(s) ('name type [,name type, ...]')",
+          "name": "columns",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Layer number where to add column(s)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_db_addcolumn(map,  layer=\"1\",  columns,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.db.addcolumn.md;xml:interface-description",
+      "token_estimate": 338,
+      "tool": "v.db.addcolumn"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\nA true vector tracing of the area edges might appear blocky, since the\nvectors outline the edges of raster data that are stored in rectangular\ncells. To produce a better-looking vector map, *r.to.vect* smoothes the\ncorners of the vector data as they are being extracted. At each change\nin direction (i.e., each corner), the two midpoints of the corner cell\n(half the cell's height and width) are taken, and the line segment\nconnecting them is used to outline this corner in the resultant vector\nmap. (The cell's cornermost node is ignored.) Because vectors are\nsmoothed by this program, the resulting vector map will not be \"true\" to\nthe raster map from which it was created. The user should check the\nresolution of the geographic region (and the original data) to estimate\nthe possible error introduced by smoothing.\n\n*r.to.vect* extracts only area edges from the named raster input file.\nIf the raster map contains other data (i.e., line edges, or point data)\nthe output may be wrong.\n\nBy default, area centroids are often located close to boundaries and not\nin the middle of an area. Centroids can be more centrally located with\nthe *-c* flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\n# random sampling of points (note that r.random also writes vector points)\nr.random elevation raster_output=elevrand1000 n=1000\nr.to.vect input=elevrand1000 output=elevrand1000 type=point\n# univariate statistics of sample points\nv.univar elevrand1000 column=value type=point\n# compare to univariate statistics on original full raster map\nr.univar elevation"
+      ],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [
+        "secondary EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 1117,
+      "tool": "r.to.vect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-a  Do not align output with the input",
+        "-c  Use circular neighborhood"
+      ],
+      "notes": "The ***r.neighbors*** program works in the current geographic region\nwith the current mask, if any. It is recommended, but not required, that\nthe resolution of the geographic region be the same as that of the\nraster map layer. By default, ***r.neighbors*** will align these\ngeographic region settings. However, the user can select to keep\noriginal input and output resolutions which are not aligned by\nspecifying this (e.g., using the **-a** option).\n\n***r.neighbors*** doesn't propagate NULLs, but computes the aggregate\nover the non-NULL cells in the neighborhood.\n\nThe **-c** flag and the **weights** parameter are mutually exclusive.\nAny use of the two together will produce an error. Differently-shaped\nneighborhood analysis windows may be achieved by using the **weight=**\nparameter to specify a weights file where all values are equal. The user\ncan also vary the weights at the edge of the neighborhood according to\nthe proportion of the cell that lies inside the neighborhood circle,\neffectively anti-aliasing the analysis mask.\n\nFor aggregates where a weighted calculation isn't meaningful\n(specifically: minimum, maximum, diversity and interspersion), the\nweights are used to create a binary mask, where zero causes the cell to\nbe ignored and any non-zero value causes the cell to be used.\n\n***r.neighbors*** copies the GRASS *color* files associated with the\ninput raster map layer for those output map layers that are based on the\nneighborhood average, median, mode, minimum, and maximum. Because\nstandard deviation, variance, diversity, and interspersion are indices,\nrather than direct correspondents to input values, no *color* files are\ncopied for these map layers. (The user should note that although the\n*color* file is copied for *average* neighborhood function output,\nwhether or not the color file makes sense for the output will be\ndependent on the input data values.)\n\n### Propagation of output precision\n\nThe following logic has been implemented: For any aggregate, there are\ntwo factors affecting the output type:\n\n1. Whether the input map is integer or floating-point.\n2. Whether the weighted or unweighted version of the aggregate is used.\n\nThese combine to create four possibilities:\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "average",
+          "description": "Neighborhood operation",
+          "name": "method",
+          "options": [
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "maximum",
+            "range",
+            "stddev",
+            "sum",
+            "count",
+            "variance",
+            "diversity",
+            "interspersion",
+            "quart1",
+            "quart3",
+            "perc90",
+            "quantile"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Quantile to calculate for method=quantile",
+          "name": "quantile",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": "None",
+          "description": "Name of an input raster map to select the cells which should be processed",
+          "name": "selection",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "3",
+          "description": "Neighborhood size",
+          "name": "size",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Title for output raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Text file containing weights Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "weight",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "None",
+          "description": "Factor used in the selected weighting function (ignored for none and file)",
+          "name": "weighting_factor",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "none",
+          "description": "Weighting function",
+          "name": "weighting_function",
+          "options": [
+            "none",
+            "gaussian",
+            "exponential",
+            "file"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_neighbors(input,  selection=None,  output,  size=3,  method=\"average\",  weighting_function=\"none\",  weighting_factor=None,  weight=None,  quantile=None,  title=None,  nprocs=0,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.neighbors.md;xml:interface-description",
+      "token_estimate": 1257,
+      "tool": "r.neighbors"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The *g.copy* module creates a copy of existing raster maps, vector maps,\nor other elements. The copy is always created in the current mapset. The\nsource data can be in the current mapset, in an explicitly specified\nmapset, or in a mapset which is in the current mapset search path\n(typically the PERMANENT mapset).\n\nThe maps and other elements to copy are specified in pairs\n**from**,**to** according to their types. Although typically only one\nmap is copied in one module call, multiple pairs can be provided for\neach type and multiple types can be provided at the same time.\n\n### Relation to mapsets\n\nA user may access data stored under the other mapsets listed in their\nmapset search path. However, the user may only modify data stored under\ntheir own current mapset. *g.copy* allows the user to copy existing data\nfiles **from** other mapsets **to** the user's current mapset\n(`g.mapset -p`). The files to be copied must exist in the user's current\nmapset search path (`g.mapsets -p`) and project; output is sent to the\nrelevant data element directory(ies) under the user's current mapset.\n\n### Behavior on error\n\nErrors typically occur when a map or other element does not exist,\n**from** and **to** are the same, **to** element already exists and\noverwriting (e.g., by **--overwrite**) is not enabled, or the **to**\nelement has an illegal name. When only one map or other element is\nrequested to be copied and the copying is not possible or fails, an\nerror is reported.\n\nIf multiple maps or other elements are copied in one command, *g.copy*\nattempts to copy as much as possible even when problems occur with one\nof the elements. In that case, copying of the element causing problems\nis skipped, and *g.copy* proceeds with copying the remaining elements.\nIf nothing can be copied or an error occurred during one of the copy\noperations, an error message is reported after other possible copy\noperations were performed.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.copy raster=soils,soils.ph\ng.copy vector=roads,rds.old\n\n# or even combined:\ng.copy raster=soils,soils.ph vector=roads,rds.old",
+        "g.copy raster=soils@wilson,soils"
+      ],
+      "flags": [],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "imagery group(s) to be copied",
+          "name": "group",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "paint label file(s) to be copied",
+          "name": "label",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "raster map(s) to be copied",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "3D raster map(s) to be copied",
+          "name": "raster_3d",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "region definition(s) to be copied",
+          "name": "region",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "vector map(s) to be copied",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        }
+      ],
+      "signature": "grass.tools.Tools.g_copy(raster=None,  raster_3d=None,  vector=None,  label=None,  region=None,  group=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/g.copy.md;xml:interface-description",
+      "token_estimate": 844,
+      "tool": "g.copy"
+    }
+  ],
+  "omissions": [
+    "v.rast.stats: EXAMPLES",
+    "r.univar: EXAMPLES",
+    "r.univar: DESCRIPTION (truncated)",
+    "r.to.vect: secondary EXAMPLES",
+    "r.neighbors: EXAMPLES",
+    "r.neighbors: DESCRIPTION (truncated)",
+    "r.neighbors: NOTES (truncated)"
+  ],
+  "tokens": 6782,
+  "tool": null
+}

@@ -1,0 +1,51 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [
+    "lakes"
+  ],
+  "manual_omissions": [],
+  "manual_tokens": 6298,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "v.distance",
+    "r.grow.distance",
+    "r.distance",
+    "v.net.distance",
+    "v.neighbors"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "v.distance",
+      "r.grow.distance",
+      "r.distance",
+      "v.net.distance",
+      "v.neighbors"
+    ],
+    "layers": [
+      "lakes"
+    ],
+    "manual_tokens": 6298,
+    "matched_layers": [
+      "lakes"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "v.distance",
+      "r.grow.distance",
+      "r.distance",
+      "v.net.distance",
+      "v.neighbors"
+    ]
+  },
+  "synthesis_completion_tokens": 184,
+  "synthesis_prompt_tokens": 7191,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

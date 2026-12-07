@@ -1,0 +1,57 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "r.relief can be used to calculate profile curvature with the -p flag"
+    ],
+    "plan_repair_count": 1,
+    "planner_invocations": 2,
+    "replan_count": 0,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [
+          "Use -p to calculate profile curvature only"
+        ],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Calculate profile curvature from the elevation raster",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_profile_curvature"
+        ],
+        "tool": "r.relief"
+      }
+    ]
+  },
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 294,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1395,
+  "replan_count": 0,
+  "revision": 1,
+  "shortlist": [
+    "r.geomorphon",
+    "r.slope.aspect",
+    "r.profile",
+    "r.sunhours",
+    "r.flow",
+    "r.object.geometry",
+    "r.relief",
+    "r.carve",
+    "r.li.edgedensity",
+    "r.to.rast3elev",
+    "r.sun",
+    "r.contour"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

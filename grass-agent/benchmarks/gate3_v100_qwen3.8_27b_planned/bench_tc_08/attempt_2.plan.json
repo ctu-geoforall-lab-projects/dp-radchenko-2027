@@ -1,0 +1,60 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "Using the 'elevation' raster as the terrain model (closest match to the task's 'elevation raster').",
+      "Binary visibility is achieved via r.viewshed default format: NULL cells are invisible, non-NULL cells are visible.",
+      "Coordinate 635000,216500 interpreted as east,north in the current location's coordinate system."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "coordinates=635000,216500",
+          "binary visibility: NULL=invisible, non-NULL=visible (default format)"
+        ],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Calculate binary viewshed visibility from the elevation raster at the given observer coordinate",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_viewshed"
+        ],
+        "tool": "r.viewshed"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 0,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 0,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.viewshed",
+    "r.horizon",
+    "r.sunhours",
+    "r.object.geometry",
+    "r.geomorphon",
+    "r.slope.aspect",
+    "r.topidx",
+    "r.li.cwed",
+    "r.relief",
+    "r.to.rast3elev",
+    "r.sun",
+    "r.surf.area"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "autonomous_fallback": true,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "no_progress_stall",
+  "inspected_maps": [],
+  "manual_omissions": [],
+  "manual_tokens": 6887,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 195,
+  "react_prompt_tokens": 8114,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.buffer",
+    "v.import",
+    "v.rast.stats",
+    "r.univar",
+    "r.to.vect"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.buffer",
+      "v.import",
+      "v.rast.stats",
+      "r.univar",
+      "r.to.vect"
+    ],
+    "layers": [
+      "elevation"
+    ],
+    "manual_tokens": 6887,
+    "matched_layers": [
+      "elevation"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "r.buffer",
+      "v.import",
+      "v.rast.stats",
+      "r.univar",
+      "r.to.vect"
+    ]
+  },
+  "synthesis_completion_tokens": 1024,
+  "synthesis_prompt_tokens": 7061,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 3,
+        "query": "v.buffer vector buffer polygon distance"
+      },
+      "cached": null,
+      "canonical_key": "search_modules:{\"limit\": 3, \"query\": \"v.buffer vector buffer polygon distance\"}",
+      "observation": "Found 3 matching GRASS modules for query \"v.buffer vector buffer polygon distance\":\n1. v.buffer (tools.v_buffer) \u2014 Creates a buffer around vector features of given type. [Note: vector buffer; alternatives: r.buffer (raster buffer)]\n2. v.distance (tools.v_distance) \u2014 Finds the nearest element in vector map 'to' for elements in vector map 'from'.\n3. r.to.vect (tools.r_to_vect) \u2014 Converts a raster map into a vector map.\nUse get_manual_card(module_name=\"...\") to inspect full parameters, flags, closed enums, and NOTES constraints before calling a tool.",
+      "status": "ok",
+      "tokens": 174,
+      "tool": "search_modules",
+      "turn": 1
+    }
+  ]
+}

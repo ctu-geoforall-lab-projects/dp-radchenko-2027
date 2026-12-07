@@ -1,0 +1,55 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "use aspect parameter for profile curvature approximation"
+        ],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "calculate profile curvature using slope aspect",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_profile_curvature"
+        ],
+        "tool": "r.slope.aspect"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 58,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 597,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.geomorphon",
+    "r.slope.aspect",
+    "r.profile",
+    "r.sunhours",
+    "r.flow",
+    "r.object.geometry",
+    "r.relief",
+    "r.carve",
+    "r.li.edgedensity",
+    "r.to.rast3elev",
+    "r.sun",
+    "r.contour"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

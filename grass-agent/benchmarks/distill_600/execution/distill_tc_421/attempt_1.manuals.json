@@ -1,0 +1,403 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\nA true vector tracing of the area edges might appear blocky, since the\nvectors outline the edges of raster data that are stored in rectangular\ncells. To produce a better-looking vector map, *r.to.vect* smoothes the\ncorners of the vector data as they are being extracted. At each change\nin direction (i.e., each corner), the two midpoints of the corner cell\n(half the cell's height and width) are taken, and the line segment\nconnecting them is used to outline this corner in the resultant vector\nmap. (The cell's cornermost node is ignored.) Because vectors are\nsmoothed by this program, the resulting vector map will not be \"true\" to\nthe raster map from which it was created. The user should check the\nresolution of the geographic region (and the original data) to estimate\nthe possible error introduced by smoothing.\n\n*r.to.vect* extracts only area edges from the named raster input file.\nIf the raster map contains other data (i.e., line edges, or point data)\nthe output may be wrong.\n\nBy default, area centroids are often located close to boundaries and not\nin the middle of an area. Centroids can be more centrally located with\nthe *-c* flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\n# random sampling of points (note that r.random also writes vector points)\nr.random elevation raster_output=elevrand1000 n=1000\nr.to.vect input=elevrand1000 output=elevrand1000 type=point\n# univariate statistics of sample points\nv.univar elevrand1000 column=value type=point\n# compare to univariate statistics on original full raster map\nr.univar elevation",
+        "g.region raster=elevation -p\nr.watershed elev=elevation stream=elev.streams thresh=50000\nr.to.vect -s input=elev.streams output=elev_streams type=line\n# drop \"label\" column which is superfluous in this example\nv.db.dropcolumn map=elev_streams column=label\nv.db.renamecolumn map=elev_streams column=value,basin_id\n# report length per basin ID\nv.report map=elev_streams option=length units=meters sort=asc"
+      ],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 1235,
+      "tool": "r.to.vect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.voronoi* creates a Voronoi diagram (Thiessen polygons) from points or\ncentroids.\n\nThe bounds of the output map are limited by the current region (see\n*[g.region](g.region.md)*).\n\nThe *-a* flag can be used to create a Voronoi diagram for areas.\n\nThe *-s* flag can be used to extract the center line of areas or\nskeletons of areas with *thin* \\>= 0. Smaller values for the *thin*\noption will preserve more detail, while negative values will extract\nonly the center line.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-a  Create Voronoi diagram for input areas",
+        "-s  Extract skeletons for input areas",
+        "-l  Output tessellation as a graph (lines), not areas",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "*v.voronoi* suffers from numerical instability, results can sometimes\ncontain many artefacts. When creating Voronoi diagrams for areas or\nskeletons for areas, it is highly recommended to simplify the areas\nfirst with *[v.generalize](v.generalize.md)*.\n\nVoronoi diagrams may be used for nearest-neighbor flood filling. Give\nthe centroids attributes (start with\n*[v.db.addcolumn](v.db.addcolumn.md)*), then optionally convert the\nresult to a raster map with *[v.to.rast](v.to.rast.md)*.\n\nThe extraction of skeletons and center lines with the *-s* flag is a\nbrute force approach. Faster and more accurate algorithms to extract\nskeletons from areas exist but are not yet implemented. In the meantime,\nskeletons and center lines can be simplified with the Douglas-Peucker\nalgorithm: *[v.generalize method=douglas](v.generalize.md)*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "0.25",
+          "description": "Factor for output smoothness",
+          "name": "smoothness",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "-1",
+          "description": "Maximum dangle length of skeletons",
+          "name": "thin",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_voronoi(input,  layer=\"-1\",  output,  smoothness=0.25,  thin=-1,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.voronoi.md;xml:interface-description",
+      "token_estimate": 634,
+      "tool": "v.voronoi"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "This module makes each cell value a function of the attribute values\nassigned to the vector points or centroids in an area around the cell\nwith a diameter of *size* around it, and stores the new cell values in\nthe *output* raster map layer. By default, the module just counts the\nnumber of points. The user can also choose amongst a variety of\naggregate statistics using the parameter *method*. These statistics are\ncalculated on the attributes in the *point_column*. Using the usual\n*cats* and *where* parameters the user can chose to take only a subset\nof the points into account.\n\nNote that *size* is defined as the diameter, and so has to be twice the\nwanted search radius, and that the module works within the current\ncomputational region which can be adjusted using\n[g.region](g.region.md). If the vector map falls completely outside the\ncurrent region, the module will stop with an error.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "count",
+          "description": "Method for aggregate statistics (count if non given)",
+          "name": "method",
+          "options": [
+            "count",
+            "sum",
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "maximum",
+            "range",
+            "stddev",
+            "variance",
+            "diversity"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Column name of points map to use for statistics",
+          "name": "points_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Neighborhood diameter in map units",
+          "name": "size",
+          "options": [],
+          "required": true,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_neighbors(input,  layer=\"1\",  output,  method=\"count\",  size,  points_column=None,  cats=None,  where=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.neighbors.md;xml:interface-description",
+      "token_estimate": 579,
+      "tool": "v.neighbors"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.to.rast3* converts a GRASS 3D vector point map to a GRASS 3D raster\nmap.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "When converting from a 3D vector point layer to a 3D raster map a vector\npoint is converted into a single 3D raster cell (voxel) representing the\nlocation of the vector point. As 3D raster cell value the database\nattribute of the vector point is stored with floating point precision.\n\n![Result of the v.to.rast3 test](v_to_rast3_test.png)  \n*Fig: This screenshot shows the result of the v.to.rast3 test.\n Visualized are the cube of the GRASS region, the vector points as black dots\n and the voxel cells as wireframe model.\n Only cells with non-null values are shown.*",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of attribute column (data type must be numeric)",
+          "name": "column",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output 3D raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_rast3(input,  layer=\"1\",  output,  column,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.rast3.md;xml:interface-description",
+      "token_estimate": 336,
+      "tool": "v.to.rast3"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.drape* converts 2D/3D vector data into 3D vector format via sampling\nof an elevation surface. Three sampling algorithms adapted from\n*[v.sample](v.sample.md)* were incorporated into this module: nearest\nneighbor, bilinear, and cubic convultion.\n\n*v.drape* will skip vector features outside of current computational\nregion or where raster map has NULL value. It's possible to include all\nvector features by specifying height value that will be assigned to\nverticles whose values can not be determined from raster map.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.drape in=roads elevation=elevation.10m method=bilinear out=roads3d\nv.info roads3d",
+        "v.drape input=roads type=line elevation=elevation.dem output=roads_3d \\\n        method=nearest scale=1.0 where='cat=5' layer=1 null_value=1000"
+      ],
+      "flags": [],
+      "notes": "Additional vertices can be added to the input 2D vector map with\n*[v.split](v.split.md)*.\n\nThe module can be used in conjunction with *[v.out.pov](v.out.pov.md)*\nand *[r.out.pov](r.out.pov.md)* to export a complete set of vector and\nraster data for display in [POVRAY](http://www.povray.org/).",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Elevation raster map for height extraction",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "nearest",
+          "description": "Sampling interpolation method",
+          "name": "method",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Height for sampled raster NULL values",
+          "name": "null_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Scale factor sampled raster values",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "point,line,boundary,centroid",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_drape(input,  layer=\"-1\",  cats=None,  where=None,  type=\"point,line,boundary,centroid\",  output,  elevation,  method=\"nearest\",  scale=1.0,  null_value=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.drape.md;xml:interface-description",
+      "token_estimate": 676,
+      "tool": "v.drape"
+    }
+  ],
+  "omissions": [],
+  "tokens": 3460,
+  "tool": null
+}

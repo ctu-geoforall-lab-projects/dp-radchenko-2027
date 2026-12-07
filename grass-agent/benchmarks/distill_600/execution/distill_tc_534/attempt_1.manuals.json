@@ -1,0 +1,532 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.import* imports a map or selected bands from a GDAL raster datasource\ninto the current project (previously called location) and mapset. If the\ncoordinate reference system (CRS) of the input does not match the CRS of\nthe project, the input is reprojected into the current project. If the\nCRS of the input does match the CRS of the project, the input is\nimported directly with [r.in.gdal](r.in.gdal.md).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# set computational region to e.g. 10m elevation model:\ng.region raster=elevation -p\n\n# Import with reprojection on the fly. Recommended parameters:\n# resample   Resampling method to use for reprojection - bilinear\n# extent     Output raster map extent - region: extent of current region\n# resolution Resolution of output raster map\n#  - region: current region resolution - limit to g.region setting from above\nr.import input=n35_w079_1arc_v3.tif output=srtmv3_resamp10m resample=bilinear \\\n  extent=region resolution=region title=\"SRTM V3 resampled to 10m resolution\"\n\n# beautify colors:\nr.colors srtmv3_resamp10m color=elevation",
+        "# download selected Bioclim data (2.5 arc-minutes resolution)\n# optionally tiles are available for the 30 arc-sec resolution\nwget https://geodata.ucdavis.edu/climate/worldclim/1_4/grid/cur/bio_2-5m_bil.zip\n\n# extract BIO1 from package (BIO1 = Annual Mean Temperature):\nunzip bio_2-5m_bil.zip bio1.bil bio1.hdr\n\n# prior to import, fix broken WorldClim extent using GDAL tool\ngdal_translate -a_ullr -180 90 180 -60 bio1.bil bio1_fixed.tif\n\n# set computational region to North Carolina, 4000 m target pixel resolution\ng.region -d res=4000 -ap\n\n# subset to current region and reproject on the fly to current project CRS,\n# using -n since whole-world map is imported:\nr.import input=bio1_fixed.tif output=bioclim01 resample=bilinear \\\n         extent=region resolution=region -n\n\n# temperature data are in \u00b0C * 10\nr.info bioclim01\nr.univar -e bioclim01"
+      ],
+      "flags": [
+        "-e  Estimate resolution only",
+        "-n  Do not perform region cropping optimization",
+        "-l  Force Lat/Lon maps to fit into geographic coordinates (90N,S; 180E,W)",
+        "-o  Assume that the dataset has the same coordinate reference system (CRS) as the current project"
+      ],
+      "notes": "*r.import* checks the CRS metadata of the dataset to be imported against\nthe current project's CRS. If not identical a related error message is\nshown.  \nTo override this projection check (i.e. to use current project's CRS) by\nassuming that the dataset has the same CRS as the current project the\n**-o** flag can be used. This is also useful when geodata to be imported\ndo not contain any CRS metadata at all. The user must be sure that the\nCRS is identical in order to avoid introducing data errors.\n\n### Resolution\n\n*r.import* reports the estimated target resolution for each input band.\nThe estimated resolution will usually be some floating point number,\ne.g. 271.301. In case option **resolution** is set to *estimated*\n(default), this floating point number will be used as target resolution.\nSince the target resolution should be typically the rounded estimated\nresolution, e.g. 250 or 300 instead of 271.301, flag **-e** can be used\nfirst to obtain the estimate without importing the raster bands. Then\nthe desired resolution is set with option **resolution_value** and\noption **resolution**=*value*. For latlong projects, the resolution\nmight be set to arc seconds, e.g. 1, 3, 7.5, 15, and 30 arc seconds are\ncommonly used resolutions.\n\n### Resampling methods\n\nWhen reprojecting a map to a new spatial reference system, the projected\ndata is resampled with one of four different methods: nearest neighbor,\nbilinear, bicubic interpolation or lanczos.\n\nIn the following, common use cases are:\n\n**nearest** is the simplest method and the only possible method for\ncategorical data.\n\n**bilinear** does linear interpolation and provides smoother output than\n**nearest**. **bilinear** is recommended when reprojecting a DEM for\nhydrological analysis or for surfaces where overshoots must be avoided,\ne.g. precipitation should not become negative.\n\n**bicubic** produces smoother output than **bilinear**, at the cost of\novershoots. Here, valid pixels that are adjacent to NULL pixels or edge\npixels are set to NULL.\n\n**lanczos** produces the smoothest output of all methods and preserves\ncontrast best. **lanczos** is recommended for imagery. Both **bicubic**\nand **lanczos** preserve linear features. With **nearest** or\n**bilinear**, linear features can become zigzag features after\nreprojection.\n\nIn the bilinear, bicubic and lanczos methods, if any of the surrounding\ncells used to interpolate the new cell value are NULL, the resulting\ncell will be NULL, even if the nearest cell is not NULL. This will cause\nsome thinning along NULL borders, such as the coasts of land areas in a\nDEM. The bilinear_f, bicubic_f and lanczos_f interpolation methods can\nbe used if thinning along NULL edges is not desired. These methods \"fall\nback\" to simpler interpolation methods along NULL borders. That is, from\nlanczos to bicubic to bilinear to nearest.\n\nFor explanation of the **-l** flag, please refer to the\n[r.in.gdal](r.in.gdal.md) manual.\n\nWhen importing whole-world maps the user should disable map-trimming\nwith the **-n** flag. For further explanations of **-n** flag, please\nrefer the to [r.proj](r.proj.md) manual.",
+      "omissions": [
+        "ALTERNATIVES"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Input band(s) to select (default is all bands)",
+          "name": "band",
+          "options": [],
+          "required": false,
+          "type": "int | list[int] | str"
+        },
+        {
+          "default": "input",
+          "description": "Output raster map extent",
+          "name": "extent",
+          "options": [
+            "input",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of GDAL dataset to be imported",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "nearest",
+          "description": "Resampling method to use for reprojection",
+          "name": "resample",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic",
+            "lanczos",
+            "bilinear_f",
+            "bicubic_f",
+            "lanczos_f"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "estimated",
+          "description": "Resolution of output raster map (default: estimated)",
+          "name": "resolution",
+          "options": [
+            "estimated",
+            "value",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Resolution of output raster map (use with option resolution=value)",
+          "name": "resolution_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Title for resultant raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_import(input,  band=None,  memory=300,  output=None,  resample=\"nearest\",  extent=\"input\",  resolution=\"estimated\",  resolution_value=None,  title=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.import.md;xml:interface-description",
+      "token_estimate": 2053,
+      "tool": "r.import"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The module *r.random* creates a raster map with values in random places.\nAlternatively, it creates random vector points at these places. Number\nof random cells or points can be a fixed number or a percentage of cells\nfrom the input. By default, generated cells or points will be subset of\nnon-NULL cells of the input. Resulting raster map consists of original\ncell values at the selected random locations and NULL (no data) values\nelsewhere.\n\n### Placement of cells and points\n\nThe module allows the user to create a raster map and/or a vector points\nmap containing coordinates of points whose locations have been randomly\ndetermined. The module places these randomly generated vector points\nwithin the current computational region and raster mask (if any), on\nnon-NULL raster cells in a user-specified raster map. If the user sets\nthe **-n** flag, points will be randomly generated across all cells\n(even those with NULL values). Cells in the resulting raster overlap\nwith the cells of the input raster based on the current computational\nregion. Points in the resulting vector map are placed in cell centers of\nthese cells.\n\n### Number of cells and points\n\nThe user may specify the quantity of random locations to be generated\neither as a *positive integer* (e.g., 10), or as a *percentage of the\nraster map's cells* (e.g., 10%, or 3.05%). The number of cells\nconsidered for the percentage reflects whether or not the **-n** flag\nwas given. Options are 0-100; fractions of percent may be stated as\ndecimals (e.g., 66.67%, or 0.05%).\n\n### Values\n\nThe cell values and corresponding category names (if present) associated\nwith the random point locations in the *input* map are assigned to the\nnewly generated cells in the *raster* map. If the **-n** is specified,\nthen a unique entry is made for the value used where the *input* was\nNULL. This value is at least 1 less than the smallest value in the\n*input* raster and is given a medium gray color.\n\nIf a *cover* raster map is specified, values are taken from the *cover*\nraster map instead of the *input* raster map. If a *cover* raster map is\nspecified and the *cover* map contains NULL (no data) values, these\npoints are suppressed in the resulting *vector* or *raster* map.\n\n### Vector output\n\nThe *vector* file created by *r.random* contains vector points that\nrepresent the *center points* of the randomly generated cells. A *value*\nattribute contains the cell value of the *input* raster (or the assigned\nvalue when **-n** is used). If a *cover* map is additionally specified,\na second column *covervalue* is populated with raster values from the\n*cover* map.\n\nIf the user sets the **-b** flag, vector points are written without\ntopology to minimize the required resources. This is suitable input to\n*v.surf.rst* and other vector modules.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\nr.random elevation vector=elevrand n=100\nv.db.select elevrand\nv.univar elevrand col=value type=point",
+        "g.region raster=elevation -p\nr.random -z elevation cover=landclass96 vector=luserand3d n=100\n\n# data output (value: elevation, covervalue: landuse class):\nv.db.select luserand3d\ncat|value|covervalue\n1|111.229591|5\n2|71.093758|1\n3|122.51075|5\n4|146.17395|4\n..."
+      ],
+      "flags": [
+        "-s  Generate random seed (result is non-deterministic)",
+        "-n  Generate points also for NULL cells",
+        "-z  Input raster values will be used for Z coordinates",
+        "-b  Do not build topology for vector points"
+      ],
+      "notes": "To decide on the number of points *r.random* will create, use\n*[r.univar](r.univar.md)*, *[g.region](g.region.md)*, or\n*[r.report](r.report.md)*. *r.univar* is the fastest way to obtain\nnumber of non-NULL cells and NULL cells in a raster map given the\ncurrent computational region and raster mask:\n\n```sh\nr.univar map=inputmap\n```\n\nThe text output contains total number of null and non-null cells (called\n`cells` in the machine-readable shell script style output), total null\ncells (`null_cells`), and number of non-null cells (`n`). Alternatively,\nyou can use the following to examine the computational region and the\nraster map:\n\n```sh\ng.region -p\nr.report map=inputmap units=c null=\"*\" nsteps=1\n```\n\nTo create random vector point locations within some, but not all,\ncategories of a integer input raster map (aka CELL raster map), the user\nmust first create a reclassified raster map of the original raster map\n(e.g., using the GRASS module *[r.reclass](r.reclass.md)*) that contains\nonly the desired categories, and then use the reclassed raster map as\ninput to *r.random*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of cover raster map",
+          "name": "cover",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "The number of points (or cells) to generate",
+          "name": "npoints",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Seed value for the random number generator",
+          "name": "seed",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_random(input,  cover=None,  npoints,  raster=None,  vector=None,  seed=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.random.md;xml:interface-description",
+      "token_estimate": 1618,
+      "tool": "r.random"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.random* randomly generates vector points within the current region\nusing the selected random number generator.\n\n*v.random* can generate also 3D vector points or write random value to\nthe attribute table. Point height range or attribute value range is\ncontrolled by specifying **zmin** and **zmax** options. Both z values\nare included in range (*zmin \\<= z \\<= zmax*). Generated random\nattribute value type can be controlled by **column_type**. Use *integer*\ncolumn type for integers and *double precision* for floating point\nnumbers. Integer values are calculated by rounding random floating point\nnumber.\n\nTo produce repeatable results a random seed can be set using the option\n**seed**.\n\n### Restriction to vector areas\n\nIf an **restrict** vector map with areas is specified, the location of\nrandom points is restricted to the selected areas. By default, the\nrequested number of points are distributed across all areas.\n\nIf the **-a** flag is given, the requested number of points is generated\nfor each individual area. For example, if 20 points should be generated\nand the input map has 100 individual areas, 2000 points will be\ngenerated in total.\n\nAttributes attached to **restrict** vector map are also transferred if\nthe **layer** parameter is defined \\> 0, see\n*[example](#stratified-random-sampling-random-sampling-from-vector-map-by-attribute)*\nbelow.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.random output=binary_random npoints=20 zmin=0 zmax=1 column='binary'\nv.db.select binary_random\ncat|binary\n1|0.63495\n2|0.233421\n3|0.489302\n4|0.748264\n5|0.505556\n6|0.32975\n[...]\n\nv.univar -d binary_random\nCalculating geometric distances between 20 primitives...\n[...]\nminimum: 148.515\nmaximum: 16572.8\n[...]",
+        "v.random output=binary_random npoints=20 zmin=0 zmax=1 column='binary' column_type=integer\nv.db.select binary_random\ncat|binary\n1|0\n2|0\n3|0\n4|0\n5|1\n6|0\n[...]"
+      ],
+      "flags": [
+        "-z  Create 3D output",
+        "-a  Generate n points for each individual area (requires restrict parameter)",
+        "-b  Advantageous when handling a large number of points"
+      ],
+      "notes": "Importantly, attributes will only be transferred if **layer** \\> 0\n(e.g., `layer=1`).",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of column for z values",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "double precision",
+          "description": "Type of column for z values",
+          "name": "column_type",
+          "options": [
+            "integer",
+            "double precision"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Number of points to be created",
+          "name": "npoints",
+          "options": [],
+          "required": true,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of input vector map",
+          "name": "restrict",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Seed value for the random number generator",
+          "name": "seed",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "0.0",
+          "description": "Maximum z height (needs -z flag or column name)",
+          "name": "zmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0.0",
+          "description": "Minimum z height (needs -z flag or column name)",
+          "name": "zmin",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_random(output,  npoints,  restrict=None,  layer=\"-1\",  cats=None,  where=None,  zmin=0.0,  zmax=0.0,  seed=None,  column=None,  column_type=\"double precision\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.random.md;xml:interface-description",
+      "token_estimate": 1004,
+      "tool": "v.random"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.rast.stats* calculates basic univariate statistics from a raster map\nonly for the parts covered by the specified vector map. The vector map\nwill be rasterized according to the raster map resolution. Then\nunivariate statistics are calculated per vector category (cat) from the\nraster map and the results uploaded to the vector map attribute table. A\nnew column is generated in the attribute table for each statistic\nrequested in **method** (if not already present).\n\nThe univariate statistics include the number of raster cells counted,\nthe number of raster NULL cells counted, minimum and maximum cell\nvalues, range, average, standard deviation, variance, coefficient of\nvariation, sum, first quartile, median, third quartile, and percentile.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.copy vect=zipcodes_wake,myzipcodes_wake\n# set computational region to DEM:\ng.region raster=elevation -p\n# calculate selected DEM statistics, upload to vector map table:\nv.rast.stats myzipcodes_wake raster=elevation \\\n  column_prefix=elev method=minimum,maximum,average,range,stddev,percentile \\\n  percentile=95\n# verify results:\nv.info -c myzipcodes_wake\nv.db.select myzipcodes_wake\nv.univar myzipcodes_wake column=elev_range type=centroid"
+      ],
+      "flags": [
+        "-c  Continue if upload column(s) already exist",
+        "-d  All cells touched by the line will be set, not only those on the render path"
+      ],
+      "notes": "*v.rast.stats* is only meaningful for lines or polygons.\n\nThe module may take a long time to run if the raster region contains a\nlarge number of cells. In this case the **--verbose** flag may be used\nto track progress.\n\nThe script stops if a (prefixed) upload column is already present in the\nvector map attribute table, unless otherwise instructed with the **-c**\ncontinue flag. The column prefix will be separated from the statistic\nname with an underscore. For example with a prefix of \"`elev`\" the sum\ncolumn will be named `elev_sum`.\n\nIf a DBF database is being used, note that column names are restricted\nby the DBF specification to 10 characters. Therefore it is advised to be\neconomical in the use of the column prefix when using DBF as any\nadditional characters will be chopped off.\n\nThe script internally aligns the raster grid cells to the grid of the\nfirst input raster map.\n\nIf an area has several categories in the selected layer (equivalent to\noverlapping polygons in Simple Features), only one category will be kept\nduring the rasterization process. Statistics for the skipped categories\nwill thus be partial.\n\nFor example, if there are three areas: area 1 with cat 1, area 2 with\ncat 2, area 3 with cats 1, 2. Only one category value of area 3 will be\nused for rasterization, the other category value will be skipped. Thus\nstatistics for the used category value will be complete, while\nstatistics for the skipped category value will be incomplete.\n\nLarge amounts of system memory can be used when extended statistics\n(*first_quartile,median,third_quartile,percentile* ) are being requested\nwith a very large region setting. If the region is too large the module\nshould display memory allocation errors. Basic statistics can be\ncalculated using any size input region.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Column prefix for new attribute columns",
+          "name": "column_prefix",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "number,null_cells,minimum,maximum,range,average,stddev,variance,coeff_var,sum,first_quartile,median,third_quartile,percentile",
+          "description": "The methods to use",
+          "name": "method",
+          "options": [
+            "number",
+            "null_cells",
+            "minimum",
+            "maximum",
+            "range",
+            "average",
+            "stddev",
+            "variance",
+            "coeff_var",
+            "sum",
+            "first_quartile",
+            "median",
+            "third_quartile",
+            "percentile"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "90",
+          "description": "Percentile to calculate",
+          "name": "percentile",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map to calculate statistics from",
+          "name": "raster",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "point,line,boundary,centroid,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_rast_stats(map,  layer=\"1\",  type=\"point,line,boundary,centroid,area\",  where=None,  raster,  column_prefix,  method=\"number,null_cells,minimum,maximum,range,average,stddev,variance,coeff_var,sum,first_quartile,median,third_quartile,percentile\",  percentile=90,  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.rast.stats.md;xml:interface-description",
+      "token_estimate": 1406,
+      "tool": "v.rast.stats"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.what.rast* retrieves raster value from a given raster map for each\npoint or centroid stored in a given vector map. It can update a\n**column** in the linked vector attribute table with the retrieved\nraster cell value or print it.\n\nThe column type needs to be numeric (integer, float, double, ...). If\nthe column doesn't exist in the vector attribute table than the module\nwill create the new column of type corresponding with the input raster\nmap.\n\nIf the **-p** flag is used, then the attribute table is not updated and\nthe results are printed to standard output.\n\nIf the **-i** flag is used, then the value to be uploaded to the\ndatabase is interpolated from the four nearest raster cells values using\nan inverse distance weighting method (IDW). This is useful for cases\nwhen the vector point density is much higher than the raster cell size.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# work on copy of original geodetic points map\ng.copy vector=geodetic_pts,mygeodetic_pts\n\n# set computational region to raster map to be queried\ng.region raster=elev_state_500m -p\n\n# query raster cells (a new column will be added to existing table)\nv.what.rast map=mygeodetic_pts raster=elev_state_500m column=height\n\n# compare official geodetic heights to those of elevation model\nv.db.select map=mygeodetic_pts columns=Z_VALUE,height separator=comma",
+        "# create new random vector points map\nv.random pnts n=100\n\n# add new table, link to map\nv.db.addtable map=pnts column=\"height double precision\"\n\n# set computational region to raster map to be queried\ng.region raster=elevation -p\n# query raster map and upload values to vector table into specified column\nv.what.rast map=pnts raster=elevation column=height\n\n# verify new attribute table:\nv.db.select pnts\n\n# verify statistics of uploaded values:\nv.univar map=pnts column=height type=point"
+      ],
+      "flags": [
+        "-i  Interpolate values from the nearest four cells",
+        "-p  Print categories and values instead of updating the database"
+      ],
+      "notes": "Points and centroid with shared category number cannot be processed. To\nsolved this, unique categories may be added with\n*[v.category](v.category.md)* in a separate layer.\n\nIf multiple points have the same category, the attribute value is set to\nNULL. If the raster value is NULL, then attribute value is set to NULL.\n\n*v.what.rast* operates on the attribute table. To modify the vector\ngeometry instead, use *[v.drape](v.drape.md)*.\n\nCategories and values are output unsorted with the print flag. To sort\nthem pipe the output of this module into the UNIX `sort` tool\n(`sort\u00a0-n`). If you need coordinates, after sorting use\n*[v.out.ascii](v.out.ascii.md)* and the UNIX `paste` tool\n(`paste\u00a0-d'|'`). In the case of a NULL result, a \"`*`\" will be printed\nin lieu of the value.\n\nThe interpolation flag is only useful for continuous value raster maps,\nif a categorical raster is given as input the results will be nonsense.\nSince the search window is limited to four raster cells there may still\nbe raster cell-edge artifacts visible in the results, this compromise\nhas been made for processing speed. If one or more of the nearest four\nraster cells is NULL, then only the raster cells containing values will\nbe used in the weighted average.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of attribute column to be updated with the query result",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "csv",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector points map for which to edit attributes",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of existing raster map to be queried",
+          "name": "raster",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "comma",
+          "description": "Field separator for CSV style output",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_what_rast(map,  layer=\"1\",  type=\"point\",  raster,  column=None,  where=None,  separator=\"comma\",  format=\"plain\",  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.what.rast.md;xml:interface-description",
+      "token_estimate": 1281,
+      "tool": "v.what.rast"
+    }
+  ],
+  "omissions": [
+    "r.import: ALTERNATIVES"
+  ],
+  "tokens": 7363,
+  "tool": null
+}

@@ -1,0 +1,68 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 1,
+    "planner_invocations": 2,
+    "replan_count": 0,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "lakes"
+        ],
+        "intent": "Convert the lakes raster to polygons",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_lake_polygons"
+        ],
+        "tool": "r.to.vect"
+      },
+      {
+        "constraints": [],
+        "id": 2,
+        "inputs": [
+          "bench_lake_polygons"
+        ],
+        "intent": "Create a 100-meter buffer around the lake polygons",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_lake_buffer_raster"
+        ],
+        "tool": "r.buffer"
+      }
+    ]
+  },
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 352,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 2752,
+  "replan_count": 0,
+  "revision": 1,
+  "shortlist": [
+    "r.buffer",
+    "v.to.rast",
+    "r.to.vect",
+    "d.rast",
+    "r.import",
+    "r.circle",
+    "r.horizon",
+    "r.grow.distance",
+    "r.mask",
+    "r.neighbors",
+    "r.plane",
+    "r.lake"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

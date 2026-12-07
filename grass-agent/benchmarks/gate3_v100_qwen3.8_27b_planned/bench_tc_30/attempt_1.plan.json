@@ -1,0 +1,58 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The 'geology' vector map is a polygon map with a column named GEO_NAME.",
+      "v.extract is used with a WHERE clause to filter rows where GEO_NAME is non-null."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "where=GEO_NAME IS NOT NULL"
+        ],
+        "id": 1,
+        "inputs": [
+          "geology"
+        ],
+        "intent": "Extract geology polygons where GEO_NAME is not null into bench_named_geology",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_named_geology"
+        ],
+        "tool": "v.extract"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 363,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 551,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.null",
+    "v.extract",
+    "r.to.vect",
+    "r.import",
+    "v.in.geonames",
+    "v.db.join",
+    "v.mkgrid",
+    "v.to.rast",
+    "v.to.rast3",
+    "v.extrude",
+    "v.db.select",
+    "v.clip"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

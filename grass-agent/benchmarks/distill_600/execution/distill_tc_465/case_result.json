@@ -1,0 +1,191 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=25050 (minimum 1)",
+          "expected": 1,
+          "observed": 25050,
+          "output": "distill_elev_agg_mean_90m",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_elev_agg_mean_90m",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=25050 (minimum 1)",
+          "expected": 1,
+          "observed": 25050,
+          "output": "distill_elev_agg90m_range_3x3",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_elev_agg90m_range_3x3",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "212b0d3cec7e74aee91bb0167d84ac2a00168ea5575bc5b76aa52ed619d1160c",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "06b0dfdabd71ac612b8ab996b47a447213ba35dfd764a268ad7f68ebc7953e84",
+      "completion_tokens": 348,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 10.123844970999926,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 6795,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "v.surf.rst: DESCRIPTION (truncated)",
+        "v.surf.rst: NOTES (truncated)",
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.import: DESCRIPTION (truncated)",
+        "r.import: NOTES (truncated)",
+        "r.sun: EXAMPLES",
+        "r.sun: DESCRIPTION (truncated)",
+        "r.sun: NOTES (truncated)",
+        "r.to.rast3elev: EXAMPLES",
+        "r.neighbors: EXAMPLES",
+        "r.neighbors: DESCRIPTION (truncated)",
+        "r.neighbors: NOTES (truncated)",
+        "g.region: EXAMPLES",
+        "g.region: DESCRIPTION (truncated)",
+        "g.region: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_elev_agg90m_range_3x3",
+          "distill_elev_agg_mean_90m"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6842,
+      "react_completion_tokens": 232,
+      "react_prompt_tokens": 8227,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.surf.rst",
+        "r.import",
+        "r.sun",
+        "r.to.rast3elev",
+        "r.grow.distance"
+      ],
+      "seeded_layers": [
+        "elevation"
+      ],
+      "seeded_matched_layers": [
+        "elevation"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 3,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "r.resamp.stats"
+          },
+          "status": "ok",
+          "tokens": 526,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "r.neighbors"
+          },
+          "status": "ok",
+          "tokens": 970,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "g.region"
+          },
+          "status": "ok",
+          "tokens": 1144,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T19:37:17+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Set the working grid to the native extent of the elevation raster at a 90-meter cell size, aggregate the elevation raster by computing the mean value per target cell into distill_elev_agg_mean_90m, and compute the 3x3 focal range of that aggregated surface as distill_elev_agg90m_range_3x3.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_465",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

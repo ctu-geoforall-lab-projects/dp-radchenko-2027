@@ -1,0 +1,183 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=72993 (minimum 1)",
+          "expected": 1,
+          "observed": 72993,
+          "output": "distill_streams_grid_base",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_streams_grid_base",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=564777 (minimum 1)",
+          "expected": 1,
+          "observed": 564777,
+          "output": "distill_streams_grown_4cells",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_streams_grown_4cells",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "2ccfcc2e4f57b7c8a68e157a7e485c3e7b15e822ec0a44b41d243ff6111404cf",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "aab5cbbe42d7a328b609d8e2d77b946c8a004e2ae64fd056a49dd69f50fc4807",
+      "completion_tokens": 512,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "elevation",
+        "streams"
+      ],
+      "latency_s": 19.727182196002104,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7339,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "v.to.rast: ALTERNATIVES",
+        "v.to.rast: EXAMPLES",
+        "r.grow.distance: EXAMPLES",
+        "r.grow.distance: DESCRIPTION (truncated)",
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.import: DESCRIPTION (truncated)",
+        "r.import: NOTES (truncated)",
+        "r.stream.extract: DESCRIPTION (truncated)",
+        "g.region: EXAMPLES",
+        "g.region: DESCRIPTION (truncated)",
+        "g.region: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_streams_grid_base",
+          "distill_streams_grown_4cells"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7227,
+      "react_completion_tokens": 822,
+      "react_prompt_tokens": 8092,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.to.rast",
+        "r.grow.distance",
+        "r.import",
+        "r.carve",
+        "r.stream.extract"
+      ],
+      "seeded_layers": [
+        "elevation",
+        "streams"
+      ],
+      "seeded_matched_layers": [
+        "elevation",
+        "streams"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "g.region"
+          },
+          "status": "ok",
+          "tokens": 1800,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "r.mapcalc"
+          },
+          "status": "ok",
+          "tokens": 962,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T18:46:22+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Rasterize the streams vector lines onto the native grid of the elevation raster as distill_streams_grid_base, then grow those stream cells outward by a Euclidean radius of 4 cells and save the expanded stream corridor raster as distill_streams_grown_4cells.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_361",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

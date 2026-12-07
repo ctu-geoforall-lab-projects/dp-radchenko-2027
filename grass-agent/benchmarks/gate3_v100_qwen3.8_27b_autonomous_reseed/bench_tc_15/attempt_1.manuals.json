@@ -1,0 +1,337 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.to.db* loads vector map features or metrics into a database table, or\nprints them (or the SQL queries used to obtain them) in a form of a\nhuman-readable report. For uploaded/printed category values '-1' is used\nfor 'no category' and 'null'/'-' if category cannot be found or multiple\ncategories were found. For line azimuths '-1' is used for closed lines\n(start equals end).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.to.db map=soils type=centroid option=cat",
+        "v.to.db map=soils type=centroid option=area columns=area_size unit=h"
+      ],
+      "flags": [
+        "-p  Print only",
+        "-h  Print header",
+        "-s  Only print SQL statements",
+        "-c  Print also totals for option length, area, or count"
+      ],
+      "notes": "Measures of lengths and areas are always reported in meters, unless the\n*unit* parameter is set. The units *miles*, *feet*, *meters* and\n*kilometers* are square for *option=area*.\n\nFeet and acre units are always reported in their common versions (i.e.\nthe International Foot, exactly 5280 feet in a mile), even when the\ncoordinate reference system's standard map unit is the US Survey foot.\n\nWhen calculating perimeters in Latitude-Longitude CRS, the geodesic\ndistance between the vertices is used.\n\nWhen using *option=coor* on a vector area map, only coordinates of\ncentroids with unique category will be reported.\n\nWhen using *option=bbox* on a vector area map with more than one feature\nper category value, the results corresponds to the bounding box of all\nfeatures of same category taken together.\n\nLine azimuth is calculated as angle from the North direction to the line\nendnode direction at the line statnode. By default it's reported in\ndecimal degrees (0-360, CW) but it also may be reported in radians with\n*unit=radians*. Azimuth value **-1** is used to report closed line with\nit's startnode and endnode being in same place. Azimuth values make\nsense only if every vector line has only one entry in database (unique\nCAT value).\n\nIf the module is apparently slow *and* the map attributes are stored in\nan external DBMS such as PostgreSQL, it is highly recommended to create\nan index on the key (category) column.\n\nUploading the vector map attributes to a database requires a table\nattached to a given input vector *layer*. The **print only** (**-p**)\nmode doesn't require a table. Use *[db.execute](db.execute.md)* or\n*[v.db.addtable](v.db.addtable.md)* to create a table if needed.\n\nUpdating the table has to be done column-wise. The *column* will be\ncreated in the table if it doesn't already exist, except when using the\n**print only** (**-p**) mode. If the *column* exists, the\n**--overwrite** flag is required to overwrite it.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of attribute column(s) to populate",
+          "name": "columns",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (write to)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Value to upload",
+          "name": "option",
+          "options": [
+            "cat",
+            "area",
+            "compact",
+            "fd",
+            "perimeter",
+            "length",
+            "count",
+            "coor",
+            "start",
+            "end",
+            "sides",
+            "query",
+            "slope",
+            "sinuous",
+            "azimuth",
+            "bbox"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column used for 'query' option",
+          "name": "query_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Query layer number or name (read from)",
+          "name": "query_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "pipe",
+          "description": "Field separator for print mode",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,boundary,centroid",
+          "description": "Feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Units",
+          "name": "units",
+          "options": [
+            "miles",
+            "feet",
+            "meters",
+            "kilometers",
+            "acres",
+            "hectares",
+            "radians",
+            "degrees"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_db(map,  layer=\"1\",  type=\"point,line,boundary,centroid\",  option,  columns,  units=None,  query_layer=\"1\",  query_column=None,  separator=\"pipe\",  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.db.md;xml:interface-description",
+      "token_estimate": 1218,
+      "tool": "v.to.db"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.extract* allows a user to select vector objects from an existing\nvector map and creates a new map containing only the selected objects.\nDatabase tables can be queried with SQL statements, if a connection is\nestablished. Dissolving (optional) is based on the output categories. If\n2 adjacent areas have the same output category, the boundary is removed.\n\nIf **cats**, **file**, **random** or **where** options are not\nspecified, all features of given type and layer are extracted.\nCategories are not changed in that case.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.extract -d cats=1,2,3,4 input=soils_wake output=soil_groupa type=area new=0",
+        "v.extract -d cats=1-4 input=soils_wake output=soil_groupa type=area new=-1"
+      ],
+      "flags": [
+        "-d  Dissolve common boundaries (default is no)",
+        "-t  Do not copy attributes (see also 'new' parameter)",
+        "-r  Reverse selection"
+      ],
+      "notes": "Only features with a category number in the selected layer will be\nextracted. So if you want to extract boundaries (which are usually\nwithout category, as that information is normally held in the area's\ncentroid) you must first use *[v.category](v.category.md)* to add them,\nor use **layer=-1**.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column for dissolving areas",
+          "name": "dissolve_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Input text file with category numbers/number ranges to be extracted Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Desired new category value (enter -1 to keep original categories)",
+          "name": "new",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of random categories matching vector objects to extract",
+          "name": "random",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "point,line,boundary,centroid,area,face",
+          "description": "Types to be extracted",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area",
+            "face"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_extract(input,  layer=\"1\",  type=\"point,line,boundary,centroid,area,face\",  cats=None,  where=None,  output,  file=None,  random=None,  new=-1,  dissolve_column=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.extract.md;xml:interface-description",
+      "token_estimate": 763,
+      "tool": "v.extract"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The *g.copy* module creates a copy of existing raster maps, vector maps,\nor other elements. The copy is always created in the current mapset. The\nsource data can be in the current mapset, in an explicitly specified\nmapset, or in a mapset which is in the current mapset search path\n(typically the PERMANENT mapset).\n\nThe maps and other elements to copy are specified in pairs\n**from**,**to** according to their types. Although typically only one\nmap is copied in one module call, multiple pairs can be provided for\neach type and multiple types can be provided at the same time.\n\n### Relation to mapsets\n\nA user may access data stored under the other mapsets listed in their\nmapset search path. However, the user may only modify data stored under\ntheir own current mapset. *g.copy* allows the user to copy existing data\nfiles **from** other mapsets **to** the user's current mapset\n(`g.mapset -p`). The files to be copied must exist in the user's current\nmapset search path (`g.mapsets -p`) and project; output is sent to the\nrelevant data element directory(ies) under the user's current mapset.\n\n### Behavior on error\n\nErrors typically occur when a map or other element does not exist,\n**from** and **to** are the same, **to** element already exists and\noverwriting (e.g., by **--overwrite**) is not enabled, or the **to**\nelement has an illegal name. When only one map or other element is\nrequested to be copied and the copying is not possible or fails, an\nerror is reported.\n\nIf multiple maps or other elements are copied in one command, *g.copy*\nattempts to copy as much as possible even when problems occur with one\nof the elements. In that case, copying of the element causing problems\nis skipped, and *g.copy* proceeds with copying the remaining elements.\nIf nothing can be copied or an error occurred during one of the copy\noperations, an error message is reported after other possible copy\noperations were performed.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.copy raster=soils,soils.ph\ng.copy vector=roads,rds.old\n\n# or even combined:\ng.copy raster=soils,soils.ph vector=roads,rds.old",
+        "g.copy raster=soils@wilson,soils"
+      ],
+      "flags": [],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "imagery group(s) to be copied",
+          "name": "group",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "paint label file(s) to be copied",
+          "name": "label",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "raster map(s) to be copied",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "3D raster map(s) to be copied",
+          "name": "raster_3d",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "region definition(s) to be copied",
+          "name": "region",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "vector map(s) to be copied",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        }
+      ],
+      "signature": "grass.tools.Tools.g_copy(raster=None,  raster_3d=None,  vector=None,  label=None,  region=None,  group=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/g.copy.md;xml:interface-description",
+      "token_estimate": 844,
+      "tool": "g.copy"
+    }
+  ],
+  "omissions": [],
+  "tokens": 2826,
+  "tool": null
+}

@@ -1,0 +1,543 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.to.db* loads vector map features or metrics into a database table, or\nprints them (or the SQL queries used to obtain them) in a form of a\nhuman-readable report. For uploaded/printed category values '-1' is used\nfor 'no category' and 'null'/'-' if category cannot be found or multiple\ncategories were found. For line azimuths '-1' is used for closed lines\n(start equals end).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.to.db map=soils type=centroid option=cat",
+        "v.to.db map=soils type=centroid option=area columns=area_size unit=h"
+      ],
+      "flags": [
+        "-p  Print only",
+        "-h  Print header",
+        "-s  Only print SQL statements",
+        "-c  Print also totals for option length, area, or count"
+      ],
+      "notes": "Measures of lengths and areas are always reported in meters, unless the\n*unit* parameter is set. The units *miles*, *feet*, *meters* and\n*kilometers* are square for *option=area*.\n\nFeet and acre units are always reported in their common versions (i.e.\nthe International Foot, exactly 5280 feet in a mile), even when the\ncoordinate reference system's standard map unit is the US Survey foot.\n\nWhen calculating perimeters in Latitude-Longitude CRS, the geodesic\ndistance between the vertices is used.\n\nWhen using *option=coor* on a vector area map, only coordinates of\ncentroids with unique category will be reported.\n\nWhen using *option=bbox* on a vector area map with more than one feature\nper category value, the results corresponds to the bounding box of all\nfeatures of same category taken together.\n\nLine azimuth is calculated as angle from the North direction to the line\nendnode direction at the line statnode. By default it's reported in\ndecimal degrees (0-360, CW) but it also may be reported in radians with\n*unit=radians*. Azimuth value **-1** is used to report closed line with\nit's startnode and endnode being in same place. Azimuth values make\nsense only if every vector line has only one entry in database (unique\nCAT value).\n\nIf the module is apparently slow *and* the map attributes are stored in\nan external DBMS such as PostgreSQL, it is highly recommended to create\nan index on the key (category) column.\n\nUploading the vector map attributes to a database requires a table\nattached to a given input vector *layer*. The **print only** (**-p**)\nmode doesn't require a table. Use *[db.execute](db.execute.md)* or\n*[v.db.addtable](v.db.addtable.md)* to create a table if needed.\n\nUpdating the table has to be done column-wise. The *column* will be\ncreated in the table if it doesn't already exist, except when using the\n**print only** (**-p**) mode. If the *column* exists, the\n**--overwrite** flag is required to overwrite it.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of attribute column(s) to populate",
+          "name": "columns",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (write to)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Value to upload",
+          "name": "option",
+          "options": [
+            "cat",
+            "area",
+            "compact",
+            "fd",
+            "perimeter",
+            "length",
+            "count",
+            "coor",
+            "start",
+            "end",
+            "sides",
+            "query",
+            "slope",
+            "sinuous",
+            "azimuth",
+            "bbox"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column used for 'query' option",
+          "name": "query_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Query layer number or name (read from)",
+          "name": "query_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "pipe",
+          "description": "Field separator for print mode",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,boundary,centroid",
+          "description": "Feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Units",
+          "name": "units",
+          "options": [
+            "miles",
+            "feet",
+            "meters",
+            "kilometers",
+            "acres",
+            "hectares",
+            "radians",
+            "degrees"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_db(map,  layer=\"1\",  type=\"point,line,boundary,centroid\",  option,  columns,  units=None,  query_layer=\"1\",  query_column=None,  separator=\"pipe\",  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.db.md;xml:interface-description",
+      "token_estimate": 1218,
+      "tool": "v.to.db"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.delaunay* uses an existing vector points map (**input**) to create a\nDelaunay triangulation vector map (**output**).\n\nDelaunay triangulation example (red-yellow points are the data points\nfrom which the triangulation was generated):\n\n![v_delaunay](v_delaunay.png)",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-r  Use only points in current region",
+        "-l  Output triangulation as a graph (lines), not areas"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_delaunay(input,  layer=\"-1\",  output,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.delaunay.md;xml:interface-description",
+      "token_estimate": 230,
+      "tool": "v.delaunay"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.vect.stats* counts the number of points in vector map *points*\nfalling into each area in vector map *areas*. Optionally statistics on\npoint attributes in *points* are calculated for each area. The results\nare either uploaded to the attribute table of the vector map *areas* or\nprinted to stdout.\n\n### Statistical methods\n\nUsing numeric attribute values of all points falling into a given area,\na new value is determined with the selected method. *v.vect.stats* can\nperform the following operations:\n\n**sum**  \nThe sum of values.\n\n**average**  \nThe average value of all point attributes (sum / count).\n\n**median**  \nThe value found half-way through a list of the attribute values, when\nthese are ranged in numerical order.\n\n**mode**  \nThe most frequently occurring value.\n\n**minimum**  \nThe minimum observed value.\n\n**min_cat**  \nThe point category corresponding to the minimum observed value.\n\n**maximum**  \nThe maximum observed value.\n\n**max_cat**  \nThe point category corresponding to the maximum observed value.\n\n**range**  \nThe range of the observed values.\n\n**stddev**  \nThe statistical standard deviation of the attribute values.\n\n**variance**  \nThe statistical variance of the attribute values.\n\n**diversity**  \nThe number of different attribute values.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# work on map copy for attribute editing\ng.copy vector=zipcodes_wake,myzipcodes_wake\n\n# set computational region: extent of ZIP code map, raster pixels\n# aligned to raster map\ng.region vector=myzipcodes_wake align=elev_state_500m -p\n#  generate random elevation points\nr.random elev_state_500m vector=rand5000 n=5000\nv.colors rand5000 color=elevation\n\n# visualization\nd.mon wx0\nd.vect myzipcodes_wake -c\nd.vect rand5000",
+        "v.vect.stats points=rand5000 area=myzipcodes_wake -p"
+      ],
+      "flags": [
+        "-p  First column is always area category"
+      ],
+      "notes": "Points not falling into any area are ignored. Areas without category (no\ncentroid attached or centroid without category) are ignored. If no\npoints are falling into a given area, the point count is set to 0 (zero)\nand the statistics result to \"null\".\n\nThe columns *count_column* and *stats_column* are created if not yet\nexisting. If they do already exist, the *count_column* must be of type\ninteger and the *stats_column* of type double precision.\n\nIn case that *v.vect.stats* complains about the *points_column* of the\ninput points vector map not being numeric, the module *v.db.update* can\nbe used to perform type casting, i.e. adding and populating an\nadditional numeric column with the values type converted from string\nattributes to floating point numbers.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of existing vector map with areas",
+          "name": "areas",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values for area map",
+          "name": "areas_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number for area map",
+          "name": "areas_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword for area map",
+          "name": "areas_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name to upload points count",
+          "name": "count_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "csv",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Method for aggregate statistics",
+          "name": "method",
+          "options": [
+            "sum",
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "min_cat",
+            "maximum",
+            "max_cat",
+            "range",
+            "stddev",
+            "variance",
+            "diversity"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of existing vector map with points",
+          "name": "points",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values for points map",
+          "name": "points_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name of points map to use for statistics",
+          "name": "points_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number for points map",
+          "name": "points_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword for points map",
+          "name": "points_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name to upload statistics",
+          "name": "stats_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point",
+          "description": "Feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_vect_stats(points,  areas,  type=\"point\",  points_layer=\"1\",  points_cats=None,  points_where=None,  areas_layer=\"1\",  areas_cats=None,  areas_where=None,  method=None,  points_column=None,  count_column=None,  stats_column=None,  separator=None,  format=\"plain\",  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.vect.stats.md;xml:interface-description",
+      "token_estimate": 1326,
+      "tool": "v.vect.stats"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.voronoi* creates a Voronoi diagram (Thiessen polygons) from points or\ncentroids.\n\nThe bounds of the output map are limited by the current region (see\n*[g.region](g.region.md)*).\n\nThe *-a* flag can be used to create a Voronoi diagram for areas.\n\nThe *-s* flag can be used to extract the center line of areas or\nskeletons of areas with *thin* \\>= 0. Smaller values for the *thin*\noption will preserve more detail, while negative values will extract\nonly the center line.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-a  Create Voronoi diagram for input areas",
+        "-s  Extract skeletons for input areas",
+        "-l  Output tessellation as a graph (lines), not areas",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "*v.voronoi* suffers from numerical instability, results can sometimes\ncontain many artefacts. When creating Voronoi diagrams for areas or\nskeletons for areas, it is highly recommended to simplify the areas\nfirst with *[v.generalize](v.generalize.md)*.\n\nVoronoi diagrams may be used for nearest-neighbor flood filling. Give\nthe centroids attributes (start with\n*[v.db.addcolumn](v.db.addcolumn.md)*), then optionally convert the\nresult to a raster map with *[v.to.rast](v.to.rast.md)*.\n\nThe extraction of skeletons and center lines with the *-s* flag is a\nbrute force approach. Faster and more accurate algorithms to extract\nskeletons from areas exist but are not yet implemented. In the meantime,\nskeletons and center lines can be simplified with the Douglas-Peucker\nalgorithm: *[v.generalize method=douglas](v.generalize.md)*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "0.25",
+          "description": "Factor for output smoothness",
+          "name": "smoothness",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "-1",
+          "description": "Maximum dangle length of skeletons",
+          "name": "thin",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_voronoi(input,  layer=\"-1\",  output,  smoothness=0.25,  thin=-1,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.voronoi.md;xml:interface-description",
+      "token_estimate": 634,
+      "tool": "v.voronoi"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.drape* converts 2D/3D vector data into 3D vector format via sampling\nof an elevation surface. Three sampling algorithms adapted from\n*[v.sample](v.sample.md)* were incorporated into this module: nearest\nneighbor, bilinear, and cubic convultion.\n\n*v.drape* will skip vector features outside of current computational\nregion or where raster map has NULL value. It's possible to include all\nvector features by specifying height value that will be assigned to\nverticles whose values can not be determined from raster map.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.drape in=roads elevation=elevation.10m method=bilinear out=roads3d\nv.info roads3d",
+        "v.drape input=roads type=line elevation=elevation.dem output=roads_3d \\\n        method=nearest scale=1.0 where='cat=5' layer=1 null_value=1000"
+      ],
+      "flags": [],
+      "notes": "Additional vertices can be added to the input 2D vector map with\n*[v.split](v.split.md)*.\n\nThe module can be used in conjunction with *[v.out.pov](v.out.pov.md)*\nand *[r.out.pov](r.out.pov.md)* to export a complete set of vector and\nraster data for display in [POVRAY](http://www.povray.org/).",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Elevation raster map for height extraction",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "nearest",
+          "description": "Sampling interpolation method",
+          "name": "method",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Height for sampled raster NULL values",
+          "name": "null_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Scale factor sampled raster values",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "point,line,boundary,centroid",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_drape(input,  layer=\"-1\",  cats=None,  where=None,  type=\"point,line,boundary,centroid\",  output,  elevation,  method=\"nearest\",  scale=1.0,  null_value=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.drape.md;xml:interface-description",
+      "token_estimate": 676,
+      "tool": "v.drape"
+    }
+  ],
+  "omissions": [],
+  "tokens": 4085,
+  "tool": null
+}

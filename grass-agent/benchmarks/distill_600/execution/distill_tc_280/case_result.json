@@ -1,0 +1,150 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=1021725 (minimum 1)",
+          "expected": 1,
+          "observed": 1021725,
+          "output": "distill_forest_elevation_only",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_forest_elevation_only",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "8baf461d3cca43544505da500dcf7b9b7cd975933dc62363c7fbbccf538b8d22",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "9373b0c60eb6fe4e1db32c142954e32690c8e434f740615ef5bc896ad03b8b98",
+      "completion_tokens": 1847,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 28.95015556100043,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7339,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.mask: EXAMPLES",
+        "r.mask: DESCRIPTION (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_forest_elevation_only"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7308,
+      "react_completion_tokens": 267,
+      "react_prompt_tokens": 6830,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.mask",
+        "v.extract",
+        "r.to.rast3elev",
+        "r.relief",
+        "r.his"
+      ],
+      "seeded_layers": [
+        "elevation",
+        "landuse"
+      ],
+      "seeded_matched_layers": [
+        "elevation",
+        "landuse"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "r.mapcalc"
+          },
+          "status": "ok",
+          "tokens": 1833,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T17:51:57+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Create a raster mask from category 5 of the landuse raster, extract the elevation values within that mask to a persistent raster named distill_forest_elevation_only, and then remove the raster mask.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_280",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

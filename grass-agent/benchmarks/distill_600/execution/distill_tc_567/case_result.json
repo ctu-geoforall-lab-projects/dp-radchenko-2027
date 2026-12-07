@@ -1,0 +1,166 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=32281 (minimum 1)",
+          "expected": 1,
+          "observed": 32281,
+          "output": "distill_watershed_streams_1500",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_watershed_streams_1500",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=1969922 (minimum 1)",
+          "expected": 1,
+          "observed": 1969922,
+          "output": "distill_watershed_halfbasins_1500",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_watershed_halfbasins_1500",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "de4a9732b6de2a194ad673538dc6ad5040ac419342da9fe64273af37ae572492",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "707070cfe0b6362356eb1cd78e9ba6733c7b9a127f727575b7158cc628680e5c",
+      "completion_tokens": 410,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 11.053879159000644,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7122,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "v.surf.rst: DESCRIPTION (truncated)",
+        "v.surf.rst: NOTES (truncated)",
+        "g.region: EXAMPLES",
+        "g.region: DESCRIPTION (truncated)",
+        "g.region: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_watershed_halfbasins_1500",
+          "distill_watershed_streams_1500"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6871,
+      "react_completion_tokens": 185,
+      "react_prompt_tokens": 7555,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.watershed",
+        "r.basins.fill",
+        "r.flow",
+        "r.water.outlet",
+        "v.surf.rst"
+      ],
+      "seeded_layers": [
+        "basins",
+        "elevation",
+        "streams"
+      ],
+      "seeded_matched_layers": [
+        "basins",
+        "elevation",
+        "streams"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "g.region"
+          },
+          "status": "ok",
+          "tokens": 1712,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "single_tool",
+  "completed_at": "2026-12-02T20:20:57+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "On the native grid of the elevation raster, run a watershed analysis with a minimum exterior basin size of 1500 cells to produce a stream segments raster named distill_watershed_streams_1500 and a half-basins raster named distill_watershed_halfbasins_1500.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_567",
+  "tier": 1,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

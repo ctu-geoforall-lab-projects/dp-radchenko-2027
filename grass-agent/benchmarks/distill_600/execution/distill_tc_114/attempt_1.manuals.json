@@ -1,0 +1,369 @@
+{
+  "cards": [
+    {
+      "alternatives": [
+        "r.recode \u2014 rule-based recoding for categorical rasters",
+        "r.mapcalc \u2014 expression-based classification"
+      ],
+      "constraints": [],
+      "description": "*r.reclass* creates an *output* map layer based on an *input* integer\nraster map layer. The output map layer will be a reclassification of the\ninput map layer based on reclass rules input to *r.reclass*, and can be\ntreated in much the same way that raster maps are treated. A *TITLE* for\nthe output map layer may be (optionally) specified by the user.\n\nThe reclass rules are read from standard input (i.e., from the keyboard,\nredirected from a file, or piped through another program).\n\nBefore using *r.reclass* the user must know the following:\n\n1. The new categories desired; and, which old categories fit into which\n    new categories.\n2. The names of the new categories.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "1 2 3   = 1    good quality\n    4 5     = 2    poor quality",
+        "1 3 5   = 1    poor quality\n    2 4 6   = 2    good quality\n    *       = NULL"
+      ],
+      "flags": [],
+      "notes": "In fact, the *r.reclass* program does *not* generate any new raster map\nlayers (in the interests of disk space conservation). Instead, a\n**reclass table** is stored which will be used to reclassify the\noriginal raster map layer each time the new (reclassed) map name is\nrequested. As far as the user (and programmer) is concerned, that raster\nmap has been created.\n\n*r.reclass* only works on an *integer* input raster map; if the input\nmap is instead floating point data, you must multiply the input data by\nsome factor to achieve whole number input data, otherwise *r.reclass*\nwill round the raster values down to the next integer.\n\nAlso note that although the user can generate a *r.reclass* map which is\nbased on another *r.reclass* map, the new *r.reclass* map will be stored\nin GRASS as a reclass of the *original* raster map on which the first\nreclassed map was based. Therefore, while GRASS allows the user to\nprovide *r.reclass* map layer information which is based on an already\nreclassified map (for the user's convenience), no *r.reclass* map layer\n(i.e., *reclass table*) will ever be *stored* as a *r.reclass* of a\n*r.reclass*.\n\nTo convert a reclass map to a regular raster map layer, set your\ngeographic region settings to match the settings in the header for the\nreclass map (with \"`g.region\u00a0raster=reclass_map`\", or viewable by\nrunning *[r.info](r.info.md)*) and then run\n*[r.resample](r.resample.md)*.\n\n*[r.mapcalc](r.mapcalc.md)* can be used to convert a reclass map to a\nregular raster map layer as well:\n\n```sh\n  r.mapcalc \"raster_map = reclass_map\"\n```\n\nwhere *raster_map* is the name to be given to the new raster map, and\n*reclass_map* is an existing reclass map.\n\nBecause *r.reclass* generates internally simply a table by referencing\nsome original raster map layer rather than creating a full new reclassed\nraster map layer, a *r.reclass* map layer will no longer be accessible\nif the original raster map layer, upon which it was based, is later\nremoved. Therefore, attempting to remove a raster map layer from which a\n*r.reclass* has been derived is only possible if the original map is\nremoved first. Alternatively, a *r.reclass* map can be removed including\nits base map by using\n\n*[g.remove](g.remove.md)*'s **-b** flag.\n\nA *r.reclass* map is not a true raster map layer. Rather, it is a table\nof reclassification values which reference the input raster map layer.\nTherefore, users who wish to retain reclassified map layers must also\nsave the original input raster map layers from which they were\ngenerated. Alternatively *r.recode* can be used.\n\nCategory values which are not explicitly reclassified to a new value by\nthe user will be reclassified to NULL.\n\n### Reclass Rules\n\nEach line of input must have the following format:\n\n**input_categories**=*output_category* \\[*label*\\]\n\nwhere each line of input specifies the category values in the input\nraster map layer to be reclassified to the new *output_category*\ncategory value. Specification of a *label* to be associated with the new\noutput map layer category is optional. If specified, it is recorded as\nthe category label for the new category value. The equal sign = is\nrequired. The *input_category(ies)* may consist of single category\nvalues or a range of such values in the format \"*low* thru *high*.\" The\nword \"thru\" must be present.\n\nTo include all (remaining) values the asterix \"\\*\" can be used. This\nrule has to be set as last rule. No further rules are accepted after\nsetting this rule. The special rule \"`* = *`\" specifies that all\ncategories not explicitly set by one of the above rules should be passed\nthrough unaltered instead of being set to NULL.\n\nCategories to become no data are specified by setting the output\ncategory value to \"`NULL`\".\n\nA line containing only the word **end** terminates the input.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of raster map to be reclassified",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "File containing reclass rules Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "rules",
+          "options": [],
+          "required": true,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "None",
+          "description": "Title for output raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_reclass(input,  output,  rules,  title=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.reclass.md;xml:interface-description",
+      "token_estimate": 1689,
+      "tool": "r.reclass"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.clump* finds all areas of contiguous cell category values (connected\ncomponents) in the input raster map. NULL values in the input are\nignored. It assigns a unique category value to each such area (\"clump\")\nin the resulting output raster map.\n\nCategory distinctions in the input raster map are preserved. This means\nthat if distinct category values are adjacent, they will NOT be clumped\ntogether. The user can run *[r.reclass](r.reclass.md)* prior to\n*r.clump* to recategorize cells and reassign cell category values.\n\n*r.clump* can also perform \"fuzzy\" clumping where neighboring cells that\nare not identical but similar to each other are clumped together. Here,\nthe spectral distance between two cells is scaled to the range \\[0, 1\\]\nand compared to the *threshold* value. Cells are clumped together if\ntheir spectral distance is \u2264 *threshold*. The result is very sensitive\nto this *threshold* value, a recommended start value is 0.01, then\nincreasing or decreasing this value according to the desired output.\nOnce a suitable threshold has been determined, noise can be reduced by\nmerging small clumps with the *minsize* option.\n\n*r.clump* can also use multiple raster maps of any kind (CELL, FCELL,\nDCELL) as input. In this case, the spectral distance between cells is\nused to determine the similarity of two cells. This means that input\nmaps must be metric: the difference cell 1 - cell 2 must make sense.\nCategorical maps, e.g. land cover, can not be used in this case.\nExamples for valid input maps are satellite imagery, vegetation indices,\nelevation, climatic parameters etc.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=lakes -p\n\n# report sizes by waterbody type\nr.report lakes units=h\n\n# clump per raster polygon\nr.clump lakes out=lakes_individual\n\n# report sizes by individual waterbody\nr.report lakes_individual units=h",
+        "g.region raster=lsat7_2002_10 -p\nr.clump in=lsat7_2002_10,lsat7_2002_20,lsat7_2002_30,lsat7_2002_40,lsat7_2002_50,lsat7_2002_70 \\\n        out=lsat7_2002_clump threshold=0.045\n\n# reduce noise\nr.clump in=lsat7_2002_10,lsat7_2002_20,lsat7_2002_30,lsat7_2002_40,lsat7_2002_50,lsat7_2002_70 \\\n        out=lsat7_2002_clump_min10 threshold=0.045 minsize=10"
+      ],
+      "flags": [
+        "-d  Clumps are also traced along diagonal neighboring cells",
+        "-g"
+      ],
+      "notes": "By default, the resulting clumps are connected only by their four direct\nneighbors (left, right, top, bottom). The *-d* flag activates also\ndiagonal clump tracing.\n\n*r.clump* works properly with raster map that contains only \"fat\" areas\n(more than a single cell in width). Linear elements (lines that are a\nsingle cell wide) may or may not be clumped together depending on the\ndirection of the line - horizontal and vertical lines of cells are\nconsidered to be contiguous, but diagonal lines of cells are not\nconsidered to be contiguous and are broken up into separate clumps\nunless the *-d* flag is used.\n\nA random color table and other support files are generated for the\noutput raster map.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Minimum clump size in cells",
+          "name": "minsize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "0",
+          "description": "Threshold to identify similar cells",
+          "name": "threshold",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Title for output raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_clump(input,  output=None,  title=None,  threshold=0,  minsize=1,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.clump.md;xml:interface-description",
+      "token_estimate": 1106,
+      "tool": "r.clump"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.reclass.area* reclasses a raster map greater or less than a user\nspecified area size (in hectares).\n\nIf the **-c** flag is used, *r.reclass.area* will skip the creation of a\nclumped raster and assume that the input raster is already clumped.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=zipcodes -p\nr.report zipcodes unit=h",
+        "r.reclass.area input=zipcodes output=zipcodes_larger2000ha mode=greater value=2000\n\nr.report zipcodes_larger2000ha unit=h"
+      ],
+      "flags": [
+        "-c  Input map is clumped",
+        "-d  Clumps including diagonal neighbors"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "reclass",
+          "description": "Method used for reclassification",
+          "name": "method",
+          "options": [
+            "reclass",
+            "rmarea"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Lesser or greater than specified value",
+          "name": "mode",
+          "options": [
+            "lesser",
+            "greater"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Value option that sets the area size limit (in hectares)",
+          "name": "value",
+          "options": [],
+          "required": true,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_reclass_area(input,  output,  value,  mode,  method=\"reclass\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.reclass.area.md;xml:interface-description",
+      "token_estimate": 376,
+      "tool": "r.reclass.area"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.basins.fill* generates a raster map layer depicting subbasins, based\non input raster map layers for the coded stream network (where each\nchannel segment has been \"coded\" with a unique category value) and for\nthe ridges within a given watershed. The raster map layer depicting\nridges should include the ridge which defines the perimeter of the\nwatershed. The coded stream network can be generated as part of the\n*[r.watershed](r.watershed.md)* program, but the map layer of ridges\nwill need to be created by hand (for example, through digitizing done in\n*[wxGUI vector digitizer](wxGUI.vdigit.md)*).\n\nThe resulting output raster map layer will code the subbasins with\ncategory values matching those of the channel segments passing through\nthem. A user-supplied number of passes through the data is made in an\nattempt to fill in these subbasins. If the resulting map layer from this\nprogram appears to have holes within a subbasin, the program should be\nrerun with a higher number of passes.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "The current geographic region setting is ignored. Instead, the\ngeographic region for the entire input stream's map layer is used.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input coded stream network raster map",
+          "name": "cnetwork",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Number of passes through the dataset",
+          "name": "number",
+          "options": [],
+          "required": true,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input thinned ridge network raster map",
+          "name": "tnetwork",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_basins_fill(cnetwork,  tnetwork,  output,  number,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.basins.fill.md;xml:interface-description",
+      "token_estimate": 525,
+      "tool": "r.basins.fill"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.category* prints the category values and labels for the raster map\nlayer specified by **map**=*name* to standard output. You can also use\nit to set category labels for a raster map.\n\nThe user can specify all needed parameters on the command line, and run\nthe program non-interactively. If the user does not specify any\ncategories (e.g., using the optional **cats**=*range*\\[,*range*,...\\]\nargument), then all the category values and labels for the named raster\nmap layer that occur in the map are printed. The entire *map* is read\nusing *[r.describe](r.describe.md)*, to determine which categories occur\nin the *map*. If a listing of categories is specified, then the labels\nfor those categories only are printed. The *cats* may be specified as\nsingle category values, or as ranges of values. The user may also\n(optionally) specify that a field separator other than a space or tab be\nused to separate the category value from its corresponding category\nlabel in the output, by using the\n**separator**=*character*\\|*space*\\|*tab* option (see example below). If\nno field separator is specified by the user, a tab is used to separate\nthese fields in the output, by default.\n\nThe output is sent to standard output in the form of one category per\nline, with the category value first on the line, then an ASCII TAB\ncharacter (or whatever single character or space is specified using the\n**separator** parameter), then the label for the category.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "r.category map=landclass96\n1   developed\n2   agriculture\n3   herbaceous\n4   shrubland\n5   forest\n6   water\n7   sediment",
+        "r.category map=landclass96 cats=2,5-7\n2   agriculture\n5   forest\n6   water\n7   sediment"
+      ],
+      "flags": [],
+      "notes": "Any ASCII TAB characters which may be in the label are replaced by\nspaces.\n\nThe output from *r.category* can be redirected into a file, or piped\ninto another program.\n\n### Input from a file\n\nThe **rules** option allows the user to assign category labels from\nvalues found in a file (without header). The label can refer to a single\ncategory, range of categories, floating point value, or a range of\nfloating point values. The format is given as follows (when separator is\nset to colon; no white space must be used after the separator):\n\n```sh\ncat:Label\nval1:val2:Label\n```\n\nIf the filename is given as \"-\", the category labels are read from\n`stdin`\n\n### Default and dynamic category labels\n\nDefault and dynamic category labels can be created for categories that\nare not explicitly labeled. The coefficient line can be followed by\nexplicit category labels which override the format label generation.\n\n```sh\n   0:no data\n   2:   .\n   5:   .             ## explicit category labels\n   7:   .\n```\n\nexplicit labels can be also of the form:\n\n```sh\n   5.5:5:9 label description\n   or\n   15:30  label description\n```\n\nIn the format line\n\n- `$1` refers to the value `num*5.0+1000` (ie, using the first 2\n  coefficients)\n- `$2` refers to the value `num*5.0+1005` (ie, using the last 2\n  coefficients)\n\n`$1.2` will print `$1` with 2 decimal places.\n\nAlso, the form `$?xxx$yyy$` translates into `yyy` if the category is 1,\nxxx otherwise. The `$yyy$` is optional. Thus\n\n`$1 meter$?s`\n\nwill become:  \n`1 meter` (for category 1)  \n`2 meters` (for category 2), etc.\n\n`label_format='Elevation: $1.2 to $2.2 feet' ## Format Statement`  \n`coefficients=\"5.0,1000,5.0,1005\" ## Coefficients`\n\nThe format and coefficients above would be used to generate the\nfollowing statement in creation of the format appropriate category\nstring for category \"num\":\n\n`sprintf(buff,\"Elevation: %.2f to %.2f feet\", num*5.0+1000, num*5.0*1005)`\n\nNote: while both the format and coefficient lines must be present a\nblank line for the format string will effectively suppress automatic\nlabel generation.\n\nTo use a \"`$`\" in the label without triggering the plural test, put\n\"`$$`\" in the format string.\n\nUse 'single quotes' when using a \"`$`\" on the command line to avoid\nunwanted shell substitution.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Dynamic label coefficients",
+          "name": "coefficients",
+          "options": [],
+          "required": false,
+          "type": "mult1,offset1,mult2,offset2"
+        },
+        {
+          "default": "none",
+          "description": "Color format",
+          "name": "color_format",
+          "options": [
+            "none",
+            "rgb",
+            "hex",
+            "triplet",
+            "hsv"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Output format ('plain', 'json')",
+          "name": "format",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Default label or format string for dynamic labeling",
+          "name": "label_format",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of raster map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Raster map from which to copy category table",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "File containing category label rules (or \"-\" to read from stdin) Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "rules",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "tab",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Comma separated value list",
+          "name": "values",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_category(map,  cats=None,  values=None,  separator=\"tab\",  raster=None,  rules=None,  format=None,  label_format=None,  coefficients=None,  color_format=\"none\",  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.category.md;xml:interface-description",
+      "token_estimate": 1604,
+      "tool": "r.category"
+    }
+  ],
+  "omissions": [],
+  "tokens": 5302,
+  "tool": null
+}

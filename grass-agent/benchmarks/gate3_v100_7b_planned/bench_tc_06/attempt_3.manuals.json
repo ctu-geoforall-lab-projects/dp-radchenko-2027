@@ -1,0 +1,206 @@
+{
+  "cards": [
+    {
+      "alternatives": [
+        "v.buffer \u2014 vector buffer"
+      ],
+      "constraints": [],
+      "description": "*r.buffer* creates a new raster map showing buffer (a.k.a. \"distance\" or\n\"proximity\") zones around all cells that contain non-NULL category\nvalues in an existing raster map. The distances of buffer zones from\ncells with non-zero category values are user-chosen and must be positive\nvalue(s). Suppose, for example, that you want to place buffer zones\naround roads. This program could create the raster map shown below on\nthe right based on road information contained in the raster map shown on\nthe left.\n\n```sh\n      000000000000000000000000 222233333333333333444444\n      111000000000000000000000 111222222222223333333333\n      000111111111100000000000 222111111111122223333333\n      000000001000011100000000 332222221222211122222222\n      000000001000000011111111 333333321233222211111111\n      000000001000000000000000 433333321233333222222222\n      000000001000000000000000 444443321233333333333333\n      000000001000000000000000 444443321233443333333333\n      000000001000000000000000 444443321233444444444444\n\n      Category 0: No roads\n      Category 1: Road location\n      Category 2: Buffer Zone 1 around roads\n      Category 3: Buffer Zone 2 around roads\n      Category 4: Buffer Zone 3 around roads\n```",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-z  Ignore zero (0) data cells instead of NULL cells"
+      ],
+      "notes": "The user has the option of identifying up to 250 continuous zones. The\nzones are identified by specifying the upper limit of each desired zone\n(*r.buffer* assumes that `0` is the starting point). \"Continuous\" is\nused in the sense that each category zone's lower value is the previous\nzone's upper value. The first buffer zone always has distance `0` as its\nlower bound. Buffer distances can be specified using one of five units\nwith the **units** parameter.\n\nDistances from cells containing the user-specified category values are\ncalculated using the \"fromcell\" method. This method locates each cell\nthat contains a category value from which distances are to be\ncalculated, and draws the requested distance rings around them. This\nmethod works very fast when there are few cells containing the category\nvalues of interest, but works slowly when there are numerous cells\ncontaining the category values of interest spread throughout the area.\n\n*r.buffer* measures distances from center of cell to center of cell\nusing Euclidean distance measure for planimetric coordinate reference\nsystems (like UTM) and using ellipsoidal geodesic distance measure for\nlatitude/longitude CRS.\n\n*r.buffer* calculates distance zones from all cells having non-NULL\ncategory values in the **input** map. If the user wishes to calculate\ndistances from only selected **input** map category values, the user\nshould run (for example) *[r.reclass](r.reclass.md)* prior to\n*r.buffer*, to reclass all categories from which distance zones are not\ndesired to be calculated into category NULL.\n\nThe **-z** flag can be used to ignore raster values of zero instead of\nNULL values in the input raster map.\n\nWhen working with massive raster regions consider the\n*[r.buffer.lowmem](r.buffer.lowmem.md)* module if RAM use becomes a\nproblem. The lowmem version can be \\> 40x slower, but will work with\nminimal memory requirements. The classic *r.buffer* should be able to\ndeal with raster maps of 32000x32000 size on a system with 1 GB RAM, and\nrasters of 90000x90000 on a system with 8 GB RAM without going into\nswap.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Distance zone(s)",
+          "name": "distances",
+          "options": [],
+          "required": true,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "meters",
+          "description": "Units of distance",
+          "name": "units",
+          "options": [
+            "meters",
+            "kilometers",
+            "feet",
+            "miles",
+            "nautmiles"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_buffer(input,  output,  distances,  units=\"meters\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.buffer.md;xml:interface-description",
+      "token_estimate": 1248,
+      "tool": "r.buffer"
+    },
+    {
+      "alternatives": [
+        "r.mapcalc \u2014 expression-based classification"
+      ],
+      "constraints": [],
+      "description": "*v.to.rast* transforms GRASS vector map layers into GRASS raster map\nlayer format. Optionally, attributes can be converted to raster category\nlabels.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "db.describe -c table=vect_map\n\nncols:3\nColumn 1: CAT\nColumn 2: SPEED\nColumn 3: WIDTH",
+        "v.to.rast input=vect_map output=raster_map attribute_column=SPEED type=line"
+      ],
+      "flags": [
+        "-d  All cells touched by the line will be set, not only those on the render path"
+      ],
+      "notes": "In order to avoid unexpected results, the type of vector features should\nalways be specified. The default is to convert all vector features, but\nif only e.g. areas should be converted use *type=area* rather than\n*type=point,line,area*.\n\n*v.to.rast* will only affect data in areas lying inside the boundaries\nof the current geographic region. A grid cell belongs to the area where\nthe grid cell center falls into.\n\nBefore running *v.to.rast*, the user should therefore ensure that the\ncurrent geographic region is correctly set and that the region\nresolution is at the desired level.\n\nEither the ***column*** parameter or the ***value*** parameter must be\nspecified. The ***use*** option may be specified alone when using the\n*dir* option.\n\n***use*** options are:\n\n- *attr* - read values from attribute table (default)\n- *cat* - read values from category\n- *value* - use value specified by ***value*** option\n- *z* - use z coordinate (points or contours only)\n- *dir* - line direction in degrees counterclockwise from east (lines\n  only)\n\nThe ***column*** parameter uses an existing column from the vector map\ndatabase table as the category value in the output raster map. Existing\ntable columns can be shown by using *[db.describe](db.describe.md)*.\n\nAn empty raster map layer will be created if the vector map layer has\nnot been assigned category/attribute labels (e.g., through use of\n[v.category option=add](v.category.md)).\n\nOtherwise:\n\n- Labeled areas and/or centroids will produce filled raster coverages\n  with edges that straddle the original area boundary **as long as the\n  boundary is NOT labeled**.  \n  (Use `v.category option=del type=boundary` to remove.)\n- Labeled lines and boundaries will produce lines of raster cells which\n  touch the original vector line. This tends to be more aggressive than\n  area-only conversions.\n- Points and orphaned centroids will be converted into single cells on\n  the resultant raster map.\n\n**Line directions** are given in degrees counterclockwise from east.\n\nRaster category labels are supported for all of *use=* except *use=z*.\n\nThe **-d** flag applies only to lines and boundaries, the default is to\nset only those cells on the render path (thin line).\n\nBoundaries (usually without categories) can be rasterized with\n\n```sh\nv.to.rast type=boundary layer=-1 use=value\n```",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of column for 'attr' parameter (data type must be numeric)",
+          "name": "attribute_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of column used as raster category labels",
+          "name": "label_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of color definition column (with RRR:GGG:BBB entries)",
+          "name": "rgb_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Source of raster values",
+          "name": "use",
+          "options": [
+            "attr",
+            "cat",
+            "value",
+            "z",
+            "dir"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Raster value (for use=value)",
+          "name": "value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_rast(input,  layer=\"1\",  type=\"point,line,area\",  cats=None,  where=None,  output,  use,  attribute_column=None,  rgb_column=None,  label_column=None,  value=1,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.rast.md;xml:interface-description",
+      "token_estimate": 1294,
+      "tool": "v.to.rast"
+    }
+  ],
+  "omissions": [],
+  "tokens": 2541,
+  "tool": null
+}

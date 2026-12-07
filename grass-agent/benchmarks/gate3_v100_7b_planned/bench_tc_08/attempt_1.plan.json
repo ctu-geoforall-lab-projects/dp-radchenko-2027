@@ -1,0 +1,61 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The elevation raster contains the necessary elevation data",
+      "The coordinate 635000, 216500 is within the extent of the elevation raster",
+      "The viewshed algorithm will calculate visibility from the specified coordinate using the elevation data"
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "Input elevation raster must be provided",
+          "Output viewshed raster will be named 'bench_viewshed'",
+          "Coordinate is 635000, 216500"
+        ],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Calculate viewshed from the given coordinate",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_viewshed"
+        ],
+        "tool": "r.viewshed"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 189,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 605,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.viewshed",
+    "r.horizon",
+    "r.sunhours",
+    "r.object.geometry",
+    "r.geomorphon",
+    "r.slope.aspect",
+    "r.topidx",
+    "r.li.cwed",
+    "r.relief",
+    "r.to.rast3elev",
+    "r.sun",
+    "r.surf.area"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

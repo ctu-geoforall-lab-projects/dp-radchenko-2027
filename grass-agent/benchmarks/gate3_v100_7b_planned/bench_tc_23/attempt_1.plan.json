@@ -1,0 +1,55 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Compute depressionless elevation map and flow direction map",
+        "output_types": [
+          "raster",
+          "raster"
+        ],
+        "outputs": [
+          "elevation_depressionless",
+          "flow_direction"
+        ],
+        "tool": "r.fill.dir"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 97,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 609,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.drain",
+    "r.flow",
+    "r.fill.dir",
+    "r.sunhours",
+    "r.water.outlet",
+    "r.horizon",
+    "r.watershed",
+    "r.terraflow",
+    "r.walk",
+    "r.sun",
+    "r.relief",
+    "r.to.rast3elev"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

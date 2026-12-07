@@ -1,0 +1,130 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.select* allows the user to select features from a vector map by\nfeatures from another one.\n\nSupported operators (without GEOS; using GRASS' own algorithm):\n\n- **overlap** - features partially or completely overlap (GEOS\n  equivalent: intersects)\n\nSupported operators (internally using\n[GEOS](https://trac.osgeo.org/geos/) - Geometry Engine, Open Source):\n\n- **equals** - features are spatially equals\n- **disjoint** - features do not spatially intersect\n- **intersects** - features spatially intersect (equivalent to native\n  'overlap')\n- **touches** - features spatially touches\n- **crosses** - features spatially crosses\n- **within** - feature A is completely inside feature B\n- **contains** - feature B is completely inside feature A\n- **overlaps** - features spatially overlap\n- **relate** - feature A is spatially related to feature B",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# Create an grid for overlaying to ZIP code vector map\nv.mkgrid map=boxgrid grid=10,10 position=coor \\\n         coordinates=583600,201500 box=5000,5000\n\n# set region to ZIP codes and boxgrid vector maps\ng.region vector=zipcodes_wake,boxgrid -p res=100 -a\n# enlarge region a bit for \"white border\" around map in monitor\ng.region n=n+1000 s=s-1000 w=w-1000 e=e+1000 -p\nd.mon wx0",
+        "d.vect map=zipcodes_wake fill_color=0:128:0\nd.vect map=boxgrid fill_color=85:130:176\nv.select ainput=boxgrid binput=zipcodes_wake output=v_select_OVERLAP operator=overlap\nd.vect map=v_select_OVERLAP\nd.vect map=zipcodes_wake type=boundary color=255:255:50"
+      ],
+      "flags": [
+        "-t  Do not create attribute table",
+        "-c  Do not skip features without category",
+        "-r  Reverse selection"
+      ],
+      "notes": "Only features with category numbers will be considered. If required the\n*[v.category](v.category.md)* module can be used to add them. Typically\nboundaries do not need to be given a category number, as an area's\nattributes are inherited from the centroid. Typically points, lines, and\ncentroids will always want to have a cat number. E.g. take a road which\nseparates two farms. It is ambiguous as to which farm an attribute that\nis attached to the road belongs to. The boundary only needs a cat number\nif it will hold its own attributes, such as road name or pavement form.\nA centroid in each paddock holds the information with respect to\nownership, area, etc.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "ainput",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number (vector map A)",
+          "name": "alayer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Feature type (vector map A)",
+          "name": "atype",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "binput",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number (vector map B)",
+          "name": "blayer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Feature type (vector map B)",
+          "name": "btype",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "overlap",
+          "description": "Operator defines required relation between features",
+          "name": "operator",
+          "options": [
+            "overlap",
+            "equals",
+            "disjoint",
+            "intersects",
+            "touches",
+            "crosses",
+            "within",
+            "contains",
+            "overlaps",
+            "relate"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Intersection Matrix Pattern used for 'relate' operator",
+          "name": "relate",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_select(ainput,  alayer=\"1\",  atype=\"point,line,area\",  binput,  blayer=\"1\",  btype=\"point,line,area\",  output,  operator=\"overlap\",  relate=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.select.md;xml:interface-description",
+      "token_estimate": 1082,
+      "tool": "v.select"
+    }
+  ],
+  "omissions": [],
+  "tokens": 1082,
+  "tool": null
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/gate3_v100_14b_autonomous/bench_tc_24/attempt_3.py", line 5, in <module>
+    rules = io.StringIO("34300:43600:1\n*:*:0")
+            ^^
+NameError: name 'io' is not defined. Did you mean: 'id'? Or did you forget to import 'io'?

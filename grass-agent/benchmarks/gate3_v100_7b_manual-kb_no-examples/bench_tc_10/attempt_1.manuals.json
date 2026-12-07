@@ -1,0 +1,609 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.overlay* allows the user to overlay two vector maps. Features in\n**ainput** can be lines or areas and are cut with areas in **binput**.\nSimple *clipping* can be performed with the **and** operator.\n\nIf areas in **ainput** are overlaid with areas in **binput**, it is\nsometimes necessary to snap areas of **binput** to those of **ainput**,\notherwise areas can go missing or many sliver areas can be created.\nSnapping is enabled by default and can be disabled by setting the\n**snap** option to a negative value. Recommended values are between\n0.00000001 and 0.0001. Using larger values for snapping can have\nundesired side-effects, but may sometimes be necessary to get a clean\noutput (see example below). In general, it is recommended to start with\na small snapping threshold, gradually increasing the threshold until the\nresult is reasonably clean. Snapping modifies only boundaries in binput,\nwhich are snapped to boundaries in ainput. Boundaries in **ainput** are\nnot modified.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "# Create an empty box for overlaying to ZIP code vector map\nv.mkgrid map=box grid=1,1 position=coor coordinates=584037,201970 box=50000,50000\n\n# set region to ZIP codes and box vector maps\ng.region vector=zipcodes_wake,box -p res=100 -a\n# enlarge region a bit for \"white border\" around map in monitor\ng.region n=n+1000 s=s-1000 w=w-1000 e=e+1000 -p\nd.mon wx0",
+        "d.vect map=zipcodes_wake fill_color=0:128:0\nd.vect map=box fill_color=85:130:176\nv.overlay -t ainput=box binput=zipcodes_wake operator=and output=v_overlay_AND\nd.vect map=v_overlay_AND"
+      ],
+      "flags": [
+        "-t  Do not create attribute table"
+      ],
+      "notes": "Currently only areas in **ainput** are supported for the operators *or*\nand *xor*! See also *[v.select](v.select.md)*. The operator defines what\nkind of operation will be done. Features are written to output, if the\nresult of an operation **ainput** operator **binput** is true.\n\nIf the *first* number of the **olayer** option is greater than 0, then\nthe resulting output map has a merged attribute table in the given layer\nnumber. The original column names have a prefix (*a\\_* and *b\\_*)\ncorresponding to **ainput** and **binput** map.\n\nIf the *second* number of the **olayer** option is greater than 0, then\nthe categories of **ainput** in layer **alayer** are transferred to the\noutput layer with the second number.\n\nIf the *third* number of the **olayer** option is greater than 0, then\nthe categories of **binput** in layer *blayer* are transferred to the\noutput layer with the third number.\n\nIf **atype**=auto is given than *v.overlay* determines feature type for\n**ainput** from the first found feature.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map (A)",
+          "name": "ainput",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (vector map A)",
+          "name": "alayer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "auto",
+          "description": "Feature type (vector map A)",
+          "name": "atype",
+          "options": [
+            "line",
+            "area",
+            "auto"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map (B)",
+          "name": "binput",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (vector map B)",
+          "name": "blayer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "area",
+          "description": "Feature type (vector map B)",
+          "name": "btype",
+          "options": [
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1,0,0",
+          "description": "Output layer for new category, ainput and binput",
+          "name": "olayer",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Operator defines features written to output vector map",
+          "name": "operator",
+          "options": [
+            "and",
+            "or",
+            "not",
+            "xor"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1e-8",
+          "description": "Snapping threshold for boundaries",
+          "name": "snap",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_overlay(ainput,  alayer=\"1\",  atype=\"auto\",  binput,  blayer=\"1\",  btype=\"area\",  operator,  output,  olayer=\"1,0,0\",  snap=1e-8,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.overlay.md;xml:interface-description",
+      "token_estimate": 991,
+      "tool": "v.overlay"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.to.db* loads vector map features or metrics into a database table, or\nprints them (or the SQL queries used to obtain them) in a form of a\nhuman-readable report. For uploaded/printed category values '-1' is used\nfor 'no category' and 'null'/'-' if category cannot be found or multiple\ncategories were found. For line azimuths '-1' is used for closed lines\n(start equals end).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "v.to.db map=soils type=centroid option=cat",
+        "v.to.db map=soils type=centroid option=area columns=area_size unit=h"
+      ],
+      "flags": [
+        "-p  Print only",
+        "-h  Print header",
+        "-s  Only print SQL statements",
+        "-c  Print also totals for option length, area, or count"
+      ],
+      "notes": "Measures of lengths and areas are always reported in meters, unless the\n*unit* parameter is set. The units *miles*, *feet*, *meters* and\n*kilometers* are square for *option=area*.\n\nFeet and acre units are always reported in their common versions (i.e.\nthe International Foot, exactly 5280 feet in a mile), even when the\ncoordinate reference system's standard map unit is the US Survey foot.\n\nWhen calculating perimeters in Latitude-Longitude CRS, the geodesic\ndistance between the vertices is used.\n\nWhen using *option=coor* on a vector area map, only coordinates of\ncentroids with unique category will be reported.\n\nWhen using *option=bbox* on a vector area map with more than one feature\nper category value, the results corresponds to the bounding box of all\nfeatures of same category taken together.\n\nLine azimuth is calculated as angle from the North direction to the line\nendnode direction at the line statnode. By default it's reported in\ndecimal degrees (0-360, CW) but it also may be reported in radians with\n*unit=radians*. Azimuth value **-1** is used to report closed line with\nit's startnode and endnode being in same place. Azimuth values make\nsense only if every vector line has only one entry in database (unique\nCAT value).\n\nIf the module is apparently slow *and* the map attributes are stored in\nan external DBMS such as PostgreSQL, it is highly recommended to create\nan index on the key (category) column.\n\nUploading the vector map attributes to a database requires a table\nattached to a given input vector *layer*. The **print only** (**-p**)\nmode doesn't require a table. Use *[db.execute](db.execute.md)* or\n*[v.db.addtable](v.db.addtable.md)* to create a table if needed.\n\nUpdating the table has to be done column-wise. The *column* will be\ncreated in the table if it doesn't already exist, except when using the\n**print only** (**-p**) mode. If the *column* exists, the\n**--overwrite** flag is required to overwrite it.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of attribute column(s) to populate",
+          "name": "columns",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (write to)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Value to upload",
+          "name": "option",
+          "options": [
+            "cat",
+            "area",
+            "compact",
+            "fd",
+            "perimeter",
+            "length",
+            "count",
+            "coor",
+            "start",
+            "end",
+            "sides",
+            "query",
+            "slope",
+            "sinuous",
+            "azimuth",
+            "bbox"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column used for 'query' option",
+          "name": "query_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Query layer number or name (read from)",
+          "name": "query_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "pipe",
+          "description": "Field separator for print mode",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,boundary,centroid",
+          "description": "Feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Units",
+          "name": "units",
+          "options": [
+            "miles",
+            "feet",
+            "meters",
+            "kilometers",
+            "acres",
+            "hectares",
+            "radians",
+            "degrees"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_db(map,  layer=\"1\",  type=\"point,line,boundary,centroid\",  option,  columns,  units=None,  query_layer=\"1\",  query_column=None,  separator=\"pipe\",  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.db.md;xml:interface-description",
+      "token_estimate": 1185,
+      "tool": "v.to.db"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\nA true vector tracing of the area edges might appear blocky, since the\nvectors outline the edges of raster data that are stored in rectangular\ncells. To produce a better-looking vector map, *r.to.vect* smoothes the\ncorners of the vector data as they are being extracted. At each change\nin direction (i.e., each corner), the two midpoints of the corner cell\n(half the cell's height and width) are taken, and the line segment\nconnecting them is used to outline this corner in the resultant vector\nmap. (The cell's cornermost node is ignored.) Because vectors are\nsmoothed by this program, the resulting vector map will not be \"true\" to\nthe raster map from which it was created. The user should check the\nresolution of the geographic region (and the original data) to estimate\nthe possible error introduced by smoothing.\n\n*r.to.vect* extracts only area edges from the named raster input file.\nIf the raster map contains other data (i.e., line edges, or point data)\nthe output may be wrong.\n\nBy default, area centroids are often located close to boundaries and not\nin the middle of an area. Centroids can be more centrally located with\nthe *-c* flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\n# random sampling of points (note that r.random also writes vector points)\nr.random elevation raster_output=elevrand1000 n=1000\nr.to.vect input=elevrand1000 output=elevrand1000 type=point\n# univariate statistics of sample points\nv.univar elevrand1000 column=value type=point\n# compare to univariate statistics on original full raster map\nr.univar elevation",
+        "g.region raster=elevation -p\nr.watershed elev=elevation stream=elev.streams thresh=50000\nr.to.vect -s input=elev.streams output=elev_streams type=line\n# drop \"label\" column which is superfluous in this example\nv.db.dropcolumn map=elev_streams column=label\nv.db.renamecolumn map=elev_streams column=value,basin_id\n# report length per basin ID\nv.report map=elev_streams option=length units=meters sort=asc"
+      ],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 989,
+      "tool": "r.to.vect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.in.region* creates a new vector map from current region extent.\n\nIf the output of *v.in.region* is to be used for raster reprojection,\nthe **-d** flag should be used after setting the region to the raster\nmap to be reprojected with *[r.proj](r.proj.md)*.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [],
+      "flags": [
+        "-d  Densify lines using region resolution"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "1",
+          "description": "Category value",
+          "name": "cat",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "area",
+          "description": "Select type: line or area",
+          "name": "type",
+          "options": [
+            "line",
+            "area"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_in_region(output,  type=\"area\",  cat=1,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.in.region.md;xml:interface-description",
+      "token_estimate": 215,
+      "tool": "v.in.region"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.vol.rst* interpolates values to a 3-dimensional raster map from\n3-dimensional point data (e.g. temperature, rainfall data from climatic\nstations, concentrations from drill holes etc.) given in a 3-D vector\npoint file named **input**.\u00a0 The size of the output 3D raster map\n**elevation** is given by the current 3D region. Sometimes, the user may\nwant to get a 2-D map showing a modelled phenomenon at a crossection\nsurface. In that case, **cross_input** and **cross_output** options must\nbe specified, with the output 2D raster map **cross_output** containing\nthe crossection of the interpolated volume with a surface defined by\n**cross_input** 2D raster map. As an option, simultaneously with\ninterpolation, geometric parameters of the interpolated phenomenon can\nbe computed (magnitude of gradient, direction of gradient defined by\nhorizontal and vertical angles), change of gradient, Gauss-Kronecker\ncurvature, or mean curvature). These geometric parameters are saved as\n3D raster maps **gradient, aspect_horizontal, aspect_vertical,\nncurvature, gcurvature, mcurvature**, respectively. Maps\n**aspect_horizontal** and **aspect_vertical** are in degrees.\n\nAt first, data points are checked for identical positions and points\nthat are closer to each other than given **dmin** are removed.\nParameters **wscale** and **zscale** allow the user to re-scale the\nw-values and z-coordinates of the point data (useful e.g. for\ntransformation of elevations given in feet to meters, so that the proper\nvalues of gradient and curvatures can be computed). Rescaling of\nz-coordinates (**zscale**) is also needed when the distances in vertical\ndirection are much smaller than the horizontal distances; if that is the\ncase, the value of **zscale** should be selected so that the vertical\nand horizontal distances have about the same magnitude.\n\nRegularized spline with tension method is used in the interpolation. The\n**tension** parameter controls the distance over which each given point\ninfluences the resulting volume (with very high tension, each point\ninfluences only its close neighborhood and the volume goes rapidly to\ntrend between the points). Higher values of tension parameter reduce the\novershoots that can appear in volumes with rapid change of gradient. For\nnoisy data, it is possible to define a global smoothing parameter,\n**smooth**. With the smoothing parameter set to zero (**smooth=0**) the\nresulting volume passes exactly through the data points. When smoothing\nis used, it is possible to output a vector map **deviations** containing\ndeviations of the resulting volume from the given data.\n\nThe user can define a 2D raster map named **maskmap**, which will be\nused as a mask. The interpolation is skipped for 3-dimensional cells\nwhose 2-dimensional projection has a zero value in the mask. Zero values\nwill be assigned to these cells in all output 3D raster maps.\n\nIf the number of given points is greater than 700, segmented processing\nis used. The region is split into 3-dimensional \"box\" segments, each\nhaving less than **segmax** points and interpolation is performed on\neach segment of the region. To ensure the smooth connection of segments,\nthe interpolation function for each segment is computed using the points\nin the given segment and the points in its neighborhood. The minimum\nnumber of points taken for interpolation is controlled by **npmin** ,\nthe value of which must be larger than **segmax** and less than 700.\nThis limit of 700 was selected to ensure the numerical stability and\nefficiency of the algorithm.\n\n### SQL support\n\nUsing the **where** parameter, the interpolation can be limited to use\nonly a subset of the input vectors.\n\n```sh\n# preparation as in above example\nv.vol.rst elevrand_3d wcol=soilrange elevation=soilrange zscale=100 where=\"soilrange > 3\"\n```\n\n### Cross validation procedure\n\nSometimes it can be difficult to figure out the proper values of\ninterpolation parameters. In this case, the user can use a\ncrossvalidation procedure using **-c** flag (a.k.a. \"jack-knife\" method)\nto find optimal parameters for given data. In this method, every point\nin the input point file is temporarily excluded from the computation and\ninterpolation error for this point location is computed. During this\nprocedure no output grid files can be simultanuously computed. The\nprocedure for larger datasets may take a very long time, so it might be\nworth to use just a sample data representing the whole dataset.\n\n*Example (based on [Slovakia3d\ndataset](https://grassbook.org/data_menu2nd.php)):*\n\n```sh\nv.info -c precip3d\ng.region n=5530000 s=5275000 w=4186000 e=4631000 res=500 -p\nv.vol.rst -c input=precip3d wcolumn=precip zscale=50 segmax=700 cvdev=cvdevmap tension=10\nv.db.select cvdevmap\nv.univar cvdevmap col=flt1 type=point\n```\n\nBased on these results, the parameters will have to be optimized. It is\nrecommended to plot the CV error as curve while modifying the\nparameters.\n\nThe best approach is to start with **tension**, **smooth** and\n**zscale** with rough steps, or to set **zscale** to a constant\nsomewhere between 30-60. This helps to find minimal RMSE values while\nthen finer steps can be used in all parameters. The reasonable range is\n**tension**=10...100, **smooth**=0.1...1.0, **zscale**=10...100.\n\nIn *v.vol.rst* the tension parameter is much more sensitive to changes\nthan in *v.surf.rst*, therefore the user should always check the result\nby visual inspection. Minimizing CV does not always provide the best\nresult, especially when the density of data are insufficient. Then the\noptimal result found by CV is an oversmoothed surface.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "g.region -dp\n# define volume\ng.region res=100 tbres=100 res3=100 b=0 t=1500 -ap3\n\n### First part: generate synthetic 3D data (true 3D soil data preferred)\n# generate random positions from elevation map (2D)\nr.random elevation.10m vector=elevrand n=200 seed=42\n\n# generate synthetic values\nv.to.db elevrand option=coor col=x,y\nv.db.select elevrand\n\n# create new 3D map\nv.in.db elevrand out=elevrand_3d x=x y=y z=value key=cat\nv.info -c elevrand_3d\nv.info -t elevrand_3d\n\n# remove the now superfluous 'x', 'y' and 'value' (z) columns\nv.db.dropcolumn elevrand_3d col=x\nv.db.dropcolumn elevrand_3d col=y\nv.db.dropcolumn elevrand_3d col=value\n\n# add attribute to have data available for 3D interpolation\n# (Soil range types taken from the USDA Soil Survey)\nd.mon wx0\nd.rast soils.range\nd.vect elevrand_3d\nv.db.addcolumn elevrand_3d col=\"soilrange integer\"\nv.what.rast elevrand_3d col=soilrange rast=soils.range\n\n# fix 0 (no data in raster map) to NULL:\nv.db.update elevrand_3d col=soilrange value=NULL where=\"soilrange=0\"\nv.db.select elevrand_3d\n\n# optionally: check 3D points in Paraview\nv.out.vtk input=elevrand_3d output=elevrand_3d.vtk type=point precision=2\nparaview --data=elevrand_3d.vtk\n\n### Second part: 3D interpolation from 3D point data\n# interpolate volume to \"soilrange\" voxel map\nv.vol.rst input=elevrand_3d wcol=soilrange elevation=soilrange zscale=100\n\n# visualize I: in GRASS wxGUI\ng.gui\n# load: 2D raster map: elevation.10m\n#       3D raster map: soilrange\n\n# visualize II: export to Paraview\nr.mapcalc \"bottom = 0.0\"\nr3.out.vtk -s input=soilrange top=elevation.10m bottom=bottom dp=2 output=volume.vtk\nparaview --data=volume.vtk"
+      ],
+      "flags": [
+        "-c  Perform a cross-validation procedure without volume interpolation"
+      ],
+      "notes": "The vector points map must be a 3D vector map (x, y, z as geometry). The\nmodule [v.in.db](v.in.db.md) can be used to generate a 3D vector map\nfrom a table containing x,y,z columns. Also, the input data should be in\na projected coordinate system, such as Universal Transverse Mercator.\nThe module does not appear to have support for geographic (Lat/Long)\ncoordinates as of May 2009.\n\n*v.vol.rst* uses regularized spline with tension for interpolation from\npoint data (as described in Mitasova and Mitas, 1993). The\nimplementation has an improved segmentation procedure based on Oct-trees\nwhich enhances the efficiency for large data sets.\n\nGeometric parameters - magnitude of gradient (**gradient**), horizontal\n(**aspect_horizontal**) and vertical (**aspect_vertical)**aspects,\nchange of gradient (**ncurvature**), Gauss-Kronecker (**gcurvature**)\nand mean curvatures (**mcurvature**) are computed directly from the\ninterpolation function so that the important relationships between these\nparameters are preserved. More information on these parameters can be\nfound in Mitasova et al., 1995 or Thorpe, 1979.\n\nThe program gives warning when significant overshoots appear and higher\ntension should be used. However, with tension too high the resulting\nvolume will have local maximum in each given point and everywhere else\nthe volume goes rapidly to trend. With a smoothing parameter greater\nthan zero, the volume will not pass through the data points and the\nhigher the parameter the closer the volume will be to the trend. For\ntheory on smoothing with splines see Talmi and Gilat, 1977 or Wahba,\n1990.\n\nIf a visible connection of segments appears, the program should be rerun\nwith higher **npmin** to get more points from the neighborhood of given\nsegment.\n\nIf the number of points in a vector map is less than 400, **segmax**\nshould be set to 400 so that segmentation is not performed when it is\nnot necessary.\n\nThe program gives a warning when the user wants to interpolate outside\nthe \"box\" given by minimum and maximum coordinates in the input vector\nmap. To remedy this, zoom into the area encompassing the input vector\ndata points.\n\nFor large data sets (thousands of data points), it is suggested to zoom\ninto a smaller representative area and test whether the parameters\nchosen (e.g. defaults) are appropriate.\n\nThe user must run *g.region* before the program to set the 3D region for\ninterpolation.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output gradient horizontal angle 3D raster map",
+          "name": "aspect_horizontal",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output gradient vertical angle 3D raster map",
+          "name": "aspect_vertical",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of input surface raster map for cross-section",
+          "name": "cross_input",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output cross-section raster map",
+          "name": "cross_output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output cross-validation errors vector point map",
+          "name": "cvdev",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output deviations vector point map",
+          "name": "deviations",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Minimum distance between points (to remove almost identical points)",
+          "name": "dmin",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output elevation 3D raster map",
+          "name": "elevation",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output Gaussian curvature 3D raster map",
+          "name": "gcurvature",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output gradient magnitude 3D raster map",
+          "name": "gradient",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input 3D vector points map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map used as mask",
+          "name": "maskmap",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output mean curvature 3D raster map",
+          "name": "mcurvature",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output change of gradient 3D raster map",
+          "name": "ncurvature",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "700",
+          "description": "Maximum number of points for approximation in a segment (>npmin)",
+          "name": "npmax",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "200",
+          "description": "Minimum number of points for approximation in a segment (>segmax)",
+          "name": "npmin",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "50",
+          "description": "Maximum number of points in a segment",
+          "name": "segmax",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0.1",
+          "description": "Smoothing parameter",
+          "name": "smooth",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of column with smoothing parameters",
+          "name": "smooth_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "40.",
+          "description": "Tension parameter",
+          "name": "tension",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of column containing w-values attribute to interpolate",
+          "name": "wcolumn",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Conversion factor for w-values used for interpolation",
+          "name": "wscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "1.0",
+          "description": "Conversion factor for z-values",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_vol_rst(input,  cross_input=None,  wcolumn=None,  tension=40.,  smooth=0.1,  smooth_column=None,  where=None,  deviations=None,  cvdev=None,  maskmap=None,  segmax=50,  npmin=200,  npmax=700,  dmin=None,  wscale=1.0,  zscale=1.0,  cross_output=None,  elevation=None,  gradient=None,  aspect_horizontal=None,  aspect_vertical=None,  ncurvature=None,  gcurvature=None,  mcurvature=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.vol.rst.md;xml:interface-description",
+      "token_estimate": 3336,
+      "tool": "v.vol.rst"
+    }
+  ],
+  "omissions": [
+    "v.overlay: EXAMPLES",
+    "v.to.db: EXAMPLES",
+    "r.to.vect: EXAMPLES",
+    "v.vol.rst: EXAMPLES"
+  ],
+  "tokens": 6716,
+  "tool": null
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/gate3_v100_32b_autonomous/bench_tc_31/attempt_1.py", line 5, in <module>
+    describe_vector(map_name="hospitals")
+    ^^^^^^^^^^^^^^^
+NameError: name 'describe_vector' is not defined

@@ -1,0 +1,33 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [],
+  "manual_tokens": 0,
+  "max_tool_calls": 6,
+  "pipeline": "autonomous",
+  "react_completion_tokens": 24,
+  "react_prompt_tokens": 1602,
+  "react_turns": 2,
+  "retrieved_tools": [],
+  "seeded": false,
+  "step0": {},
+  "synthesis_completion_tokens": 47,
+  "synthesis_prompt_tokens": 1779,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "map_name": "elevation"
+      },
+      "cached": true,
+      "canonical_key": "describe_raster:{\"map_name\": \"elevation\"}",
+      "observation": "Raster Map: elevation@PERMANENT\nStorage Type: FCELL (floating-point; note: integer-only tools like r.reclass require CELL input\u2014use r.recode or r.mapcalc for floating-point rasters)\nRegion & Resolution: rows=1350, cols=1500, nsres=10, ewres=10 (north=228500, south=215000, east=645000, west=630000)\nValue Range: min=55.57879, max=156.3299",
+      "status": "ok",
+      "tokens": 107,
+      "tool": "describe_raster",
+      "turn": 1
+    }
+  ]
+}

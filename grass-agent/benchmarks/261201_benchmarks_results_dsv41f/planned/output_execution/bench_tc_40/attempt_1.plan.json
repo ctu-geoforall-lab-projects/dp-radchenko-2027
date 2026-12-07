@@ -1,0 +1,73 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The available lakes raster is the source for connected-component analysis.",
+      "Default r.clump connectivity is acceptable for identifying connected lake components."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "lakes"
+        ],
+        "intent": "Group connected lake cells into discrete clump categories.",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_lake_clumps"
+        ],
+        "tool": "r.clump"
+      },
+      {
+        "constraints": [
+          "feature type: area"
+        ],
+        "id": 2,
+        "inputs": [
+          "bench_lake_clumps"
+        ],
+        "intent": "Convert the lake clump raster into connected-component polygon features.",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_lake_clump_polygons"
+        ],
+        "tool": "r.to.vect"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 540,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 639,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.clump",
+    "r.to.vect",
+    "r.import",
+    "v.to.rast",
+    "v.neighbors",
+    "r.carve",
+    "r.composite",
+    "r.volume",
+    "r.to.rast3",
+    "r.neighbors",
+    "v.drape",
+    "r.plane"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "r.univar returned n=0",
+          "expected": 1,
+          "observed": null,
+          "output": "distill_soils_three_masked_tiers",
+          "passed": false,
+          "query": "r.univar -g -r map=distill_soils_three_masked_tiers",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "r.univar returned n=0",
+          "expected": 1,
+          "observed": null,
+          "output": "distill_soils_tiers_mode3x3",
+          "passed": false,
+          "query": "r.univar -g -r map=distill_soils_tiers_mode3x3",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "1e39cdfead17684ef41f78ab50aa5270f4b6f84049ed955ac216104bb51c7630",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "8b5240b315f8b9e12585f80830e95a655bfedb3fc4ec83b2ba9ea9f05777ad3e",
+      "completion_tokens": 3402,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 43.52261358600117,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 6882,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.reclass: ALTERNATIVES",
+        "r.reclass: EXAMPLES",
+        "r.reclass: DESCRIPTION (truncated)",
+        "r.reclass: NOTES (truncated)",
+        "r.mask: EXAMPLES",
+        "r.mask: DESCRIPTION (truncated)",
+        "r.import: ALTERNATIVES",
+        "r.neighbors: EXAMPLES",
+        "r.neighbors: DESCRIPTION (truncated)",
+        "r.neighbors: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_soils_three_masked_tiers",
+          "distill_soils_tiers_mode3x3"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6610,
+      "react_completion_tokens": 376,
+      "react_prompt_tokens": 8072,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.null",
+        "r.reclass",
+        "r.mask",
+        "v.extract",
+        "r.import"
+      ],
+      "seeded_layers": [
+        "soils"
+      ],
+      "seeded_matched_layers": [
+        "soils"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": false,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "r.neighbors"
+          },
+          "status": "ok",
+          "tokens": 1257,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "majority filter smooth categorical raster 3x3 neighborhood"
+          },
+          "status": "ok",
+          "tokens": 360,
+          "tool": "search_modules",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "edge_case",
+  "completed_at": "2026-12-02T17:12:59+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": false,
+  "prompt": "Reclassify the soils raster so categories 1 through 15 map to 1, categories 16 through 30 map to 2, categories 31 through 50 map to 3, and all other categories map to null as distill_soils_three_masked_tiers, then apply a 3x3 majority filter to smooth the tiers into distill_soils_tiers_mode3x3.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_179",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

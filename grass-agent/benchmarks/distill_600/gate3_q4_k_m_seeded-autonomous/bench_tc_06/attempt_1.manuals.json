@@ -1,0 +1,506 @@
+{
+  "cards": [
+    {
+      "alternatives": [
+        "v.buffer \u2014 vector buffer"
+      ],
+      "constraints": [],
+      "description": "*r.buffer* creates a new raster map showing buffer (a.k.a. \"distance\" or\n\"proximity\") zones around all cells that contain non-NULL category\nvalues in an existing raster map. The distances of buffer zones from\ncells with non-zero category values are user-chosen and must be positive\nvalue(s). Suppose, for example, that you want to place buffer zones\naround roads. This program could create the raster map shown below on\nthe right based on road information contained in the raster map shown on\nthe left.\n\n```sh\n      000000000000000000000000 222233333333333333444444\n      111000000000000000000000 111222222222223333333333\n      000111111111100000000000 222111111111122223333333\n      000000001000011100000000 332222221222211122222222\n      000000001000000011111111 333333321233222211111111\n      000000001000000000000000 433333321233333222222222\n      000000001000000000000000 444443321233333333333333\n      000000001000000000000000 444443321233443333333333\n      000000001000000000000000 444443321233444444444444\n\n      Category 0: No roads\n      Category 1: Road location\n      Category 2: Buffer Zone 1 around roads\n      Category 3: Buffer Zone 2 around roads\n      Category 4: Buffer Zone 3 around roads\n```",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-z  Ignore zero (0) data cells instead of NULL cells"
+      ],
+      "notes": "The user has the option of identifying up to 250 continuous zones. The\nzones are identified by specifying the upper limit of each desired zone\n(*r.buffer* assumes that `0` is the starting point). \"Continuous\" is\nused in the sense that each category zone's lower value is the previous\nzone's upper value. The first buffer zone always has distance `0` as its\nlower bound. Buffer distances can be specified using one of five units\nwith the **units** parameter.\n\nDistances from cells containing the user-specified category values are\ncalculated using the \"fromcell\" method. This method locates each cell\nthat contains a category value from which distances are to be\ncalculated, and draws the requested distance rings around them. This\nmethod works very fast when there are few cells containing the category\nvalues of interest, but works slowly when there are numerous cells\ncontaining the category values of interest spread throughout the area.\n\n*r.buffer* measures distances from center of cell to center of cell\nusing Euclidean distance measure for planimetric coordinate reference\nsystems (like UTM) and using ellipsoidal geodesic distance measure for\nlatitude/longitude CRS.\n\n*r.buffer* calculates distance zones from all cells having non-NULL\ncategory values in the **input** map. If the user wishes to calculate\ndistances from only selected **input** map category values, the user\nshould run (for example) *[r.reclass](r.reclass.md)* prior to\n*r.buffer*, to reclass all categories from which distance zones are not\ndesired to be calculated into category NULL.\n\nThe **-z** flag can be used to ignore raster values of zero instead of\nNULL values in the input raster map.\n\nWhen working with massive raster regions consider the\n*[r.buffer.lowmem](r.buffer.lowmem.md)* module if RAM use becomes a\nproblem. The lowmem version can be \\> 40x slower, but will work with\nminimal memory requirements. The classic *r.buffer* should be able to\ndeal with raster maps of 32000x32000 size on a system with 1 GB RAM, and\nrasters of 90000x90000 on a system with 8 GB RAM without going into\nswap.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Distance zone(s)",
+          "name": "distances",
+          "options": [],
+          "required": true,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "meters",
+          "description": "Units of distance",
+          "name": "units",
+          "options": [
+            "meters",
+            "kilometers",
+            "feet",
+            "miles",
+            "nautmiles"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_buffer(input,  output,  distances,  units=\"meters\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.buffer.md;xml:interface-description",
+      "token_estimate": 1248,
+      "tool": "r.buffer"
+    },
+    {
+      "alternatives": [
+        "r.mapcalc \u2014 expression-based classification"
+      ],
+      "constraints": [],
+      "description": "*v.to.rast* transforms GRASS vector map layers into GRASS raster map\nlayer format. Optionally, attributes can be converted to raster category\nlabels.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "db.describe -c table=vect_map\n\nncols:3\nColumn 1: CAT\nColumn 2: SPEED\nColumn 3: WIDTH",
+        "v.to.rast input=vect_map output=raster_map attribute_column=SPEED type=line"
+      ],
+      "flags": [
+        "-d  All cells touched by the line will be set, not only those on the render path"
+      ],
+      "notes": "In order to avoid unexpected results, the type of vector features should\nalways be specified. The default is to convert all vector features, but\nif only e.g. areas should be converted use *type=area* rather than\n*type=point,line,area*.\n\n*v.to.rast* will only affect data in areas lying inside the boundaries\nof the current geographic region. A grid cell belongs to the area where\nthe grid cell center falls into.\n\nBefore running *v.to.rast*, the user should therefore ensure that the\ncurrent geographic region is correctly set and that the region\nresolution is at the desired level.\n\nEither the ***column*** parameter or the ***value*** parameter must be\nspecified. The ***use*** option may be specified alone when using the\n*dir* option.\n\n***use*** options are:\n\n- *attr* - read values from attribute table (default)\n- *cat* - read values from category\n- *value* - use value specified by ***value*** option\n- *z* - use z coordinate (points or contours only)\n- *dir* - line direction in degrees counterclockwise from east (lines\n  only)\n\nThe ***column*** parameter uses an existing column from the vector map\ndatabase table as the category value in the output raster map. Existing\ntable columns can be shown by using *[db.describe](db.describe.md)*.\n\nAn empty raster map layer will be created if the vector map layer has\nnot been assigned category/attribute labels (e.g., through use of\n[v.category option=add](v.category.md)).\n\nOtherwise:\n\n- Labeled areas and/or centroids will produce filled raster coverages\n  with edges that straddle the original area boundary **as long as the\n  boundary is NOT labeled**.  \n  (Use `v.category option=del type=boundary` to remove.)\n- Labeled lines and boundaries will produce lines of raster cells which\n  touch the original vector line. This tends to be more aggressive than\n  area-only conversions.\n- Points and orphaned centroids will be converted into single cells on\n  the resultant raster map.\n\n**Line directions** are given in degrees counterclockwise from east.\n\nRaster category labels are supported for all of *use=* except *use=z*.\n\nThe **-d** flag applies only to lines and boundaries, the default is to\nset only those cells on the render path (thin line).\n\nBoundaries (usually without categories) can be rasterized with\n\n```sh\nv.to.rast type=boundary layer=-1 use=value\n```",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of column for 'attr' parameter (data type must be numeric)",
+          "name": "attribute_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of column used as raster category labels",
+          "name": "label_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name of color definition column (with RRR:GGG:BBB entries)",
+          "name": "rgb_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Source of raster values",
+          "name": "use",
+          "options": [
+            "attr",
+            "cat",
+            "value",
+            "z",
+            "dir"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Raster value (for use=value)",
+          "name": "value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_rast(input,  layer=\"1\",  type=\"point,line,area\",  cats=None,  where=None,  output,  use,  attribute_column=None,  rgb_column=None,  label_column=None,  value=1,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.rast.md;xml:interface-description",
+      "token_estimate": 1294,
+      "tool": "v.to.rast"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.to.db* loads vector map features or metrics into a database table, or\nprints them (or the SQL queries used to obtain them) in a form of a\nhuman-readable report. For uploaded/printed category values '-1' is used\nfor 'no category' and 'null'/'-' if category cannot be found or multiple\ncategories were found. For line azimuths '-1' is used for closed lines\n(start equals end).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.to.db map=soils type=centroid option=cat",
+        "v.to.db map=soils type=centroid option=area columns=area_size unit=h"
+      ],
+      "flags": [
+        "-p  Print only",
+        "-h  Print header",
+        "-s  Only print SQL statements",
+        "-c  Print also totals for option length, area, or count"
+      ],
+      "notes": "Measures of lengths and areas are always reported in meters, unless the\n*unit* parameter is set. The units *miles*, *feet*, *meters* and\n*kilometers* are square for *option=area*.\n\nFeet and acre units are always reported in their common versions (i.e.\nthe International Foot, exactly 5280 feet in a mile), even when the\ncoordinate reference system's standard map unit is the US Survey foot.\n\nWhen calculating perimeters in Latitude-Longitude CRS, the geodesic\ndistance between the vertices is used.\n\nWhen using *option=coor* on a vector area map, only coordinates of\ncentroids with unique category will be reported.\n\nWhen using *option=bbox* on a vector area map with more than one feature\nper category value, the results corresponds to the bounding box of all\nfeatures of same category taken together.\n\nLine azimuth is calculated as angle from the North direction to the line\nendnode direction at the line statnode. By default it's reported in\ndecimal degrees (0-360, CW) but it also may be reported in radians with\n*unit=radians*. Azimuth value **-1** is used to report closed line with\nit's startnode and endnode being in same place. Azimuth values make\nsense only if every vector line has only one entry in database (unique\nCAT value).\n\nIf the module is apparently slow *and* the map attributes are stored in\nan external DBMS such as PostgreSQL, it is highly recommended to create\nan index on the key (category) column.\n\nUploading the vector map attributes to a database requires a table\nattached to a given input vector *layer*. The **print only** (**-p**)\nmode doesn't require a table. Use *[db.execute](db.execute.md)* or\n*[v.db.addtable](v.db.addtable.md)* to create a table if needed.\n\nUpdating the table has to be done column-wise. The *column* will be\ncreated in the table if it doesn't already exist, except when using the\n**print only** (**-p**) mode. If the *column* exists, the\n**--overwrite** flag is required to overwrite it.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of attribute column(s) to populate",
+          "name": "columns",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (write to)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Value to upload",
+          "name": "option",
+          "options": [
+            "cat",
+            "area",
+            "compact",
+            "fd",
+            "perimeter",
+            "length",
+            "count",
+            "coor",
+            "start",
+            "end",
+            "sides",
+            "query",
+            "slope",
+            "sinuous",
+            "azimuth",
+            "bbox"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column used for 'query' option",
+          "name": "query_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Query layer number or name (read from)",
+          "name": "query_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "pipe",
+          "description": "Field separator for print mode",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,boundary,centroid",
+          "description": "Feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Units",
+          "name": "units",
+          "options": [
+            "miles",
+            "feet",
+            "meters",
+            "kilometers",
+            "acres",
+            "hectares",
+            "radians",
+            "degrees"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_db(map,  layer=\"1\",  type=\"point,line,boundary,centroid\",  option,  columns,  units=None,  query_layer=\"1\",  query_column=None,  separator=\"pipe\",  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.db.md;xml:interface-description",
+      "token_estimate": 1218,
+      "tool": "v.to.db"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*d.rast* displays the specified raster map in the active display frame\non the graphics monitor.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-n  Make null cells opaque",
+        "-i  Invert value list"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "white",
+          "description": "Background color (for null)",
+          "name": "bgcolor",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of raster map to be displayed",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "List of categories or values to be displayed",
+          "name": "values",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.d_rast(map,  values=None,  bgcolor=\"white\",  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/d.rast.md;xml:interface-description",
+      "token_estimate": 170,
+      "tool": "d.rast"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.stream.extract* extracts streams in both raster and vector format\nfrom a required input **elevation** map and optional input\n**accumulation** map.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "NULL (nodata) cells in the input **elevation** map are ignored, zero and\nnegative values are valid elevation data. Gaps in the elevation map that\nare located within the area of interest must be filled beforehand, e.g.\nwith *[r.fillnulls](r.fillnulls.md)*, to avoid distortions.\n\nAll non-NULL and non-zero cells of **depression** map will be regarded\nas real depressions. Streams will not be routed out of depressions. If\nan area is marked as depression but the elevation model has no\ndepression at this location, streams will not stop there. If a flow\naccumulation map and a map with real depressions are provided, the flow\naccumulation map must match the depression map such that flow is not\ndistributed out of the indicated depressions. It is recommended to use\ninternally computed flow accumulation if a depression map is provided.\n\nOption **threshold** defines the minimum (optionally modified) flow\naccumulation value that will initiate a new stream. If Montgomery's\nmethod for channel initiation is used, the cell value of the\naccumulation input map is multiplied by\n`(tan(local slope))^mexp` and then compared to\n**threshold**. If **mexp** is given, then the method of Montgomery and\nFoufoula-Georgiou (1993) is used to initiate a stream with this value.\nThe cell value of the accumulation input map is multiplied by\n`(tan(local slope))^mexp` and then compared to\n**threshold**. If threshold is reached or exceeded, a new stream is\ninitiated. The default value 0 disables Montgomery. Montgomery and\nFoufoula-Georgiou (1993) generally recommend to use 2.0 as exponent.\n**mexp** values closer to 0 will produce streams more similar to streams\nextracted with Montgomery disabled. Larger **mexp** values decrease the\nnumber of streams in flat areas and increase the number of streams in\nsteep areas. If **weight** is given, the weight is applied first.\n\nOption **d8cut** defines minimum amount of overland flow (accumulation)\nwhen SFD (D8) will be used instead of MFD (FD8) to calculate flow\naccumulation. Only applies if no accumulation map is provided. Setting\nto 0 disables MFD completely.\n\nOption **stream_length** defines minimum stream length in number of\ncells for first-order (head/spring) stream segments. All first-order\nstream segments shorter than **stream_length** will be deleted.\n\nOutput **direction** raster map contains flow direction for all non-NULL\ncells in input elevation. Flow direction is of D8 type with a range of 1\nto 8. Multiplying values with 45 gives degrees CCW from East. Flow\ndirection was adjusted during thinning, taking shortcuts and skipping\ncells that were eliminated by the thinning procedure.\n\n### Stream extraction\n\nIf no **accumulation** input map is provided, flow accumulation is\ndetermined with a hydrological analysis similar to\n*[r.watershed](r.watershed.md)*. The algorithm is MFD (FD8) after\nHolmgren 1994, as for *[r.watershed](r.watershed.md)*. The **threshold**\noption determines the number of streams and detail of stream networks.\nWhenever flow accumulation reaches **threshold**, a new stream is\nstarted and traced downstream to its outlet point. As for\n*[r.watershed](r.watershed.md)*, flow accumulation is calculated as the\nnumber of cells draining through a cell.\n\nIf **accumulation** is given, then the accumulation values of the\nprovided **accumulation** map are used and not calculated from the input\n**elevation** map. In this case, the **elevation** map must be exactly\nthe same map used to calculate **accumulation**. If **accumulation** was\ncalculated with *[r.terraflow](r.terraflow.md)*, the filled elevation\noutput of *[r.terraflow](r.terraflow.md)* must be used. Further on, the\ncurrent region should be aligned to the **accumulation** map. Flow\ndirection is first calculated from **elevation** and then adjusted to\n**accumulation**. It is not necessary to provide **accumulation** as the\nnumber of cells, it can also be the optionally adjusted or weighed total\ncontributing area in square meters or any other unit. When an original\nflow accumulation map is adjusted or weighed, the adjustment or weighing\nshould not convert valid accumulation values to NULL (nodata) values.\n\nIn case of getting the error message\n`ERROR: Accumulation raster map is NULL but elevation map is not NULL`\nthe computational region must be carefully adjusted to exclude NULL\npixels in the accumulation raster map prior to stream extraction.\n\n### Weighed flow accumulation\n\nFlow accumulation can be calculated first, e.g. with\n*[r.watershed](r.watershed.md)*, and then modified before using it as\ninput for *r.stream.extract*. In its general form, a weighed\naccumulation map is generated by first creating a weighing map and then\nmultiplying the accumulation map with the weighing map using\n*[r.mapcalc](r.mapcalc.md)*. It is highly recommended to evaluate the\nweighed flow accumulation map first, before using it as input for\n*r.stream.extract*.\n\nThis allows e.g. to decrease the number of streams in dry areas and\nincrease the number of streams in wet areas by setting **weight** to\nsmaller than 1 in dry areas and larger than 1 in wet areas.\n\nAnother possibility is to restrict channel initiation to valleys\ndetermined from terrain morphology. Valleys can be determined with\n*[r.param.scale](r.param.scale.md)* `method=crosc` (cross-sectional or\ntangential curvature). Curvature values \\< 0 indicate concave features,\ni.e. valleys. The size of the processing window determines whether\nnarrow or broad valleys will be identified (See example below).\n\n### Defining a region of interest\n\nThe stream extraction procedure can be restricted to a certain region of\ninterest, e.g. a subbasin, by setting the computational region with\n*[g.region](g.region.md)* and/or creating a mask with\n*[r.mask](r.mask.md)*. Such region of interest should be a complete\ncatchment area, complete in the sense that the complete area upstream of\nan outlet point is included and buffered with at least one cell.\n\n### Stream output\n\nThe output raster and vector contains stream segments with unique IDs.\nNote that these IDs are different from the IDs assigned by\n*[r.watershed](r.watershed.md)*. The vector output also contains points\nat the location of the start of a stream segment, at confluences and at\nstream network outlet locations.\n\nOutput **stream_raster** raster map stores extracted streams. Cell\nvalues encode a unique ID for each stream segment.\n\nOutput **stream_vector** vector map stores extracted stream segments and\npoints. Points are written at the start location of each stream segment\nand at the outlet of a stream network. In layer 1, categories are unique\nIDs, identical to the cell value of the raster output. The attribute\ntable for layer 1 holds information about the type of stream segment:\nstart segment, or intermediate segment with tributaries, and about the\nstream network this stream or node belongs to. Columns are\n`cat int,stream_type varchar(),type_code int,network int`. The network\nattribute is the network ID of the stream/node. The encoding for\ntype_code is 0 = start, 1 = intermediate. In layer 2, categories are\nidentical to type_code in layer 1 with additional category 2 = outlet\nfor outlet points. Points with category 1 = intermediate in layer 2 are\nat the location of confluences.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of input accumulation raster map",
+          "name": "accumulation",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Use SFD above this threshold",
+          "name": "d8cut",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of input raster map with real depressions",
+          "name": "depression",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map with flow direction",
+          "name": "direction",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0",
+          "description": "Montgomery exponent for slope, disabled with 0",
+          "name": "mexp",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0",
+          "description": "Delete stream segments shorter than stream_length cells",
+          "name": "stream_length",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map with unique stream ids",
+          "name": "stream_raster",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map with unique stream ids",
+          "name": "stream_vector",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Minimum flow accumulation for streams",
+          "name": "threshold",
+          "options": [],
+          "required": true,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_stream_extract(elevation,  accumulation=None,  depression=None,  threshold,  d8cut=None,  mexp=0,  stream_length=0,  memory=300,  stream_raster=None,  stream_vector=None,  direction=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.stream.extract.md;xml:interface-description",
+      "token_estimate": 2742,
+      "tool": "r.stream.extract"
+    }
+  ],
+  "omissions": [],
+  "tokens": 6672,
+  "tool": null
+}

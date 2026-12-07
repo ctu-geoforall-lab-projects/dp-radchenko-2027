@@ -1,0 +1,55 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "set null values where elevation > 200"
+        ],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Identify elevation values below or equal to 200 meters",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "elevation_below_200"
+        ],
+        "tool": "r.null"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 0,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 0,
+  "replan_count": 1,
+  "revision": 0,
+  "shortlist": [
+    "r.null",
+    "r.to.rast3elev",
+    "r.grow.distance",
+    "r.buffer",
+    "r.relief",
+    "r.walk",
+    "r.what",
+    "r.cost",
+    "r.viewshed",
+    "r.surf.area",
+    "r.topidx",
+    "r.profile"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

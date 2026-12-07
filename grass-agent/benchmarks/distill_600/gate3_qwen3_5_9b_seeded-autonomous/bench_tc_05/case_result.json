@@ -1,0 +1,282 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [],
+      "ast_sha256": "7eaa6b447e849a52c84d641b1cf598a3c9f8a86a20b7b7c917c61b5eb7e305d5",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "0b5d80a39f2e23ec422c16cf793066a2ca72bbfed60b81d532463f50d63f4d73",
+      "completion_tokens": 114,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": "tools.g_region: unknown parameter(s): map (valid: align, b, cols, e, ewres, ewres3, flags, format, grow, n, nsres, nsres3, overwrite, quiet, raster, raster_3d, region, res, res3, rows, s, save, superquiet, t, tbres, vector, verbose, w, zoom)",
+      "exit_code": null,
+      "failing_tool": null,
+      "failure_mode": "schema_misuse",
+      "inspected_maps": [],
+      "latency_s": 8.477600594051182,
+      "log_path": "",
+      "manual_card_tokens": 7349,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "static_rejected",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6918,
+      "react_completion_tokens": 88,
+      "react_prompt_tokens": 7974,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.contour",
+        "r.slope.aspect",
+        "r.surf.contour",
+        "r.flow",
+        "v.extrude"
+      ],
+      "seeded_layers": [
+        "elevation"
+      ],
+      "seeded_matched_layers": [
+        "elevation"
+      ],
+      "semantic_evaluated": false,
+      "semantic_passed": null,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "static",
+      "static_issues": [
+        "tools.g_region: unknown parameter(s): map (valid: align, b, cols, e, ewres, ewres3, flags, format, grow, n, nsres, nsres3, overwrite, quiet, raster, raster_3d, region, res, res3, rows, s, save, superquiet, t, tbres, vector, verbose, w, zoom)"
+      ],
+      "static_passed": false,
+      "stderr_path": "",
+      "stdout_path": "",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "limit": "5",
+            "query": "generate contours from raster elevation"
+          },
+          "status": "unknown_tool",
+          "tokens": 46,
+          "tool": "grass.tools.search_modules",
+          "turn": 1
+        },
+        {
+          "args": {
+            "limit": "5",
+            "query": "compute slope from elevation raster"
+          },
+          "status": "unknown_tool",
+          "tokens": 46,
+          "tool": "grass.tools.search_modules",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "",
+      "wind_hash_before": "",
+      "wind_unchanged": true
+    },
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "output 'bench_slope_contours' is missing from the scratch mapset",
+          "expected": 1,
+          "observed": null,
+          "output": "bench_slope_contours",
+          "passed": false,
+          "query": "r.univar -g -r map=bench_slope_contours",
+          "tolerance": null
+        },
+        {
+          "check": "value_range",
+          "detail": "output 'bench_slope_contours' is missing from the scratch mapset",
+          "expected": [
+            0,
+            90
+          ],
+          "observed": null,
+          "output": "bench_slope_contours",
+          "passed": false,
+          "query": "r.univar -g -r map=bench_slope_contours",
+          "tolerance": null
+        },
+        {
+          "check": "mean",
+          "detail": "output 'bench_slope_contours' is missing from the scratch mapset",
+          "expected": 3.86452240667335,
+          "observed": null,
+          "output": "bench_slope_contours",
+          "passed": false,
+          "query": "r.univar -g -r map=bench_slope_contours",
+          "tolerance": 0.05
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=5604 (minimum 1)",
+          "expected": 1,
+          "observed": 5604,
+          "output": "bench_contours",
+          "passed": true,
+          "query": "v.info -t map=bench_contours",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=line, expected line",
+          "expected": "line",
+          "observed": "line",
+          "output": "bench_contours",
+          "passed": true,
+          "query": "v.info -t map=bench_contours",
+          "tolerance": null
+        },
+        {
+          "check": "required_columns",
+          "detail": "all required columns present",
+          "expected": [
+            "cat",
+            "level"
+          ],
+          "observed": [
+            "cat",
+            "level"
+          ],
+          "output": "bench_contours",
+          "passed": true,
+          "query": "v.info -c map=bench_contours",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "89a24fa223bd4c08cd31ac2609dc4766df5a4caee82eeab088dae3f67e10eb6c",
+      "autonomous_fallback": false,
+      "budget_tier": "static",
+      "code_sha256": "104930b5b94c309ec4103d097ae2e6e95e715e8f6b912e612473931371639cc0",
+      "completion_tokens": 117,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 7.014626953750849,
+      "log_path": "attempt_2.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [
+          "bench_aspect",
+          "bench_slope"
+        ],
+        "vector": [
+          "bench_contours"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 2,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7443,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_2.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": false,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_2.stderr",
+      "stdout_path": "attempt_2.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 1,
+    "static_used": 1
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-03T00:23:38+00:00",
+  "failure_mode_transitions": [
+    "schema_misuse",
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": false,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": false,
+  "prompt": "Compute slope from the elevation raster and generate 10-meter contour lines. Write the slope to bench_slope_contours and the contours to bench_contours.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "qwen3.5:9b",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "ollama",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_05",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

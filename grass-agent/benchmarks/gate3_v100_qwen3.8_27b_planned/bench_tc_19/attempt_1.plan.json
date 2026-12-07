@@ -1,0 +1,57 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "r.null with set=range=0,200 on a copy of 'elevation' produces the desired map bench_elevation_below_200 where all cells above 200 m are NULL"
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "NULL range set to 0,200 so cells with value > 200 are masked as NULL"
+        ],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Set NULL range on elevation raster so that values above 200 become NULL, producing a copy where only cells with elevation <= 200 retain their value",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_elevation_below_200"
+        ],
+        "tool": "r.null"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 729,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 594,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.null",
+    "r.to.rast3elev",
+    "r.grow.distance",
+    "r.buffer",
+    "r.relief",
+    "r.walk",
+    "r.what",
+    "r.cost",
+    "r.viewshed",
+    "r.surf.area",
+    "r.topidx",
+    "r.profile"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

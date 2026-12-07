@@ -1,0 +1,553 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The function of *r.null* is to explicitly create the NULL-value bitmap\nfile. The intended usage is to update maps that do not have a NULL-value\nbitmap file (i.e. to indicate for each pixel if zero is a valid value or\nis to be considered as NULL, i.e. no data value). The module does not\nwork with reclassified or external maps.\n\nThe design is flexible. Ranges of values can be set to NULL and/or the\nNULL value can be eliminated and replace with a specified value.\n\nThe **setnull** parameter is used to specify values in the ranges to be\nset to NULL. A range is either a single value (e.g., 5.3), or a pair of\nvalues (e.g., 4.76-34.56). Existing NULL-values are left NULL, unless\nthe null argument is requested.\n\nThe **null** parameter eliminates the NULL value and replaces it with\nvalue. This argument is applied only to existing NULL values, and not to\nthe NULLs created by the setnull argument.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "r.null map=landcover.30m setnull=21,22",
+        "r.null map=fields null=99"
+      ],
+      "flags": [
+        "-f  Only do the work if the map is floating-point",
+        "-i  Only do the work if the map is integer",
+        "-n  Only do the work if the map doesn't have a NULL-value bitmap file",
+        "-c  Create NULL-value bitmap file validating all data cells",
+        "-r  Remove NULL-value bitmap file",
+        "-z  Re-create NULL-value bitmap file (to compress or uncompress)"
+      ],
+      "notes": "Note that the value is restricted to integer if the map is an integer\nmap.\n\n### r.null and reclassified maps\n\n*r.null* does not support reclassified maps because, if *r.null* was run\non the reclass raster it would alter the original and any other reclass\nrasters of the original. Therefore *r.null* does not allow recoding\nreclassified maps (products of *r.reclass*).  \nAs a workaround, the way to recode such a map is: The user creates a\nraster map out of the reclassified map by copying it:  \n\n```sh\nr.mapcalc \"newmap = reclass\"\n```\n\n### NULL data compression\n\nBy default no data files (i.e., NULL files) are not compressed unless a\nspecific environment variable is set. The NULL file compression must be\nexplicitly turned on with `export GRASS_COMPRESS_NULLS=1`.  \nWarning: such raster maps can then only be opened with GRASS GIS 7.2.0\nor later. NULL file compression can be managed with **r.null -z**.\n\n### External maps\n\nFrom the [r.external](r.external.md) documentation: GDAL-linked\n(*r.external*) maps do not have or use a NULL bitmap, hence *r.null*\ncannot manipulate them directly. Here NULL cells are those whose value\nmatches the value reported by the GDALGetRasterNoDataValue() function.\nTo introduce additional NULL values to a computation based on a\nGDAL-linked raster, the user needs to either create a mask with with\n*r.mask* and then \"apply\" it using e.g. *r.resample* or *r.mapcalc*, or\nuse *r.mapcalc* to create a copy with the appropriate categories changed\nto NULL (`if()` condition).",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of raster map for which to edit null values",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "The value to replace the null value by",
+          "name": "null",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "List of cell values to be set to NULL",
+          "name": "setnull",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_null(map,  setnull=None,  null=None,  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.null.md;xml:interface-description",
+      "token_estimate": 1013,
+      "tool": "r.null"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.reclass* creates an *output* map layer based on an *input* integer\nraster map layer. The output map layer will be a reclassification of the\ninput map layer based on reclass rules input to *r.reclass*, and can be\ntreated in much the same way that raster maps are treated. A *TITLE* for\nthe output map layer may be (optionally) specified by the user.\n\nThe reclass rules are read from standard input (i.e., from the keyboard,\nredirected from a file, or piped through another program).\n\nBefore using *r.reclass* the user must know the following:\n\n1. The new categories desired; and, which old categories fit into which\n    new categories.\n2. The names of the new categories.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "In fact, the *r.reclass* program does *not* generate any new raster map\nlayers (in the interests of disk space conservation). Instead, a\n**reclass table** is stored which will be used to reclassify the\noriginal raster map layer each time the new (reclassed) map name is\nrequested. As far as the user (and programmer) is concerned, that raster\nmap has been created.\n\n*r.reclass* only works on an *integer* input raster map; if the input\nmap is instead floating point data, you must multiply the input data by\nsome factor to achieve whole number input data, otherwise *r.reclass*\nwill round the raster values down to the next integer.\n\nAlso note that although the user can generate a *r.reclass* map which is\nbased on another *r.reclass* map, the new *r.reclass* map will be stored\nin GRASS as a reclass of the *original* raster map on which the first\nreclassed map was based. Therefore, while GRASS allows the user to\nprovide *r.reclass* map layer information which is based on an already\nreclassified map (for the user's convenience), no *r.reclass* map layer\n(i.e., *reclass table*) will ever be *stored* as a *r.reclass* of a\n*r.reclass*.\n\nTo convert a reclass map to a regular raster map layer, set your\ngeographic region settings to match the settings in the header for the\nreclass map (with \"`g.region\u00a0raster=reclass_map`\", or viewable by\nrunning *[r.info](r.info.md)*) and then run\n*[r.resample](r.resample.md)*.\n\n*[r.mapcalc](r.mapcalc.md)* can be used to convert a reclass map to a\nregular raster map layer as well:\n\n```sh\n  r.mapcalc \"raster_map = reclass_map\"\n```\n\nwhere *raster_map* is the name to be given to the new raster map, and\n*reclass_map* is an existing reclass map.\n\nBecause *r.reclass* generates internally simply a table by referencing\nsome original raster map layer rather than creating a full new reclassed\nraster map layer, a *r.reclass* map layer will no longer be accessible\nif the original raster map layer, upon which it was based, is later\nremoved. Therefore, attempting to remove a raster map layer from which a\n*r.reclass* has been derived is only possible if the original map is\nremoved first. Alternatively, a *r.reclass* map can be removed including\nits base map by using\n\n*[g.remove](g.remove.md)*'s **-b** flag.\n\nA *r.reclass* map is not a true raster map layer. Rather, it is a table\nof reclassification values which reference the input raster map layer.\nTherefore, users who wish to retain reclassified map layers must also\nsave the original input raster map layers from which they were\ngenerated. Alternatively *r.recode* can be used.\n\nCategory values which are not explicitly reclassified to a new value by\nthe user will be reclassified to NULL.\n\n### Reclass Rules\n\nEach line of input must have the following format:\n\n**input_categories**=*output_category* \\[*label*\\]\n\nwhere each line of input specifies the category values in the input\nraster map layer to be reclassified to the new *output_category*\ncategory value. Specification of a *label* to be associated with the new\noutput map layer category is optional. If specified, it is recorded as\nthe category label for the new category value. The equal sign = is\nrequired. The *input_category(ies)* may consist of single category\nvalues or a range of such values in the format \"*low* thru *high*.\" The\nword \"thru\" must be present.\n\nTo include all (remaining) values the asterix \"\\*\" can be used. This\nrule has to be set as last rule. No further rules are accepted after\nsetting this rule. The special rule \"`* = *`\" specifies that all\ncategories not explicitly set by one of the above rules should be passed\nthrough unaltered instead of being set to NULL.\n\nCategories to become no data are specified by setting the output\ncategory value to \"`NULL`\".\n\nA line containing only the word **end** terminates the input.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of raster map to be reclassified",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "File containing reclass rules Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "rules",
+          "options": [],
+          "required": true,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "None",
+          "description": "Title for output raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_reclass(input,  output,  rules,  title=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.reclass.md;xml:interface-description",
+      "token_estimate": 1605,
+      "tool": "r.reclass"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.extract* allows a user to select vector objects from an existing\nvector map and creates a new map containing only the selected objects.\nDatabase tables can be queried with SQL statements, if a connection is\nestablished. Dissolving (optional) is based on the output categories. If\n2 adjacent areas have the same output category, the boundary is removed.\n\nIf **cats**, **file**, **random** or **where** options are not\nspecified, all features of given type and layer are extracted.\nCategories are not changed in that case.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.extract -d cats=1,2,3,4 input=soils_wake output=soil_groupa type=area new=0",
+        "v.extract -d cats=1-4 input=soils_wake output=soil_groupa type=area new=-1"
+      ],
+      "flags": [
+        "-d  Dissolve common boundaries (default is no)",
+        "-t  Do not copy attributes (see also 'new' parameter)",
+        "-r  Reverse selection"
+      ],
+      "notes": "Only features with a category number in the selected layer will be\nextracted. So if you want to extract boundaries (which are usually\nwithout category, as that information is normally held in the area's\ncentroid) you must first use *[v.category](v.category.md)* to add them,\nor use **layer=-1**.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column for dissolving areas",
+          "name": "dissolve_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Input text file with category numbers/number ranges to be extracted Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Desired new category value (enter -1 to keep original categories)",
+          "name": "new",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of random categories matching vector objects to extract",
+          "name": "random",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "point,line,boundary,centroid,area,face",
+          "description": "Types to be extracted",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area",
+            "face"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_extract(input,  layer=\"1\",  type=\"point,line,boundary,centroid,area,face\",  cats=None,  where=None,  output,  file=None,  random=None,  new=-1,  dissolve_column=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.extract.md;xml:interface-description",
+      "token_estimate": 763,
+      "tool": "v.extract"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.vect* scans the named **input** raster map layer, extracts points,\nlines or area edge features from it, converts data to GRASS vector\nformat.\n\n### Point conversion\n\nThe *r.to.vect* program extracts data from a GRASS raster map layer and\nstores output in a new GRASS *vector* file.\n\n### Line conversion\n\n*r.to.vect* assumes that the *input* map has been thinned using\n*[r.thin](r.thin.md)*.\n\n*r.to.vect* extracts vectors (aka, \"arcs\") from a raster map. These arcs\nmay represent linear features (like roads or streams), or may represent\narea edge features (like political boundaries, or soil mapping units).\n\n*[r.thin](r.thin.md)* and *r.to.vect* may create excessive nodes at\nevery junction, and may create small spurs or \"dangling lines\" during\nthe thinning and vectorization process. These excessive nodes and spurs\nmay be removed using *[v.clean](v.clean.md)*.\n\n### Area conversion\n\n*r.to.vect* first traces the perimeter of each unique area in the raster\nmap layer and creates vector data to represent it. The cell category\nvalues for the raster map layer will be used to create attribute\ninformation for the resultant vector area edge data.\n\nA true vector tracing of the area edges might appear blocky, since the\nvectors outline the edges of raster data that are stored in rectangular\ncells. To produce a better-looking vector map, *r.to.vect* smoothes the\ncorners of the vector data as they are being extracted. At each change\nin direction (i.e., each corner), the two midpoints of the corner cell\n(half the cell's height and width) are taken, and the line segment\nconnecting them is used to outline this corner in the resultant vector\nmap. (The cell's cornermost node is ignored.) Because vectors are\nsmoothed by this program, the resulting vector map will not be \"true\" to\nthe raster map from which it was created. The user should check the\nresolution of the geographic region (and the original data) to estimate\nthe possible error introduced by smoothing.\n\n*r.to.vect* extracts only area edges from the named raster input file.\nIf the raster map contains other data (i.e., line edges, or point data)\nthe output may be wrong.\n\nBy default, area centroids are often located close to boundaries and not\nin the middle of an area. Centroids can be more centrally located with\nthe *-c* flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=elevation -p\n# random sampling of points (note that r.random also writes vector points)\nr.random elevation raster_output=elevrand1000 n=1000\nr.to.vect input=elevrand1000 output=elevrand1000 type=point\n# univariate statistics of sample points\nv.univar elevrand1000 column=value type=point\n# compare to univariate statistics on original full raster map\nr.univar elevation",
+        "g.region raster=elevation -p\nr.watershed elev=elevation stream=elev.streams thresh=50000\nr.to.vect -s input=elev.streams output=elev_streams type=line\n# drop \"label\" column which is superfluous in this example\nv.db.dropcolumn map=elev_streams column=label\nv.db.renamecolumn map=elev_streams column=value,basin_id\n# report length per basin ID\nv.report map=elev_streams option=length units=meters sort=asc"
+      ],
+      "flags": [
+        "-s  Smooth corners of area features",
+        "-v  Use raster values as categories instead of unique sequence (CELL only)",
+        "-z  Table is not created. Currently supported only for points.",
+        "-b  Recommended for massive point conversion",
+        "-c  Default: centroids are located anywhere in areas, often close to boundaries",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "value",
+          "description": "Name of attribute column to store value",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Output feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_vect(input,  output,  type,  column=\"value\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.vect.md;xml:interface-description",
+      "token_estimate": 1235,
+      "tool": "r.to.vect"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*d.grid* overlays a grid of user-defined size and color in the active\ndisplay frame on the graphics monitor. The grid can be created as a\nstandard rectangular grid or a geographic grid.\n\nIf the user provides a **-g** flag a geographic (projected) grid will be\ndrawn. With the **-g** flag the **size** argument accepts both decimal\ndegrees and colon separated ddd:mm:ss coordinates (eg. `00:30:00` for\nhalf of a degree). A geographic grid cannot be drawn for a\n*latitude/longitude* or *XY* projection.\n\nColors may be standard named GRASS colors (red, green, aqua, etc.) or a\nnumerical R:G:B triplet, where component values range from 0-255. Grid\ncolor can be set with option **color**. Options **text_color** and\n**bgcolor** set the color of the text and its background.\n\nThe grid drawing may be turned off by using the **-n** flag.  \nThe border drawing may be turned off by using the **-b** flag.  \nThe coordinate text may be turned off by using the **-t** flag.  \n\nTo draw grid lines at different intervals, e.g. at high latitudes, you\ncan run the module twice, once with **direction**=*east-west* at one\ninterval **size**, and again with **direction**=*north-south* at another\ninterval **size**.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "d.grid -g size=00:30:00 color=red",
+        "d.grid -g size=0.5 color=255:0:0"
+      ],
+      "flags": [
+        "-a  Align the origin to the east-north corner of the current region",
+        "-g  Draw geographic grid (referenced to current ellipsoid)",
+        "-w  Draw geographic grid (referenced to WGS84 ellipsoid)",
+        "-c  Draw '+' marks instead of grid lines",
+        "-d  Draw '.' marks instead of grid lines",
+        "-f  Draw fiducial marks instead of grid lines",
+        "-n  Disable grid drawing",
+        "-b  Disable border drawing",
+        "-t  Disable text drawing"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "none",
+          "description": "Background color",
+          "name": "bgcolor",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "black",
+          "description": "Border color",
+          "name": "border_color",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "gray",
+          "description": "Grid color",
+          "name": "color",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "both",
+          "description": "Draw only east-west lines, north-south lines, or both",
+          "name": "direction",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "9",
+          "description": "Font size for gridline coordinate labels",
+          "name": "fontsize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "0,0",
+          "description": "Lines of the grid pass through this coordinate",
+          "name": "origin",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": null,
+          "description": "Size of grid to be drawn (in map units)",
+          "name": "size",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "gray",
+          "description": "Text color",
+          "name": "text_color",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Grid line width",
+          "name": "width",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.d_grid(size,  origin=\"0,0\",  direction=\"both\",  width=None,  color=\"gray\",  border_color=\"black\",  text_color=\"gray\",  bgcolor=\"none\",  fontsize=9,  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/d.grid.md;xml:interface-description",
+      "token_estimate": 795,
+      "tool": "d.grid"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-a  Do not align output with the input",
+        "-c  Use circular neighborhood"
+      ],
+      "notes": "The ***r.neighbors*** program works in the current geographic region\nwith the current mask, if any. It is recommended, but not required, that\nthe resolution of the geographic region be the same as that of the\nraster map layer. By default, ***r.neighbors*** will align these\ngeographic region settings. However, the user can select to keep\noriginal input and output resolutions which are not aligned by\nspecifying this (e.g., using the **-a** option).\n\n***r.neighbors*** doesn't propagate NULLs, but computes the aggregate\nover the non-NULL cells in the neighborhood.\n\nThe **-c** flag and the **weights** parameter are mutually exclusive.\nAny use of the two together will produce an error. Differently-shaped\nneighborhood analysis windows may be achieved by using the **weight=**\nparameter to specify a weights file where all values are equal. The user\ncan also vary the weights at the edge of the neighborhood according to\nthe proportion of the cell that lies inside the neighborhood circle,\neffectively anti-aliasing the analysis mask.\n\nFor aggregates where a weighted calculation isn't meaningful\n(specifically: minimum, maximum, diversity and interspersion), the\nweights are used to create a binary mask, where zero causes the cell to\nbe ignored and any non-zero value causes the cell to be used.\n\n***r.neighbors*** copies the GRASS *color* files associated with the\ninput raster map layer for those output map layers that are based on the\nneighborhood average, median, mode, minimum, and maximum. Because\nstandard deviation, variance, diversity, and interspersion are indices,\nrather than direct correspondents to input values, no *color* files are\ncopied for these map layers. (The user should note that although the\n*color* file is copied for *average* neighborhood function output,\nwhether or not the color file makes sense for the output will be\ndependent on the input data values.)\n\n### Propagation of output precision\n\nThe following logic has been implemented: For any aggregate, there are\ntwo factors affecting the output type:\n\n1. Whether the input map is integer or floating-point.\n2. Whether the weighted or unweighted version of the aggregate is used.\n\nThese combine to create four possibilities:\n\n| input type/weight | integer |         | float   |         |\n|-------------------|---------|---------|---------|---------|\n| no                | yes     | no      | yes     |         |\n| average           | float   | float   | float   | float   |\n| median            | \\[1\\]   | \\[1\\]   | float   | float   |\n| mode              | integer | integer | \\[2\\]   | \\[2\\]   |\n| minimum           | integer | integer | float   | float   |\n| maximum           | integer | integer | float   | float   |\n| range             | integer | integer | float   | float   |\n| stddev            | float   | float   | float   | float   |\n| sum               | integer | float   | float   | float   |\n| count             | integer | float   | integer | float   |\n| variance          | float   | float   | float   | float   |\n| diversity         | integer | integer | integer | integer |\n| interspersion     | integer | integer | integer | integer |\n| quart1            | \\[1\\]   | \\[1\\]   | float   | float   |\n| quart3            | \\[1\\]   | \\[1\\]   | float   | float   |\n| perc90            | \\[1\\]   | \\[1\\]   | float   | float   |\n| quantile          | \\[1\\]   | \\[1\\]   | float   | float   |\n\n\\[1\\] For integer input, quantiles may produce float results from\ninterpolating between adjacent values.  \n\\[2\\] Calculating the mode of floating-point data is essentially\nmeaningless.\n\nWith the current aggregates, there are 5 cases:\n\n1. Output is always float: average, variance, stddev, quantiles (with\n    interpolation).\n2. Output is always integer: diversity, interspersion.\n3. Output is integer if unweighted, float if weighted: count.\n4. Output matches input: minimum, maximum, range, mode (subject to note\n    2 above), quantiles (without interpolation).\n5. Output is integer for integer input and unweighted aggregate,\n    otherwise float: sum.\n\n### Performance\n\nTo enable parallel processing, the user can specify the number of\nthreads to be used with the **nprocs** parameter (default 1). The\n**memory** parameter (default 300) can also be provided to determine the\nsize of the buffer for computation.\n\n[...]",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "average",
+          "description": "Neighborhood operation",
+          "name": "method",
+          "options": [
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "maximum",
+            "range",
+            "stddev",
+            "sum",
+            "count",
+            "variance",
+            "diversity",
+            "interspersion",
+            "quart1",
+            "quart3",
+            "perc90",
+            "quantile"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Quantile to calculate for method=quantile",
+          "name": "quantile",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": "None",
+          "description": "Name of an input raster map to select the cells which should be processed",
+          "name": "selection",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "3",
+          "description": "Neighborhood size",
+          "name": "size",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Title for output raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Text file containing weights Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "weight",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "None",
+          "description": "Factor used in the selected weighting function (ignored for none and file)",
+          "name": "weighting_factor",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "none",
+          "description": "Weighting function",
+          "name": "weighting_function",
+          "options": [
+            "none",
+            "gaussian",
+            "exponential",
+            "file"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_neighbors(input,  selection=None,  output,  size=3,  method=\"average\",  weighting_function=\"none\",  weighting_factor=None,  weight=None,  quantile=None,  title=None,  nprocs=0,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.neighbors.md;xml:interface-description",
+      "token_estimate": 1915,
+      "tool": "r.neighbors"
+    }
+  ],
+  "omissions": [
+    "r.neighbors: EXAMPLES",
+    "r.neighbors: DESCRIPTION (truncated)",
+    "r.neighbors: NOTES (truncated)"
+  ],
+  "tokens": 7326,
+  "tool": null
+}

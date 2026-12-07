@@ -1,0 +1,181 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=8 (minimum 1)",
+          "expected": 1,
+          "observed": 8,
+          "output": "bench_point_buffers",
+          "passed": true,
+          "query": "v.info -t map=bench_point_buffers",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "bench_point_buffers",
+          "passed": true,
+          "query": "v.info -t map=bench_point_buffers",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "a1af105d5f6577e894a9c395ea982873c7f9a2cf1f07e911693a511e8570df16",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "18b2268d85010d2589fbdfded5c9b9b9dd8b7e6dce974bc9691378f1c84032ed",
+      "completion_tokens": 3057,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 49.52837807499964,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 5920,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "bench_buffer_1000",
+          "bench_buffer_1250",
+          "bench_buffer_1500",
+          "bench_buffer_1750",
+          "bench_buffer_2000",
+          "bench_buffer_250",
+          "bench_buffer_500",
+          "bench_buffer_750",
+          "bench_point",
+          "bench_point_buffers",
+          "bench_ring_1000_1250",
+          "bench_ring_1250_1500",
+          "bench_ring_1500_1750",
+          "bench_ring_1750_2000",
+          "bench_ring_250_500",
+          "bench_ring_500_750",
+          "bench_ring_750_1000",
+          "points"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 5711,
+      "react_completion_tokens": 744,
+      "react_prompt_tokens": 6747,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.import",
+        "v.buffer",
+        "v.extract",
+        "v.to.db",
+        "v.to.points"
+      ],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 8,
+            "query": "combine multiple vector maps into one patch"
+          },
+          "status": "ok",
+          "tokens": 390,
+          "tool": "search_modules",
+          "turn": 1
+        },
+        {
+          "args": {
+            "limit": 8,
+            "query": "raster buffer distances rings around points"
+          },
+          "status": "ok",
+          "tokens": 569,
+          "tool": "search_modules",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [
+    "points.geojson"
+  ],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-01T13:27:19+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Import points.geojson, extract the point with cat=1, and create concentric 250-meter buffer rings from 250 to 2000 meters. Write the buffered areas to bench_point_buffers.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_11",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

@@ -1,0 +1,68 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/distill_600/gate3_qwen3_5_9b_autonomous/bench_tc_25/attempt_2.py", line 5, in <module>
+    tools.v_select(ainput="geology", binput=None, output="bench_geology_copy", operator="overlap", overwrite=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/support.py", line 188, in wrapper
+    return self._run_function(tool_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 415, in run
+    result = self._run_cmd(
+        args,
+    ...<3 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 505, in _run_cmd
+    result = self.call_cmd(
+        command,
+    ...<2 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 591, in call_cmd
+    return gs.handle_errors(
+           ~~~~~~~~~~~~~~~~^
+        returncode,
+        ^^^^^^^^^^^
+    ...<6 lines>...
+        env=popen_options["env"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.tools.session_tools.ToolError: Run `v.select --o ainput=geology output=bench_geology_copy operator=overlap` ended with an error (return code 1):
+Selects features from vector map (A) by features from other vector map (B).
+
+Usage:
+ v.select [-tcr] ainput=name [alayer=string]
+   [atype=string[,string,...]] binput=name [blayer=string]
+   [btype=string[,string,...]] output=name operator=string [relate=string]
+   [--overwrite] [--help] [--verbose] [--quiet] [--ui]
+
+Flags:
+  -t   Do not create attribute table
+  -c   Do not skip features without category
+  -r   Reverse selection
+
+Parameters:
+    ainput   Name of input vector map
+    alayer   Layer number (vector map A)
+             default: 1
+     atype   Feature type (vector map A)
+             options: point,line,boundary,centroid,area
+             default: point,line,area
+    binput   Name of input vector map
+    blayer   Layer number (vector map B)
+             default: 1
+     btype   Feature type (vector map B)
+             options: point,line,boundary,centroid,area
+             default: point,line,area
+    output   Name for output vector map
+  operator   Operator defines required relation between features
+             options: overlap,equals,disjoint,intersects,touches,crosses,
+                      within,contains,overlaps,relate
+             default: overlap
+    relate   Intersection Matrix Pattern used for 'relate' operator
+
+ERROR: Required parameter <binput> not set:
+	(Name of input vector map)
+

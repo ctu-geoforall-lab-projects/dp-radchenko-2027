@@ -1,0 +1,59 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "No vector named roads exists in the dataset; streets is used as the closest available road network map.",
+      "v.clean rmdupl removes duplicate line segments and snap snaps nodes within the specified 1-meter threshold."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "tool=rmdupl,snap",
+          "threshold=1"
+        ],
+        "id": 1,
+        "inputs": [
+          "streets"
+        ],
+        "intent": "Clean the road network vector by removing duplicate line segments and snapping nodes with a 1-meter threshold",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_roads_clean"
+        ],
+        "tool": "v.clean"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 785,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 537,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.clean",
+    "v.net.path",
+    "v.net",
+    "v.net.flow",
+    "v.net.allpairs",
+    "v.net.centrality",
+    "v.net.components",
+    "v.segment",
+    "v.net.connectivity",
+    "v.net.bridge",
+    "v.split",
+    "v.net.spanningtree"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

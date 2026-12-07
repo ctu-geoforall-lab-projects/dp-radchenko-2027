@@ -1,0 +1,72 @@
+{
+  "autonomous_fallback": true,
+  "duplicate_tool_calls": 1,
+  "fallback_reason": "no_progress_stall",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "r.mapcalc: ALTERNATIVES",
+    "r.slope.aspect: EXAMPLES",
+    "r.horizon: EXAMPLES",
+    "r.horizon: DESCRIPTION (truncated)"
+  ],
+  "manual_tokens": 7333,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 1914,
+  "react_prompt_tokens": 8125,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.mapcalc",
+    "r.slope.aspect",
+    "r.horizon",
+    "v.extrude",
+    "r.sunhours"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.mapcalc",
+      "r.slope.aspect",
+      "r.horizon",
+      "v.extrude",
+      "r.sunhours"
+    ],
+    "layers": [
+      "elevation"
+    ],
+    "manual_tokens": 7333,
+    "matched_layers": [
+      "elevation"
+    ],
+    "omissions": [
+      "r.mapcalc: ALTERNATIVES",
+      "r.slope.aspect: EXAMPLES",
+      "r.horizon: EXAMPLES",
+      "r.horizon: DESCRIPTION (truncated)"
+    ],
+    "retrieved_cards": [
+      "r.mapcalc",
+      "r.slope.aspect",
+      "r.horizon",
+      "v.extrude",
+      "r.sunhours"
+    ]
+  },
+  "synthesis_completion_tokens": 272,
+  "synthesis_prompt_tokens": 7077,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "module_name": "r.slope.aspect"
+      },
+      "cached": null,
+      "canonical_key": "get_manual_card:{\"module_name\": \"r.slope.aspect\"}",
+      "observation": "Duplicate tool call rejected: get_manual_card({\"module_name\": \"r.slope.aspect\"}) was already pre-fetched in Step 0. Refer to the earlier result above or emit the final executable Python script now.",
+      "status": "duplicate",
+      "tokens": 62,
+      "tool": "get_manual_card",
+      "turn": 1
+    }
+  ]
+}

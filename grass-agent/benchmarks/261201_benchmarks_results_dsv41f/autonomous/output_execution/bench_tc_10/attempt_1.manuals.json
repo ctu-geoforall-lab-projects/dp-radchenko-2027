@@ -1,0 +1,182 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.overlay* allows the user to overlay two vector maps. Features in\n**ainput** can be lines or areas and are cut with areas in **binput**.\nSimple *clipping* can be performed with the **and** operator.\n\nIf areas in **ainput** are overlaid with areas in **binput**, it is\nsometimes necessary to snap areas of **binput** to those of **ainput**,\notherwise areas can go missing or many sliver areas can be created.\nSnapping is enabled by default and can be disabled by setting the\n**snap** option to a negative value. Recommended values are between\n0.00000001 and 0.0001. Using larger values for snapping can have\nundesired side-effects, but may sometimes be necessary to get a clean\noutput (see example below). In general, it is recommended to start with\na small snapping threshold, gradually increasing the threshold until the\nresult is reasonably clean. Snapping modifies only boundaries in binput,\nwhich are snapped to boundaries in ainput. Boundaries in **ainput** are\nnot modified.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# Create an empty box for overlaying to ZIP code vector map\nv.mkgrid map=box grid=1,1 position=coor coordinates=584037,201970 box=50000,50000\n\n# set region to ZIP codes and box vector maps\ng.region vector=zipcodes_wake,box -p res=100 -a\n# enlarge region a bit for \"white border\" around map in monitor\ng.region n=n+1000 s=s-1000 w=w-1000 e=e+1000 -p\nd.mon wx0",
+        "d.vect map=zipcodes_wake fill_color=0:128:0\nd.vect map=box fill_color=85:130:176\nv.overlay -t ainput=box binput=zipcodes_wake operator=and output=v_overlay_AND\nd.vect map=v_overlay_AND"
+      ],
+      "flags": [
+        "-t  Do not create attribute table"
+      ],
+      "notes": "Currently only areas in **ainput** are supported for the operators *or*\nand *xor*! See also *[v.select](v.select.md)*. The operator defines what\nkind of operation will be done. Features are written to output, if the\nresult of an operation **ainput** operator **binput** is true.\n\nIf the *first* number of the **olayer** option is greater than 0, then\nthe resulting output map has a merged attribute table in the given layer\nnumber. The original column names have a prefix (*a\\_* and *b\\_*)\ncorresponding to **ainput** and **binput** map.\n\nIf the *second* number of the **olayer** option is greater than 0, then\nthe categories of **ainput** in layer **alayer** are transferred to the\noutput layer with the second number.\n\nIf the *third* number of the **olayer** option is greater than 0, then\nthe categories of **binput** in layer *blayer* are transferred to the\noutput layer with the third number.\n\nIf **atype**=auto is given than *v.overlay* determines feature type for\n**ainput** from the first found feature.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map (A)",
+          "name": "ainput",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (vector map A)",
+          "name": "alayer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "auto",
+          "description": "Feature type (vector map A)",
+          "name": "atype",
+          "options": [
+            "line",
+            "area",
+            "auto"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map (B)",
+          "name": "binput",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (vector map B)",
+          "name": "blayer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "area",
+          "description": "Feature type (vector map B)",
+          "name": "btype",
+          "options": [
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1,0,0",
+          "description": "Output layer for new category, ainput and binput",
+          "name": "olayer",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Operator defines features written to output vector map",
+          "name": "operator",
+          "options": [
+            "and",
+            "or",
+            "not",
+            "xor"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1e-8",
+          "description": "Snapping threshold for boundaries",
+          "name": "snap",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_overlay(ainput,  alayer=\"1\",  atype=\"auto\",  binput,  blayer=\"1\",  btype=\"area\",  operator,  output,  olayer=\"1,0,0\",  snap=1e-8,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.overlay.md;xml:interface-description",
+      "token_estimate": 1160,
+      "tool": "v.overlay"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The *v.info* tool reports basic information about a\nvector map, including its topology status.\n\nWhen the attribute database connection is defined, the\ninformation about it is included in the JSON and *shell* outputs.\nIf the connection is not defined for the given layer,\nno fields related to attribute database are included in the output\nexcept `num_dblinks`. To work with multiple layers within one vector map or\nattribute tables connected to other layer than the first layer,\nuse *v.info* together with the *v.db.connect* tool.\n\nIf the vector map is connected to one or more attribute tables, the **-c**\nflag can be used to obtain the names and types of the attribute columns.\nThe columns are always printed for the attribute table linked to the layer\nspecified as a parameter. If the given layer is not connected to attribute table\ndatabase, the tools produces and error.\nThe current attribute database connections can be displayed or configured using\n*v.db.connect*.\n\nIf the topology information is unavailable (i.e., the vector map cannot be\nopened at level 2), the spatial extent and number of features must be\ncalculated on the fly, which may take some time with large amounts of data.\n\nFlags **-g**, **-e**, **-t** can be used to retrieve only a subset of\ninformation. Use one or more of these flags together with the *format* set to\n\"json\" or \"shell\". For example, you can retrieve non-spatial metadata with\nthe **-g** flag without calculating the spatial extent and number of features\nwhen they are unavailable (see above).\nProviding all three of these flags is the same as not providing any.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "import grass.script as gs\n\ndata = gs.parse_command(\"v.info\", map=\"geology\", flags=\"g\", format=\"json\")\nprint(data)"
+      ],
+      "flags": [
+        "-c  Column names and types are printed for the specified layer if it has an attribute table database connection",
+        "-h  Print data history instead of info",
+        "-e  Print only metadata info",
+        "-g  Print only region info",
+        "-t  Print only topology info"
+      ],
+      "notes": "For backwards compatibility reasons,\nusing flags **-g**, **-e**, **-t**, **-c**, **-h** without *format*,\nautomatically switches to the *shell* format. In the next major release, this may\nbe changed to keep the *plain* format output to best serve interactive use.\nSpecify format *shell* or *json* explicitly for scripting.\n\nFor history (**-h** flag), always use JSON output (`format=\"json\"`).\nDo not rely on parsing the *shell* format output which is currently\nfully dependent on the internal storage format. In the next major release, the\n*shell* format may be changed dramatically.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "shell",
+            "json",
+            "csv"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_info(map,  layer=\"1\",  format=None,  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.info.md;xml:interface-description",
+      "token_estimate": 917,
+      "tool": "v.info"
+    }
+  ],
+  "omissions": [],
+  "tokens": 2077,
+  "tool": null
+}

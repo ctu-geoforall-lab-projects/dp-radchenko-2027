@@ -1,0 +1,471 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.buffer* creates a new raster map showing buffer (a.k.a. \"distance\" or\n\"proximity\") zones around all cells that contain non-NULL category\nvalues in an existing raster map. The distances of buffer zones from\ncells with non-zero category values are user-chosen and must be positive\nvalue(s). Suppose, for example, that you want to place buffer zones\naround roads. This program could create the raster map shown below on\nthe right based on road information contained in the raster map shown on\nthe left.\n\n```sh\n      000000000000000000000000 222233333333333333444444\n      111000000000000000000000 111222222222223333333333\n      000111111111100000000000 222111111111122223333333\n      000000001000011100000000 332222221222211122222222\n      000000001000000011111111 333333321233222211111111\n      000000001000000000000000 433333321233333222222222\n      000000001000000000000000 444443321233333333333333\n      000000001000000000000000 444443321233443333333333\n      000000001000000000000000 444443321233444444444444\n\n      Category 0: No roads\n      Category 1: Road location\n      Category 2: Buffer Zone 1 around roads\n      Category 3: Buffer Zone 2 around roads\n      Category 4: Buffer Zone 3 around roads\n```",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [],
+      "flags": [
+        "-z  Ignore zero (0) data cells instead of NULL cells"
+      ],
+      "notes": "The user has the option of identifying up to 250 continuous zones. The\nzones are identified by specifying the upper limit of each desired zone\n(*r.buffer* assumes that `0` is the starting point). \"Continuous\" is\nused in the sense that each category zone's lower value is the previous\nzone's upper value. The first buffer zone always has distance `0` as its\nlower bound. Buffer distances can be specified using one of five units\nwith the **units** parameter.\n\nDistances from cells containing the user-specified category values are\ncalculated using the \"fromcell\" method. This method locates each cell\nthat contains a category value from which distances are to be\ncalculated, and draws the requested distance rings around them. This\nmethod works very fast when there are few cells containing the category\nvalues of interest, but works slowly when there are numerous cells\ncontaining the category values of interest spread throughout the area.\n\n*r.buffer* measures distances from center of cell to center of cell\nusing Euclidean distance measure for planimetric coordinate reference\nsystems (like UTM) and using ellipsoidal geodesic distance measure for\nlatitude/longitude CRS.\n\n*r.buffer* calculates distance zones from all cells having non-NULL\ncategory values in the **input** map. If the user wishes to calculate\ndistances from only selected **input** map category values, the user\nshould run (for example) *[r.reclass](r.reclass.md)* prior to\n*r.buffer*, to reclass all categories from which distance zones are not\ndesired to be calculated into category NULL.\n\nThe **-z** flag can be used to ignore raster values of zero instead of\nNULL values in the input raster map.\n\nWhen working with massive raster regions consider the\n*[r.buffer.lowmem](r.buffer.lowmem.md)* module if RAM use becomes a\nproblem. The lowmem version can be \\> 40x slower, but will work with\nminimal memory requirements. The classic *r.buffer* should be able to\ndeal with raster maps of 32000x32000 size on a system with 1 GB RAM, and\nrasters of 90000x90000 on a system with 8 GB RAM without going into\nswap.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Distance zone(s)",
+          "name": "distances",
+          "options": [],
+          "required": true,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "meters",
+          "description": "Units of distance",
+          "name": "units",
+          "options": [
+            "meters",
+            "kilometers",
+            "feet",
+            "miles",
+            "nautmiles"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_buffer(input,  output,  distances,  units=\"meters\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.buffer.md;xml:interface-description",
+      "token_estimate": 1235,
+      "tool": "r.buffer"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.import* imports vector data from files and database connections\nsupported by the [OGR](https://gdal.org/) library into the current\nproject (previously called location) and mapset. If the coordinate\nreference system (CRS) of the input does not match the CRS of the\nproject, the input is reprojected into the current project. In case that\nthe CRS of the input map does match the CRS of the project, the input is\nimported directly.\n\n### Supported Vector Formats\n\n*v.import* uses the OGR library which supports various vector data\nformats including [ESRI\nShapefile](https://gdal.org/en/stable/drivers/vector/shapefile.html),\n[Mapinfo File](https://gdal.org/en/stable/drivers/vector/mitab.html), UK\n.NTF, SDTS, TIGER, IHO S-57 (ENC), DGN, GML, GPX, AVCBin, REC, Memory,\nOGDI, and PostgreSQL, depending on the local OGR installation. For\ndetails see the [OGR web\nsite](https://gdal.org/en/stable/drivers/vector/). The OGR (Simple\nFeatures Library) is part of the [GDAL](https://gdal.org) library, hence\nGDAL needs to be installed to use *v.import*.\n\nThe list of actually supported formats can be printed by **-f** flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [],
+      "flags": [
+        "-f  List supported OGR formats and exit",
+        "-l  List available OGR layers in data source and exit",
+        "-o  Assume that the dataset has the same coordinate reference system (CRS) as the current project"
+      ],
+      "notes": "*v.import* checks the CRS metadata of the dataset to be imported against\nthat of the current project. If not identical a related error message is\nshown.  \nTo override this CRS check (i.e. to use current project's CRS) by\nassuming that the dataset has the same CRS as the current project the\n**-o** flag can be used. This is also useful when geodata to be imported\ndo not contain any CRS metadata at all. The user must be sure that the\nCRS is identical in order to avoid introducing data errors.\n\n### Topology cleaning\n\nWhen importing polygons, non-topological polygons are converted to\ntopological areas. If the input polygons contain errors (unexpected\noverlapping areas, small gaps between polygons, or warnings about being\nunable to calculate centroids), the import might need to be repeated\nusing a *snap* value as suggested in the output messages. The default\nvalue of `snap=-1` means that no snapping will be done.\n\nThe *snap* threshold defines the maximal distance from one to another\nvertex in map units (for latitude-longitude projects in degrees). If\nthere is no other vertex within *snap* distance, no snapping will be\ndone. Note that a too large value can severely damage area topology,\nbeyond repair.\n\n*Post-processing:* Snapped boundaries may need to be cleaned with\n*v.clean*, using its tools *break,rmdupl,rmsa*. For details, refer to\nthe *v.clean* manual page.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Index number of datum transform parameters",
+          "name": "datum_trans",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Encoding value for attribute data",
+          "name": "encoding",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "EPSG projection code",
+          "name": "epsg",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "input",
+          "description": "Output vector map extent",
+          "name": "extent",
+          "options": [
+            "input",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of OGR datasource to be imported",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "OGR layer name. If not given, all available layers are imported",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map (default: input)",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Snapping threshold for boundaries (map units)",
+          "name": "snap",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_import(input,  layer=None,  output=None,  extent=\"input\",  encoding=None,  snap=-1,  epsg=None,  datum_trans=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.import.md;xml:interface-description",
+      "token_estimate": 1121,
+      "tool": "v.import"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "This module makes each cell value a function of the attribute values\nassigned to the vector points or centroids in an area around the cell\nwith a diameter of *size* around it, and stores the new cell values in\nthe *output* raster map layer. By default, the module just counts the\nnumber of points. The user can also choose amongst a variety of\naggregate statistics using the parameter *method*. These statistics are\ncalculated on the attributes in the *point_column*. Using the usual\n*cats* and *where* parameters the user can chose to take only a subset\nof the points into account.\n\nNote that *size* is defined as the diameter, and so has to be twice the\nwanted search radius, and that the module works within the current\ncomputational region which can be adjusted using\n[g.region](g.region.md). If the vector map falls completely outside the\ncurrent region, the module will stop with an error.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "count",
+          "description": "Method for aggregate statistics (count if non given)",
+          "name": "method",
+          "options": [
+            "count",
+            "sum",
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "maximum",
+            "range",
+            "stddev",
+            "variance",
+            "diversity"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Column name of points map to use for statistics",
+          "name": "points_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Neighborhood diameter in map units",
+          "name": "size",
+          "options": [],
+          "required": true,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_neighbors(input,  layer=\"1\",  output,  method=\"count\",  size,  points_column=None,  cats=None,  where=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.neighbors.md;xml:interface-description",
+      "token_estimate": 579,
+      "tool": "v.neighbors"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.buffer.lowmem* creates a new raster map showing buffer (a.k.a.\n\"distance\" or \"proximity\") zones around all cells that contain non-NULL\ncategory values in an existing raster map. The distances of buffer zones\nfrom cells with non-zero category values are user-chosen.\n\nThis is the low-memory alternative to the classic\n*[r.buffer](r.buffer.md)* module. It is much slower than the classic\nversion, but will run on massive raster maps without using a lot of RAM.\nIf your raster map is larger than 32000x32000 cells on a system with 1\nGB of RAM, or larger than 90000x90000 cells on a system with 8 GB of\nRAM, consider using this module.\n\nFor more info see manual of *[r.buffer](r.buffer.md)*.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [],
+      "flags": [
+        "-z  Ignore zero (0) data cells instead of NULL cells"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Distance zone(s)",
+          "name": "distances",
+          "options": [],
+          "required": true,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "meters",
+          "description": "Units of distance",
+          "name": "units",
+          "options": [
+            "meters",
+            "kilometers",
+            "feet",
+            "miles",
+            "nautmiles"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_buffer_lowmem(input,  output,  distances,  units=\"meters\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.buffer.lowmem.md;xml:interface-description",
+      "token_estimate": 419,
+      "tool": "r.buffer.lowmem"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.net.distance* finds the nearest element in set *to* for every point\nin set *from*.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "# connect schools to streets as layer 2\nv.net input=streets_wake points=schools_wake output=streets_net1 \\\n      operation=connect thresh=400 arc_layer=1 node_layer=2\n\n# connect hospitals to streets as layer 3\nv.net input=streets_net1 points=hospitals output=streets_net2 \\\n      operation=connect thresh=400 arc_layer=1 node_layer=3\n\n# inspect the result\nv.category in=streets_net2 op=report\n\n# shortest paths from schools (points in layer 2) to nearest hospitals (points in layer 3)\nv.net.distance in=streets_net2 out=schools_to_hospitals flayer=2 to_layer=3\n\n# visualization\ng.region vector=streets_wake\nd.mon wx0\nd.vect streets_wake color=220:220:220\nd.vect schools_wake color=green size=10\nd.vect map=hospitals icon=basic/cross3 size=15 color=black fcolor=red\nd.vect schools_to_hospitals",
+        "# add coordinates of pollution point source of pollution as vector\npollution.txt:\n634731.563206905|216390.501834892\n\nv.in.ascii input=pollution.txt output=pollution\n\n# add table to vector\nv.db.addtable map=pollution\n\n# add coordinates of sample points as vector\nsamples.txt:\n634813.332814905|216333.590706166\n634893.462007813|216273.763350851\n634918.660011082|216254.949609689\n\nv.in.ascii input=samples.txt output=samples\n\n# add table to vector\nv.db.addtable map=samples\n\n# connect samples and pollution to streams\nv.net -c input=streams points=samples output=streams_samples \\\n         operation=connect node_layer=3 threshold=10 \\\nv.net -c input=streams_samples points=pollution\n         output=streams_samples_pollution operation=connect \\\n         node_layer=4 threshold=10\n\n# check vector layers\nv.category input=streams_samples_pollution option=report\nLayer/table: 1/streams_samples_pollution\ntype       count        min        max\npoint          0          0          0\nline        8562      40102     101351\nboundary       0          0          0\ncentroid       0          0          0\narea           0          0          0\nface           0          0          0\nkernel         0          0          0\nall         8562      40102     101351\nLayer: 3\ntype       count        min        max\npoint          3          1          3\nline           0          0          0\nboundary       0          0          0\ncentroid       0          0          0\narea           0          0          0\nface           0          0          0\nkernel         0          0          0\nall            3          1          3\nLayer: 4\ntype       count        min        max\npoint          1          1          1\nline           0          0          0\nboundary       0          0          0\ncentroid       0          0          0\narea           0          0          0\nface           0          0          0\nkernel         0          0          0\nall            1          1          1\n\n# calculate distance between sample points and pollution point source\nv.net.distance input=streams_samples_pollution \\\n      output=distance_samples_to_pollution from_layer=3 to_layer=4\n\n# check results\nv.report map=distance_samples_to_pollution@vnettest option=length\ncat|tcat|dist|length\n1|1|100.0|100.0\n2|1|200.0|200.0\n3|1|231.446|231.446"
+      ],
+      "flags": [
+        "-g  Use geodesic calculation for longitude-latitude projects",
+        "-l  Write each output path as one line, not as original input segments."
+      ],
+      "notes": "These two sets are given by the respective **layer**, **where** and\n**cats** parameters. The type of *to* features is specified by\n**to_type** parameter. All *from* features are *points*. A table is\nlinked to **output** map containing various information about the\nrelation. More specifically, the table has three columns: *cat*, *tcat*\nand *dist* storing category of each *from* feature, category of the\nnearest *to* feature and the distance between them respectively.\n\nFurthermore, the **output** map contains the shortest path between each\n*cat*, *tcat* pair. Each path consists of several lines. If a line is on\nthe shortest path from a point then the category of this point is\nassigned to the line. Note that every line may contain more than one\ncategory value since a single line may be on the shortest path for more\nthan one *from* feature. And so the shortest paths can be easily\nobtained by querying lines with corresponding category number.\nAlternatively, unique paths can be created with the *-l* flag where each\npath will be a separate single line in the output.\n\nThe costs of arcs in forward and backward direction are specified by\n**arc_column** and **arc_backward_column** columns respectively. If\n**arc_backward_column** is not given, the same cost is used in both\ndirections.\n\n*v.net.distance* will not work if you are trying to find the nearest\nneighbors within a group of nodes, i.e. where *to* and *from* are the\nsame set of nodes, as the closest node will be the node itself and the\nresult will be zero-length paths. In order to find nearest neighbors\nwithin a group of nodes, you can either loop through each node as *to*\nand all other nodes as *from* or create a complete distance matrix with\n[v.net.allpairs](v.net.allpairs.md) and select the lowest non-zero\ndistance for each node.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Arc backward direction cost column (number)",
+          "name": "arc_backward_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Arc forward/both direction(s) cost column (number)",
+          "name": "arc_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Arc layer",
+          "name": "arc_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "line,boundary",
+          "description": "Arc type",
+          "name": "arc_type",
+          "options": [
+            "line",
+            "boundary"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "From category values",
+          "name": "from_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "From layer number or name",
+          "name": "from_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "From WHERE conditions of SQL statement without 'where' keyword",
+          "name": "from_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Node cost column (number)",
+          "name": "node_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "2",
+          "description": "Node layer",
+          "name": "node_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "To category values",
+          "name": "to_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "to_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point",
+          "description": "To feature type",
+          "name": "to_type",
+          "options": [
+            "point",
+            "line",
+            "boundary"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "To WHERE conditions of SQL statement without 'where' keyword",
+          "name": "to_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_net_distance(input,  output,  arc_layer=\"1\",  arc_type=\"line,boundary\",  node_layer=\"2\",  from_layer=\"1\",  from_cats=None,  from_where=None,  to_layer=\"1\",  to_type=\"point\",  to_cats=None,  to_where=None,  arc_column=None,  arc_backward_column=None,  node_column=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.net.distance.md;xml:interface-description",
+      "token_estimate": 1108,
+      "tool": "v.net.distance"
+    }
+  ],
+  "omissions": [
+    "v.net.distance: EXAMPLES"
+  ],
+  "tokens": 4462,
+  "tool": null
+}

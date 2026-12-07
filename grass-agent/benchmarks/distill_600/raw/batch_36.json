@@ -1,0 +1,11 @@
+{
+  "batch": 36,
+  "model": "gemini-4-argon",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "category_counts": {
+    "multi_step": 1
+  },
+  "focus_minimums": {},
+  "reasoning_effort": "medium",
+  "response": "{\"cases\":[{\"category\":\"multi_step\",\"prompt\":\"Import the staged parcels.gpkg file into a vector polygon layer named distill_parcels_imported, create a dissolved 150-meter buffer polygon around the hospitals vector points named distill_hospitals_buf150m, and select all polygons from distill_parcels_imported that overlap distill_hospitals_buf150m into a new vector layer named distill_parcels_near_hospitals.\",\"expected_tools\":[[\"v.in.ogr\",\"v.import\"],\"v.buffer\",\"v.select\"],\"auxiliary_inputs\":[\"parcels.gpkg\"],\"outputs\":[{\"name\":\"distill_parcels_imported\",\"type\":\"vector\",\"geometry\":\"area\"},{\"name\":\"distill_hospitals_buf150m\",\"type\":\"vector\",\"geometry\":\"area\"},{\"name\":\"distill_parcels_near_hospitals\",\"type\":\"vector\",\"geometry\":\"area\"}]}]}"
+}

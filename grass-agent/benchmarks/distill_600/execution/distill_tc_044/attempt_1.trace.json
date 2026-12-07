@@ -1,0 +1,54 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [
+    "streets",
+    "zipcodes"
+  ],
+  "manual_omissions": [],
+  "manual_tokens": 5567,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.to.vect",
+    "v.select",
+    "v.overlay",
+    "v.neighbors",
+    "v.to.points"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.to.vect",
+      "v.select",
+      "v.overlay",
+      "v.neighbors",
+      "v.to.points"
+    ],
+    "layers": [
+      "streets",
+      "zipcodes"
+    ],
+    "manual_tokens": 5567,
+    "matched_layers": [
+      "streets",
+      "zipcodes"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "r.to.vect",
+      "v.select",
+      "v.overlay",
+      "v.neighbors",
+      "v.to.points"
+    ]
+  },
+  "synthesis_completion_tokens": 488,
+  "synthesis_prompt_tokens": 7062,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

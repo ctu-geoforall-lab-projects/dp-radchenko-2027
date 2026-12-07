@@ -1,0 +1,91 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/gate3_v100_qwen3.8_27b_no-rag/bench_tc_35/attempt_2.py", line 4, in <module>
+    tools.v_surf_rst(
+    ~~~~~~~~~~~~~~~~^
+        input="elev_points",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        smooth="data"
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/tools/support.py", line 188, in wrapper
+    return self._run_function(tool_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 415, in run
+    result = self._run_cmd(
+        args,
+    ...<3 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 505, in _run_cmd
+    result = self.call_cmd(
+        command,
+    ...<2 lines>...
+        **popen_options,
+    )
+  File "/usr/lib/grass85/etc/python/grass/tools/session_tools.py", line 591, in call_cmd
+    return gs.handle_errors(
+           ~~~~~~~~~~~~~~~~^
+        returncode,
+        ^^^^^^^^^^^
+    ...<6 lines>...
+        env=popen_options["env"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/grass85/etc/python/grass/script/core.py", line 470, in handle_errors
+    raise exception(module, code, returncode=returncode, errors=stderr)
+grass.tools.session_tools.ToolError: Run `v.surf.rst input=elev_points elevation=bench_interpolated_elevation tension=40.0 smooth=data` ended with an error (return code 1):
+Performs surface interpolation from vector points map by splines.
+
+Usage:
+ v.surf.rst [-ctd] input=name [layer=string] [zcolumn=name]
+   [where=sql_query] [elevation=name] [slope=name] [aspect=name]
+   [pcurvature=name] [tcurvature=name] [mcurvature=name] [deviations=name]
+   [cvdev=name] [treeseg=name] [overwin=name] [nprocs=value] [mask=name]
+   [tension=value] [smooth=value] [smooth_column=string] [segmax=value]
+   [npmin=value] [dmin=value] [dmax=value] [zscale=value] [theta=value]
+   [scalex=value] [--overwrite] [--help] [--verbose] [--quiet] [--ui]
+
+Flags:
+  -c   Perform cross-validation procedure without raster approximation
+  -t   Use scale dependent tension
+  -d   Output partial derivatives instead of topographic parameters
+
+Parameters:
+          input   Name of input vector map
+          layer   Layer number or name
+                  default: 1
+        zcolumn   Name of the attribute column with values to be used for approximation
+          where   WHERE conditions of SQL statement without 'where' keyword
+      elevation   Name for output surface elevation raster map
+          slope   Name for output slope raster map
+         aspect   Name for output aspect raster map
+     pcurvature   Name for output profile curvature raster map
+     tcurvature   Name for output tangential curvature raster map
+     mcurvature   Name for output mean curvature raster map
+     deviations   Name for output deviations vector point map
+          cvdev   Name for output cross-validation errors vector point map
+        treeseg   Name for output vector map showing quadtree segmentation
+        overwin   Name for output vector map showing overlapping windows
+         nprocs   Number of threads for parallel computing
+                  default: 1
+           mask   Name of raster map used as mask
+        tension   Tension parameter
+                  default: 40.
+         smooth   Smoothing parameter
+  smooth_column   Name of the attribute column with smoothing parameters
+         segmax   Maximum number of points in a segment
+                  default: 40
+          npmin   Minimum number of points for approximation in a segment (>segmax)
+                  default: 300
+           dmin   Minimum distance between points (to remove almost identical points). Default value is half of  the smaller resolution of the current region
+           dmax   Maximum distance between points on isoline (to insert additional points)
+         zscale   Conversion factor for values used for approximation
+                  default: 1.0
+          theta   Anisotropy angle (in degrees counterclockwise from East)
+         scalex   Anisotropy scaling factor
+
+ERROR: Invalid value <data> for parameter <smooth>
+

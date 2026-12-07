@@ -1,0 +1,601 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.cross* creates an *output* raster map layer representing all unique\ncombinations of category values in the raster input layers\n(**input**=*name,name,name*, ...). At least two, but not more than 30,\n*input* map layers must be specified. The user must also specify a name\nto be assigned to the *output* raster map layer created by *r.cross*.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-z  Non-NULL data only"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Names of 2-30 input raster maps",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_cross(input,  output,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.cross.md;xml:interface-description",
+      "token_estimate": 226,
+      "tool": "r.cross"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.what* outputs the category values and (optionally) the category\nlabels associated with user-specified locations on raster input map(s).\nLocations are specified as geographic x,y coordinate pairs (i.e., pair\nof eastings and northings); the user can also (optionally) associate a\nlabel with each location.\n\nThe input coordinates can be entered directly on the command line via\n**coordinates** parameter, or redirected via `stdin` from an input text\nfile, script, or piped from another program (like\n*[v.out.ascii](v.out.ascii.md)*). Coordinates can be given also as a\nvector points map (**points**).\n\nIf none of the above input methods are used and the module is run from\nthe terminal prompt, the program will interactively query the user for\npoint locations and labels.\n\nEach line of the input consists of an easting, a northing, and an\noptional label, which are separated by spaces. In interactive mode, the\nword \"`end`\" must be typed after the last pair of input coordinates.\n\n*r.what* output consists of the input geographic location and label,\nand, for each user-named raster map layer, the category value, and (if\nthe **-f** label flag is specified) the category label associated with\nthe cell(s) at this geographic location.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=landuse96_28m,aspect -p\nr.what map=landuse96_28m,aspect coordinates=633614.08,224125.12,632972.36,225382.87 -f\n\n633614.08|224125.12||2|Low Intensity Developed|209.5939|209 degrees ccw from east\n632972.36|225382.87||15|Southern Yellow Pine|140.7571|140 degrees ccw from east",
+        "g.region raster=boundary_county_500m -p\nr.what map=boundary_county_500m points=comm_colleges\n\n145096.859150|154534.264884||39\n616341.437150|146049.750884||51\n..."
+      ],
+      "flags": [
+        "-n  Output header row",
+        "-f  Show the category labels of the grid cell(s)",
+        "-r  Output color values as RRR:GGG:BBB",
+        "-i  Output integer category values, not cell values",
+        "-c  Turn on cache reporting",
+        "-v  Show the category for vector points map"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "500",
+          "description": "Size of point cache",
+          "name": "cache",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Coordinates for query",
+          "name": "coordinates",
+          "options": [],
+          "required": false,
+          "type": "east,north"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of existing raster map(s) to query",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "\\\"*",
+          "description": "String representing NULL value",
+          "name": "null_value",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output file (if omitted or \"-\" output to stdout)",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of vector points map for query",
+          "name": "points",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "pipe",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_what(map,  coordinates=None,  points=None,  null_value=\"\\\"*,  output=None,  separator=\"pipe\",  format=\"plain\",  cache=500,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.what.md;xml:interface-description",
+      "token_estimate": 868,
+      "tool": "r.what"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.category* prints the category values and labels for the raster map\nlayer specified by **map**=*name* to standard output. You can also use\nit to set category labels for a raster map.\n\nThe user can specify all needed parameters on the command line, and run\nthe program non-interactively. If the user does not specify any\ncategories (e.g., using the optional **cats**=*range*\\[,*range*,...\\]\nargument), then all the category values and labels for the named raster\nmap layer that occur in the map are printed. The entire *map* is read\nusing *[r.describe](r.describe.md)*, to determine which categories occur\nin the *map*. If a listing of categories is specified, then the labels\nfor those categories only are printed. The *cats* may be specified as\nsingle category values, or as ranges of values. The user may also\n(optionally) specify that a field separator other than a space or tab be\nused to separate the category value from its corresponding category\nlabel in the output, by using the\n**separator**=*character*\\|*space*\\|*tab* option (see example below). If\nno field separator is specified by the user, a tab is used to separate\nthese fields in the output, by default.\n\nThe output is sent to standard output in the form of one category per\nline, with the category value first on the line, then an ASCII TAB\ncharacter (or whatever single character or space is specified using the\n**separator** parameter), then the label for the category.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "r.category map=landclass96\n1   developed\n2   agriculture\n3   herbaceous\n4   shrubland\n5   forest\n6   water\n7   sediment",
+        "r.category map=landclass96 cats=2,5-7\n2   agriculture\n5   forest\n6   water\n7   sediment"
+      ],
+      "flags": [],
+      "notes": "Any ASCII TAB characters which may be in the label are replaced by\nspaces.\n\nThe output from *r.category* can be redirected into a file, or piped\ninto another program.\n\n### Input from a file\n\nThe **rules** option allows the user to assign category labels from\nvalues found in a file (without header). The label can refer to a single\ncategory, range of categories, floating point value, or a range of\nfloating point values. The format is given as follows (when separator is\nset to colon; no white space must be used after the separator):\n\n```sh\ncat:Label\nval1:val2:Label\n```\n\nIf the filename is given as \"-\", the category labels are read from\n`stdin`\n\n### Default and dynamic category labels\n\nDefault and dynamic category labels can be created for categories that\nare not explicitly labeled. The coefficient line can be followed by\nexplicit category labels which override the format label generation.\n\n```sh\n   0:no data\n   2:   .\n   5:   .             ## explicit category labels\n   7:   .\n```\n\nexplicit labels can be also of the form:\n\n```sh\n   5.5:5:9 label description\n   or\n   15:30  label description\n```\n\nIn the format line\n\n- `$1` refers to the value `num*5.0+1000` (ie, using the first 2\n  coefficients)\n- `$2` refers to the value `num*5.0+1005` (ie, using the last 2\n  coefficients)\n\n`$1.2` will print `$1` with 2 decimal places.\n\nAlso, the form `$?xxx$yyy$` translates into `yyy` if the category is 1,\nxxx otherwise. The `$yyy$` is optional. Thus\n\n`$1 meter$?s`\n\nwill become:  \n`1 meter` (for category 1)  \n`2 meters` (for category 2), etc.\n\n`label_format='Elevation: $1.2 to $2.2 feet' ## Format Statement`  \n`coefficients=\"5.0,1000,5.0,1005\" ## Coefficients`\n\nThe format and coefficients above would be used to generate the\nfollowing statement in creation of the format appropriate category\nstring for category \"num\":\n\n`sprintf(buff,\"Elevation: %.2f to %.2f feet\", num*5.0+1000, num*5.0*1005)`\n\nNote: while both the format and coefficient lines must be present a\nblank line for the format string will effectively suppress automatic\nlabel generation.\n\nTo use a \"`$`\" in the label without triggering the plural test, put\n\"`$$`\" in the format string.\n\nUse 'single quotes' when using a \"`$`\" on the command line to avoid\nunwanted shell substitution.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Dynamic label coefficients",
+          "name": "coefficients",
+          "options": [],
+          "required": false,
+          "type": "mult1,offset1,mult2,offset2"
+        },
+        {
+          "default": "none",
+          "description": "Color format",
+          "name": "color_format",
+          "options": [
+            "none",
+            "rgb",
+            "hex",
+            "triplet",
+            "hsv"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Output format ('plain', 'json')",
+          "name": "format",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Default label or format string for dynamic labeling",
+          "name": "label_format",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of raster map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Raster map from which to copy category table",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "File containing category label rules (or \"-\" to read from stdin) Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "rules",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "tab",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Comma separated value list",
+          "name": "values",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_category(map,  cats=None,  values=None,  separator=\"tab\",  raster=None,  rules=None,  format=None,  label_format=None,  coefficients=None,  color_format=\"none\",  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.category.md;xml:interface-description",
+      "token_estimate": 1604,
+      "tool": "r.category"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.coin* tabulates the mutual occurrence of two raster map layers'\ncategories with respect to one another. This analysis program respects\nthe current geographic region and mask settings.\n\n*r.coin* tabulates the coincidence of category values among the two map\nlayers and prepares the basic table from which the report is to be\ncreated. This tabulation is followed by an indication of how long the\ncoincidence table will be. If the table is extremely long, the user may\ndecide that viewing it is not so important after all, and may cancel the\nrequest at this point. Assuming the user continues, *r.coin* then allows\nthe user to choose one of eight units of measure in which the report\nresults can be given. These units are:\n\n- c: cells\n- p: percent cover of region\n- x: percent of \\<map name\\> category (column)\n- y: percent of \\<map name\\> category (row)\n- a: acres\n- h: hectares\n- k: square kilometers\n- m: square miles\n\nNote that three of these options give results as percentage values: \"p\"\nis based on the grand total number of cells; \"x\" is based on only column\ntotals; and \"y\" is based on only row totals. Only one unit of measure\ncan be selected per report output. Type in just one of the letters\ndesignating a unit of measure followed by a \\<RETURN\\>. The report will\nbe printed to the screen for review. After reviewing the report on the\nscreen, the user is given several options. The report may be saved to a\nfile and/or sent to a printer. If printed, it may be printed with either\n80 or 132 columns. Finally, the user is given the option to rerun the\ncoincidence tabulation using a different unit of measurement.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-w  Wide report, 132 columns (default: 80)"
+      ],
+      "notes": "It is **not** a good idea to run *r.coin* on a map layer which has a\nmonstrous number of categories (e.g., unreclassed elevation). Because\n*r.coin* reports information for each and every category, it is better\nto reclassify those categories (using *r.reclass*) into a more\nmanageable number prior to running *r.coin* on the reclassed raster map\nlayer.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of first input raster map",
+          "name": "first",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name of second input raster map",
+          "name": "second",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Unit of measure",
+          "name": "units",
+          "options": [
+            "c",
+            "p",
+            "x",
+            "y",
+            "a",
+            "h",
+            "k",
+            "m"
+          ],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_coin(first,  second,  units,  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.coin.md;xml:interface-description",
+      "token_estimate": 764,
+      "tool": "r.coin"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.basins.fill* generates a raster map layer depicting subbasins, based\non input raster map layers for the coded stream network (where each\nchannel segment has been \"coded\" with a unique category value) and for\nthe ridges within a given watershed. The raster map layer depicting\nridges should include the ridge which defines the perimeter of the\nwatershed. The coded stream network can be generated as part of the\n*[r.watershed](r.watershed.md)* program, but the map layer of ridges\nwill need to be created by hand (for example, through digitizing done in\n*[wxGUI vector digitizer](wxGUI.vdigit.md)*).\n\nThe resulting output raster map layer will code the subbasins with\ncategory values matching those of the channel segments passing through\nthem. A user-supplied number of passes through the data is made in an\nattempt to fill in these subbasins. If the resulting map layer from this\nprogram appears to have holes within a subbasin, the program should be\nrerun with a higher number of passes.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "The current geographic region setting is ignored. Instead, the\ngeographic region for the entire input stream's map layer is used.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input coded stream network raster map",
+          "name": "cnetwork",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Number of passes through the dataset",
+          "name": "number",
+          "options": [],
+          "required": true,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input thinned ridge network raster map",
+          "name": "tnetwork",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_basins_fill(cnetwork,  tnetwork,  output,  number,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.basins.fill.md;xml:interface-description",
+      "token_estimate": 525,
+      "tool": "r.basins.fill"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The *g.region* module allows the user to manage the settings of the\ncurrent geographic region. These regional boundaries can be set by the\nuser directly and/or set from a region definition file (stored under the\n`windows` directory in the user's current mapset). The user can create,\nmodify, and store as many geographic region definitions as desired for\nany given mapset. However, only one of these geographic region\ndefinitions will be current at any given moment, for a specified mapset;\ni.e., GRASS programs that respect the geographic region settings will\nuse the current geographic region settings.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region -p",
+        "projection: 1 (UTM)\nzone:       13\ndatum:      nad27\nellipsoid:  clark66\nnorth:      4928000\nsouth:      4914000\nwest:       590000\neast:       609000\nnsres:      20\newres:      20\nrows:       700\ncols:       950"
+      ],
+      "flags": [
+        "-d  Set from default region",
+        "-s  Only possible from the PERMANENT mapset",
+        "-p  Print the current region",
+        "-l  Print the current region in lat/long using the current ellipsoid/datum",
+        "-e  Print the current region extent",
+        "-c  Print the current region map center coordinates",
+        "-t  Print the current region in GMT style",
+        "-w  Print the current region in WMS style",
+        "-m  Print region resolution in meters (geodesic)",
+        "-n  The difference between the projection's grid north and true north, measured at the center coordinates of the current region.",
+        "-3  Print also 3D settings",
+        "-b  Print the maximum bounding box in lat/long on WGS84",
+        "-g  This flag is deprecated and will be removed in a future release. Use format=shell instead.",
+        "-f  Print in one line (flat) in shell script style (ignores format parameter)",
+        "-a  Align region to resolution (default = align to bounds, works only for 2D resolution)",
+        "-u  Do not update the current region",
+        "-o  Force update of the current region"
+      ],
+      "notes": "After all updates have been applied, the current region's southern and\nwestern boundaries are (silently) adjusted so that the north/south\ndistance is a multiple of the north/south resolution and that the\neast/west distance is a multiple of the east/west resolution.\n\nWith the **-a** flag all four boundaries are adjusted to be even\nmultiples of the resolution, aligning the region to the resolution\nsupplied by the user. The default is to align the region resolution to\nmatch the region boundaries.\n\nThe **-m** flag will report the region resolution in meters. The\nresolution is calculated by averaging the resolution at the region\nboundaries. This resolution is calculated by dividing the geodesic\ndistance in meters at the boundary by the number of rows or columns. For\nexample the east / west resolution (ewres) is determined from an average\nof the geodesic distances at the North and South boundaries divided by\nthe number of columns.\n\nThe **-p** (or **-g**) option is recognized last. This means that all\nchanges are applied to the region settings before printing occurs.\n\nThe ****format=shell** parameter prints the current region settings in shell\nscript style. This format can be given back to *g.region* on its command line.\nThis may also be used to save region settings as shell environment\nvariables with the UNIX eval command, \"`` eval `g.region -p format=shell` ``\".\n\nThe **-g** flag is deprecated and will be removed in a future release. Please\nuse **format=shell** instead.\n\nWith **-u** flag current region is not updated even if one or more\noptions for changing region is used (**res=**, **raster=**, etc). This\ncan be used for example to print modified region values for further use\nwithout actually modifying the current region. Similarly, **-o** flag\nforces to update current region file even when e.g., only printing was\nspecified. Flag **-o** was added in GRASS version 8 to simulate\n*g.region* behavior in prior versions when current region file was\nalways updated unless **-u** was specified.\n\n### Additional parameter information\n\nOption **zoom** shrinks current region settings to the smallest region\nencompassing all non-NULL data in the named raster map layer that fall\ninside the user's current region. In this way you can tightly zoom in on\nisolated clumps within a bigger map.\n\nIf the user also includes the **raster** option on the command\nline, **zoom** will set the current region settings to the\nsmallest region encompassing all non-NULL data in the named **zoom** map\nthat fall inside the region stated in the cell header for the named\n**raster** map.\n\nOption **align** sets the current resolution equal to that of the provided\nraster map, and align the current region to a row and column edge in the\nnamed map. Alignment only moves the existing region edges outward to the edges\nof the next nearest cell in the named raster map - not to the named map's\nedges. To perform the latter function, use the **raster**=*name* option.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Adjust region cells to cleanly align with this raster map",
+          "name": "align",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Value for the bottom edge",
+          "name": "b",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of columns in the new region",
+          "name": "cols",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Value for the eastern edge",
+          "name": "e",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "East-west 2D grid resolution",
+          "name": "ewres",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "East-west 3D grid resolution",
+          "name": "ewres3",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "shell",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of cells to add to each side of the current region extent",
+          "name": "grow",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Value for the northern edge",
+          "name": "n",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "North-south 2D grid resolution",
+          "name": "nsres",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "North-south 3D grid resolution",
+          "name": "nsres3",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Set region to match raster map(s)",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Set region to match 3D raster map(s) (both 2D and 3D values)",
+          "name": "raster_3d",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Set current region from named region",
+          "name": "region",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "2D grid resolution (north-south and east-west)",
+          "name": "res",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "3D grid resolution (north-south, east-west and top-bottom)",
+          "name": "res3",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of rows in the new region",
+          "name": "rows",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Value for the southern edge",
+          "name": "s",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Save current region settings in named region file",
+          "name": "save",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Value for the top edge",
+          "name": "t",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Top-bottom 3D grid resolution",
+          "name": "tbres",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Set region to match vector map(s)",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Value for the western edge",
+          "name": "w",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Shrink region until it meets non-NULL data from this raster map",
+          "name": "zoom",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        }
+      ],
+      "signature": "grass.tools.Tools.g_region(region=None,  raster=None,  raster_3d=None,  vector=None,  n=None,  s=None,  e=None,  w=None,  t=None,  b=None,  rows=None,  cols=None,  res=None,  res3=None,  nsres=None,  ewres=None,  nsres3=None,  ewres3=None,  tbres=None,  zoom=None,  align=None,  grow=None,  save=None,  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/g.region.md;xml:interface-description",
+      "token_estimate": 2159,
+      "tool": "g.region"
+    }
+  ],
+  "omissions": [],
+  "tokens": 6147,
+  "tool": null
+}

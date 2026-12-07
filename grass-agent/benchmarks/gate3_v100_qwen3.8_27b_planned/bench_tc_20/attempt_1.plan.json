@@ -1,0 +1,55 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "A reclass rules file (defining the mapping from original landuse categories to broad category values) is provided at runtime and not part of the inventory."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "landuse"
+        ],
+        "intent": "Reclassify the landuse raster into broad categories using reclass rules and write the result to bench_landuse_reclass",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_landuse_reclass"
+        ],
+        "tool": "r.reclass"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 325,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 600,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.reclass",
+    "r.import",
+    "r.reclass.area",
+    "r.clump",
+    "r.category",
+    "r.composite",
+    "r.carve",
+    "r.rgb",
+    "v.reclass",
+    "r.plane",
+    "r.what",
+    "r.recode"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

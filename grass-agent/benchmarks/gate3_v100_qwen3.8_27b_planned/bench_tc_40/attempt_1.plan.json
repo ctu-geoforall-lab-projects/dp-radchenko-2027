@@ -1,0 +1,74 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The 'lakes' raster uses non-zero category values to represent lake cells and 0 (NULL) for non-lake cells, which is the standard convention for r.clump input."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "4-connectedness is the default; each clump receives a unique category"
+        ],
+        "id": 1,
+        "inputs": [
+          "lakes"
+        ],
+        "intent": "Identify connected components of the lakes raster by grouping physically discrete areas into unique category values",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_lake_clumps"
+        ],
+        "tool": "r.clump"
+      },
+      {
+        "constraints": [
+          "type=area to produce polygons"
+        ],
+        "id": 2,
+        "inputs": [
+          "bench_lake_clumps"
+        ],
+        "intent": "Convert the clumped lakes raster into vector polygons",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_lake_clump_polygons"
+        ],
+        "tool": "r.to.vect"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 635,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 633,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.clump",
+    "r.to.vect",
+    "r.import",
+    "v.to.rast",
+    "v.neighbors",
+    "r.carve",
+    "r.composite",
+    "r.volume",
+    "r.to.rast3",
+    "r.neighbors",
+    "v.drape",
+    "r.plane"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

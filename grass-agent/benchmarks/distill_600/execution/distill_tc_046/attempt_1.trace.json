@@ -1,0 +1,51 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [
+    "boundary_region"
+  ],
+  "manual_omissions": [],
+  "manual_tokens": 4884,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "v.extract",
+    "r.to.vect",
+    "r.import",
+    "v.neighbors",
+    "v.delaunay"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "v.extract",
+      "r.to.vect",
+      "r.import",
+      "v.neighbors",
+      "v.delaunay"
+    ],
+    "layers": [
+      "boundary_region"
+    ],
+    "manual_tokens": 4884,
+    "matched_layers": [
+      "boundary_region"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "v.extract",
+      "r.to.vect",
+      "r.import",
+      "v.neighbors",
+      "v.delaunay"
+    ]
+  },
+  "synthesis_completion_tokens": 561,
+  "synthesis_prompt_tokens": 5986,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

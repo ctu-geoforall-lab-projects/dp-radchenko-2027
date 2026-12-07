@@ -1,0 +1,169 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=2025000 (minimum 1)",
+          "expected": 1,
+          "observed": 2025000,
+          "output": "distill_soils_three_tiers",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_soils_three_tiers",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=810 (minimum 1)",
+          "expected": 1,
+          "observed": 810,
+          "output": "distill_soils_tier_mean_elev",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_soils_tier_mean_elev",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "b7d561ebac3f3cc21660bcf59020b1ba86417a96c48fde0269e81e5a3d5b6f1a",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "881aed3d5787790b4d6e1c5e0feb7c22194940654700b431fa6b7506d7839cb2",
+      "completion_tokens": 802,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "soils"
+      ],
+      "latency_s": 16.720316598000863,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7184,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [
+          "distill_soils_three_tiers",
+          "distill_soils_tier_mean_elev"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7077,
+      "react_completion_tokens": 326,
+      "react_prompt_tokens": 7709,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.reclass",
+        "r.reclass.area",
+        "r.category",
+        "r.geomorphon",
+        "r.to.rast3elev"
+      ],
+      "seeded_layers": [
+        "elevation",
+        "soils"
+      ],
+      "seeded_matched_layers": [
+        "elevation",
+        "soils"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "r.stats.zonal"
+          },
+          "status": "ok",
+          "tokens": 492,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "zonal statistics mean raster values per category"
+          },
+          "status": "ok",
+          "tokens": 430,
+          "tool": "search_modules",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T16:14:47+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Reclassify the soils raster so categories 1 through 15 map to 100, categories 16 through 30 map to 200, and remaining categories map to 300 as distill_soils_three_tiers, then calculate the mean elevation from the elevation raster within each tier as distill_soils_tier_mean_elev. Use explicit class rules for the reclassification.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_060",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

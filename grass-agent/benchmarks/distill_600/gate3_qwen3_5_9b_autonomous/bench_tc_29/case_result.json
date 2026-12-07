@@ -1,0 +1,223 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [],
+      "ast_sha256": "c77b8e4277d53494f385435f49b117940f1f987a39453838562af2a24126524d",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "73ad512fc592141c3fc09c51c195a18599bfe6b7a3577f8e1852c41f4b703da4",
+      "completion_tokens": 65,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": "tools.v_buffer: invalid value(s) for 'type': vector (allowed: point, line, boundary, centroid, area)",
+      "exit_code": null,
+      "failing_tool": null,
+      "failure_mode": "schema_misuse",
+      "inspected_maps": [
+        "schools"
+      ],
+      "latency_s": 3.727782223839313,
+      "log_path": "",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "static_rejected",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 2277,
+      "react_completion_tokens": 68,
+      "react_prompt_tokens": 1842,
+      "react_turns": 2,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": false,
+      "semantic_passed": null,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "static",
+      "static_issues": [
+        "tools.v_buffer: invalid value(s) for 'type': vector (allowed: point, line, boundary, centroid, area)"
+      ],
+      "static_passed": false,
+      "stderr_path": "",
+      "stdout_path": "",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "map_name": "schools"
+          },
+          "status": "ok",
+          "tokens": 258,
+          "tool": "describe_vector",
+          "turn": 1
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "v.buffer vector buffer"
+          },
+          "status": "ok",
+          "tokens": 231,
+          "tool": "search_modules",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "",
+      "wind_hash_before": "",
+      "wind_unchanged": true
+    },
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=0 (minimum 1)",
+          "expected": 1,
+          "observed": 0,
+          "output": "bench_school_buffers",
+          "passed": false,
+          "query": "v.info -t map=bench_school_buffers",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=empty, expected area",
+          "expected": "area",
+          "observed": "empty",
+          "output": "bench_school_buffers",
+          "passed": false,
+          "query": "v.info -t map=bench_school_buffers",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "fcc5496bbdd029e9ba94f093751c54ec4713c2c4cf066a075c718dd073e0de7f",
+      "autonomous_fallback": false,
+      "budget_tier": "static",
+      "code_sha256": "8fcc2df4e11b556f1a6f25e8b3a13d974a231b272a37ed2b81ea4e867a2d6f50",
+      "completion_tokens": 60,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 2.782655153889209,
+      "log_path": "attempt_2.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "bench_school_buffers"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 2,
+      "outcome": "executed_ok",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 2439,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_2.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": false,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_2.stderr",
+      "stdout_path": "attempt_2.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [
+    "schools.shp"
+  ],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 1,
+    "static_used": 1
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-03T00:16:25+00:00",
+  "failure_mode_transitions": [
+    "schema_misuse",
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": false,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": false,
+  "prompt": "Import schools.shp and create 500-meter buffers around the schools. Write the buffers to bench_school_buffers.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "qwen3.5:9b",
+    "num_ctx": 16384,
+    "pipeline": "autonomous",
+    "provider": "ollama",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_29",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

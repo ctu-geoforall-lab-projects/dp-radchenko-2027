@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/distill_600/gate3_qwen3_5_9b_planned/bench_tc_32/attempt_1.py", line 8, in <module>
+    with tools.g_region(raster="elevation"):
+         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object does not support the context manager protocol (missed __exit__ method)

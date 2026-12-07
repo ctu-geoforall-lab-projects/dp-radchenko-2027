@@ -1,0 +1,8 @@
+from grass.tools import Tools
+tools = Tools()
+
+# Identify connected components of the lakes raster
+tools.r_clump(input="lakes", output="bench_lake_clumps")
+
+# Convert the component raster to vector polygons
+tools.r_to_v(input="bench_lake_clumps", output="bench_lake_clump_polygons", type="area")

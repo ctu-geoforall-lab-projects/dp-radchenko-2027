@@ -1,0 +1,30 @@
+{
+  "fallback": true,
+  "pipeline": "planned",
+  "plan": null,
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 566,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1857,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.cost",
+    "v.surf.rst",
+    "r.import",
+    "r.walk",
+    "r.horizon",
+    "r.sun",
+    "r.drain",
+    "r.sunhours",
+    "r.relief",
+    "r.flow",
+    "r.surf.area",
+    "r.spreadpath"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": false
+  }
+}

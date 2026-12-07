@@ -1,0 +1,61 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "r.slope.aspect: EXAMPLES",
+    "r.slope.aspect: DESCRIPTION (truncated)",
+    "r.reclass: ALTERNATIVES",
+    "r.import: ALTERNATIVES",
+    "r.import: EXAMPLES"
+  ],
+  "manual_tokens": 7300,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.slope.aspect",
+    "r.reclass",
+    "v.to.db",
+    "r.to.vect",
+    "r.import"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.slope.aspect",
+      "r.reclass",
+      "v.to.db",
+      "r.to.vect",
+      "r.import"
+    ],
+    "layers": [
+      "elevation"
+    ],
+    "manual_tokens": 7300,
+    "matched_layers": [
+      "elevation"
+    ],
+    "omissions": [
+      "r.slope.aspect: EXAMPLES",
+      "r.slope.aspect: DESCRIPTION (truncated)",
+      "r.reclass: ALTERNATIVES",
+      "r.import: ALTERNATIVES",
+      "r.import: EXAMPLES"
+    ],
+    "retrieved_cards": [
+      "r.slope.aspect",
+      "r.reclass",
+      "v.to.db",
+      "r.to.vect",
+      "r.import"
+    ]
+  },
+  "synthesis_completion_tokens": 144,
+  "synthesis_prompt_tokens": 7688,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

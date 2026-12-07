@@ -1,0 +1,54 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elevation",
+          "geology"
+        ],
+        "intent": "calculate mean elevation statistics for each geology polygon",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_geology_elevation"
+        ],
+        "tool": "v.rast.stats"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 0,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 0,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.to.vect",
+    "r.geomorphon",
+    "v.rast.stats",
+    "r.sunhours",
+    "v.univar",
+    "v.db.univar",
+    "v.vect.stats",
+    "r.horizon",
+    "r.slope.aspect",
+    "v.extrude",
+    "v.lidar.growing",
+    "r.relief"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

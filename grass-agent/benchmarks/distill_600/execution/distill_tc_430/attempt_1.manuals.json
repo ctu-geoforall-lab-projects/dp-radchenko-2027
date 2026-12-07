@@ -1,0 +1,607 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-c  Perform cross-validation procedure without raster approximation",
+        "-t  Use scale dependent tension",
+        "-d  Output partial derivatives instead of topographic parameters"
+      ],
+      "notes": "*v.surf.rst* uses regularized spline with tension for approximation from\nvector data. The module does not require input data with topology,\ntherefore both level1 (no topology) and level2 (with topology) vector\npoint data are supported. Additional points are used for approximation\nbetween each 2 points on a line if the distance between them is greater\nthan specified **dmax**. If **dmax** is small (less than cell size) the\nnumber of added data points can be vary large and slow down\napproximation significantly. The implementation has a segmentation\nprocedure based on quadtrees which enhances the efficiency for large\ndata sets. Special color tables are created by the program for output\nraster maps.\n\nTopographic parameters are computed directly from the approximation\nfunction so that the important relationships between these parameters\nare preserved. The equations for computation of these parameters and\ntheir interpretation is described in [Mitasova and Hofierka,\n1993](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/hmg.rev1.ps) or\nNeteler and Mitasova, 2004. Slopes and aspect are computed in degrees\n(0-90 and 1-360 respectively). The aspect raster map has value 0\nassigned to flat areas (with slope less than 0.1%) and to singular\npoints with undefined aspect. Aspect points downslope and is 90 to the\nNorth, 180 to the West, 270 to the South and 360 to the East, the values\nincrease counterclockwise. Curvatures are positive for convex and\nnegative for concave areas. Singular points with undefined curvatures\nhave assigned zero values.\n\nTension and smoothing allow user to tune the surface character. For most\nlandscape scale applications the default values should provide adequate\nresults. The program gives warning when significant overshoots appear in\nthe resulting surface and higher tension or smoothing should be used.\n\nTo select parameters that will produce a surface with desired\nproperties, it is useful to know that the method is scale dependent and\nthe tension works as a rescaling parameter (high tension \"increases the\ndistances between the points\" and reduces the range of impact of each\npoint, low tension \"decreases the distance\" and the points influence\neach other over longer range). Surface with tension set too high behaves\nlike a membrane (rubber sheet stretched over the data points) with peak\nor pit (\"crater\") in each given point and everywhere else the surface\ngoes rapidly to trend. If digitized contours are used as input data,\nhigh tension can cause artificial waves along contours. Lower tension\nand higher smoothing is suggested for such a case.\n\nSurface with **tension** set too low behaves like a stiff steel plate\nand overshoots can appear in areas with rapid change of gradient and\nsegmentation can be visible. Increase in tension should solve the\nproblems.\n\nThere are two options how **tension** can be applied in relation to\n**dnorm** (dnorm rescales the coordinates depending on the average data\ndensity so that the size of segments with **segmax=**40 points is around\n1 - this ensures the numerical stability of the computation):\n\n1. Default: the given **tension** is applied to normalized data\n    (*x/dnorm*), that means that the distances are multiplied (rescaled)\n    by *tension/dnorm*. If density of points is changed, e.g., by using\n    higher **dmin**, the **dnorm** changes and **tension** needs to be\n    changed too to get the same result. Because the **tension** is\n    applied to normalized data its suitable value is usually within the\n    10-100 range and does not depend on the actual scale (distances) of\n    the original data (which can be km for regional applications or cm\n    for field experiments).\n2. Flag**-t**: The given **tension** is applied to un-normalized data\n    (rescaled *tension = tension\\*dnorm/1000* is applied to normalized\n    data (*x/dnorm*) and therefore **dnorm** cancels out) so here\n    **tension** truly works as a rescaling parameter. For regional\n    applications with distances between points in km the suitable\n    tension can be 500 or higher, for detailed field scale analysis it\n    can be 0.1. To help select how much the data need to be rescaled the\n    program writes **dnorm** and rescaled tension\n    *fi=tension\\*dnorm/1000* at the beginning of the program run. This\n    rescaled **tension** should be around 20-30. If it is lower or\n    higher, the given **tension** parameter should be changed\n    accordingly.\n\nThe default is a recommended choice, however for the applications where\nthe user needs to change density of data and preserve the approximation\ncharacter the **-t** flag can be helpful.\n\n[...]",
+      "omissions": [
+        "DESCRIPTION (truncated)",
+        "NOTES (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output aspect raster map",
+          "name": "aspect",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Name for output cross-validation errors vector point map",
+          "name": "cvdev",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output deviations vector point map",
+          "name": "deviations",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Maximum distance between points on isoline (to insert additional points)",
+          "name": "dmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Minimum distance between points (to remove almost identical points). Default value is half of the smaller resolution of the current region",
+          "name": "dmin",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output surface elevation raster map",
+          "name": "elevation",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of raster map used as mask",
+          "name": "mask",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name for output mean curvature raster map",
+          "name": "mcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "300",
+          "description": "Minimum number of points for approximation in a segment (>segmax)",
+          "name": "npmin",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "1",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map showing overlapping windows",
+          "name": "overwin",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output profile curvature raster map",
+          "name": "pcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Anisotropy scaling factor",
+          "name": "scalex",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "40",
+          "description": "Maximum number of points in a segment",
+          "name": "segmax",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output slope raster map",
+          "name": "slope",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Smoothing parameter",
+          "name": "smooth",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of the attribute column with smoothing parameters",
+          "name": "smooth_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output tangential curvature raster map",
+          "name": "tcurvature",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "40.",
+          "description": "Tension parameter",
+          "name": "tension",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Anisotropy angle (in degrees counterclockwise from East)",
+          "name": "theta",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map showing quadtree segmentation",
+          "name": "treeseg",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of the attribute column with values to be used for approximation",
+          "name": "zcolumn",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Conversion factor for values used for approximation",
+          "name": "zscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_surf_rst(input,  layer=\"1\",  zcolumn=None,  where=None,  elevation=None,  slope=None,  aspect=None,  pcurvature=None,  tcurvature=None,  mcurvature=None,  deviations=None,  cvdev=None,  treeseg=None,  overwin=None,  nprocs=1,  mask=None,  tension=40.,  smooth=None,  smooth_column=None,  segmax=40,  npmin=300,  dmin=None,  dmax=None,  zscale=1.0,  theta=None,  scalex=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.surf.rst.md;xml:interface-description",
+      "token_estimate": 2446,
+      "tool": "v.surf.rst"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.topidx* creates topographic index (wetness index), ln(a/tan(beta)),\nmap from elevation map where\n\n- a: the area of the hillslope per unit contour length that drains\n  through any point,\n- tan(beta): the local surface topographic slope (delta vertical) /\n  (delta horizontal).\n\nInput maps may have NULL values. For example, if you have a raster mask\nset for a watershed (using basin map from *r.water.outlet*), the\nfollowing command will create a masked elevation map (belev):\n\n```sh\nr.mapcalc \"belev = if(isnull(basin), basin, elev)\"\n```\n\n*r.stats -Anc* prints out averaged statistics for topographic index.\n\nLat/long projects are not supported. If data is not projected, please\ncreate a new project with a projected coordinate reference system and\nreproject the data there. Please run *r.topidx* from that project.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output topographic index raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_topidx(input,  output,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.topidx.md;xml:interface-description",
+      "token_estimate": 369,
+      "tool": "r.topidx"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.surf.area* calculates area of regular 3D triangulated points (centers\nof cells) in current region by adding areas of triangles. Therefore,\narea of a flat surface will be reported as\n(`rows + cols -1) * (area of cell)` less than area of flat region due to\na half row and half column missing around the perimeter.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region -p raster=elevation\n\nr.surf.area map=elevation units=hectares\nNull value area ignored in calculation: 0.000000\nPlan area used in calculation: 20221.510000\nSurface area calculation(low, high, avg):\n        20294.310421 20320.936368 20307.623395\nCurrent region plan area: 20250.000000\nEstimated region Surface Area: 20336.234719"
+      ],
+      "flags": [],
+      "notes": "This calculation is heavily dependent on data resolution (think of it as\na fractal shoreline problem, the more resolution the more detail, the\nmore area, etc). This module uses the **current region settings**, not\nthe resolution of the raster map. This is especially important for\nsurfaces with `NULL` values and highly irregular edges. The module does\nnot \\[currently\\] attempt to correct for the error introduced by this\n*edge effect*.\n\nThis version actually calculates area twice for each triangle pair,\nkeeping a running minimum and maximum area depending on the direction of\nthe diagonal used.\n\nReported totals are:\n\n1. \"Plan\" area of `NULL` values within the current GRASS region\n2. \"Plan\" area within calculation region (`rows-1 * cols-1 * cellarea`)\n3. Average of the minimum and maximum calculated 3d triangle area\n    within this region\n4. \"Plan\" area within current computational region\n    (`rows * cols * cellarea`)\n5. Scaling of calculated area to current region\n\n*r.surf.area* works best when the surface being evaluated extends to the\nedges of the current region and the cell resolution is small. Surfaces\nwhich are especially long and thin and have highly irregular boundaries\nwill tend to have underestimated surface areas. Setting a high cell\nresolution (small area) will greatly reduce this impact, but will cause\nlonger processing times.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of raster map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Output units",
+          "name": "units",
+          "options": [
+            "miles",
+            "feet",
+            "meters",
+            "kilometers",
+            "acres",
+            "hectares"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Vertical scale",
+          "name": "vscale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_surf_area(map,  vscale=1.0,  units=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.surf.area.md;xml:interface-description",
+      "token_estimate": 758,
+      "tool": "r.surf.area"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.to.rast3elev* creates a 3D volume map based on 2D elevation and value\nraster maps. If the 2d and 3d region settings are different, the 2d\nresolution will be adjust to the 3d resolution.\n\n![How r.to.rast3elev works](r.to.rast3elev.png)  \n*How r.to.rast3elev works*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "Simple Spearfish sample data set example\n\n```sh\ng.region raster=elevation.10m -p\ng.region res=200 res3=200 t=2000 b=0 tbres=20 -p\n\n# Write the values of raster map soils based on the elevation of elevation.10m\n# to the 3D map volev\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_l and fill the lower cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_l -l\n\n# Write the values of map soils based on the elevation of elevation.10m\n# to the 3D map volev_u and fill the upper cells with the soils map values\n\nr.to.rast3elev in=soils elev=elevation.10m out=volev_u -u\n\n# Example with multiple elevation maps."
+      ],
+      "flags": [
+        "-u  Use the input map values to fill the upper cells",
+        "-l  Use the input map values to fill the lower cells",
+        "-m  Use 3D raster mask (if exists) with input map"
+      ],
+      "notes": "The height of the 2D elevation maps will be used to verify the position\nwithin the 3D region. If the cell value of the elevation raster maps is\nlocated within the 3D region, the cell value of the appropriate 2D input\nraster maps will be written to the associated 3D cell. There are flags\nand options to fill the upper and lower 3D cells with a specific value,\nor the input raster maps values.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input elevation raster map(s)",
+          "name": "elevation",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the lower cells, default is null",
+          "name": "lower",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output 3D raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "32",
+          "description": "The maximum tile size in kilo bytes. Default is 32KB.",
+          "name": "tilesize",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "The value to fill the upper cells, default is null",
+          "name": "upper",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_to_rast3elev(input,  elevation,  output,  upper=None,  lower=None,  tilesize=32,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.to.rast3elev.md;xml:interface-description",
+      "token_estimate": 714,
+      "tool": "r.to.rast3elev"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.li.patchdensity* calculates the \"patch density index\", the number of\npatches per square kilometer, as:\n\n```sh\nPD = Npatch / A\n```\n\nwith:\n\n- **A**:sampling area size\n- **Npatch**: number of patches\n\nThis index is calculated using a 4 neighbour algorithm, diagonal cells\nare ignored when tracing a patch.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "r.li.patchdensity input=my_map conf=my_conf output=my_out",
+        "g.region raster=landcover.30m -p\n# extract forested areas:\nr.category landcover.30m\nr.mapcalc \"forests = if(landcover.30m >= 41 && landcover.30m <= 43, 1, null())\"\n\n# patch density (7x7 moving window defined in g.gui.rlisetup):\nr.li.patchdensity forests conf=movwindow7 out=forests_p_dens7\nr.univar forests_p_dens7\nd.rast.leg forests_p_dens7\n\nr.to.vect forests out=forests feature=area\nd.vect forests type=boundary"
+      ],
+      "flags": [],
+      "notes": "Do not use absolute path names for the **config** and **output**\nfile/map parameters. If the \"moving window\" method was selected in\n**g.gui.rlisetup**, then the output will be a raster map, otherwise an\nASCII file will be generated in the folder\n`C:\\Users\\userxy\\AppData\\Roaming\\GRASS8\\r.li\\output\\` (MS-Windows) or\n`$HOME/.grass8/r.li/output/` (GNU/Linux).\n\nA sample area of only NULL values is considered to have zero patches,\nthat is, the result is always \u2265 0.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Configuration file Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "config",
+          "options": [],
+          "required": true,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_li_patchdensity(input,  config,  output,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.li.patchdensity.md;xml:interface-description",
+      "token_estimate": 568,
+      "tool": "r.li.patchdensity"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-a  Do not align output with the input",
+        "-c  Use circular neighborhood"
+      ],
+      "notes": "The ***r.neighbors*** program works in the current geographic region\nwith the current mask, if any. It is recommended, but not required, that\nthe resolution of the geographic region be the same as that of the\nraster map layer. By default, ***r.neighbors*** will align these\ngeographic region settings. However, the user can select to keep\noriginal input and output resolutions which are not aligned by\nspecifying this (e.g., using the **-a** option).\n\n***r.neighbors*** doesn't propagate NULLs, but computes the aggregate\nover the non-NULL cells in the neighborhood.\n\nThe **-c** flag and the **weights** parameter are mutually exclusive.\nAny use of the two together will produce an error. Differently-shaped\nneighborhood analysis windows may be achieved by using the **weight=**\nparameter to specify a weights file where all values are equal. The user\ncan also vary the weights at the edge of the neighborhood according to\nthe proportion of the cell that lies inside the neighborhood circle,\neffectively anti-aliasing the analysis mask.\n\nFor aggregates where a weighted calculation isn't meaningful\n(specifically: minimum, maximum, diversity and interspersion), the\nweights are used to create a binary mask, where zero causes the cell to\nbe ignored and any non-zero value causes the cell to be used.\n\n***r.neighbors*** copies the GRASS *color* files associated with the\ninput raster map layer for those output map layers that are based on the\nneighborhood average, median, mode, minimum, and maximum. Because\nstandard deviation, variance, diversity, and interspersion are indices,\nrather than direct correspondents to input values, no *color* files are\ncopied for these map layers. (The user should note that although the\n*color* file is copied for *average* neighborhood function output,\nwhether or not the color file makes sense for the output will be\ndependent on the input data values.)\n\n### Propagation of output precision\n\nThe following logic has been implemented: For any aggregate, there are\ntwo factors affecting the output type:\n\n1. Whether the input map is integer or floating-point.\n2. Whether the weighted or unweighted version of the aggregate is used.\n\nThese combine to create four possibilities:\n\n| input type/weight | integer |         | float   |         |\n|-------------------|---------|---------|---------|---------|\n| no                | yes     | no      | yes     |         |\n| average           | float   | float   | float   | float   |\n| median            | \\[1\\]   | \\[1\\]   | float   | float   |\n| mode              | integer | integer | \\[2\\]   | \\[2\\]   |\n| minimum           | integer | integer | float   | float   |\n| maximum           | integer | integer | float   | float   |\n| range             | integer | integer | float   | float   |\n| stddev            | float   | float   | float   | float   |\n| sum               | integer | float   | float   | float   |\n| count             | integer | float   | integer | float   |\n| variance          | float   | float   | float   | float   |\n| diversity         | integer | integer | integer | integer |\n| interspersion     | integer | integer | integer | integer |\n| quart1            | \\[1\\]   | \\[1\\]   | float   | float   |\n| quart3            | \\[1\\]   | \\[1\\]   | float   | float   |\n| perc90            | \\[1\\]   | \\[1\\]   | float   | float   |\n| quantile          | \\[1\\]   | \\[1\\]   | float   | float   |\n\n\\[1\\] For integer input, quantiles may produce float results from\ninterpolating between adjacent values.  \n\\[2\\] Calculating the mode of floating-point data is essentially\nmeaningless.\n\nWith the current aggregates, there are 5 cases:\n\n1. Output is always float: average, variance, stddev, quantiles (with\n    interpolation).\n2. Output is always integer: diversity, interspersion.\n3. Output is integer if unweighted, float if weighted: count.\n4. Output matches input: minimum, maximum, range, mode (subject to note\n    2 above), quantiles (without interpolation).\n5. Output is integer for integer input and unweighted aggregate,\n    otherwise float: sum.\n\n### Performance\n\nTo enable parallel processing, the user can specify the number of\nthreads to be used with the **nprocs** parameter (default 1). The\n**memory** parameter (default 300) can also be provided to determine the\nsize of the buffer for computation.\n\n![benchmark for number of cells](r_neighbors_benchmark_nprocs.png)\n![benchmark for neighborhood size](r_neighbors_benchmark_size.png)\n![benchmark for memory size](r_neighbors_benchmark_memory.png)  \n*Figure: Benchmark on the left shows execution time for different number\nof cells, benchmark in the middle shows execution time for different\nsizes of neighborhood for a 10000x10000 raster and benchmark on the\nright shows execution time for different memory size for a 10000x10000\nraster. See benchmark scripts in source code. (Intel Core i9-10940X CPU\n@ 3.30GHz x 28)*\n\nTo reduce the memory requirements to minimum, set option **memory** to\nzero. To take advantage of the parallelization, GRASS needs to be\ncompiled with OpenMP enabled.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "average",
+          "description": "Neighborhood operation",
+          "name": "method",
+          "options": [
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "maximum",
+            "range",
+            "stddev",
+            "sum",
+            "count",
+            "variance",
+            "diversity",
+            "interspersion",
+            "quart1",
+            "quart3",
+            "perc90",
+            "quantile"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Quantile to calculate for method=quantile",
+          "name": "quantile",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": "None",
+          "description": "Name of an input raster map to select the cells which should be processed",
+          "name": "selection",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "3",
+          "description": "Neighborhood size",
+          "name": "size",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Title for output raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Text file containing weights Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "weight",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "None",
+          "description": "Factor used in the selected weighting function (ignored for none and file)",
+          "name": "weighting_factor",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "none",
+          "description": "Weighting function",
+          "name": "weighting_function",
+          "options": [
+            "none",
+            "gaussian",
+            "exponential",
+            "file"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_neighbors(input,  selection=None,  output,  size=3,  method=\"average\",  weighting_function=\"none\",  weighting_factor=None,  weight=None,  quantile=None,  title=None,  nprocs=0,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.neighbors.md;xml:interface-description",
+      "token_estimate": 2135,
+      "tool": "r.neighbors"
+    }
+  ],
+  "omissions": [
+    "v.surf.rst: DESCRIPTION (truncated)",
+    "v.surf.rst: NOTES (truncated)",
+    "r.neighbors: EXAMPLES",
+    "r.neighbors: DESCRIPTION (truncated)"
+  ],
+  "tokens": 6991,
+  "tool": null
+}

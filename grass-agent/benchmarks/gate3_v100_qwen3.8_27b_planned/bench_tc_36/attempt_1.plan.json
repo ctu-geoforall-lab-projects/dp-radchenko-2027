@@ -1,0 +1,30 @@
+{
+  "fallback": true,
+  "pipeline": "planned",
+  "plan": null,
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 2048,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1351,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.import",
+    "r.horizon",
+    "r.slope.aspect",
+    "r.sunhours",
+    "r.plane",
+    "r.sun",
+    "r.relief",
+    "r.flow",
+    "r.walk",
+    "r.cost",
+    "r.geomorphon",
+    "r.in.xyz"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": false
+  }
+}

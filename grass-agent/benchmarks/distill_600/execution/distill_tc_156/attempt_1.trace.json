@@ -1,0 +1,62 @@
+{
+  "autonomous_fallback": true,
+  "duplicate_tool_calls": 1,
+  "fallback_reason": "no_progress_stall",
+  "inspected_maps": [],
+  "manual_omissions": [],
+  "manual_tokens": 6391,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 901,
+  "react_prompt_tokens": 7292,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.null",
+    "r.reclass",
+    "r.to.vect",
+    "r.import",
+    "r.reclass.area"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.null",
+      "r.reclass",
+      "r.to.vect",
+      "r.import",
+      "r.reclass.area"
+    ],
+    "layers": [
+      "soils"
+    ],
+    "manual_tokens": 6391,
+    "matched_layers": [
+      "soils"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "r.null",
+      "r.reclass",
+      "r.to.vect",
+      "r.import",
+      "r.reclass.area"
+    ]
+  },
+  "synthesis_completion_tokens": 816,
+  "synthesis_prompt_tokens": 6244,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "module_name": "r.to.vect"
+      },
+      "cached": null,
+      "canonical_key": "get_manual_card:{\"module_name\": \"r.to.vect\"}",
+      "observation": "Duplicate tool call rejected: get_manual_card({\"module_name\": \"r.to.vect\"}) was already pre-fetched in Step 0. Refer to the earlier result above or emit the final executable Python script now.",
+      "status": "duplicate",
+      "tokens": 61,
+      "tool": "get_manual_card",
+      "turn": 1
+    }
+  ]
+}

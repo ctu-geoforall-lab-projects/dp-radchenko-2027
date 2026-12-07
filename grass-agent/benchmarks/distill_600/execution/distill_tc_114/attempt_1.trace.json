@@ -1,0 +1,62 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 1,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [],
+  "manual_tokens": 5302,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 151,
+  "react_prompt_tokens": 6414,
+  "react_turns": 2,
+  "retrieved_tools": [
+    "r.reclass",
+    "r.clump",
+    "r.reclass.area",
+    "r.basins.fill",
+    "r.category"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.reclass",
+      "r.clump",
+      "r.reclass.area",
+      "r.basins.fill",
+      "r.category"
+    ],
+    "layers": [
+      "basins"
+    ],
+    "manual_tokens": 5302,
+    "matched_layers": [
+      "basins"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "r.reclass",
+      "r.clump",
+      "r.reclass.area",
+      "r.basins.fill",
+      "r.category"
+    ]
+  },
+  "synthesis_completion_tokens": 179,
+  "synthesis_prompt_tokens": 6513,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "module_name": "r.reclass"
+      },
+      "cached": null,
+      "canonical_key": "get_manual_card:{\"module_name\": \"r.reclass\"}",
+      "observation": "Duplicate tool call rejected: get_manual_card({\"module_name\": \"r.reclass\"}) was already pre-fetched in Step 0. Refer to the earlier result above or emit the final executable Python script now.",
+      "status": "duplicate",
+      "tokens": 61,
+      "tool": "get_manual_card",
+      "turn": 1
+    }
+  ]
+}

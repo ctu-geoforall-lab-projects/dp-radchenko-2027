@@ -1,0 +1,53 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "geology"
+        ],
+        "intent": "Copy the geology vector to a new vector map",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_geology_copy"
+        ],
+        "tool": "v.import"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 0,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 0,
+  "replan_count": 1,
+  "revision": 0,
+  "shortlist": [
+    "v.import",
+    "v.patch",
+    "v.extract",
+    "v.db.reconnect.all",
+    "v.db.update",
+    "v.proj",
+    "v.in.db",
+    "v.db.renamecolumn",
+    "v.select",
+    "v.external",
+    "v.what.rast",
+    "v.db.join"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

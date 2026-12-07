@@ -17,6 +17,8 @@ ollama.log
 .opencode/node_modules/
 benchmarks/output/
 benchmarks/merge.py
+# Local remote-provider calibration runs (large, machine-specific artifacts).
+benchmarks/calibration_40_dsv41f/
 # Gate 2 execution harness artifacts (task T005, T067).
 # case_result.json holds per-case results and regenerates the report, but the
 # volume scales with (cases x attempts); the generated report is kept.
@@ -25,3 +27,19 @@ benchmarks/output_execution/
 # report tracked while excluding the per-case case_result.json artifacts, whose
 # volume scales with (cases x attempts).
 .pytest_cache/
+
+# Distillation model artifacts. These are large binaries; checksums and
+# reproduction notes live in benchmarks/distill_600/WEIGHTS.md.
+benchmarks/distill_600/model/adapter/
+benchmarks/distill_600/model/merged_fp16/
+*.gguf
+*.safetensors
+benchmarks/distill_600/_interim_sample.jsonl
+benchmarks/distill_600/prompts_600.partial.json
+
+# Python tooling caches and runtime logs.
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log

@@ -1,0 +1,49 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [],
+  "manual_tokens": 6303,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.null",
+    "r.to.rast3elev",
+    "r.grow.distance",
+    "r.relief",
+    "r.walk"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.null",
+      "r.to.rast3elev",
+      "r.grow.distance",
+      "r.relief",
+      "r.walk"
+    ],
+    "layers": [
+      "elevation"
+    ],
+    "manual_tokens": 6303,
+    "matched_layers": [
+      "elevation"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "r.null",
+      "r.to.rast3elev",
+      "r.grow.distance",
+      "r.relief",
+      "r.walk"
+    ]
+  },
+  "synthesis_completion_tokens": 68,
+  "synthesis_prompt_tokens": 7095,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

@@ -1,0 +1,95 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "{'key': 'input_raster', 'value': 'elevation'}"
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Calculate slope from elevation raster",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "slope"
+        ],
+        "tool": "r.slope.aspect"
+      },
+      {
+        "constraints": [
+          {
+            "key": "interval",
+            "value": 10
+          }
+        ],
+        "id": 2,
+        "inputs": [
+          "slope"
+        ],
+        "intent": "Convert slope raster to a contour vector map at 10-meter intervals",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_slope_contours"
+        ],
+        "tool": "r.contour"
+      },
+      {
+        "constraints": [
+          {
+            "key": "interval",
+            "value": 10
+          }
+        ],
+        "id": 3,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Convert elevation raster to a contour vector map at 10-meter intervals",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_contours"
+        ],
+        "tool": "r.contour"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 287,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 609,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.contour",
+    "r.slope.aspect",
+    "r.surf.contour",
+    "r.flow",
+    "v.extrude",
+    "r.walk",
+    "v.lidar.growing",
+    "r.relief",
+    "r.sun",
+    "r.resamp.rst",
+    "r.carve",
+    "r.grow.distance"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

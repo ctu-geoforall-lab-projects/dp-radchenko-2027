@@ -1,0 +1,74 @@
+{
+  "autonomous_fallback": true,
+  "duplicate_tool_calls": 1,
+  "fallback_reason": "no_progress_stall",
+  "inspected_maps": [
+    "lakes"
+  ],
+  "manual_omissions": [
+    "r.walk: EXAMPLES",
+    "r.walk: DESCRIPTION (truncated)",
+    "r.walk: NOTES (truncated)",
+    "r.cost: EXAMPLES"
+  ],
+  "manual_tokens": 6935,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 405,
+  "react_prompt_tokens": 7630,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "v.distance",
+    "r.grow.distance",
+    "r.walk",
+    "r.distance",
+    "r.cost"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "v.distance",
+      "r.grow.distance",
+      "r.walk",
+      "r.distance",
+      "r.cost"
+    ],
+    "layers": [
+      "lakes"
+    ],
+    "manual_tokens": 6935,
+    "matched_layers": [
+      "lakes"
+    ],
+    "omissions": [
+      "r.walk: EXAMPLES",
+      "r.walk: DESCRIPTION (truncated)",
+      "r.walk: NOTES (truncated)",
+      "r.cost: EXAMPLES"
+    ],
+    "retrieved_cards": [
+      "v.distance",
+      "r.grow.distance",
+      "r.walk",
+      "r.distance",
+      "r.cost"
+    ]
+  },
+  "synthesis_completion_tokens": 244,
+  "synthesis_prompt_tokens": 6584,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "module_name": "r.grow.distance"
+      },
+      "cached": null,
+      "canonical_key": "get_manual_card:{\"module_name\": \"r.grow.distance\"}",
+      "observation": "Duplicate tool call rejected: get_manual_card({\"module_name\": \"r.grow.distance\"}) was already pre-fetched in Step 0. Refer to the earlier result above or emit the final executable Python script now.",
+      "status": "duplicate",
+      "tokens": 63,
+      "tool": "get_manual_card",
+      "turn": 1
+    }
+  ]
+}

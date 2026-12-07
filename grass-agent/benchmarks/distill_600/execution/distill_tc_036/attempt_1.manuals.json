@@ -1,0 +1,447 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.hull* computes the convex hull of a vector map and outputs the convex\nhull polygon as a vector area map. The convex hull, or convex envelope,\nfor an object or a set of objects is the minimal convex set containing\nthe given objects. This module creates a vector polygon containing all\nvector points or lines of the input map.\n\nIn the case of 3D input points, the hull will be a 3D hull as well,\nunless the user specifies the **-f** flag. The 3D hull will be composed\nof triangular faces.\n\n![Convex hull polygon](v_hull.png)  \n*Fig: Convex hull polygon created with v.hull*",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-r  Limit to current region",
+        "-f  Create a 'flat' 2D hull even if the input is 3D points"
+      ],
+      "notes": "In order to use the **where** option the **layer** option must be set to\na positive number (the default is '-1' for 'all layers'), otherwise all\npoints from all layers will be used and the **cats** and **where**\noptions will be ignored.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_hull(input,  layer=\"-1\",  output,  cats=None,  where=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.hull.md;xml:interface-description",
+      "token_estimate": 447,
+      "tool": "v.hull"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "This module makes each cell value a function of the attribute values\nassigned to the vector points or centroids in an area around the cell\nwith a diameter of *size* around it, and stores the new cell values in\nthe *output* raster map layer. By default, the module just counts the\nnumber of points. The user can also choose amongst a variety of\naggregate statistics using the parameter *method*. These statistics are\ncalculated on the attributes in the *point_column*. Using the usual\n*cats* and *where* parameters the user can chose to take only a subset\nof the points into account.\n\nNote that *size* is defined as the diameter, and so has to be twice the\nwanted search radius, and that the module works within the current\ncomputational region which can be adjusted using\n[g.region](g.region.md). If the vector map falls completely outside the\ncurrent region, the module will stop with an error.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "count",
+          "description": "Method for aggregate statistics (count if non given)",
+          "name": "method",
+          "options": [
+            "count",
+            "sum",
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "maximum",
+            "range",
+            "stddev",
+            "variance",
+            "diversity"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Column name of points map to use for statistics",
+          "name": "points_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Neighborhood diameter in map units",
+          "name": "size",
+          "options": [],
+          "required": true,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_neighbors(input,  layer=\"1\",  output,  method=\"count\",  size,  points_column=None,  cats=None,  where=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.neighbors.md;xml:interface-description",
+      "token_estimate": 579,
+      "tool": "v.neighbors"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.perturb* reads a vector map of points and writes the same points but\n*perturbs* the eastings and northings by adding either a uniform or\nnormal delta value. Perturbation means that a variating spatial\ndeviation is added to the coordinates.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.perturb input=comm_colleges output=uniform_perturb parameters=100000",
+        "v.perturb input=comm_colleges output=normal_perturb distribution=normal parameters=5000,2000"
+      ],
+      "flags": [
+        "-s  Generate random seed (result is non-deterministic)",
+        "-b  Advantageous when handling a large number of points"
+      ],
+      "notes": "The uniform distribution is always centered about zero. The associated\n*parameter* is constrained to be positive and specifies the maximum of\nthe distribution; the minimum is the negation of that parameter. Do\nperturb into a ring around the center, the *minimum* parameter can be\nused.\n\nUsually, the mean (first parameter) of the normal distribution is zero\n(i.e., the distribution is centered at zero). The standard deviation\n(second parameter) is naturally constrained to be positive.\n\nOutput vector points are not guaranteed to be contained within the\ncurrent geographic region.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "uniform",
+          "description": "Distribution of perturbation",
+          "name": "distribution",
+          "options": [
+            "uniform",
+            "normal"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "0.0",
+          "description": "Minimum deviation in map units",
+          "name": "minimum",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Parameter(s) of distribution",
+          "name": "parameters",
+          "options": [],
+          "required": true,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": "None",
+          "description": "Seed value for the random number generator",
+          "name": "seed",
+          "options": [],
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_perturb(input,  layer=\"-1\",  output,  distribution=\"uniform\",  parameters,  minimum=0.0,  seed=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.perturb.md;xml:interface-description",
+      "token_estimate": 593,
+      "tool": "v.perturb"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.kernel* generates a raster density map from vector points data using\na moving kernel. Available [kernel density\nfunctions](https://en.wikipedia.org/wiki/Kernel_(statistics)#Kernel_functions_in_common_use)\nare *uniform, triangular, epanechnikov, quartic, triweight, gaussian,\ncosine*. The default function is *gaussian*.\n\nThe module can also generate a vector density map on a vector network.\nConventional kernel functions produce biased estimates by overestimating\nthe densities around network nodes, whereas the equal split method of\nOkabe et al. (2009) produces unbiased density estimates. The equal split\nmethod uses the kernel function selected with the **kernel** option and\ncan be enabled with **node=split**.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region region=wake_30m\nv.kernel input=schools_wake output=schools_density radius=5000 multiplier=1000000\nr.colors map=schools_density color=bcyr"
+      ],
+      "flags": [
+        "-o  Try to calculate an optimal radius with given 'radius' taken as maximum (experimental)",
+        "-q  Only calculate optimal radius and exit (no map is written)",
+        "-n  In network mode, normalize values by sum of density multiplied by length of each segment. Integral over the output map then gives 1.0 * multiplier",
+        "-m  In network mode, multiply the result by number of input points"
+      ],
+      "notes": "The **multiplier** option is needed to overcome the limitation that the\nresulting density in case of a vector map output is stored as category\n(integer). The density result stored as category may be multiplied by\nthis number.\n\nFor the *gaussian* kernel, standard deviation for the [gaussian\nfunction](https://en.wikipedia.org/wiki/Kernel_(statistics)#Kernel_functions_in_common_use)\nis set to 1/4 of the radius.\n\nWith the **-o** flag (experimental) the command tries to calculate an\noptimal radius. The value of *radius* is taken as maximum value. The\nradius is calculated based on the gaussian function, using ALL points,\nnot just those in the current region.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "100.",
+          "description": "Maximum distance from point to network",
+          "name": "distmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "0.",
+          "description": "Discretization error in map units",
+          "name": "dsize",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map with training points",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "gaussian",
+          "description": "Kernel function",
+          "name": "kernel",
+          "options": [
+            "uniform",
+            "triangular",
+            "epanechnikov",
+            "quartic",
+            "triweight",
+            "gaussian",
+            "cosine"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1.",
+          "description": "Multiply the density result by this number",
+          "name": "multiplier",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of input network vector map",
+          "name": "net",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector density map",
+          "name": "net_output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "none",
+          "description": "Node method",
+          "name": "node",
+          "options": [
+            "none",
+            "split"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Kernel radius in map units",
+          "name": "radius",
+          "options": [],
+          "required": true,
+          "type": "float"
+        },
+        {
+          "default": "100.",
+          "description": "Maximum length of segment on network",
+          "name": "segmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_kernel(input,  net=None,  output=None,  net_output=None,  radius,  dsize=0.,  segmax=100.,  distmax=100.,  multiplier=1.,  node=\"none\",  kernel=\"gaussian\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.kernel.md;xml:interface-description",
+      "token_estimate": 986,
+      "tool": "v.kernel"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.voronoi* creates a Voronoi diagram (Thiessen polygons) from points or\ncentroids.\n\nThe bounds of the output map are limited by the current region (see\n*[g.region](g.region.md)*).\n\nThe *-a* flag can be used to create a Voronoi diagram for areas.\n\nThe *-s* flag can be used to extract the center line of areas or\nskeletons of areas with *thin* \\>= 0. Smaller values for the *thin*\noption will preserve more detail, while negative values will extract\nonly the center line.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-a  Create Voronoi diagram for input areas",
+        "-s  Extract skeletons for input areas",
+        "-l  Output tessellation as a graph (lines), not areas",
+        "-t  Do not create attribute table"
+      ],
+      "notes": "*v.voronoi* suffers from numerical instability, results can sometimes\ncontain many artefacts. When creating Voronoi diagrams for areas or\nskeletons for areas, it is highly recommended to simplify the areas\nfirst with *[v.generalize](v.generalize.md)*.\n\nVoronoi diagrams may be used for nearest-neighbor flood filling. Give\nthe centroids attributes (start with\n*[v.db.addcolumn](v.db.addcolumn.md)*), then optionally convert the\nresult to a raster map with *[v.to.rast](v.to.rast.md)*.\n\nThe extraction of skeletons and center lines with the *-s* flag is a\nbrute force approach. Faster and more accurate algorithms to extract\nskeletons from areas exist but are not yet implemented. In the meantime,\nskeletons and center lines can be simplified with the Douglas-Peucker\nalgorithm: *[v.generalize method=douglas](v.generalize.md)*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "0.25",
+          "description": "Factor for output smoothness",
+          "name": "smoothness",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "-1",
+          "description": "Maximum dangle length of skeletons",
+          "name": "thin",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_voronoi(input,  layer=\"-1\",  output,  smoothness=0.25,  thin=-1,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.voronoi.md;xml:interface-description",
+      "token_estimate": 634,
+      "tool": "v.voronoi"
+    }
+  ],
+  "omissions": [],
+  "tokens": 3240,
+  "tool": null
+}

@@ -1,0 +1,254 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [],
+      "ast_sha256": "95cd0fc75455bfd7385625db5d1dc197cb2f19aa6c67ea61cb78cc028c64669b",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "c74625db23f3ac67c3c6db37838b62e258d37e54be5809c78c2178b054abde04",
+      "completion_tokens": 1358,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": "grass.tools.session_tools.ToolError: Column <seg_len_m> exists. To overwrite, use the --overwrite flag",
+      "exit_code": 1,
+      "failing_tool": "v.to.db",
+      "failure_mode": "general_exception",
+      "inspected_maps": [
+        "streets"
+      ],
+      "latency_s": 22.290314715999557,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7293,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "v.dissolve: EXAMPLES",
+        "v.dissolve: DESCRIPTION (truncated)"
+      ],
+      "new_maps": {
+        "raster": [],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "runtime_failed",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7325,
+      "react_completion_tokens": 128,
+      "react_prompt_tokens": 7507,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.buffer",
+        "v.db.addcolumn",
+        "v.dissolve",
+        "v.select",
+        "r.to.vect"
+      ],
+      "seeded_layers": [
+        "firestations",
+        "streets"
+      ],
+      "seeded_matched_layers": [
+        "firestations",
+        "streets"
+      ],
+      "semantic_evaluated": false,
+      "semantic_passed": null,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "runtime",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "v.to.db"
+          },
+          "status": "ok",
+          "tokens": 1218,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "populate vector attribute column with segment length in meters"
+          },
+          "status": "ok",
+          "tokens": 341,
+          "tool": "search_modules",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    },
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=70 (minimum 1)",
+          "expected": 1,
+          "observed": 70,
+          "output": "distill_fire_zone_200m",
+          "passed": true,
+          "query": "v.info -t map=distill_fire_zone_200m",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "distill_fire_zone_200m",
+          "passed": true,
+          "query": "v.info -t map=distill_fire_zone_200m",
+          "tolerance": null
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=700 (minimum 1)",
+          "expected": 1,
+          "observed": 700,
+          "output": "distill_streets_in_fire200m",
+          "passed": true,
+          "query": "v.info -t map=distill_streets_in_fire200m",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=line, expected line",
+          "expected": "line",
+          "observed": "line",
+          "output": "distill_streets_in_fire200m",
+          "passed": true,
+          "query": "v.info -t map=distill_streets_in_fire200m",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "4d922b99b80224082e612ae683a528fdc43be5fe4fe48b96fb175d5b1b2d812d",
+      "autonomous_fallback": false,
+      "budget_tier": "runtime",
+      "code_sha256": "cd0fe19eb700bf046e71f962ad8abda2a8c44386483bc497be56d8717a8c85cd",
+      "completion_tokens": 335,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 9.29325593899921,
+      "log_path": "attempt_2.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_fire_zone_200m",
+          "distill_streets_in_fire200m"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 2,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7859,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_2.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_2.stderr",
+      "stdout_path": "attempt_2.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 1,
+    "runtime_used": 1,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T20:14:01+00:00",
+  "failure_mode_transitions": [
+    "general_exception",
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": false,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Create a 200-meter dissolved buffer polygon around the firestations vector points named distill_fire_zone_200m, select all streets vector lines that intersect this buffer zone into distill_streets_in_fire200m, add a double-precision column named seg_len_m to distill_streets_in_fire200m, and populate it with the length of each street segment in meters.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_540",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

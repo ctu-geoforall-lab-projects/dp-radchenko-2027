@@ -1,0 +1,11 @@
+{
+  "batch": 34,
+  "model": "gemini-4-argon",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "category_counts": {
+    "multi_step": 2
+  },
+  "focus_minimums": {},
+  "reasoning_effort": "medium",
+  "response": "{\n  \"cases\": [\n    {\n      \"category\": \"multi_step\",\n      \"prompt\": \"Import the staged dense_forest.geojson file as a vector polygon layer named distill_forest_patches_vect, then compute zonal univariate statistics from the elevation raster on its native grid for each polygon in distill_forest_patches_vect using the column prefix elev.\",\n      \"expected_tools\": [\n        [\n          \"v.import\",\n          \"v.in.ogr\"\n        ],\n        \"v.rast.stats\"\n      ],\n      \"auxiliary_inputs\": [\n        \"dense_forest.geojson\"\n      ],\n      \"outputs\": [\n        {\n          \"name\": \"distill_forest_patches_vect\",\n          \"type\": \"vector\",\n          \"geometry\": \"area\"\n        }\n      ]\n    },\n    {\n      \"category\": \"multi_step\",\n      \"prompt\": \"On the native grid of the lakes raster, compute the Euclidean distance in meters to the nearest non-null lake cell and save it as distill_lakes_euclid_dist, then create a binary mask raster named distill_lakes_zone_250m that assigns 1 to cells at or within 250 meters of a lake and null elsewhere.\",\n      \"expected_tools\": [\n        \"r.grow.distance\",\n        \"r.mapcalc\"\n      ],\n      \"auxiliary_inputs\": [],\n      \"outputs\": [\n        {\n          \"name\": \"distill_lakes_euclid_dist\",\n          \"type\": \"raster\"\n        },\n        {\n          \"name\": \"distill_lakes_zone_250m\",\n          \"type\": \"raster\"\n        }\n      ]\n    }\n  ]\n}"
+}

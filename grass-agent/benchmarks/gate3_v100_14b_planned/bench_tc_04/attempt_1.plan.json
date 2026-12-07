@@ -1,0 +1,30 @@
+{
+  "fallback": true,
+  "pipeline": "planned",
+  "plan": null,
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 332,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1380,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.to.rast",
+    "r.to.vect",
+    "r.import",
+    "r.region",
+    "r.to.rast3",
+    "r.grow.distance",
+    "r.carve",
+    "v.in.region",
+    "v.what.rast",
+    "v.neighbors",
+    "r.walk",
+    "r.cost"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": false
+  }
+}

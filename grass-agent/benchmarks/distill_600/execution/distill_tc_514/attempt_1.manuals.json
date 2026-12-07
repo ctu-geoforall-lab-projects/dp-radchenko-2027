@@ -1,0 +1,589 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.import* imports a map or selected bands from a GDAL raster datasource\ninto the current project (previously called location) and mapset. If the\ncoordinate reference system (CRS) of the input does not match the CRS of\nthe project, the input is reprojected into the current project. If the\nCRS of the input does match the CRS of the project, the input is\nimported directly with [r.in.gdal](r.in.gdal.md).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# set computational region to e.g. 10m elevation model:\ng.region raster=elevation -p\n\n# Import with reprojection on the fly. Recommended parameters:\n# resample   Resampling method to use for reprojection - bilinear\n# extent     Output raster map extent - region: extent of current region\n# resolution Resolution of output raster map\n#  - region: current region resolution - limit to g.region setting from above\nr.import input=n35_w079_1arc_v3.tif output=srtmv3_resamp10m resample=bilinear \\\n  extent=region resolution=region title=\"SRTM V3 resampled to 10m resolution\"\n\n# beautify colors:\nr.colors srtmv3_resamp10m color=elevation"
+      ],
+      "flags": [
+        "-e  Estimate resolution only",
+        "-n  Do not perform region cropping optimization",
+        "-l  Force Lat/Lon maps to fit into geographic coordinates (90N,S; 180E,W)",
+        "-o  Assume that the dataset has the same coordinate reference system (CRS) as the current project"
+      ],
+      "notes": "*r.import* checks the CRS metadata of the dataset to be imported against\nthe current project's CRS. If not identical a related error message is\nshown.  \nTo override this projection check (i.e. to use current project's CRS) by\nassuming that the dataset has the same CRS as the current project the\n**-o** flag can be used. This is also useful when geodata to be imported\ndo not contain any CRS metadata at all. The user must be sure that the\nCRS is identical in order to avoid introducing data errors.\n\n### Resolution\n\n*r.import* reports the estimated target resolution for each input band.\nThe estimated resolution will usually be some floating point number,\ne.g. 271.301. In case option **resolution** is set to *estimated*\n(default), this floating point number will be used as target resolution.\nSince the target resolution should be typically the rounded estimated\nresolution, e.g. 250 or 300 instead of 271.301, flag **-e** can be used\nfirst to obtain the estimate without importing the raster bands. Then\nthe desired resolution is set with option **resolution_value** and\noption **resolution**=*value*. For latlong projects, the resolution\nmight be set to arc seconds, e.g. 1, 3, 7.5, 15, and 30 arc seconds are\ncommonly used resolutions.\n\n### Resampling methods\n\nWhen reprojecting a map to a new spatial reference system, the projected\ndata is resampled with one of four different methods: nearest neighbor,\nbilinear, bicubic interpolation or lanczos.\n\nIn the following, common use cases are:\n\n**nearest** is the simplest method and the only possible method for\ncategorical data.\n\n**bilinear** does linear interpolation and provides smoother output than\n**nearest**. **bilinear** is recommended when reprojecting a DEM for\nhydrological analysis or for surfaces where overshoots must be avoided,\ne.g. precipitation should not become negative.\n\n**bicubic** produces smoother output than **bilinear**, at the cost of\novershoots. Here, valid pixels that are adjacent to NULL pixels or edge\npixels are set to NULL.\n\n**lanczos** produces the smoothest output of all methods and preserves\ncontrast best. **lanczos** is recommended for imagery. Both **bicubic**\nand **lanczos** preserve linear features. With **nearest** or\n**bilinear**, linear features can become zigzag features after\nreprojection.\n\nIn the bilinear, bicubic and lanczos methods, if any of the surrounding\ncells used to interpolate the new cell value are NULL, the resulting\ncell will be NULL, even if the nearest cell is not NULL. This will cause\nsome thinning along NULL borders, such as the coasts of land areas in a\nDEM. The bilinear_f, bicubic_f and lanczos_f interpolation methods can\nbe used if thinning along NULL edges is not desired. These methods \"fall\nback\" to simpler interpolation methods along NULL borders. That is, from\nlanczos to bicubic to bilinear to nearest.\n\nFor explanation of the **-l** flag, please refer to the\n[r.in.gdal](r.in.gdal.md) manual.\n\nWhen importing whole-world maps the user should disable map-trimming\nwith the **-n** flag. For further explanations of **-n** flag, please\nrefer the to [r.proj](r.proj.md) manual.",
+      "omissions": [
+        "ALTERNATIVES",
+        "secondary EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Input band(s) to select (default is all bands)",
+          "name": "band",
+          "options": [],
+          "required": false,
+          "type": "int | list[int] | str"
+        },
+        {
+          "default": "input",
+          "description": "Output raster map extent",
+          "name": "extent",
+          "options": [
+            "input",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of GDAL dataset to be imported",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "nearest",
+          "description": "Resampling method to use for reprojection",
+          "name": "resample",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic",
+            "lanczos",
+            "bilinear_f",
+            "bicubic_f",
+            "lanczos_f"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "estimated",
+          "description": "Resolution of output raster map (default: estimated)",
+          "name": "resolution",
+          "options": [
+            "estimated",
+            "value",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Resolution of output raster map (use with option resolution=value)",
+          "name": "resolution_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Title for resultant raster map",
+          "name": "title",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_import(input,  band=None,  memory=300,  output=None,  resample=\"nearest\",  extent=\"input\",  resolution=\"estimated\",  resolution_value=None,  title=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.import.md;xml:interface-description",
+      "token_estimate": 1796,
+      "tool": "r.import"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.resamp.interp* resamples an input raster map by interpolating between\nthe neighboring cells via a selectable resampling algorithm. All cells\npresent in the neighborhood of the input raster cell must be non-null to\ngenerate a non-null cell in the output raster map. A choice of four\ninterpolation methods is available; each uses the weighted values of a\ndifferent number of adjacent cells in the input map to determine the\nvalue of each cell in the output map as follows:\n\n- nearest neighbour (1 cell)\n- bilinear (4 cells)\n- bicubic (16 cells)\n- lanczos (25 cells)\n\nThis module is intended for reinterpolation of continuous data to a\ndifferent resolution rather than for interpolation from scattered data\n(use the *v.surf.\\** modules for that purpose).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "Resampling modules (*r.resample, r.resamp.stats, r.resamp.interp,\nr.resamp.rst*) resample the map to match the current region settings.\n\nNote that for bilinear, bicubic and lanczos interpolation, cells of the\noutput raster that cannot be bounded by the appropriate number of input\ncell centers are set to NULL (NULL propagation). This could occur due to\nthe input cells being outside the current region, being NULL or masked.\n\nFor longitude-latitude coordinate reference systems, the interpolation\nalgorithm is based on degree fractions, not on the absolute distances\nbetween cell centers. Any attempt to implement the latter would violate\nthe integrity of the interpolation method.\n\n### PERFORMANCE\n\nBy specifying the number of parallel processes with **nprocs** option,\n*r.resamp.interp* can run significantly faster, see benchmarks below.\n\n![benchmark for number of cells](r_resamp_interp_benchmark_size.png)  \n*Figure: Benchmark shows execution time for different number of cells.\nSee benchmark scripts in source code.*\n\nTo reduce the memory requirements to minimum, set option **memory** to\nzero. To take advantage of the parallelization, GRASS needs to\ncompiled with OpenMP enabled.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "bilinear",
+          "description": "Sampling interpolation method",
+          "name": "method",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic",
+            "lanczos"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "0",
+          "description": "Number of threads for parallel computing",
+          "name": "nprocs",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_resamp_interp(input,  output,  method=\"bilinear\",  nprocs=0,  memory=300,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.resamp.interp.md;xml:interface-description",
+      "token_estimate": 820,
+      "tool": "r.resamp.interp"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.resamp.bspline* performs a bilinear/bicubic spline interpolation with\nTykhonov regularization. The input is a raster surface map, e.g.\nelevation, temperature, precipitation etc. Output is a raster map.\nOptionally, only input NULL cells are interpolated, useful to fill NULL\ncells, an alternative to *[r.fillnulls](r.fillnulls.md)*. Using the\n**-n** flag to only interpolate NULL cells will considerably speed up\nthe module.\n\nThe input raster map is read at its native resolution, the output raster\nmap will be produced for the current computational region set with\n*[g.region](g.region.md)*. A raster mask, if present, will be respected.\nMasked values will be treated like other NULL cells in both the input\nand output maps.\n\nSpline step values **ew_step** for the east-west direction and\n**ns_step** for the north-south direction should not be smaller than the\neast-west and north-south resolutions of the input map. For a raster map\nwithout NULL cells, 1 \\* resolution can be used, but check for\nundershoots and overshoots. For very large areas with missing values\n(NULL cells), larger spline step values may be required, but most of the\ntime the defaults (1.5 x resolution) should be fine.\n\nThe Tykhonov regularization parameter (**lambda**) acts to smooth the\ninterpolation. With a small **lambda**, the interpolated surface closely\nfollows observation points; a larger value will produce a smoother\ninterpolation. Reasonable values are 0.0001, 0.001, 0.005, 0.01, 0.02,\n0.05, 0.1 (needs more testing). For seamless NULL cell interpolation, a\nsmall value is required. The default **lambda** value is set to 0.01.\n\nFrom a theoretical perspective, the interpolating procedure takes place\nin two parts: the first is an estimate of the linear coefficients of a\nspline function; these are derived from the observation points using a\nleast squares regression; the second is the computation of the\ninterpolated surface (or interpolated vector points). As used here, the\nsplines are 2D piece-wise non-zero polynomial functions calculated\nwithin a limited 2D area. The length of each spline step is defined by\n**ew_step** for the east-west direction and **ns_step** for the\nnorth-south direction. For optimal performance, the spline step values\nshould be no less than the east-west and north-south resolutions of the\ninput map. Each non-NULL cell observation is modeled as a linear\nfunction of the non-zero splines in the area around the observation. The\nleast squares regression predicts the coefficients of these linear\nfunctions. Regularization avoids the need to have one one observation\nand one coefficient for each spline (in order to avoid instability).\n\nA cross validation \"leave-one-out\" analysis is available to help to\ndetermine the optimal **lambda** value that produces an interpolation\nthat best fits the original observation data. The more points used for\ncross-validation, the longer the time needed for computation. Empirical\ntesting indicates a threshold of a maximum of 100 points is recommended.\nNote that cross validation can run very slowly if more than 100\nobservations are used. The cross-validation output reports *mean* and\n*rms* of the residuals from the true point value and the estimated from\nthe interpolation for a fixed series of **lambda** values. No vector nor\nraster output will be created when cross-validation is selected.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "r.resamp.bspline input=raster_surface output=interpolated_surface method=bicubic",
+        "# set region to area with NULL cells, align region to input map\ng.region n=north s=south e=east w=west align=input -p\n# interpolate NULL cells\nr.resamp.bspline -n input=input_raster output=interpolated_nulls method=bicubic\n# set region to area with NULL cells, align region to input map\ng.region raster=input -p\n# patch original map and interpolated NULLs\nr.patch input=input_raster,interpolated_nulls output=input_raster_gapfilled"
+      ],
+      "flags": [
+        "-n",
+        "-c  Find the best Tykhonov regularizing parameter using a \"leave-one-out\" cross validation method"
+      ],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Length of each spline step in the east-west direction. Default: 1.5 \\* ewres.",
+          "name": "ew_step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map with interpolation grid",
+          "name": "grid",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "0.01",
+          "description": "Tykhonov regularization parameter (affects smoothing)",
+          "name": "lambda",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of raster map to use for masking",
+          "name": "mask",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "bicubic",
+          "description": "Spline interpolation algorithm",
+          "name": "method",
+          "options": [
+            "bilinear",
+            "bicubic"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Length of each spline step in the north-south direction. Default: 1.5 \\* nsres.",
+          "name": "ns_step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_resamp_bspline(input,  output,  grid=None,  mask=None,  ew_step=None,  ns_step=None,  method=\"bicubic\",  lambda=0.01,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.resamp.bspline.md;xml:interface-description",
+      "token_estimate": 1602,
+      "tool": "r.resamp.bspline"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.extrude* creates faces, kernels or 3D lines based on input 2D vector\nfeatures. Points are converted to 3D vertical lines, lines to faces and\nareas to volumes (composition of closed set of faces and kernel).\n\nIf **elevation** parameter is used then 3D vector features follow the\nelevation model by using individual elevation values for the vertices.\nHeight for vertices is interpolated from elevation raster map using\ngiven interpolation **method**.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.extrude input=houses output=houses3D height=5 type=area",
+        "v.extrude input=houses output=houses3D elevation=dem height_column=height type=area"
+      ],
+      "flags": [
+        "-t  Trace elevation"
+      ],
+      "notes": "*v.extrude* extrudes vector features which means that points are\nconverted to vertical lines. Lines and area boundaries are extruded to a\nset of faces, each segment defines one face. Area centroids are written\nas kernels. Area as a composition of boundaries and centroid is stored\nas a closed set of faces and kernel which define a volume.\n\nFor conversion of 2D points or lines to 3D can be used\n*[v.to.3d](v.to.3d.md)* or *[v.drape](v.drape.md)*. In opposite to\n*v.extrude*, these modules do not extrude vector features, they defines\nz-coordinate for the features from given parameters or by sampling\nelevation raster map values. It means that no feature type conversion is\napplied, points remain still points in the output vector map. Same\napplies for the lines.\n\n*v.extrude* modifies only features geometry. Feature categories remain\nuntouched and attribute data is copied from input vector map to the\noutput.\n\nBy default, all features (including features without category) from\ninput vector map are processed (**layer=-1**). Feature selection can be\napplied by **layer**, **cats** or **where** parameter.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Elevation raster map for height extraction",
+          "name": "elevation",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Fixed height for 3D vector features",
+          "name": "height",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column with feature height",
+          "name": "height_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "nearest",
+          "description": "Sampling interpolation method",
+          "name": "method",
+          "options": [
+            "nearest",
+            "bilinear",
+            "bicubic"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Height for sampled raster NULL values",
+          "name": "null_value",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1.0",
+          "description": "Scale factor sampled raster values",
+          "name": "scale",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "0",
+          "description": "Shifting value for z coordinates",
+          "name": "zshift",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_extrude(input,  layer=\"-1\",  cats=None,  where=None,  type=\"point,line,area\",  output,  zshift=0,  height=None,  height_column=None,  elevation=None,  method=\"nearest\",  scale=1.0,  null_value=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.extrude.md;xml:interface-description",
+      "token_estimate": 969,
+      "tool": "v.extrude"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.surf.bspline* performs a bilinear/bicubic spline interpolation with\nTykhonov regularization.\n\nThe **input** is a 2D or 3D vector *point*\nlayer.\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-c  Find the best Tykhonov regularizing parameter using a \"leave-one-out\" cross validation method",
+        "-e  Estimate point density and distance in map units for the input vector points within the current region extents and quit"
+      ],
+      "notes": "From a theoretical perspective, the interpolating procedure takes place\nin two parts: the first is an estimate of the linear coefficients of a\nspline function, which is derived from the observation points using a\nleast squares regression. The second is the computation of the\ninterpolated surface or interpolated vector points. As used here, the\nsplines are 2D piece-wise non-zero polynomial functions calculated\nwithin a limited, 2D area. The length, in mapping units, of each spline\nstep is defined by **ew_step** for the east-west direction and\n**ns_step** for the north-south direction. For optimal performance, the\nlength of spline step should be no less than the distance between\nobservation points. Each vector point observation is modeled as a linear\nfunction of the non-zero splines in the area around the observation. The\nleast squares regression predicts the coefficients of these linear\nfunctions. Regularization avoids the need to have one observation and\none coefficient for each spline (in order to avoid instability).\n\nWith regularly distributed data points, a spline step corresponding to\nthe maximum distance between two points in both the east and north\ndirections is sufficient. However, data points are often not regularly\ndistributed and require statistical regularization or estimation. In\nsuch cases, v.surf.bspline will attempt to minimize the gradient of\nbilinear splines or the curvature of bicubic splines in areas lacking\npoint observations. As a general rule, the spline step length should be\ngreater than the mean distance between observation points (twice the\ndistance between points is a good starting point). Separate east-west\nand north-south spline step length arguments allows the user to account\nfor some degree of anisotropy in the distribution of observation points.\nShort spline step lengths, especially spline step lengths that are less\nthan the distance between observation points, can greatly increase the\nprocessing time.\n\nThe maximum number of splines for each direction at each time is fixed,\nregardless of the spline step length. As the total number of splines\nincreases (i.e., with small spline step lengths), the region is\nautomatically split into subregions for interpolation. Each subregion\ncan contain no more than 150x150 splines. To avoid subregion boundary\nproblems, subregions are created to partially overlap each other. A\nweighted mean of observations, based on point locations, is calculated\nwithin each subregion.\n\nThe Tykhonov regularization parameter, **lambda_i**, acts to smooth the\ninterpolation. With a small **lambda_i**, the interpolated surface\nclosely follows observation points; a larger value will produce a\nsmoother interpolation.\n\nThe input can be a 2D or 3D point vector layer. If input is 3D and\n**column** is not given than z-coordinates are used for interpolation.\nParameter **column** is required when input is 2D vector layer.\n\n*v.surf.bspline* can produce raster (**raster_output**) OR vector\n**output** but NOT simultaneously. Note that topology is not built for\noutput point vector layer. If required, the topology can be built using\n*[v.build](v.build.md)*.\n\nIf output is a point vector layer and **sparse** is not specified, the\noutput vector layer will contain points at the same locations as\nobservation points in the input layer but the values of the output\npoints will be interpolated values. If a **sparse** point vector layer\nis specified, the output vector layer will contain points at the same\nlocations as the sparse vector layer points. The values will be those of\nthe interpolated raster surface at those points.\n\nA cross validation \"leave-one-out\" analysis is available to help to\ndetermine the optimal **lambda_i** value that produces an interpolation\nthat best fits the original observation data. The more points used for\ncross-validation, the longer the time needed for computation. Empirical\ntesting indicates a threshold of a maximum of 100 points is recommended.\nNote that cross validation can run very slowly if more than 100\nobservations are used. The cross-validation output reports *mean* and\n*rms* of the residuals from the true point value and the estimated from\nthe interpolation for a fixed series of **lambda_i** values. No vector\nnor raster output will be created when cross-validation is selected.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of the attribute column with values to be used for approximation",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "0.000001",
+          "description": "Error break criteria for iterative solver",
+          "name": "error",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Length of each spline step in the east-west direction",
+          "name": "ew_step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector point map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "0.01",
+          "description": "Tykhonov regularization parameter (affects smoothing)",
+          "name": "lambda_i",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Raster map to use for masking (applies to raster output only)",
+          "name": "mask",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "10000",
+          "description": "Maximum number of iteration used to solve the linear equation system",
+          "name": "maxit",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "300",
+          "description": "Maximum memory to be used (in MB)",
+          "name": "memory",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "bilinear",
+          "description": "Spline interpolation algorithm",
+          "name": "method",
+          "options": [
+            "bilinear",
+            "bicubic"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Length of each spline step in the north-south direction",
+          "name": "ns_step",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output raster map",
+          "name": "raster_output",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "cholesky",
+          "description": "The type of solver which should solve the symmetric linear equation system",
+          "name": "solver",
+          "options": [
+            "cholesky",
+            "cg"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of input vector map with sparse points",
+          "name": "sparse_input",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_surf_bspline(input,  layer=\"1\",  column=None,  sparse_input=None,  output=None,  raster_output=None,  mask=None,  ew_step=None,  ns_step=None,  method=\"bilinear\",  lambda_i=0.01,  solver=\"cholesky\",  maxit=10000,  error=0.000001,  memory=300,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.surf.bspline.md;xml:interface-description",
+      "token_estimate": 2041,
+      "tool": "v.surf.bspline"
+    }
+  ],
+  "omissions": [
+    "r.import: ALTERNATIVES",
+    "r.import: secondary EXAMPLES",
+    "v.surf.bspline: EXAMPLES",
+    "v.surf.bspline: DESCRIPTION (truncated)"
+  ],
+  "tokens": 7228,
+  "tool": null
+}

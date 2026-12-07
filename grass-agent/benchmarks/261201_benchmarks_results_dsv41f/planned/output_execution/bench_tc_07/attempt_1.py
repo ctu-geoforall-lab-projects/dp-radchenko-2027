@@ -1,0 +1,10 @@
+from grass.tools import Tools
+tools = Tools()
+
+import grass.script
+
+tools.v_import(input="boundary.shp", output="boundary_import")
+tools.v_buffer(input="boundary_import", output="bench_boundary_buffer", distance=50)
+with grass.script.RegionManager():
+    tools.g_region(raster="elevation")
+    tools.v_rast_stats(map="bench_boundary_buffer", raster="elevation", column_prefix="elev", method="average")

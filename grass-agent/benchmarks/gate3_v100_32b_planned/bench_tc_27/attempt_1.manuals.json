@@ -1,0 +1,122 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.fill.dir* filters and generates a depressionless elevation map and a\nflow direction map from a given raster elevation map. The method adopted\nto filter the elevation map and rectify it is based on the paper titled\n\"Extracting topographic structure from digital elevation model data for\ngeographic information system analysis\" by S.K. Jenson and J.O. Domingue\n(1988).\n\nThe procedure takes an elevation layer as input and initially fills all\nthe depressions with one pass across the layer. Next, the flow direction\nalgorithm tries to find a unique direction for each cell. If the\nwatershed program detects areas with pothholes, it delineates this area\nfrom the rest of the area and once again the depressions are filled\nusing the neighborhood technique used by the flow direction routine. The\nfinal output will be a depressionless elevation layer and a unique flow\ndirection layer.\n\nThis (D8) flow algorithm performs as follows: At each raster cell the\ncode determines the slope to each of the 8 surrounding cells and assigns\nthe flow direction to the highest slope out of the cell. If there is\nmore than one equal, non-zero slope then the code picks one direction\nbased on preferences that are hard-coded into the program. If the\nhighest slope is flat and in more than one direction then the code first\ntries to select an alternative based on flow directions in the adjacent\ncells. *r.fill.dir* iterates that process, effectively propagating flow\ndirections from areas where the directions are known into the area where\nthe flow direction cannot otherwise be resolved.\n\nThe **format** parameter is the type of format at which the user wishes\nto create the flow **direction** map. The flow direction map can be\nencoded in GRASS aspect format, ANSWERS (Beasley et.al, 1982), or\nAGNPS (Young et.al, 1985) format, so that it can be readily used as\ninput to other GRASS modules or the aforementioned hydrological\nmodels. The *grass* format gives the same category values as\n*[r.slope.aspect](r.slope.aspect.md)* gives for aspect, i.e. angles in\ndegrees counter-clockwise from east in 45 degree increments. The *agnps*\nformat gives category values from 1-8, with 1 facing north and\nincreasing values in the clockwise direction. The *answers* format gives\ncategory values from 0-360 degrees, with 0 (represented as 360) facing\neast and values increasing in the counter-clockwise direction at 45\ndegree increments. In all cases, NULL (no data) values are used for\ncells where direction cannot be determined.\n\nIn case of local problems, those unfilled areas can be stored\noptionally. Each unfilled area in this maps is numbered. The **-f** flag\ninstructs the program to fill single-cell pits but otherwise to just\nfind the undrained areas and exit. With the **-f** flag set the program\nwrites an elevation map with just single-cell pits filled, a direction\nmap with unresolved problems and a map of the undrained areas that were\nfound but not filled. This option was included because filling DEMs was\noften not the best way to solve a drainage problem. These options let\nthe user get a partially-fixed elevation map, identify the remaining\nproblems and fix the problems appropriately.\n\nIn some cases it may be necessary to run *r.fill.dir* repeatedly (using\noutput from one run as input to the next run) before all of problem\nareas are filled.\n\nThe resulting depressionless elevation raster map can further be\nprocessed to derive slopes and other attributes required by other\nhydrological models.\n\nAs any GRASS module, *r.fill.dir* respects the computational region\nsettings. Thus, the module can be used to generate a flow direction map\nfor any sub-area within the full raster map layer. Also, *r.fill.dir*\nwill take into account an active raster mask.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "r.fill.dir input=ansi.elev output=ansi.fill.elev direction=ansi.asp",
+        "# set computational region to elevation map\ng.region raster=elev_lid792_1m -p\n# generate depressionless DEM and related maps\nr.fill.dir input=elev_lid792_1m output=elev_lid792_1m_filled \\\n           direction=elev_lid792_1m_dir areas=elev_lid792_1m_error\n\n# generate elevation map of pixelwise differences to see obtained terrain alterations\nr.mapcalc \"elev_lid792_1m_diff = elev_lid792_1m_filled - elev_lid792_1m\"\nr.colors elev_lid792_1m_diff color=differences\n\n# assess univariate statistics of differences\nr.univar -e elev_lid792_1m_diff\n\n# vectorize filled areas (here all fills are of positive value, see r.univar output)\nr.mapcalc \"elev_lid792_1m_fill_area = if(elev_lid792_1m_diff > 0.0, 1, null() )\"\nr.to.vect input=elev_lid792_1m_fill_area output=elev_lid792_1m_fill_area type=area\n\n# generate shaded terrain for better visibility of results\nr.relief input=elev_lid792_1m_filled output=elev_lid792_1m_filled_shade\n\nd.mon wx0\nd.shade shade=elev_lid792_1m_filled_shade color=elev_lid792_1m_filled\nd.vect elev_lid792_1m_fill_area type=boundary color=red"
+      ],
+      "flags": [
+        "-f  Find unresolved areas only"
+      ],
+      "notes": "- The *r.fill.dir* module can be used not only to fill depression, but\n  also to detect water bodies or potential water bodies based on the\n  nature of the terrain and the digital elevation model used.\n- Not all depressions are errors in digital elevation models. In fact,\n  many are wetlands and as Jenkins and McCauley (2006) note careless use\n  of depression filling may lead to unintended consequences such as loss\n  of wetlands.\n- Although many hydrological algorithms require depression filling,\n  advanced algorithms such as those implemented in\n  *[r.watershed](r.watershed.md)* and *[r.sim.water](r.sim.water.md)* do\n  not require depressionless digital elevation model to work.\n- The flow direction map can be visualized with\n  *[d.rast.arrow](d.rast.arrow.md)*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output raster map of problem areas",
+          "name": "areas",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name for output flow direction map for depressionless elevation raster map",
+          "name": "direction",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "grass",
+          "description": "Aspect direction format",
+          "name": "format",
+          "options": [
+            "agnps",
+            "answers",
+            "grass"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input elevation raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output depressionless elevation raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_fill_dir(input,  output,  direction,  areas=None,  format=\"grass\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.fill.dir.md;xml:interface-description",
+      "token_estimate": 2053,
+      "tool": "r.fill.dir"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.water.outlet* generates a watershed basin from a drainage direction\nmap and a set of coordinates representing the outlet point of the watershed.\n\nInput drainage direction map indicates the \"aspect\" for each cell.\nMultiplying positive values by 45 will give the direction in degrees\nthat the surface runoff will travel from that cell. The value -1\nindicates that the cell is a depression area. Other negative values\nindicate that surface runoff is leaving the boundaries of the current\ngeographic region. The absolute value of these negative cells indicates\nthe direction of flow. This raster map is generated from\n*[r.watershed](r.watershed.md)*.\n\nOutput raster map values of one (1) indicate the watershed basin. Values\nof zero (0) are not in the watershed basin.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "In the context of this program, a watershed basin is the region upstream\nof an outlet point. Thus, if the user chooses an outlet point on a hill\nslope, the resulting map will be a thin sliver of land representing the\noverland slope uphill of the point.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Coordinates of outlet point",
+          "name": "coordinates",
+          "options": [],
+          "required": true,
+          "type": "east,north"
+        },
+        {
+          "default": null,
+          "description": "Name of input drainage direction map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": null,
+          "description": "Name for output watershed basin map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_water_outlet(input,  output,  coordinates,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.water.outlet.md;xml:interface-description",
+      "token_estimate": 463,
+      "tool": "r.water.outlet"
+    }
+  ],
+  "omissions": [],
+  "tokens": 2516,
+  "tool": null
+}

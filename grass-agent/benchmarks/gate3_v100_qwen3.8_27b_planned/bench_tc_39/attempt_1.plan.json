@@ -1,0 +1,30 @@
+{
+  "fallback": true,
+  "pipeline": "planned",
+  "plan": null,
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 2048,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1277,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.db.addcolumn",
+    "v.distance",
+    "v.net.distance",
+    "r.grow.distance",
+    "r.distance",
+    "v.db.univar",
+    "v.lrs.where",
+    "m.measure",
+    "v.neighbors",
+    "v.rast.stats",
+    "t.rast.univar",
+    "db.databases"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": false
+  }
+}

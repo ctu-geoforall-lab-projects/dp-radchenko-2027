@@ -1,0 +1,72 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Calculate flow direction and accumulation from elevation",
+        "output_types": [
+          "raster",
+          "raster"
+        ],
+        "outputs": [
+          "bench_accumulation",
+          "drainage_direction"
+        ],
+        "tool": "r.flow"
+      },
+      {
+        "constraints": [
+          "threshold=20"
+        ],
+        "id": 2,
+        "inputs": [
+          "bench_accumulation"
+        ],
+        "intent": "Extract stream cells where accumulation exceeds 20",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_streams_raster"
+        ],
+        "tool": "r.stream.extract"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 163,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 581,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.drain",
+    "v.extract",
+    "r.stream.extract",
+    "r.watershed",
+    "r.flow",
+    "v.rast.stats",
+    "r.fill.dir",
+    "r.terraflow",
+    "r.series.accumulate",
+    "v.vect.stats",
+    "r.water.outlet",
+    "r.slope.aspect"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

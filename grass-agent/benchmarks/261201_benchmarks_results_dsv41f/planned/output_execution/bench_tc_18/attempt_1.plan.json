@@ -1,0 +1,58 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The vector map geology contains a GEO_NAME attribute.",
+      "v.dissolve can dissolve adjacent/overlapping polygons by the GEO_NAME attribute."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "Use GEO_NAME as the dissolve attribute/key."
+        ],
+        "id": 1,
+        "inputs": [
+          "geology"
+        ],
+        "intent": "Dissolve adjacent geology polygons that share the same GEO_NAME attribute.",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_geology_dissolved"
+        ],
+        "tool": "v.dissolve"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 454,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 612,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.dissolve",
+    "r.to.vect",
+    "v.db.join",
+    "v.lidar.growing",
+    "v.neighbors",
+    "v.mkgrid",
+    "v.vol.rst",
+    "v.net.steiner",
+    "v.to.rast",
+    "v.to.rast3",
+    "v.to.lines",
+    "v.net.salesman"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

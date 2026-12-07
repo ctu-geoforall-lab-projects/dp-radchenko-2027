@@ -1,0 +1,167 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=1936909 (minimum 1)",
+          "expected": 1,
+          "observed": 1936909,
+          "output": "distill_subbasins_4k_rast",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_subbasins_4k_rast",
+          "tolerance": null
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=395 (minimum 1)",
+          "expected": 1,
+          "observed": 395,
+          "output": "distill_subbasins_4k_vect",
+          "passed": true,
+          "query": "v.info -t map=distill_subbasins_4k_vect",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "distill_subbasins_4k_vect",
+          "passed": true,
+          "query": "v.info -t map=distill_subbasins_4k_vect",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "acc66686e1178f311aaf6386dbad94456d4be7352a27ac5ebe35f3473c597b11",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "5e0c1ed6f859fa2b76be552e73704bb7ed14a8b48ddaff2ac9df969623f6694b",
+      "completion_tokens": 1268,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 20.5497938840017,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7328,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.univar: EXAMPLES",
+        "r.univar: DESCRIPTION (truncated)",
+        "r.watershed: EXAMPLES",
+        "r.watershed: DESCRIPTION (truncated)",
+        "r.watershed: NOTES (truncated)",
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_subbasins_4k_rast"
+        ],
+        "vector": [
+          "distill_subbasins_4k_vect"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7926,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.rast.stats",
+        "r.univar",
+        "r.watershed",
+        "r.to.vect",
+        "r.import"
+      ],
+      "seeded_layers": [
+        "basins",
+        "elevation"
+      ],
+      "seeded_matched_layers": [
+        "basins",
+        "elevation"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T19:58:17+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Compute watershed subbasins from the elevation raster on its native grid using a minimum basin threshold of 4000 cells as distill_subbasins_4k_rast, convert those raster basins into vector polygons named distill_subbasins_4k_vect, and populate zonal elevation statistics (minimum, maximum, and average with prefix elev) from the elevation raster into the attribute table of distill_subbasins_4k_vect.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_498",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

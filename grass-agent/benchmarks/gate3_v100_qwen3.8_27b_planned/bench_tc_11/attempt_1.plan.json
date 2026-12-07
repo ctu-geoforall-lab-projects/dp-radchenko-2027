@@ -1,0 +1,30 @@
+{
+  "fallback": true,
+  "pipeline": "planned",
+  "plan": null,
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 2048,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1301,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.import",
+    "v.buffer",
+    "v.extract",
+    "v.to.db",
+    "v.to.points",
+    "v.vect.stats",
+    "v.segment",
+    "v.lidar.growing",
+    "v.surf.rst",
+    "v.net.distance",
+    "v.neighbors",
+    "v.voronoi"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": false
+  }
+}

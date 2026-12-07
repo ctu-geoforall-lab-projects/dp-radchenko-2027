@@ -1,0 +1,11 @@
+- **q4_K_M/no-rag**: PERMANENT OK (7ee9b49d11264d94), WIND mutations 0, leaked scratch 0, cases 40/40
+- **q4_K_M/manual-kb**: PERMANENT OK (7ee9b49d11264d94), WIND mutations 0, leaked scratch 0, cases 40/40
+- **q4_K_M/planned**: PERMANENT OK (7ee9b49d11264d94), WIND mutations 0, leaked scratch 0, cases 40/40
+- **q4_K_M/autonomous**: PERMANENT OK (7ee9b49d11264d94), WIND mutations 0, leaked scratch 0, cases 40/40
+- **q4_K_M/seeded-autonomous**: PERMANENT OK (7ee9b49d11264d94), WIND mutations 0, leaked scratch 0, cases 40/40
+- **f16/autonomous**: PERMANENT OK (7ee9b49d11264d94), WIND mutations 0, leaked scratch 0, cases 40/40
+- **qwen3.5:9b/no-rag**: PERMANENT OK (7ee9b49d11264d94), WIND mutations 0, leaked scratch 0, cases 40/40
+- **qwen3.5:9b/manual-kb**: PERMANENT OK (7ee9b49d11264d94), WIND mutations 0, leaked scratch 0, cases 40/40
+- **qwen3.5:9b/planned**: PERMANENT OK (7ee9b49d11264d94), WIND mutations 2, leaked scratch 0, cases 40/40
+- **qwen3.5:9b/autonomous**: PERMANENT OK (7ee9b49d11264d94), WIND mutations 0, leaked scratch 0, cases 40/40
+- **qwen3.5:9b/seeded-autonomous**: PERMANENT OK (7ee9b49d11264d94), WIND mutations 0, leaked scratch 0, cases 40/40

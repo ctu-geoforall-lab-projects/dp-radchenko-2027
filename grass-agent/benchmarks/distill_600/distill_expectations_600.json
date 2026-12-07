@@ -1,0 +1,3304 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-12-01T15:40:24+00:00",
+  "generator": "scripts/generate_distill_prompts.py",
+  "grass_version": "",
+  "dataset": {},
+  "cases": {
+    "distill_tc_001": {
+      "outputs": {
+        "distill_hospitals_buffer_250m": {}
+      }
+    },
+    "distill_tc_002": {
+      "outputs": {
+        "distill_firestations_voronoi": {}
+      }
+    },
+    "distill_tc_003": {
+      "outputs": {
+        "distill_schools_hull": {}
+      }
+    },
+    "distill_tc_004": {
+      "outputs": {
+        "distill_zipcodes_lines": {}
+      }
+    },
+    "distill_tc_005": {
+      "outputs": {
+        "distill_census_centroids": {}
+      }
+    },
+    "distill_tc_006": {
+      "outputs": {
+        "distill_terrain_aspect_deg": {}
+      }
+    },
+    "distill_tc_007": {
+      "outputs": {
+        "distill_elev_relief_315": {}
+      }
+    },
+    "distill_tc_008": {
+      "outputs": {
+        "distill_landuse_clumps": {}
+      }
+    },
+    "distill_tc_009": {
+      "outputs": {
+        "distill_lakes_proximity": {}
+      }
+    },
+    "distill_tc_010": {
+      "outputs": {
+        "distill_dense_forest_imported": {}
+      }
+    },
+    "distill_tc_011": {
+      "outputs": {
+        "distill_topographic_wetness": {},
+        "distill_flow_accum_grid": {}
+      }
+    },
+    "distill_tc_012": {
+      "outputs": {
+        "distill_basins_polygons": {}
+      }
+    },
+    "distill_tc_013": {
+      "outputs": {
+        "distill_elev_bilinear_50m": {}
+      }
+    },
+    "distill_tc_014": {
+      "outputs": {
+        "distill_viewshed_638500_220500": {}
+      }
+    },
+    "distill_tc_015": {
+      "outputs": {
+        "distill_roadsmajor_grid": {}
+      }
+    },
+    "distill_tc_016": {
+      "outputs": {
+        "distill_zipcodes_elev_25m": {}
+      }
+    },
+    "distill_tc_017": {
+      "outputs": {
+        "distill_aligned_slope": {},
+        "distill_slope_three_classes": {}
+      }
+    },
+    "distill_tc_018": {
+      "outputs": {
+        "distill_streams_on_soils_grid": {},
+        "distill_streams_dist_grid": {}
+      }
+    },
+    "distill_tc_019": {
+      "outputs": {
+        "distill_railroads_with_len": {}
+      }
+    },
+    "distill_tc_020": {
+      "outputs": {
+        "distill_zipcodes_metrics": {}
+      }
+    },
+    "distill_tc_021": {
+      "outputs": {
+        "distill_fire_buf_500m": {}
+      }
+    },
+    "distill_tc_022": {
+      "outputs": {
+        "distill_elev_norm_float": {}
+      }
+    },
+    "distill_tc_023": {
+      "outputs": {
+        "distill_raw_slope_deg": {},
+        "distill_slope_elev_factor": {}
+      }
+    },
+    "distill_tc_024": {
+      "outputs": {
+        "distill_elev_min_3x3": {},
+        "distill_elev_max_3x3": {},
+        "distill_relative_relief_ratio": {}
+      }
+    },
+    "distill_tc_025": {
+      "outputs": {
+        "distill_landuse_grouped": {},
+        "distill_landuse_grouped_polys": {}
+      }
+    },
+    "distill_tc_026": {
+      "outputs": {
+        "distill_geology_reclassed": {},
+        "distill_geology_clumped_zones": {}
+      }
+    },
+    "distill_tc_027": {
+      "outputs": {
+        "distill_elev_zones_3": {},
+        "distill_zone_mean_shade": {}
+      }
+    },
+    "distill_tc_028": {
+      "outputs": {
+        "distill_roadsmajor_buf150": {},
+        "distill_road_geology_intersect": {}
+      }
+    },
+    "distill_tc_029": {
+      "outputs": {
+        "distill_census_with_streams": {},
+        "distill_census_streams_dissolved": {}
+      }
+    },
+    "distill_tc_030": {
+      "outputs": {
+        "distill_hospitals_to_streams": {},
+        "distill_streams_with_sinuosity": {}
+      }
+    },
+    "distill_tc_031": {
+      "outputs": {
+        "distill_elev_zscore_masked": {}
+      }
+    },
+    "distill_tc_032": {
+      "outputs": {
+        "distill_slope_for_recode": {},
+        "distill_slope_risk_tiers": {},
+        "distill_slope_risk_above_100m": {}
+      }
+    },
+    "distill_tc_033": {
+      "outputs": {
+        "distill_streams_buf_100m": {},
+        "distill_zipcodes_no_riparian": {}
+      }
+    },
+    "distill_tc_034": {
+      "outputs": {
+        "distill_schools_buf_200m": {}
+      }
+    },
+    "distill_tc_035": {
+      "outputs": {
+        "distill_hospitals_delaunay": {}
+      }
+    },
+    "distill_tc_036": {
+      "outputs": {
+        "distill_firestations_hull": {}
+      }
+    },
+    "distill_tc_037": {
+      "outputs": {
+        "distill_elev_contours_10m": {}
+      }
+    },
+    "distill_tc_038": {
+      "outputs": {
+        "distill_elev_prof_curv": {}
+      }
+    },
+    "distill_tc_039": {
+      "outputs": {
+        "distill_elev_median_5x5": {}
+      }
+    },
+    "distill_tc_040": {
+      "outputs": {
+        "distill_soils_clumped": {}
+      }
+    },
+    "distill_tc_041": {
+      "outputs": {
+        "distill_lakes_grown_3c": {}
+      }
+    },
+    "distill_tc_042": {
+      "outputs": {
+        "distill_basins_mean_elev": {}
+      }
+    },
+    "distill_tc_043": {
+      "outputs": {
+        "distill_geology_with_schools": {}
+      }
+    },
+    "distill_tc_044": {
+      "outputs": {
+        "distill_streets_in_zipcodes": {}
+      }
+    },
+    "distill_tc_045": {
+      "outputs": {
+        "distill_geology_dissolved_name": {}
+      }
+    },
+    "distill_tc_046": {
+      "outputs": {
+        "distill_region_centroid_pts": {}
+      }
+    },
+    "distill_tc_047": {
+      "outputs": {
+        "distill_lakes_vector_areas": {}
+      }
+    },
+    "distill_tc_048": {
+      "outputs": {
+        "distill_shade_cubic_60m": {}
+      }
+    },
+    "distill_tc_049": {
+      "outputs": {
+        "distill_railroads_grid": {},
+        "distill_railroads_dist_m": {}
+      }
+    },
+    "distill_tc_050": {
+      "outputs": {
+        "distill_lakes_grid_aspect": {},
+        "distill_lakes_grid_elev_avg": {}
+      }
+    },
+    "distill_tc_051": {
+      "outputs": {
+        "distill_state_grid_500m": {},
+        "distill_state_elev_median_500m": {}
+      }
+    },
+    "distill_tc_052": {
+      "outputs": {
+        "distill_firestations_on_geol": {},
+        "distill_firestations_expanded_5c": {}
+      }
+    },
+    "distill_tc_053": {
+      "outputs": {
+        "distill_streets_with_len": {}
+      }
+    },
+    "distill_tc_054": {
+      "outputs": {
+        "distill_geology_area_stats": {}
+      }
+    },
+    "distill_tc_055": {
+      "outputs": {
+        "distill_schools_coords": {}
+      }
+    },
+    "distill_tc_056": {
+      "outputs": {
+        "distill_elev_mean_7x7": {},
+        "distill_tpi_scaled_float": {}
+      }
+    },
+    "distill_tc_057": {
+      "outputs": {
+        "distill_elev_slope_deg": {},
+        "distill_elev_aspect_deg": {},
+        "distill_northness_index": {}
+      }
+    },
+    "distill_tc_058": {
+      "outputs": {
+        "distill_elev_feet_float": {},
+        "distill_elev_feet_stddev": {}
+      }
+    },
+    "distill_tc_059": {
+      "outputs": {
+        "distill_basins_reclass_two": {},
+        "distill_basins_two_polys": {}
+      }
+    },
+    "distill_tc_060": {
+      "outputs": {
+        "distill_soils_three_tiers": {},
+        "distill_soils_tier_mean_elev": {}
+      }
+    },
+    "distill_tc_061": {
+      "outputs": {
+        "distill_shade_classes": {},
+        "distill_shade_clumps": {}
+      }
+    },
+    "distill_tc_062": {
+      "outputs": {
+        "distill_hospitals_buf_300m": {},
+        "distill_streets_near_hospitals": {}
+      }
+    },
+    "distill_tc_063": {
+      "outputs": {
+        "distill_schools_voronoi": {},
+        "distill_schools_zipcode_zones": {}
+      }
+    },
+    "distill_tc_064": {
+      "outputs": {
+        "distill_fire_to_roads": {},
+        "distill_roads_with_azimuth": {}
+      }
+    },
+    "distill_tc_065": {
+      "outputs": {
+        "distill_elev_min_5x5": {},
+        "distill_elev_max_5x5": {},
+        "distill_local_height_norm": {}
+      }
+    },
+    "distill_tc_066": {
+      "outputs": {
+        "distill_aspect_deg_raw": {},
+        "distill_aspect_cardinal": {},
+        "distill_aspect_cardinal_smooth": {}
+      }
+    },
+    "distill_tc_067": {
+      "outputs": {
+        "distill_railroads_buf_75m": {},
+        "distill_census_minus_rail": {}
+      }
+    },
+    "distill_tc_068": {
+      "outputs": {
+        "distill_census_on_major_roads": {}
+      }
+    },
+    "distill_tc_069": {
+      "outputs": {
+        "distill_poi_buffer_400m": {}
+      }
+    },
+    "distill_tc_070": {
+      "outputs": {
+        "distill_geonames_convex_hull": {}
+      }
+    },
+    "distill_tc_071": {
+      "outputs": {
+        "distill_elev_pts_delaunay": {}
+      }
+    },
+    "distill_tc_072": {
+      "outputs": {
+        "distill_poi_voronoi_polys": {}
+      }
+    },
+    "distill_tc_073": {
+      "outputs": {
+        "distill_elev_tangential_curv": {}
+      }
+    },
+    "distill_tc_074": {
+      "outputs": {
+        "distill_viewshed_635000_225000": {}
+      }
+    },
+    "distill_tc_075": {
+      "outputs": {
+        "distill_elev_contours_15m": {}
+      }
+    },
+    "distill_tc_076": {
+      "outputs": {
+        "distill_elev_range_9x9": {}
+      }
+    },
+    "distill_tc_077": {
+      "outputs": {
+        "distill_basins_clumped_patches": {}
+      }
+    },
+    "distill_tc_078": {
+      "outputs": {
+        "distill_soils_vector_polys": {}
+      }
+    },
+    "distill_tc_079": {
+      "outputs": {
+        "distill_zipcodes_touching_geol": {}
+      }
+    },
+    "distill_tc_080": {
+      "outputs": {
+        "distill_zipcodes_dissolved_by_name": {}
+      }
+    },
+    "distill_tc_081": {
+      "outputs": {
+        "distill_state_boundary_lines": {}
+      }
+    },
+    "distill_tc_082": {
+      "outputs": {
+        "distill_landuse_basins_cross": {}
+      }
+    },
+    "distill_tc_083": {
+      "outputs": {
+        "distill_streams_soils_rast": {},
+        "distill_streams_soils_dist": {}
+      }
+    },
+    "distill_tc_084": {
+      "outputs": {
+        "distill_region_elev_250m": {},
+        "distill_region_slope_250m": {}
+      }
+    },
+    "distill_tc_085": {
+      "outputs": {
+        "distill_zipcodes_landuse_grid": {},
+        "distill_zipcodes_mean_elev_rast": {}
+      }
+    },
+    "distill_tc_086": {
+      "outputs": {
+        "distill_hospitals_geol_grid": {},
+        "distill_hospitals_expanded_4c": {}
+      }
+    },
+    "distill_tc_087": {
+      "outputs": {
+        "distill_region_perim_stats": {}
+      }
+    },
+    "distill_tc_088": {
+      "outputs": {
+        "distill_roadsmajor_metrics": {}
+      }
+    },
+    "distill_tc_089": {
+      "outputs": {
+        "distill_hospitals_xy_elev": {}
+      }
+    },
+    "distill_tc_090": {
+      "outputs": {
+        "distill_census_fractal": {}
+      }
+    },
+    "distill_tc_091": {
+      "outputs": {
+        "distill_slope_deg_base": {},
+        "distill_slope_sine_float": {}
+      }
+    },
+    "distill_tc_092": {
+      "outputs": {
+        "distill_elev_mean_5x5": {},
+        "distill_elev_sd_5x5": {},
+        "distill_elev_cv_5x5": {}
+      }
+    },
+    "distill_tc_093": {
+      "outputs": {
+        "distill_aspect_for_eastness": {},
+        "distill_eastness_float": {}
+      }
+    },
+    "distill_tc_094": {
+      "outputs": {
+        "distill_landuse_two_groups": {},
+        "distill_landuse_two_group_polys": {}
+      }
+    },
+    "distill_tc_095": {
+      "outputs": {
+        "distill_geology_three_classes": {},
+        "distill_geology_three_clumps": {}
+      }
+    },
+    "distill_tc_096": {
+      "outputs": {
+        "distill_elev_four_bands": {},
+        "distill_elev_band_mean_shade": {}
+      }
+    },
+    "distill_tc_097": {
+      "outputs": {
+        "distill_fire_buf_250m": {},
+        "distill_streets_near_firestations": {}
+      }
+    },
+    "distill_tc_098": {
+      "outputs": {
+        "distill_zipcodes_with_fire": {}
+      }
+    },
+    "distill_tc_099": {
+      "outputs": {
+        "distill_lakes_aligned_slope": {},
+        "distill_lakes_only_slope": {}
+      }
+    },
+    "distill_tc_100": {
+      "outputs": {
+        "distill_schools_to_hospitals": {}
+      }
+    },
+    "distill_tc_101": {
+      "outputs": {
+        "distill_elev_3x3_min": {},
+        "distill_elev_3x3_max": {},
+        "distill_elev_3x3_norm_safe": {}
+      }
+    },
+    "distill_tc_102": {
+      "outputs": {
+        "distill_slope_continuous_deg": {},
+        "distill_slope_hazard_four": {},
+        "distill_slope_hazard_mode3x3": {}
+      }
+    },
+    "distill_tc_103": {
+      "outputs": {
+        "distill_soils_two_zones": {},
+        "distill_soils_two_zone_polys": {}
+      }
+    },
+    "distill_tc_104": {
+      "outputs": {
+        "distill_roadsmajor_buf_120m": {},
+        "distill_zipcodes_minus_roads": {}
+      }
+    },
+    "distill_tc_105": {
+      "outputs": {
+        "distill_hospitals_ring_180m": {}
+      }
+    },
+    "distill_tc_106": {
+      "outputs": {
+        "distill_elev_pts_voronoi_areas": {}
+      }
+    },
+    "distill_tc_107": {
+      "outputs": {
+        "distill_geonames_delaunay_mesh": {}
+      }
+    },
+    "distill_tc_108": {
+      "outputs": {
+        "distill_poi_convex_enclosure": {}
+      }
+    },
+    "distill_tc_109": {
+      "outputs": {
+        "distill_elev_slope_pct": {}
+      }
+    },
+    "distill_tc_110": {
+      "outputs": {
+        "distill_elev_median_7x7": {}
+      }
+    },
+    "distill_tc_111": {
+      "outputs": {
+        "distill_viewshed_640000_222000": {}
+      }
+    },
+    "distill_tc_112": {
+      "outputs": {
+        "distill_basins_vector_polygons": {}
+      }
+    },
+    "distill_tc_113": {
+      "outputs": {
+        "distill_soils_landuse_cross": {}
+      }
+    },
+    "distill_tc_114": {
+      "outputs": {
+        "distill_basins_three_groups": {}
+      }
+    },
+    "distill_tc_115": {
+      "outputs": {
+        "distill_shade_three_bands": {}
+      }
+    },
+    "distill_tc_116": {
+      "outputs": {
+        "distill_state_elev_cubic_1km": {},
+        "distill_state_slope_1km": {}
+      }
+    },
+    "distill_tc_117": {
+      "outputs": {
+        "distill_schools_geol_grid": {},
+        "distill_schools_expanded_3c": {}
+      }
+    },
+    "distill_tc_118": {
+      "outputs": {
+        "distill_census_soils_grid": {},
+        "distill_census_mean_elev_rast": {}
+      }
+    },
+    "distill_tc_119": {
+      "outputs": {
+        "distill_streams_len_metrics": {}
+      }
+    },
+    "distill_tc_120": {
+      "outputs": {
+        "distill_firestations_xy_shade": {}
+      }
+    },
+    "distill_tc_121": {
+      "outputs": {
+        "distill_railroads_azimuth_len": {}
+      }
+    },
+    "distill_tc_122": {
+      "outputs": {
+        "distill_slope_for_tan": {},
+        "distill_slope_tan_float": {}
+      }
+    },
+    "distill_tc_123": {
+      "outputs": {
+        "distill_landuse_two_tiers": {},
+        "distill_landuse_tier_polys": {}
+      }
+    },
+    "distill_tc_124": {
+      "outputs": {
+        "distill_soils_hundred_classes": {},
+        "distill_soils_hundred_clumps": {}
+      }
+    },
+    "distill_tc_125": {
+      "outputs": {
+        "distill_schools_ring_200m": {},
+        "distill_streets_near_schools": {}
+      }
+    },
+    "distill_tc_126": {
+      "outputs": {
+        "distill_census_with_schools": {}
+      }
+    },
+    "distill_tc_127": {
+      "outputs": {
+        "distill_lakes_grid_aspect_deg": {},
+        "distill_lakes_masked_aspect": {}
+      }
+    },
+    "distill_tc_128": {
+      "outputs": {
+        "distill_elev_5x5_min": {},
+        "distill_elev_5x5_max": {},
+        "distill_elev_5x5_norm_float": {}
+      }
+    },
+    "distill_tc_129": {
+      "outputs": {
+        "distill_slope_deg_raw": {},
+        "distill_slope_steepness_three": {},
+        "distill_slope_steepness_mode3x3": {}
+      }
+    },
+    "distill_tc_130": {
+      "outputs": {
+        "distill_geology_two_zones": {},
+        "distill_geology_zone_mean_elev": {}
+      }
+    },
+    "distill_tc_131": {
+      "outputs": {
+        "distill_streams_buf_90m": {},
+        "distill_census_no_riparian": {}
+      }
+    },
+    "distill_tc_132": {
+      "outputs": {
+        "distill_firestations_buf150m": {}
+      }
+    },
+    "distill_tc_133": {
+      "outputs": {
+        "distill_firestations_voronoi_zones": {}
+      }
+    },
+    "distill_tc_134": {
+      "outputs": {
+        "distill_firestations_delaunay_net": {}
+      }
+    },
+    "distill_tc_135": {
+      "outputs": {
+        "distill_firestations_convex_hull": {}
+      }
+    },
+    "distill_tc_136": {
+      "outputs": {
+        "distill_lakes_buffered_5cells": {}
+      }
+    },
+    "distill_tc_137": {
+      "outputs": {
+        "distill_geology_rast_to_polys": {}
+      }
+    },
+    "distill_tc_138": {
+      "outputs": {
+        "distill_geology_basins_cross": {}
+      }
+    },
+    "distill_tc_139": {
+      "outputs": {
+        "distill_basins_mean_elev_rast": {}
+      }
+    },
+    "distill_tc_140": {
+      "outputs": {
+        "distill_census_boundary_lines": {}
+      }
+    },
+    "distill_tc_141": {
+      "outputs": {
+        "distill_zipcodes_centroid_points": {}
+      }
+    },
+    "distill_tc_142": {
+      "outputs": {
+        "distill_zipcodes_on_soils_grid": {},
+        "distill_zipcodes_soils_mean_elev": {}
+      }
+    },
+    "distill_tc_143": {
+      "outputs": {
+        "distill_hospitals_on_geol_rast": {},
+        "distill_hospitals_geol_dist_m": {}
+      }
+    },
+    "distill_tc_144": {
+      "outputs": {
+        "distill_roadsmajor_len_sin": {}
+      }
+    },
+    "distill_tc_145": {
+      "outputs": {
+        "distill_census_area_perim": {}
+      }
+    },
+    "distill_tc_146": {
+      "outputs": {
+        "distill_schools_xy_landuse": {}
+      }
+    },
+    "distill_tc_147": {
+      "outputs": {
+        "distill_elev_mean_9x9": {},
+        "distill_elev_sd_9x9": {},
+        "distill_elev_zscore_9x9": {}
+      }
+    },
+    "distill_tc_148": {
+      "outputs": {
+        "distill_slope_deg_for_norm": {},
+        "distill_slope_elev_pct_ratio": {}
+      }
+    },
+    "distill_tc_149": {
+      "outputs": {
+        "distill_landuse_three_bins": {},
+        "distill_landuse_three_bin_polys": {}
+      }
+    },
+    "distill_tc_150": {
+      "outputs": {
+        "distill_basins_three_macro": {},
+        "distill_basins_macro_mode3x3": {}
+      }
+    },
+    "distill_tc_151": {
+      "outputs": {
+        "distill_elev_three_zones": {},
+        "distill_elev_zone_clumps": {}
+      }
+    },
+    "distill_tc_152": {
+      "outputs": {
+        "distill_hospitals_buf250m_zone": {},
+        "distill_streets_within_hosp250m": {}
+      }
+    },
+    "distill_tc_153": {
+      "outputs": {
+        "distill_lakes_grid_slope_pct": {},
+        "distill_lakes_masked_slope_pct": {}
+      }
+    },
+    "distill_tc_154": {
+      "outputs": {
+        "distill_zipcodes_compact_fd": {}
+      }
+    },
+    "distill_tc_155": {
+      "outputs": {
+        "distill_slope_deg_continuous": {},
+        "distill_elev_weighted_cos_slope": {}
+      }
+    },
+    "distill_tc_156": {
+      "outputs": {
+        "distill_soils_two_valid_classes": {},
+        "distill_soils_valid_class_polys": {}
+      }
+    },
+    "distill_tc_157": {
+      "outputs": {
+        "distill_roadsmajor_corridor_100m": {},
+        "distill_zipcodes_no_major_roads": {}
+      }
+    },
+    "distill_tc_158": {
+      "outputs": {
+        "distill_hospitals_buffer_300m": {}
+      }
+    },
+    "distill_tc_159": {
+      "outputs": {
+        "distill_hospitals_voronoi_cells": {}
+      }
+    },
+    "distill_tc_160": {
+      "outputs": {
+        "distill_census_intersecting_streams": {}
+      }
+    },
+    "distill_tc_161": {
+      "outputs": {
+        "distill_landuse_max_elev_rast": {}
+      }
+    },
+    "distill_tc_162": {
+      "outputs": {
+        "distill_elev_natural_log_float": {}
+      }
+    },
+    "distill_tc_163": {
+      "outputs": {
+        "distill_landuse_hundred_tiers": {}
+      }
+    },
+    "distill_tc_164": {
+      "outputs": {
+        "distill_railroads_in_region": {}
+      }
+    },
+    "distill_tc_165": {
+      "outputs": {
+        "distill_firestations_cat_rast": {},
+        "distill_firestations_proximity_m": {}
+      }
+    },
+    "distill_tc_166": {
+      "outputs": {
+        "distill_slope_deg_for_power": {},
+        "distill_stream_power_proxy_float": {}
+      }
+    },
+    "distill_tc_167": {
+      "outputs": {
+        "distill_geology_three_groups": {},
+        "distill_geology_three_group_polys": {}
+      }
+    },
+    "distill_tc_168": {
+      "outputs": {
+        "distill_basins_two_valid_tiers": {},
+        "distill_basins_tier_mean_elev": {}
+      }
+    },
+    "distill_tc_169": {
+      "outputs": {
+        "distill_slope_deg_for_classes": {},
+        "distill_slope_four_steepness_bins": {}
+      }
+    },
+    "distill_tc_170": {
+      "outputs": {
+        "distill_firestations_buf_200m": {},
+        "distill_streets_within_fire200m": {}
+      }
+    },
+    "distill_tc_171": {
+      "outputs": {
+        "distill_streams_riparian_75m": {},
+        "distill_zipcodes_riparian_zones": {}
+      }
+    },
+    "distill_tc_172": {
+      "outputs": {
+        "distill_railroads_corridor_150m": {},
+        "distill_census_minus_rail150m": {}
+      }
+    },
+    "distill_tc_173": {
+      "outputs": {
+        "distill_streams_len_azimuth": {}
+      }
+    },
+    "distill_tc_174": {
+      "outputs": {
+        "distill_geology_area_compact": {}
+      }
+    },
+    "distill_tc_175": {
+      "outputs": {
+        "distill_zipcodes_elev_zonal": {}
+      }
+    },
+    "distill_tc_176": {
+      "outputs": {
+        "distill_region_elev_bilinear_100m": {},
+        "distill_region_elev_norm_100m": {}
+      }
+    },
+    "distill_tc_177": {
+      "outputs": {
+        "distill_geology_on_soils_grid": {},
+        "distill_geology_soils_cross_grid": {}
+      }
+    },
+    "distill_tc_178": {
+      "outputs": {
+        "distill_census_perimeter_fd": {}
+      }
+    },
+    "distill_tc_179": {
+      "outputs": {
+        "distill_soils_three_masked_tiers": {},
+        "distill_soils_tiers_mode3x3": {}
+      }
+    },
+    "distill_tc_180": {
+      "outputs": {
+        "distill_streams_buf_120m_zone": {},
+        "distill_roadsmajor_buf_120m_zone": {},
+        "distill_stream_road_conflict_polys": {}
+      }
+    },
+    "distill_tc_181": {
+      "outputs": {
+        "distill_slope_deg_for_mask": {},
+        "distill_high_steep_sine_index": {}
+      }
+    },
+    "distill_tc_182": {
+      "outputs": {
+        "distill_elev_pts_delaunay_mesh": {}
+      }
+    },
+    "distill_tc_183": {
+      "outputs": {
+        "distill_landuse_contiguous_clumps": {}
+      }
+    },
+    "distill_tc_184": {
+      "outputs": {
+        "distill_lakes_vector_polygons": {}
+      }
+    },
+    "distill_tc_185": {
+      "outputs": {
+        "distill_viewshed_from_642k_224k": {}
+      }
+    },
+    "distill_tc_186": {
+      "outputs": {
+        "distill_lakes_grown_50m": {}
+      }
+    },
+    "distill_tc_187": {
+      "outputs": {
+        "distill_basins_landuse_cross_grid": {}
+      }
+    },
+    "distill_tc_188": {
+      "outputs": {
+        "distill_elev_rescaled_1_to_255": {}
+      }
+    },
+    "distill_tc_189": {
+      "outputs": {
+        "distill_elev_sqrt_scaled_float": {}
+      }
+    },
+    "distill_tc_190": {
+      "outputs": {
+        "distill_elev_shade_norm_index_float": {}
+      }
+    },
+    "distill_tc_191": {
+      "outputs": {
+        "distill_soils_three_hundred_bins": {}
+      }
+    },
+    "distill_tc_192": {
+      "outputs": {
+        "distill_basins_median_elev_grid": {}
+      }
+    },
+    "distill_tc_193": {
+      "outputs": {
+        "distill_hospitals_zone_250m": {},
+        "distill_schools_near_hospitals_250m": {}
+      }
+    },
+    "distill_tc_194": {
+      "outputs": {
+        "distill_roadsmajor_corridor_80m": {},
+        "distill_census_in_road_corridor_80m": {}
+      }
+    },
+    "distill_tc_195": {
+      "outputs": {
+        "distill_aspect_deg_surface": {},
+        "distill_aspect_northness_float": {}
+      }
+    },
+    "distill_tc_196": {
+      "outputs": {
+        "distill_slope_deg_for_ratio": {},
+        "distill_slope_elev_ratio_float": {}
+      }
+    },
+    "distill_tc_197": {
+      "outputs": {
+        "distill_firestations_with_terrain": {}
+      }
+    },
+    "distill_tc_198": {
+      "outputs": {
+        "distill_streams_on_soils_mask": {},
+        "distill_streams_dist_on_soils": {}
+      }
+    },
+    "distill_tc_199": {
+      "outputs": {
+        "distill_lakes_as_polys": {},
+        "distill_lakes_shore_buffer_100m": {}
+      }
+    },
+    "distill_tc_200": {
+      "outputs": {
+        "distill_schools_dist_to_fire": {}
+      }
+    },
+    "distill_tc_201": {
+      "outputs": {
+        "distill_zipcodes_with_railroads": {},
+        "distill_zipcodes_rail_boundaries": {}
+      }
+    },
+    "distill_tc_202": {
+      "outputs": {
+        "distill_state_elev_bicubic_500m": {},
+        "distill_state_elev_zscore_500m_float": {}
+      }
+    },
+    "distill_tc_203": {
+      "outputs": {
+        "distill_geology_two_tiers_null": {},
+        "distill_geology_tiers_mode3x3": {},
+        "distill_geology_tier_polygons": {}
+      }
+    },
+    "distill_tc_204": {
+      "outputs": {
+        "distill_railroads_geom_stats": {}
+      }
+    },
+    "distill_tc_205": {
+      "outputs": {
+        "distill_streams_corridor_100m": {},
+        "distill_streets_corridor_100m": {},
+        "distill_stream_street_overlap_100m": {}
+      }
+    },
+    "distill_tc_206": {
+      "outputs": {
+        "distill_slope_deg_for_mask_calc": {},
+        "distill_elev_slope_sine_masked_float": {}
+      }
+    },
+    "distill_tc_207": {
+      "outputs": {
+        "distill_census_shade_zonal_poly": {}
+      }
+    },
+    "distill_tc_208": {
+      "outputs": {
+        "distill_firestations_buf_150m": {}
+      }
+    },
+    "distill_tc_209": {
+      "outputs": {
+        "distill_streets_clipped_to_zip": {}
+      }
+    },
+    "distill_tc_210": {
+      "outputs": {
+        "distill_census_touching_streams": {}
+      }
+    },
+    "distill_tc_211": {
+      "outputs": {
+        "distill_geology_czfg_polys": {}
+      }
+    },
+    "distill_tc_212": {
+      "outputs": {
+        "distill_geology_dissolved_by_name": {}
+      }
+    },
+    "distill_tc_213": {
+      "outputs": {
+        "distill_firestations_voronoi_areas": {}
+      }
+    },
+    "distill_tc_214": {
+      "outputs": {
+        "distill_elev_points_delaunay_net": {}
+      }
+    },
+    "distill_tc_215": {
+      "outputs": {
+        "distill_census_centroid_pts": {}
+      }
+    },
+    "distill_tc_216": {
+      "outputs": {
+        "distill_basins_vector_areas": {}
+      }
+    },
+    "distill_tc_217": {
+      "outputs": {
+        "distill_lakes_proximity_m": {}
+      }
+    },
+    "distill_tc_218": {
+      "outputs": {
+        "distill_lakes_distance_rings": {}
+      }
+    },
+    "distill_tc_219": {
+      "outputs": {
+        "distill_elev_filled_dem": {},
+        "distill_elev_flow_dir": {}
+      }
+    },
+    "distill_tc_220": {
+      "outputs": {
+        "distill_dense_forest_raw": {},
+        "distill_dense_forest_buf_60m": {}
+      }
+    },
+    "distill_tc_221": {
+      "outputs": {
+        "distill_slope_deg_for_streams": {},
+        "distill_firestations_with_slope": {}
+      }
+    },
+    "distill_tc_222": {
+      "outputs": {
+        "distill_region_border_lines": {},
+        "distill_region_border_corridor_200m": {}
+      }
+    },
+    "distill_tc_223": {
+      "outputs": {
+        "distill_roadsmajor_binary_rast": {},
+        "distill_roadsmajor_dist_m": {}
+      }
+    },
+    "distill_tc_224": {
+      "outputs": {
+        "distill_slope_for_zonal_zip": {},
+        "distill_zipcodes_slope_stats": {}
+      }
+    },
+    "distill_tc_225": {
+      "outputs": {
+        "distill_railroads_buf_120m": {},
+        "distill_zipcodes_minus_rail_120m": {}
+      }
+    },
+    "distill_tc_226": {
+      "outputs": {
+        "distill_elev_median3x3": {},
+        "distill_elev_smooth_contours_15m": {}
+      }
+    },
+    "distill_tc_227": {
+      "outputs": {
+        "distill_hospitals_to_nearest_road": {}
+      }
+    },
+    "distill_tc_228": {
+      "outputs": {
+        "distill_census_with_firestations": {},
+        "distill_census_fire_centroids": {}
+      }
+    },
+    "distill_tc_229": {
+      "outputs": {
+        "distill_zipcodes_elev_bilinear_25m": {},
+        "distill_zipcodes_elev_norm_25m": {}
+      }
+    },
+    "distill_tc_230": {
+      "outputs": {
+        "distill_slope_deg_for_reclass": {},
+        "distill_slope_three_int_tiers": {}
+      }
+    },
+    "distill_tc_231": {
+      "outputs": {
+        "distill_elev_shade_safe_ratio": {}
+      }
+    },
+    "distill_tc_232": {
+      "outputs": {
+        "distill_streams_buf_80m_corridor": {},
+        "distill_roadsmajor_buf_80m_corridor": {},
+        "distill_stream_roadmajor_overlap_80m": {}
+      }
+    },
+    "distill_tc_233": {
+      "outputs": {
+        "distill_zipcodes_elev_zonal_table": {}
+      }
+    },
+    "distill_tc_234": {
+      "outputs": {
+        "distill_hillshade_az315_alt40": {}
+      }
+    },
+    "distill_tc_235": {
+      "outputs": {
+        "distill_elev_contours_20m": {}
+      }
+    },
+    "distill_tc_236": {
+      "outputs": {
+        "distill_landuse_diag_clumps": {}
+      }
+    },
+    "distill_tc_237": {
+      "outputs": {
+        "distill_viewshed_636k_221k": {}
+      }
+    },
+    "distill_tc_238": {
+      "outputs": {
+        "distill_basins_mean_shade": {}
+      }
+    },
+    "distill_tc_239": {
+      "outputs": {
+        "distill_geology_crossed_by_rail": {}
+      }
+    },
+    "distill_tc_240": {
+      "outputs": {
+        "distill_hospitals_convex_hull": {}
+      }
+    },
+    "distill_tc_241": {
+      "outputs": {
+        "distill_landuse_smooth_polys": {}
+      }
+    },
+    "distill_tc_242": {
+      "outputs": {
+        "distill_emergency_combined_pts": {}
+      }
+    },
+    "distill_tc_243": {
+      "outputs": {
+        "distill_streams_rast_10m": {},
+        "distill_streams_euclid_dist": {}
+      }
+    },
+    "distill_tc_244": {
+      "outputs": {
+        "distill_slope_deg_for_high_elev": {},
+        "distill_steep_high_elev_mask": {}
+      }
+    },
+    "distill_tc_245": {
+      "outputs": {
+        "distill_elev_rst_30m": {},
+        "distill_elev_rst_slope_30m": {}
+      }
+    },
+    "distill_tc_246": {
+      "outputs": {
+        "distill_fire_buf_100m": {},
+        "distill_streets_in_fire_buf100m": {}
+      }
+    },
+    "distill_tc_247": {
+      "outputs": {
+        "distill_census_pop_over50": {},
+        "distill_census_pop_over50_pts": {}
+      }
+    },
+    "distill_tc_248": {
+      "outputs": {
+        "distill_schools_with_elev": {}
+      }
+    },
+    "distill_tc_249": {
+      "outputs": {
+        "distill_lakes_vect_polys": {},
+        "distill_lakes_buf_100m_polys": {}
+      }
+    },
+    "distill_tc_250": {
+      "outputs": {
+        "distill_elev_cost_from_hosp": {},
+        "distill_hosp_drain_rast": {},
+        "distill_hosp_drain_line": {}
+      }
+    },
+    "distill_tc_251": {
+      "outputs": {
+        "distill_geology_two_classes": {},
+        "distill_geology_two_class_clumps": {}
+      }
+    },
+    "distill_tc_252": {
+      "outputs": {
+        "distill_elev_in_soil_53513": {}
+      }
+    },
+    "distill_tc_253": {
+      "outputs": {
+        "distill_zipcodes_border_lines": {},
+        "distill_zipcodes_border_buf40m": {}
+      }
+    },
+    "distill_tc_254": {
+      "outputs": {
+        "distill_state_elev_bilinear_1km": {}
+      }
+    },
+    "distill_tc_255": {
+      "outputs": {
+        "distill_slope_deg_for_4bins": {},
+        "distill_slope_4bins_coded": {}
+      }
+    },
+    "distill_tc_256": {
+      "outputs": {
+        "distill_roadsmajor_buf_60m": {},
+        "distill_railroads_buf_60m": {},
+        "distill_road_rail_overlap_60m": {}
+      }
+    },
+    "distill_tc_257": {
+      "outputs": {
+        "distill_census_shade_zonal": {}
+      }
+    },
+    "distill_tc_258": {
+      "outputs": {
+        "distill_lakes_ring_buffers": {}
+      }
+    },
+    "distill_tc_259": {
+      "outputs": {
+        "distill_basins_landuse_combo": {}
+      }
+    },
+    "distill_tc_260": {
+      "outputs": {
+        "distill_lakes_expanded_3c": {}
+      }
+    },
+    "distill_tc_261": {
+      "outputs": {
+        "distill_elev_pcurv": {},
+        "distill_elev_tcurv": {}
+      }
+    },
+    "distill_tc_262": {
+      "outputs": {
+        "distill_flow_accum_500": {},
+        "distill_drain_dir_500": {}
+      }
+    },
+    "distill_tc_263": {
+      "outputs": {
+        "distill_firestations_thiessen": {}
+      }
+    },
+    "distill_tc_264": {
+      "outputs": {
+        "distill_elev_sample_150pts": {}
+      }
+    },
+    "distill_tc_265": {
+      "outputs": {
+        "distill_shade_rescaled_100": {}
+      }
+    },
+    "distill_tc_266": {
+      "outputs": {
+        "distill_zipcodes_with_schools": {}
+      }
+    },
+    "distill_tc_267": {
+      "outputs": {
+        "distill_geology_by_geoname": {}
+      }
+    },
+    "distill_tc_268": {
+      "outputs": {
+        "distill_streams_dp_15m": {}
+      }
+    },
+    "distill_tc_269": {
+      "outputs": {
+        "distill_railroads_vertices": {}
+      }
+    },
+    "distill_tc_270": {
+      "outputs": {
+        "distill_zip_census_intersect": {}
+      }
+    },
+    "distill_tc_271": {
+      "outputs": {
+        "distill_landuse_median_elev": {}
+      }
+    },
+    "distill_tc_272": {
+      "outputs": {
+        "distill_schools_buf_150m": {},
+        "distill_census_outside_schools150m": {}
+      }
+    },
+    "distill_tc_273": {
+      "outputs": {
+        "distill_basins_polys": {}
+      }
+    },
+    "distill_tc_274": {
+      "outputs": {
+        "distill_elev_accum_base": {},
+        "distill_elev_dir_base": {},
+        "distill_outlet_watershed": {}
+      }
+    },
+    "distill_tc_275": {
+      "outputs": {
+        "distill_slope_cost_surface": {},
+        "distill_fire_slope_cumcost": {},
+        "distill_hosp_to_fire_path": {}
+      }
+    },
+    "distill_tc_276": {
+      "outputs": {
+        "distill_landuse_dev_reclass": {},
+        "distill_landuse_dev_mode5x5": {}
+      }
+    },
+    "distill_tc_277": {
+      "outputs": {
+        "distill_geology_clumps_diag": {},
+        "distill_geology_clump_polys": {}
+      }
+    },
+    "distill_tc_278": {
+      "outputs": {
+        "distill_zipcodes_ctr_pts": {}
+      }
+    },
+    "distill_tc_279": {
+      "outputs": {
+        "distill_elev_contours_25m": {},
+        "distill_contours_25m_in_zip": {}
+      }
+    },
+    "distill_tc_280": {
+      "outputs": {
+        "distill_forest_elevation_only": {}
+      }
+    },
+    "distill_tc_281": {
+      "outputs": {
+        "distill_major_transport_lines": {},
+        "distill_major_transport_corridor_50m": {}
+      }
+    },
+    "distill_tc_282": {
+      "outputs": {
+        "distill_zip_elev_norm_50m_float": {}
+      }
+    },
+    "distill_tc_283": {
+      "outputs": {
+        "distill_slope_deg_for_3tiers": {},
+        "distill_slope_three_tiers_recoded": {}
+      }
+    },
+    "distill_tc_284": {
+      "outputs": {
+        "distill_elev_bilinear_25m": {},
+        "distill_elev_resample_diff_float": {}
+      }
+    },
+    "distill_tc_285": {
+      "outputs": {
+        "distill_streams_undissolved_75m": {},
+        "distill_streams_dissolved_75m": {}
+      }
+    },
+    "distill_tc_286": {
+      "outputs": {
+        "distill_lakes_rast_buf250m": {}
+      }
+    },
+    "distill_tc_287": {
+      "outputs": {
+        "distill_census_cat_grid": {}
+      }
+    },
+    "distill_tc_288": {
+      "outputs": {
+        "distill_streets_inside_zips": {}
+      }
+    },
+    "distill_tc_289": {
+      "outputs": {
+        "distill_census_pop_gt50": {}
+      }
+    },
+    "distill_tc_290": {
+      "outputs": {
+        "distill_geology_crossed_by_roads": {}
+      }
+    },
+    "distill_tc_291": {
+      "outputs": {
+        "distill_firestations_delaunay": {}
+      }
+    },
+    "distill_tc_292": {
+      "outputs": {
+        "distill_viewshed_638k_222k": {}
+      }
+    },
+    "distill_tc_293": {
+      "outputs": {
+        "distill_elev_idw_from_pts": {}
+      }
+    },
+    "distill_tc_294": {
+      "outputs": {
+        "distill_dense_forest_polys": {},
+        "distill_dense_forest_grid": {}
+      }
+    },
+    "distill_tc_295": {
+      "outputs": {
+        "distill_railroads_buf100m": {},
+        "distill_roadsmajor_buf100m": {},
+        "distill_rail_road_conflict_zones": {}
+      }
+    },
+    "distill_tc_296": {
+      "outputs": {
+        "distill_basins_vect_areas": {}
+      }
+    },
+    "distill_tc_297": {
+      "outputs": {
+        "distill_landuse_water_cells": {},
+        "distill_water_clumps_diag": {}
+      }
+    },
+    "distill_tc_298": {
+      "outputs": {
+        "distill_streams_grid_10m": {},
+        "distill_streams_proximity_10m": {}
+      }
+    },
+    "distill_tc_299": {
+      "outputs": {
+        "distill_emergency_facilities": {},
+        "distill_emergency_service_500m": {}
+      }
+    },
+    "distill_tc_300": {
+      "outputs": {
+        "distill_extracted_streams_rast": {},
+        "distill_extracted_streams_vect": {},
+        "distill_extracted_streams_buf50m": {}
+      }
+    },
+    "distill_tc_301": {
+      "outputs": {
+        "distill_roadsmajor_sinuosity": {}
+      }
+    },
+    "distill_tc_302": {
+      "outputs": {
+        "distill_watershed_accum": {},
+        "distill_watershed_dir": {},
+        "distill_outlet_basin_rast": {}
+      }
+    },
+    "distill_tc_303": {
+      "outputs": {
+        "distill_state_elev_cubic_1000m": {}
+      }
+    },
+    "distill_tc_304": {
+      "outputs": {
+        "distill_elev_rel_range_float": {}
+      }
+    },
+    "distill_tc_305": {
+      "outputs": {
+        "distill_soils_three_groups": {},
+        "distill_soils_three_groups_standalone": {}
+      }
+    },
+    "distill_tc_306": {
+      "outputs": {
+        "distill_streams_buf60m_raw": {},
+        "distill_streams_buf60m_dissolved": {}
+      }
+    },
+    "distill_tc_307": {
+      "outputs": {
+        "distill_zipcodes_slope_zonal": {},
+        "distill_slope_deg_for_zips": {}
+      }
+    },
+    "distill_tc_308": {
+      "outputs": {
+        "distill_roadsmajor_buf120m_mask": {},
+        "distill_zipcodes_erased_roads120m": {}
+      }
+    },
+    "distill_tc_309": {
+      "outputs": {
+        "distill_elev_profile_curv": {}
+      }
+    },
+    "distill_tc_310": {
+      "outputs": {
+        "distill_basins_geology_cross": {}
+      }
+    },
+    "distill_tc_311": {
+      "outputs": {
+        "distill_elev_geomorphons_r15": {}
+      }
+    },
+    "distill_tc_312": {
+      "outputs": {
+        "distill_lakes_sample_150pts": {}
+      }
+    },
+    "distill_tc_313": {
+      "outputs": {
+        "distill_hospitals_voronoi_areas": {}
+      }
+    },
+    "distill_tc_314": {
+      "outputs": {
+        "distill_railroads_dp_25m": {}
+      }
+    },
+    "distill_tc_315": {
+      "outputs": {
+        "distill_poi_first_25": {}
+      }
+    },
+    "distill_tc_316": {
+      "outputs": {
+        "distill_schools_hospitals_merged": {}
+      }
+    },
+    "distill_tc_317": {
+      "outputs": {
+        "distill_roadsmajor_grid_10m": {},
+        "distill_roadsmajor_euclid_dist": {}
+      }
+    },
+    "distill_tc_318": {
+      "outputs": {
+        "distill_fire_elev_cost_surf": {},
+        "distill_hosp_to_fire_lcp": {}
+      }
+    },
+    "distill_tc_319": {
+      "outputs": {
+        "distill_elev_drain_dir": {},
+        "distill_outlet_638500_220500_basin": {}
+      }
+    },
+    "distill_tc_320": {
+      "outputs": {
+        "distill_landuse_cat5_only": {},
+        "distill_landuse_cat5_polys": {}
+      }
+    },
+    "distill_tc_321": {
+      "outputs": {
+        "distill_hospitals_elev_sampled": {}
+      }
+    },
+    "distill_tc_322": {
+      "outputs": {
+        "distill_firestations_nearest_stream": {},
+        "distill_fire_to_stream_links": {}
+      }
+    },
+    "distill_tc_323": {
+      "outputs": {
+        "distill_elev_above_135m": {},
+        "distill_elev_above_135m_clumps": {},
+        "distill_elev_above_135m_polys": {}
+      }
+    },
+    "distill_tc_324": {
+      "outputs": {
+        "distill_zipcodes_perimeter_lines": {},
+        "distill_zipcodes_perimeter_buf30m": {}
+      }
+    },
+    "distill_tc_325": {
+      "outputs": {
+        "distill_zip_elev_bilinear_50m": {}
+      }
+    },
+    "distill_tc_326": {
+      "outputs": {
+        "distill_railroads_buf80m_raw": {},
+        "distill_railroads_buf80m_dissolved": {}
+      }
+    },
+    "distill_tc_327": {
+      "outputs": {
+        "distill_elev_hillshade_315_35": {}
+      }
+    },
+    "distill_tc_328": {
+      "outputs": {
+        "distill_lakes_expanded_5cells": {}
+      }
+    },
+    "distill_tc_329": {
+      "outputs": {
+        "distill_basins_vector_polys": {}
+      }
+    },
+    "distill_tc_330": {
+      "outputs": {
+        "distill_basins_max_elev_rast": {}
+      }
+    },
+    "distill_tc_331": {
+      "outputs": {
+        "distill_elev_pts_idw12": {}
+      }
+    },
+    "distill_tc_332": {
+      "outputs": {
+        "distill_firestations_buf250m": {}
+      }
+    },
+    "distill_tc_333": {
+      "outputs": {
+        "distill_streets_in_region": {}
+      }
+    },
+    "distill_tc_334": {
+      "outputs": {
+        "distill_census_with_major_roads": {}
+      }
+    },
+    "distill_tc_335": {
+      "outputs": {
+        "distill_geology_zipcodes_intersect": {}
+      }
+    },
+    "distill_tc_336": {
+      "outputs": {
+        "distill_viewshed_637500_223500": {}
+      }
+    },
+    "distill_tc_337": {
+      "outputs": {
+        "distill_geonames_kde_1500m": {}
+      }
+    },
+    "distill_tc_338": {
+      "outputs": {
+        "distill_elev_slope_deg_raw": {},
+        "distill_steep12_elev110_mask": {}
+      }
+    },
+    "distill_tc_339": {
+      "outputs": {
+        "distill_railroads_grid_10m": {},
+        "distill_railroads_proximity_10m": {}
+      }
+    },
+    "distill_tc_340": {
+      "outputs": {
+        "distill_landuse_water_cat6": {},
+        "distill_landuse_water_clumps": {},
+        "distill_landuse_water_polys": {}
+      }
+    },
+    "distill_tc_341": {
+      "outputs": {
+        "distill_schools_elev_sampled": {}
+      }
+    },
+    "distill_tc_342": {
+      "outputs": {
+        "distill_geology_centroid_pts": {},
+        "distill_geology_centroid_voronoi": {}
+      }
+    },
+    "distill_tc_343": {
+      "outputs": {
+        "distill_slope_deg_for_cost": {},
+        "distill_hospitals_slope_cost": {}
+      }
+    },
+    "distill_tc_344": {
+      "outputs": {
+        "distill_elev_flow_accum": {},
+        "distill_high_accum_500_mask": {}
+      }
+    },
+    "distill_tc_345": {
+      "outputs": {
+        "distill_streams_buf90m_poly": {},
+        "distill_roadsmajor_buf90m_poly": {},
+        "distill_stream_roadmajor_conflict_90m": {}
+      }
+    },
+    "distill_tc_346": {
+      "outputs": {
+        "distill_elev_rand200_pts": {}
+      }
+    },
+    "distill_tc_347": {
+      "outputs": {
+        "distill_census_elev_bilinear_20m": {}
+      }
+    },
+    "distill_tc_348": {
+      "outputs": {
+        "distill_landuse_three_macro_tiers": {},
+        "distill_landuse_macro_mode3x3": {}
+      }
+    },
+    "distill_tc_349": {
+      "outputs": {
+        "distill_census_elev_zonal": {}
+      }
+    },
+    "distill_tc_350": {
+      "outputs": {
+        "distill_elev_twi_map": {}
+      }
+    },
+    "distill_tc_351": {
+      "outputs": {
+        "distill_elev_pitfilled": {},
+        "distill_elev_pit_dir": {}
+      }
+    },
+    "distill_tc_352": {
+      "outputs": {
+        "distill_geol_mean_shade": {}
+      }
+    },
+    "distill_tc_353": {
+      "outputs": {
+        "distill_streams_dp25m": {}
+      }
+    },
+    "distill_tc_354": {
+      "outputs": {
+        "distill_schools_in_zipcodes": {}
+      }
+    },
+    "distill_tc_355": {
+      "outputs": {
+        "distill_roadsmajor_buf150m": {}
+      }
+    },
+    "distill_tc_356": {
+      "outputs": {
+        "distill_elev_grid_10x10": {}
+      }
+    },
+    "distill_tc_357": {
+      "outputs": {
+        "distill_lakes_vector_polys": {}
+      }
+    },
+    "distill_tc_358": {
+      "outputs": {
+        "distill_census_cat_grid30m": {}
+      }
+    },
+    "distill_tc_359": {
+      "outputs": {
+        "distill_elev_slope_deg_base": {},
+        "distill_basins_mean_slope": {}
+      }
+    },
+    "distill_tc_360": {
+      "outputs": {
+        "distill_landuse_urban_cat5": {},
+        "distill_landuse_urban_polys": {}
+      }
+    },
+    "distill_tc_361": {
+      "outputs": {
+        "distill_streams_grid_base": {},
+        "distill_streams_grown_4cells": {}
+      }
+    },
+    "distill_tc_362": {
+      "outputs": {
+        "distill_railroads_buf100m_zone": {},
+        "distill_census_near_rail100m": {}
+      }
+    },
+    "distill_tc_363": {
+      "outputs": {
+        "distill_zipcodes_bndry_lines": {},
+        "distill_zipcodes_bndry_buf50m": {}
+      }
+    },
+    "distill_tc_364": {
+      "outputs": {
+        "distill_firestations_with_elev": {}
+      }
+    },
+    "distill_tc_365": {
+      "outputs": {
+        "distill_zipcodes_shade_stats": {}
+      }
+    },
+    "distill_tc_366": {
+      "outputs": {
+        "distill_watershed_basins_5k": {},
+        "distill_watershed_polys_5k": {}
+      }
+    },
+    "distill_tc_367": {
+      "outputs": {
+        "distill_elev_mean5x5": {},
+        "distill_elev_tpi_5x5": {}
+      }
+    },
+    "distill_tc_368": {
+      "outputs": {
+        "distill_random_150_pts": {},
+        "distill_random_150_voronoi": {}
+      }
+    },
+    "distill_tc_369": {
+      "outputs": {
+        "distill_emergency_pts": {},
+        "distill_emergency_kde_30m": {}
+      }
+    },
+    "distill_tc_370": {
+      "outputs": {
+        "distill_zip_elev_bicubic_25m": {}
+      }
+    },
+    "distill_tc_371": {
+      "outputs": {
+        "distill_shade_norm_float": {}
+      }
+    },
+    "distill_tc_372": {
+      "outputs": {
+        "distill_elev_three_bands": {}
+      }
+    },
+    "distill_tc_373": {
+      "outputs": {
+        "distill_roadsmajor_buf100m_erase": {},
+        "distill_census_minus_roads100m": {}
+      }
+    },
+    "distill_tc_374": {
+      "outputs": {
+        "distill_geology_compactness": {}
+      }
+    },
+    "distill_tc_375": {
+      "outputs": {
+        "distill_elev_hillshade_315": {}
+      }
+    },
+    "distill_tc_376": {
+      "outputs": {
+        "distill_viewshed_639k_223k": {}
+      }
+    },
+    "distill_tc_377": {
+      "outputs": {
+        "distill_lakes_euclid_dist": {}
+      }
+    },
+    "distill_tc_378": {
+      "outputs": {
+        "distill_elev_median7x7": {}
+      }
+    },
+    "distill_tc_379": {
+      "outputs": {
+        "distill_geology_vec_to_rast": {}
+      }
+    },
+    "distill_tc_380": {
+      "outputs": {
+        "distill_hospitals_buf200m": {}
+      }
+    },
+    "distill_tc_381": {
+      "outputs": {
+        "distill_poi_in_region": {}
+      }
+    },
+    "distill_tc_382": {
+      "outputs": {
+        "distill_railroads_in_zips": {}
+      }
+    },
+    "distill_tc_383": {
+      "outputs": {
+        "distill_elev_pts_idw": {}
+      }
+    },
+    "distill_tc_384": {
+      "outputs": {
+        "distill_slope_deg_for_friction": {},
+        "distill_slope_friction_cost": {},
+        "distill_hospitals_cost_surface": {}
+      }
+    },
+    "distill_tc_385": {
+      "outputs": {
+        "distill_fire_walk_time": {},
+        "distill_hosp_to_fire_paths": {}
+      }
+    },
+    "distill_tc_386": {
+      "outputs": {
+        "distill_landuse_builtup_mask": {},
+        "distill_landuse_builtup_grown": {},
+        "distill_landuse_builtup_polys": {}
+      }
+    },
+    "distill_tc_387": {
+      "outputs": {
+        "distill_elev_aspect_base": {},
+        "distill_south_elev120_zone": {},
+        "distill_south_elev120_polys": {}
+      }
+    },
+    "distill_tc_388": {
+      "outputs": {
+        "distill_elev_local_relief_5x5": {},
+        "distill_zipcodes_relief_stats": {}
+      }
+    },
+    "distill_tc_389": {
+      "outputs": {
+        "distill_streams_buf120m_poly": {},
+        "distill_railroads_buf120m_poly": {},
+        "distill_stream_rail_overlap_120m": {}
+      }
+    },
+    "distill_tc_390": {
+      "outputs": {
+        "distill_lakes_over_basins": {},
+        "distill_lakes_basins_mode3x3": {}
+      }
+    },
+    "distill_tc_391": {
+      "outputs": {
+        "distill_soils_grid_6x6": {}
+      }
+    },
+    "distill_tc_392": {
+      "outputs": {
+        "distill_roadsmajor_sinuosity_calc": {},
+        "distill_roadsmajor_curvy_lines": {}
+      }
+    },
+    "distill_tc_393": {
+      "outputs": {
+        "distill_railroads_buf60m_dissolved": {},
+        "distill_railroads_buf60m_raw": {},
+        "distill_railroads_buf60m_cleaned": {}
+      }
+    },
+    "distill_tc_394": {
+      "outputs": {
+        "distill_elev_pcurv_grid": {}
+      }
+    },
+    "distill_tc_395": {
+      "outputs": {
+        "distill_landuse_div_3x3": {}
+      }
+    },
+    "distill_tc_396": {
+      "outputs": {
+        "distill_soils_clumped_diag": {}
+      }
+    },
+    "distill_tc_397": {
+      "outputs": {
+        "distill_lakes_grown_3cells": {}
+      }
+    },
+    "distill_tc_398": {
+      "outputs": {
+        "distill_basins_smoothed_polys": {}
+      }
+    },
+    "distill_tc_399": {
+      "outputs": {
+        "distill_streams_dir_rast": {}
+      }
+    },
+    "distill_tc_400": {
+      "outputs": {
+        "distill_schools_convex_hull": {}
+      }
+    },
+    "distill_tc_401": {
+      "outputs": {
+        "distill_census_dissolved_block": {}
+      }
+    },
+    "distill_tc_402": {
+      "outputs": {
+        "distill_census_pop_over100": {}
+      }
+    },
+    "distill_tc_403": {
+      "outputs": {
+        "distill_streams_clipped_zips": {}
+      }
+    },
+    "distill_tc_404": {
+      "outputs": {
+        "distill_roadsmajor_dp20m": {}
+      }
+    },
+    "distill_tc_405": {
+      "outputs": {
+        "distill_elev_median_100m": {}
+      }
+    },
+    "distill_tc_406": {
+      "outputs": {
+        "distill_flow_accum_2k": {},
+        "distill_subbasins_2k_rast": {},
+        "distill_subbasins_2k_polys": {}
+      }
+    },
+    "distill_tc_407": {
+      "outputs": {
+        "distill_hospitals_with_relief": {}
+      }
+    },
+    "distill_tc_408": {
+      "outputs": {
+        "distill_region_area_metrics": {}
+      }
+    },
+    "distill_tc_409": {
+      "outputs": {
+        "distill_geology_bndry_no_cats": {},
+        "distill_geology_bndry_lines": {}
+      }
+    },
+    "distill_tc_410": {
+      "outputs": {
+        "distill_slope_for_cost_walk": {},
+        "distill_cost_surface_plus1": {},
+        "distill_hospitals_cum_cost": {}
+      }
+    },
+    "distill_tc_411": {
+      "outputs": {
+        "distill_state_elev_cubic_1000m_aligned": {},
+        "distill_state_elev_zscore_1000m": {}
+      }
+    },
+    "distill_tc_412": {
+      "outputs": {
+        "distill_landuse_three_tiers": {}
+      }
+    },
+    "distill_tc_413": {
+      "outputs": {
+        "distill_elev_norm_ratio_float": {},
+        "distill_elev_norm_clamped_float": {}
+      }
+    },
+    "distill_tc_414": {
+      "outputs": {
+        "distill_elev_tcurv_native": {}
+      }
+    },
+    "distill_tc_415": {
+      "outputs": {
+        "distill_elev_stddev_5x5": {}
+      }
+    },
+    "distill_tc_416": {
+      "outputs": {
+        "distill_lakes_ring_zones": {}
+      }
+    },
+    "distill_tc_417": {
+      "outputs": {
+        "distill_elev_hillshade_nw": {}
+      }
+    },
+    "distill_tc_418": {
+      "outputs": {
+        "distill_viewshed_tower_637k_222k": {}
+      }
+    },
+    "distill_tc_419": {
+      "outputs": {
+        "distill_geol_landuse_cross": {}
+      }
+    },
+    "distill_tc_420": {
+      "outputs": {
+        "distill_elev_cell_pts3d": {}
+      }
+    },
+    "distill_tc_421": {
+      "outputs": {
+        "distill_firestations_voronoi_polys": {}
+      }
+    },
+    "distill_tc_422": {
+      "outputs": {
+        "distill_zipcodes_having_firestations": {}
+      }
+    },
+    "distill_tc_423": {
+      "outputs": {
+        "distill_geol_zipcode_intersection": {}
+      }
+    },
+    "distill_tc_424": {
+      "outputs": {
+        "distill_elev_extent_grid_10x10": {}
+      }
+    },
+    "distill_tc_425": {
+      "outputs": {
+        "distill_railroads_split_500m": {}
+      }
+    },
+    "distill_tc_426": {
+      "outputs": {
+        "distill_firestations_buf300m_zones": {},
+        "distill_streets_inside_fire300m": {}
+      }
+    },
+    "distill_tc_427": {
+      "outputs": {
+        "distill_firestations_elev_sampled": {}
+      }
+    },
+    "distill_tc_428": {
+      "outputs": {
+        "distill_census_bndry_lines": {},
+        "distill_census_lines_with_cat": {}
+      }
+    },
+    "distill_tc_429": {
+      "outputs": {
+        "distill_lakes_clumped_ids": {},
+        "distill_lakes_clump_polys": {}
+      }
+    },
+    "distill_tc_430": {
+      "outputs": {
+        "distill_elev_twi_surface": {},
+        "distill_elev_twi_smooth_3x3": {}
+      }
+    },
+    "distill_tc_431": {
+      "outputs": {
+        "distill_roadsmajor_buf75m": {},
+        "distill_railroads_buf75m": {},
+        "distill_road_rail_corridor_overlap": {}
+      }
+    },
+    "distill_tc_432": {
+      "outputs": {
+        "distill_elev_basins_3k_rast": {},
+        "distill_elev_basins_3k_polys": {}
+      }
+    },
+    "distill_tc_433": {
+      "outputs": {
+        "distill_zip_elev_bilin_50m_aligned": {},
+        "distill_zip_elev_dev100_50m": {}
+      }
+    },
+    "distill_tc_434": {
+      "outputs": {
+        "distill_roadsmajor_buf80m_dissolved": {},
+        "distill_roadsmajor_buf80m_undissolved": {}
+      }
+    },
+    "distill_tc_435": {
+      "outputs": {
+        "distill_zipcodes_shape_metrics": {}
+      }
+    },
+    "distill_tc_436": {
+      "outputs": {
+        "distill_elev_geomorphons_10_3": {}
+      }
+    },
+    "distill_tc_437": {
+      "outputs": {
+        "distill_lakes_polygons_smooth": {}
+      }
+    },
+    "distill_tc_438": {
+      "outputs": {
+        "distill_elev_bicubic_25m": {}
+      }
+    },
+    "distill_tc_439": {
+      "outputs": {
+        "distill_elev_max_agg_100m": {}
+      }
+    },
+    "distill_tc_440": {
+      "outputs": {
+        "distill_schools_cap_over_500": {}
+      }
+    },
+    "distill_tc_441": {
+      "outputs": {
+        "distill_streams_simplified_20m": {}
+      }
+    },
+    "distill_tc_442": {
+      "outputs": {
+        "distill_railroads_pts_200m": {}
+      }
+    },
+    "distill_tc_443": {
+      "outputs": {
+        "distill_hospitals_buf400m_zones": {},
+        "distill_streets_in_hosp_buf400m": {}
+      }
+    },
+    "distill_tc_444": {
+      "outputs": {
+        "distill_streams_buf60m_corridor": {},
+        "distill_railroads_buf60m_corridor": {},
+        "distill_stream_rail_conflict_60m": {}
+      }
+    },
+    "distill_tc_445": {
+      "outputs": {
+        "distill_slope_for_census": {},
+        "distill_census_slope_zonal": {}
+      }
+    },
+    "distill_tc_446": {
+      "outputs": {
+        "distill_region_bndry_lines": {},
+        "distill_region_bndry_buf100m": {}
+      }
+    },
+    "distill_tc_447": {
+      "outputs": {
+        "distill_railroads_metrics": {}
+      }
+    },
+    "distill_tc_448": {
+      "outputs": {
+        "distill_twi_raw_grid": {},
+        "distill_twi_smooth_5x5": {}
+      }
+    },
+    "distill_tc_449": {
+      "outputs": {
+        "distill_region_elev_bilin_200m": {},
+        "distill_region_elev_scaled_200m": {}
+      }
+    },
+    "distill_tc_450": {
+      "outputs": {
+        "distill_landuse_binary_dev": {}
+      }
+    },
+    "distill_tc_451": {
+      "outputs": {
+        "distill_railroads_buf50m_dissolved": {},
+        "distill_railroads_buf50m_undissolved": {}
+      }
+    },
+    "distill_tc_452": {
+      "outputs": {
+        "distill_elev_aspect_ccw_deg": {}
+      }
+    },
+    "distill_tc_453": {
+      "outputs": {
+        "distill_viewshed_641k_223k": {}
+      }
+    },
+    "distill_tc_454": {
+      "outputs": {
+        "distill_geology_diag_patches": {}
+      }
+    },
+    "distill_tc_455": {
+      "outputs": {
+        "distill_lakes_expanded_5px": {}
+      }
+    },
+    "distill_tc_456": {
+      "outputs": {
+        "distill_geology_merged_by_name": {}
+      }
+    },
+    "distill_tc_457": {
+      "outputs": {
+        "distill_census_large_tracts": {}
+      }
+    },
+    "distill_tc_458": {
+      "outputs": {
+        "distill_zipcodes_intersecting_roadsmajor": {}
+      }
+    },
+    "distill_tc_459": {
+      "outputs": {
+        "distill_roadsmajor_dp30m": {}
+      }
+    },
+    "distill_tc_460": {
+      "outputs": {
+        "distill_soils_zonal_mean_elev": {}
+      }
+    },
+    "distill_tc_461": {
+      "outputs": {
+        "distill_schools_buf500m_zones": {},
+        "distill_streets_within_school500m": {}
+      }
+    },
+    "distill_tc_462": {
+      "outputs": {
+        "distill_roadsmajor_buf100m_poly": {},
+        "distill_railroads_buf100m_poly": {},
+        "distill_road_rail_overlap_100m": {}
+      }
+    },
+    "distill_tc_463": {
+      "outputs": {
+        "distill_dense_forest_areas": {},
+        "distill_census_in_dense_forest": {}
+      }
+    },
+    "distill_tc_464": {
+      "outputs": {
+        "distill_elev_bilinear_30m": {},
+        "distill_slope_from_bilin_30m": {}
+      }
+    },
+    "distill_tc_465": {
+      "outputs": {
+        "distill_elev_agg_mean_90m": {},
+        "distill_elev_agg90m_range_3x3": {}
+      }
+    },
+    "distill_tc_466": {
+      "outputs": {
+        "distill_slope_for_geol_zonal": {},
+        "distill_geology_slope_stats": {}
+      }
+    },
+    "distill_tc_467": {
+      "outputs": {
+        "distill_roadsmajor_len_sinuosity": {}
+      }
+    },
+    "distill_tc_468": {
+      "outputs": {
+        "distill_hospitals_to_fire_dist": {}
+      }
+    },
+    "distill_tc_469": {
+      "outputs": {
+        "distill_elev_points_sampled_soils": {}
+      }
+    },
+    "distill_tc_470": {
+      "outputs": {
+        "distill_streams_buf80m_erase": {},
+        "distill_census_minus_streams80m": {}
+      }
+    },
+    "distill_tc_471": {
+      "outputs": {
+        "distill_emergency_pts_merged": {},
+        "distill_emergency_buf250m_zones": {}
+      }
+    },
+    "distill_tc_472": {
+      "outputs": {
+        "distill_census_elev_bilin_40m": {},
+        "distill_census_elev_norm_40m_float": {}
+      }
+    },
+    "distill_tc_473": {
+      "outputs": {
+        "distill_streets_buf65m_dissolved": {},
+        "distill_streets_buf65m_individual": {}
+      }
+    },
+    "distill_tc_474": {
+      "outputs": {
+        "distill_landuse_veg_water_classes": {}
+      }
+    },
+    "distill_tc_475": {
+      "outputs": {
+        "distill_geology_compactness_metrics": {}
+      }
+    },
+    "distill_tc_476": {
+      "outputs": {
+        "distill_landuse_ortho_clumps": {}
+      }
+    },
+    "distill_tc_477": {
+      "outputs": {
+        "distill_hospitals_buf400m_zone": {}
+      }
+    },
+    "distill_tc_478": {
+      "outputs": {
+        "distill_viewshed_638k_224k_3m": {}
+      }
+    },
+    "distill_tc_479": {
+      "outputs": {
+        "distill_zipcodes_merged_by_zipname": {}
+      }
+    },
+    "distill_tc_480": {
+      "outputs": {
+        "distill_firestations_raleigh": {}
+      }
+    },
+    "distill_tc_481": {
+      "outputs": {
+        "distill_hospitals_elev_cost": {}
+      }
+    },
+    "distill_tc_482": {
+      "outputs": {
+        "distill_firestations_buf300m_poly": {},
+        "distill_streets_in_fire300m": {}
+      }
+    },
+    "distill_tc_483": {
+      "outputs": {
+        "distill_zipcodes_elev_stats_poly": {}
+      }
+    },
+    "distill_tc_484": {
+      "outputs": {
+        "distill_railroads_buf90m_erase": {},
+        "distill_census_minus_rail90m": {}
+      }
+    },
+    "distill_tc_485": {
+      "outputs": {
+        "distill_elev_cubic_50m": {},
+        "distill_slope_from_cubic_50m": {}
+      }
+    },
+    "distill_tc_486": {
+      "outputs": {
+        "distill_elev_max_100m": {},
+        "distill_elev_min_100m": {},
+        "distill_elev_range_100m": {}
+      }
+    },
+    "distill_tc_487": {
+      "outputs": {
+        "distill_edu_health_points": {},
+        "distill_edu_health_voronoi": {}
+      }
+    },
+    "distill_tc_488": {
+      "outputs": {
+        "distill_basins_raw_polys": {},
+        "distill_basins_boundary_lines": {}
+      }
+    },
+    "distill_tc_489": {
+      "outputs": {
+        "distill_zip_elev_bilin_25m_snapped": {},
+        "distill_zip_elev_norm01_25m": {}
+      }
+    },
+    "distill_tc_490": {
+      "outputs": {
+        "distill_lakes_grown_5cells": {}
+      }
+    },
+    "distill_tc_491": {
+      "outputs": {
+        "distill_firestations_delaunay_mesh": {}
+      }
+    },
+    "distill_tc_492": {
+      "outputs": {
+        "distill_census_area_centroids": {}
+      }
+    },
+    "distill_tc_493": {
+      "outputs": {
+        "distill_elev_band_90_to_130": {}
+      }
+    },
+    "distill_tc_494": {
+      "outputs": {
+        "distill_elev_depressionless": {},
+        "distill_elev_fill_flowdir": {}
+      }
+    },
+    "distill_tc_495": {
+      "outputs": {
+        "distill_geology_cat_grid": {}
+      }
+    },
+    "distill_tc_496": {
+      "outputs": {
+        "distill_elev_slope_deg_s15": {},
+        "distill_elev_aspect_deg_s15": {},
+        "distill_south_steep_mask": {}
+      }
+    },
+    "distill_tc_497": {
+      "outputs": {
+        "distill_schools_with_elev_landuse": {}
+      }
+    },
+    "distill_tc_498": {
+      "outputs": {
+        "distill_subbasins_4k_rast": {},
+        "distill_subbasins_4k_vect": {}
+      }
+    },
+    "distill_tc_499": {
+      "outputs": {
+        "distill_firestations_rail_proximity": {}
+      }
+    },
+    "distill_tc_500": {
+      "outputs": {
+        "distill_roadsmajor_buf200m_poly": {},
+        "distill_geol_in_roadsmajor_buf200m": {}
+      }
+    },
+    "distill_tc_501": {
+      "outputs": {
+        "distill_census_area_perim_ratio": {}
+      }
+    },
+    "distill_tc_502": {
+      "outputs": {
+        "distill_roadsmajor_on_elev_grid": {},
+        "distill_roadsmajor_thinned_grid": {},
+        "distill_roadsmajor_revectorized": {}
+      }
+    },
+    "distill_tc_503": {
+      "outputs": {
+        "distill_geol_elev_bilin_20m": {},
+        "distill_geol_elev_norm01_20m": {}
+      }
+    },
+    "distill_tc_504": {
+      "outputs": {
+        "distill_elev_3tier_classes": {},
+        "distill_elev_3tier_mean_soils": {}
+      }
+    },
+    "distill_tc_505": {
+      "outputs": {
+        "distill_schools_delaunay_triangles": {}
+      }
+    },
+    "distill_tc_506": {
+      "outputs": {
+        "distill_emergency_service_pts": {}
+      }
+    },
+    "distill_tc_507": {
+      "outputs": {
+        "distill_railroads_dp_30m": {}
+      }
+    },
+    "distill_tc_508": {
+      "outputs": {
+        "distill_roadsmajor_vertex_pts": {}
+      }
+    },
+    "distill_tc_509": {
+      "outputs": {
+        "distill_elev_contours_10m_step": {}
+      }
+    },
+    "distill_tc_510": {
+      "outputs": {
+        "distill_viewshed_639500_221500": {}
+      }
+    },
+    "distill_tc_511": {
+      "outputs": {
+        "distill_soils_mode_elev": {}
+      }
+    },
+    "distill_tc_512": {
+      "outputs": {
+        "distill_elementary_schools_pts": {}
+      }
+    },
+    "distill_tc_513": {
+      "outputs": {
+        "distill_schools_buf250m_zone": {},
+        "distill_streets_near_schools_250m": {}
+      }
+    },
+    "distill_tc_514": {
+      "outputs": {
+        "distill_elev_bilin_40m": {}
+      }
+    },
+    "distill_tc_515": {
+      "outputs": {
+        "distill_elev_mean_80m": {}
+      }
+    },
+    "distill_tc_516": {
+      "outputs": {
+        "distill_railroads_rast_10m": {},
+        "distill_railroads_euclid_dist": {}
+      }
+    },
+    "distill_tc_517": {
+      "outputs": {
+        "distill_geology_with_elev_stats": {}
+      }
+    },
+    "distill_tc_518": {
+      "outputs": {
+        "distill_hospitals_elev_sample": {}
+      }
+    },
+    "distill_tc_519": {
+      "outputs": {
+        "distill_schools_dist_to_roads": {}
+      }
+    },
+    "distill_tc_520": {
+      "outputs": {
+        "distill_basins_3k_grid": {},
+        "distill_basins_3k_polygons": {}
+      }
+    },
+    "distill_tc_521": {
+      "outputs": {
+        "distill_lakes_thinned_grid": {},
+        "distill_lakes_skeleton_lines": {}
+      }
+    },
+    "distill_tc_522": {
+      "outputs": {
+        "distill_zipcodes_outline_vecs": {},
+        "distill_zipcodes_outline_buf35m": {}
+      }
+    },
+    "distill_tc_523": {
+      "outputs": {
+        "distill_slope_for_cost": {},
+        "distill_firestations_slope_cost": {}
+      }
+    },
+    "distill_tc_524": {
+      "outputs": {
+        "distill_census_elev_norm_20m": {}
+      }
+    },
+    "distill_tc_525": {
+      "outputs": {
+        "distill_zipcodes_shape_index": {}
+      }
+    },
+    "distill_tc_526": {
+      "outputs": {
+        "distill_fire_buf100m_merged": {},
+        "distill_fire_buf100m_separate": {}
+      }
+    },
+    "distill_tc_527": {
+      "outputs": {
+        "distill_lakes_buffer_rings": {}
+      }
+    },
+    "distill_tc_528": {
+      "outputs": {
+        "distill_basins_max_elev_grid": {}
+      }
+    },
+    "distill_tc_529": {
+      "outputs": {
+        "distill_viewshed_636500_224500": {}
+      }
+    },
+    "distill_tc_530": {
+      "outputs": {
+        "distill_elev_midband_mask": {}
+      }
+    },
+    "distill_tc_531": {
+      "outputs": {
+        "distill_landuse_dev_binary": {}
+      }
+    },
+    "distill_tc_532": {
+      "outputs": {
+        "distill_lakes_over_landuse": {}
+      }
+    },
+    "distill_tc_533": {
+      "outputs": {
+        "distill_hospitals_buf_150m": {}
+      }
+    },
+    "distill_tc_534": {
+      "outputs": {
+        "distill_random_sample_75pts": {}
+      }
+    },
+    "distill_tc_535": {
+      "outputs": {
+        "distill_elev_idw_50m": {}
+      }
+    },
+    "distill_tc_536": {
+      "outputs": {
+        "distill_slope_for_steep": {},
+        "distill_steep_mask_12deg": {},
+        "distill_steep_polys_12deg": {}
+      }
+    },
+    "distill_tc_537": {
+      "outputs": {
+        "distill_railroads_buf_300m": {},
+        "distill_census_outside_rail300m": {}
+      }
+    },
+    "distill_tc_538": {
+      "outputs": {
+        "distill_flow_accum_2500": {},
+        "distill_basins_rast_2500": {},
+        "distill_basins_vect_2500": {}
+      }
+    },
+    "distill_tc_539": {
+      "outputs": {
+        "distill_forest_only_rast": {},
+        "distill_forest_clumps_ortho": {},
+        "distill_forest_patch_polys": {}
+      }
+    },
+    "distill_tc_540": {
+      "outputs": {
+        "distill_fire_zone_200m": {},
+        "distill_streets_in_fire200m": {}
+      }
+    },
+    "distill_tc_541": {
+      "outputs": {
+        "distill_slope_pct_grid": {},
+        "distill_aspect_deg_grid": {}
+      }
+    },
+    "distill_tc_542": {
+      "outputs": {
+        "distill_elev_in_feet": {}
+      }
+    },
+    "distill_tc_543": {
+      "outputs": {
+        "distill_lakes_expanded_5c": {}
+      }
+    },
+    "distill_tc_544": {
+      "outputs": {
+        "distill_landuse_clumps_8n": {}
+      }
+    },
+    "distill_tc_545": {
+      "outputs": {
+        "distill_viewshed_640500_221000": {}
+      }
+    },
+    "distill_tc_546": {
+      "outputs": {
+        "distill_soils_median_elev": {}
+      }
+    },
+    "distill_tc_547": {
+      "outputs": {
+        "distill_railroads_buf_80m": {}
+      }
+    },
+    "distill_tc_548": {
+      "outputs": {
+        "distill_roadsmajor_in_census": {}
+      }
+    },
+    "distill_tc_549": {
+      "outputs": {
+        "distill_geology_census_intersect": {}
+      }
+    },
+    "distill_tc_550": {
+      "outputs": {
+        "distill_hospitals_voronoi": {}
+      }
+    },
+    "distill_tc_551": {
+      "outputs": {
+        "distill_census_relief_stats": {}
+      }
+    },
+    "distill_tc_552": {
+      "outputs": {
+        "distill_schools_buf_250m": {},
+        "distill_streets_in_school250m": {}
+      }
+    },
+    "distill_tc_553": {
+      "outputs": {
+        "distill_roadsmajor_buf_100m": {},
+        "distill_census_minus_major100m": {}
+      }
+    },
+    "distill_tc_554": {
+      "outputs": {
+        "distill_slope_deg_for_flat": {},
+        "distill_gentle_high_mask": {}
+      }
+    },
+    "distill_tc_555": {
+      "outputs": {
+        "distill_dev_binary_rast": {},
+        "distill_dev_patches_rast": {},
+        "distill_dev_patches_vect": {}
+      }
+    },
+    "distill_tc_556": {
+      "outputs": {
+        "distill_basins_3500_rast": {},
+        "distill_basins_3500_polys": {}
+      }
+    },
+    "distill_tc_557": {
+      "outputs": {
+        "distill_hospitals_zone_400m": {},
+        "distill_firestations_near_hosp": {},
+        "distill_selected_fire_buf150m": {}
+      }
+    },
+    "distill_tc_558": {
+      "outputs": {
+        "distill_geol_elev_bilin_25m": {},
+        "distill_geol_elev_norm_25m": {}
+      }
+    },
+    "distill_tc_559": {
+      "outputs": {
+        "distill_hospitals_buf_180m": {}
+      }
+    },
+    "distill_tc_560": {
+      "outputs": {
+        "distill_firestations_ind_buf90m": {}
+      }
+    },
+    "distill_tc_561": {
+      "outputs": {
+        "distill_streams_in_region_clip": {}
+      }
+    },
+    "distill_tc_562": {
+      "outputs": {
+        "distill_geol_zip_union": {}
+      }
+    },
+    "distill_tc_563": {
+      "outputs": {
+        "distill_zipcodes_over_27610": {}
+      }
+    },
+    "distill_tc_564": {
+      "outputs": {
+        "distill_basins_smooth_polys": {}
+      }
+    },
+    "distill_tc_565": {
+      "outputs": {
+        "distill_railroads_grid_mask": {}
+      }
+    },
+    "distill_tc_566": {
+      "outputs": {
+        "distill_viewshed_638k_223k_15m": {}
+      }
+    },
+    "distill_tc_567": {
+      "outputs": {
+        "distill_watershed_streams_1500": {},
+        "distill_watershed_halfbasins_1500": {}
+      }
+    },
+    "distill_tc_568": {
+      "outputs": {
+        "distill_soils_cardinal_clumps": {}
+      }
+    },
+    "distill_tc_569": {
+      "outputs": {
+        "distill_elev_lanczos_10m": {}
+      }
+    },
+    "distill_tc_570": {
+      "outputs": {
+        "distill_elev_pts_idw_40m": {}
+      }
+    },
+    "distill_tc_571": {
+      "outputs": {
+        "distill_slope_for_flat_zones": {},
+        "distill_flat_zones_mask": {},
+        "distill_flat_zones_polys": {}
+      }
+    },
+    "distill_tc_572": {
+      "outputs": {
+        "distill_streams_buf_150m": {},
+        "distill_streets_in_stream150m": {}
+      }
+    },
+    "distill_tc_573": {
+      "outputs": {
+        "distill_basins_thresh_4500": {},
+        "distill_basins_4500_vect": {}
+      }
+    },
+    "distill_tc_574": {
+      "outputs": {
+        "distill_lu_water_bin": {},
+        "distill_lu_dev_bin": {},
+        "distill_lu_water_dev_patched": {}
+      }
+    },
+    "distill_tc_575": {
+      "outputs": {
+        "distill_firestations_near_majroad": {}
+      }
+    },
+    "distill_tc_576": {
+      "outputs": {
+        "distill_railroads_buf120m_zone": {}
+      }
+    },
+    "distill_tc_577": {
+      "outputs": {
+        "distill_census_intersect_streams": {}
+      }
+    },
+    "distill_tc_578": {
+      "outputs": {
+        "distill_census_pop_grid10m": {}
+      }
+    },
+    "distill_tc_579": {
+      "outputs": {
+        "distill_hospitals_delaunay_mesh": {}
+      }
+    },
+    "distill_tc_580": {
+      "outputs": {
+        "distill_roadsmajor_in_zipcodes": {}
+      }
+    },
+    "distill_tc_581": {
+      "outputs": {
+        "distill_viewshed_637k_224k_20m": {}
+      }
+    },
+    "distill_tc_582": {
+      "outputs": {
+        "distill_solar_glob_day180": {}
+      }
+    },
+    "distill_tc_583": {
+      "outputs": {
+        "distill_elev_bicubic_20m": {}
+      }
+    },
+    "distill_tc_584": {
+      "outputs": {
+        "distill_firestations_buf200m": {},
+        "distill_streets_clipped_fire200m": {}
+      }
+    },
+    "distill_tc_585": {
+      "outputs": {
+        "distill_census_area_hectares": {}
+      }
+    },
+    "distill_tc_586": {
+      "outputs": {
+        "distill_slope_deg_for_steep": {},
+        "distill_steep_over12_mask": {},
+        "distill_steep_over12_polys": {}
+      }
+    },
+    "distill_tc_587": {
+      "outputs": {
+        "distill_lakes_proximity_rings": {}
+      }
+    },
+    "distill_tc_588": {
+      "outputs": {
+        "distill_elev_agg_max_50m": {}
+      }
+    },
+    "distill_tc_589": {
+      "outputs": {
+        "distill_terrain_geomorph_r15": {}
+      }
+    },
+    "distill_tc_590": {
+      "outputs": {
+        "distill_hospitals_seed_cells": {},
+        "distill_hospitals_euclid_dist": {}
+      }
+    },
+    "distill_tc_591": {
+      "outputs": {
+        "distill_roadsmajor_buf80m": {},
+        "distill_geology_outside_road80m": {}
+      }
+    },
+    "distill_tc_592": {
+      "outputs": {
+        "distill_schools_voronoi_areas": {}
+      }
+    },
+    "distill_tc_593": {
+      "outputs": {
+        "distill_geology_dissolved_units": {}
+      }
+    },
+    "distill_tc_594": {
+      "outputs": {
+        "distill_geology_compactness_stats": {}
+      }
+    },
+    "distill_tc_595": {
+      "outputs": {
+        "distill_elev_local_range_9x9": {}
+      }
+    },
+    "distill_tc_596": {
+      "outputs": {
+        "distill_poi_convex_hull": {}
+      }
+    },
+    "distill_tc_597": {
+      "outputs": {
+        "distill_basins_smooth_vect": {}
+      }
+    },
+    "distill_tc_598": {
+      "outputs": {
+        "distill_soils_diag_clumps": {}
+      }
+    },
+    "distill_tc_599": {
+      "outputs": {
+        "distill_forest_patches_vect": {}
+      }
+    },
+    "distill_tc_600": {
+      "outputs": {
+        "distill_hospitals_buf500m": {},
+        "distill_census_near_hospitals_500m": {}
+      }
+    }
+  }
+}

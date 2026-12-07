@@ -1,0 +1,585 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.clean* allows the user to automatically fix topology of vector maps.\nSeveral tools may be listed to be executed sequentially. In this case,\nalso the threshold parameter requires several values to be listed\naccordingly. An error map is optionally written which stores the\nerroneous geometries.\n\n### Break lines/boundaries\n\nSetting *tool=break* breaks lines/boundaries at intersections and it also\nbreaks lines/boundaries forming a collapsed loop. For example,\n0.0;1.0;0.0 is broken at 1.0.\n\nThreshold does not apply (it is ignored), use an arbitrary value (e.g.,\n0) if *v.clean* is run with several tools.\n\nHint: Breaking lines should be followed by removing duplicates, e.g.\n*v.clean ... tool=break,rmdupl*. If the *-c* flag is used with *v.clean\n... tool=break*, duplicates are automatically removed.\n\n### Remove duplicate geometry features\n\nSetting *tool=rmdupl* removes geometry features with identical coordinates.\nCategories are merged. If a point and a centroid have identical\ncoordinates, one of them will be removed if both points and centroids\nare selected with *v.clean ... type=point,centroid*. The same applies\nfor lines and boundaries.\n\nThreshold does not apply (it is ignored), use an arbitrary value (e.g.,\n0) if *v.clean* is run with several tools.\n\nThe *rmdupl* tool should be used after breaking lines and breaking\npolygons.\n\n### Remove dangles or change boundary dangles to type line\n\nA line/boundary is considered to be a dangle if no other line of given\n*type* is on at least one end node. If a dangle is formed by several\nlines, such a string of lines is taken as one dangle and line lengths\nare summarized. Setting *tool=rmdangle* deletes a dangle if the (combined)\nlength is shorter than *thresh* or *thresh* \\< 0. If the combined length\nis larger than *thresh*, nothing is deleted.\n\nThreshold has to be given as maximum line/boundary length in map units;\nfor latitude-longitude projects in degrees. Dangles shorter than\n*thresh* are removed sequentially. All dangles will be removed if\n*thresh* \\< 0.\n\nWith *thresh* \\< 0, only closed loops and lines connecting loops will\nremain. This is useful to remove all incorrect boundaries after other\ncleaning operations with *thres* is \\< 0. Areas can then be successfully\nbuilt.\n\nTo preferentially remove shortest dangles first, a first pass with a\nsmall *thresh* value can be followed by subsequent passes with higher\n*thresh* values. This can be done as one *v.clean* job by listing the\ntool several times and by defining a list of increasing *thresh* values.\n\nSetting *tool=chdangle* is similar to the *rmdangle* tool, but works only on\nboundaries and changes dangling boundaries to lines instead of removing\nthem.\n\n### Remove or change bridges connecting an area and an island or two islands\n\nA bridge is an area type connection of an island (polygon in a polygon)\nto the outer polygon. This is topologically incorrect (but OGC Simple\nFeatures allow it). Setting *tool=rmbridge* removes bridges and setting\n*tool=chbridge* changes bridges to type line:\n\n```sh\n    +-------------+             +-------------+   +-------------+\n    |            P|  P: polygon |            P|   |            P|\n    |    +---+    |  I: island  |    +---+    |   |    +---+    |\n    |    | I |    |  B: bridge  |    | I |    |   |    | I |    |\n    |    |   |    |  L: line    |    |   |    |   |    |   |    |\n    |    +-+-+    |             |    +---+    |   |    +-.-+    |\n    |      |      |             |             |   |      .      |\n    |      | B    |             |             |   |      . L    |\n    |      |      |             |             |   |      .      |\n    +------+------+             +-------------+   +-------------+\n```\n\nIslands and areas must be already clean, i.e. without dangles or small\nangles, e.g. *v.clean ... type=boundary\ntool=rmdangle,rmsa,break,rmdupl,rmbridge thresh=-1,0,0,0,0*.\n\nThreshold does not apply (it is ignored), use an arbitrary value (e.g.,\n0) if *v.clean* is run with several tools.\n\n### Snap lines to vertex in threshold\n\nSetting *tool=snap* snaps vertices to another vertex not farther away than\n*thresh*. If there is no other vertex within *thresh*, no snapping will\nbe done. The *type* option can have a strong influence on the result. A\ntoo large threshold and *type=boundary* can severely damage area\ntopology, beyond repair.\n\nThreshold gives maximum distance to another vertex in map units, for\nlatitude-longitude projects in degrees.\n\nSnapped boundaries may need to be cleaned with *break,rmdupl,rmsa*. If\nthe *-c* flag is used with *v.clean tool=snap*, the sequence of\n*break,rmdupl,rmsa* is automatically repeated after snapping until no\nmore small angles a left. Additional cleaning with e.g.\n*tool=rmdangle*may be necessary.\n\n### Remove duplicate area centroids\n\nSetting *tool=rmdac* removes duplicate area centroids that can result from\ndeleting boundaries.\n\nThreshold does not apply (it is ignored), use an arbitrary value (e.g.,\n0) if *v.clean* is run with several tools.\n\n### Break (topologically clean) areas (imported from a non topological format)\n\nSetting *tool=bpol* breaks boundaries on each point shared between 2 and\nmore areas where angles of boundary segments are different and on all\nboundary nodes (start and end points of each boundary). The *bpol* tool\nbehaves similar to *break* for boundaries, but does not break collapsed\nloops. The *bpol* tool is faster than the *break* tool but needs more\nmemory.\n\nThreshold does not apply (it is ignored), use an arbitrary value (e.g.,\n0) if *v.clean* is run with several tools.\n\nThe *bpol* tool should be followed by *rmdupl*. If the *-c* flag is used\nwith *v.clean ... tool=bpol*, duplicates are automatically removed.\n\n### Remove vertices in threshold from lines and boundaries\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "v.clean input=testmap output=cleanmap tool=snap threshold=1",
+        "v.build -e map=imported error=build_errors\nv.clean -c input=imported output=clean error=cleaning_errors tool=snap,rmdangle,rmbridge,chbridge,bpol,prune threshold=5"
+      ],
+      "flags": [
+        "-b  Do not build topology for the output vector",
+        "-c  Combine tools with recommended follow-up tools"
+      ],
+      "notes": "The user does **not** have to run *[v.build](v.build.md)* on the\n*output* vector, unless the *-b* flag was used. The *-b* flag affects\n**only** the *output* vector - topology is always built for *error*\nvector.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of output map where errors are written",
+          "name": "error",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "One value for each tool; for threshold units, see each tool",
+          "name": "threshold",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": null,
+          "description": "Cleaning tool",
+          "name": "tool",
+          "options": [
+            "break",
+            "snap",
+            "rmdangle",
+            "chdangle",
+            "rmbridge",
+            "chbridge",
+            "rmdupl",
+            "rmdac",
+            "bpol",
+            "prune",
+            "rmarea",
+            "rmline",
+            "rmsa"
+          ],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "point,line,boundary,centroid,area,face,kernel",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area",
+            "face",
+            "kernel"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_clean(input,  layer=\"-1\",  type=\"point,line,boundary,centroid,area,face,kernel\",  output,  error=None,  tool,  threshold=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.clean.md;xml:interface-description",
+      "token_estimate": 2252,
+      "tool": "v.clean"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.net.path* determines least costly, e.g. shortest or fastest path(s)\non a vector network.\n\nCosts may be either line lengths, or attributes saved in a database\ntable. These attribute values are taken as costs of whole segments, not\nas costs to traverse a length unit (e.g. meter) of the segment. For\nexample, if the speed limit is 100 km / h, the cost to traverse a 10 km\nlong road segment must be calculated as\n\n```sh\nlength / speed = 10 km / (100 km/h) = 0.1 h.\n```\n\nSupported are cost assignments for both arcs and nodes, and also\ndifferent costs for both directions of a vector line. For areas, costs\nwill be calculated along boundary lines.\n\nThe input vector needs to be prepared with `v.net operation=connect` in\norder to connect points representing center nodes to the network.\n\nNodes and arcs can be closed using `cost = -1`.\n\nLeast cost paths are written to the output vector map with an attached\nattribute table.\n\nNodes can be\n\n- piped into the program from file or from stdin, or\n- defined in the graphical user interface (\"enter values\n  interactively\").\n\nThe syntax is as follows:\n\n```sh\nid start_point_category end_point_category\n```\n\n(Example: 1 1 2)\n\nor\n\n```sh\nid start_point_x start_point_y end_point_x end_point_y\n```\n\nPoints specified by category must be exactly on network nodes, and the\ninput vector map needs to be prepared with `v.net operation=connect`.\n\nWhen specifying coordinates, the next network node to a given coordinate\npair is used.\n\nThe attribute table will contain the following attributes:\n\n- `cat` - path unique category assigned by module\n- `id` - path id (read from input)\n- `fcat` - from point category\n- `tcat` - to point category\n- `sp` - result status:\n  - 0 - OK, path found\n  - 1 - node is not reachable\n  - 2 - point of given category does not exist\n- `cost` - travelling costs (on the network, not to/from network)\n- `fdist` - the distance from first point to the network\n- `tdist` - the distance from the network to second point\n\nApplication of flag **-t** enables a turntable support. This flag\nrequires additional parameters **turn_layer** and **turn_cat_layer**\nthat are otherwise ignored. The turntable allows to model e.g. traffic\ncode, where some turns may be prohibited. This means that the input\nlayer is expanded by turntable with costs of every possible turn on any\npossible node (intersection) in both directions. Turntable can be\ncreated by the *[v.net](v.net.md)* module. For more information about\nturns in the vector network analyses see [wiki\npage](https://grasswiki.osgeo.org/wiki/Turns_in_the_vector_network_analysis).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [],
+      "flags": [
+        "-t  Use turntable",
+        "-g  Use geodesic calculation for longitude-latitude projects",
+        "-s  Write output as original input segments, not each path as one line."
+      ],
+      "notes": "Nodes and arcs can be closed using `cost = -1`.\n\nIf the cost columns **arc_column**, **arc_backward_column** and\n**node_column** are not specified, the length of network segments is\nmeasured and zero costs are assumed for nodes.\n\nWhen using attributes, the length of segments is not used. To get\naccurate results, the line length must be taken into account when\nassigning costs as attributes. For example, to get the *fastest path*,\nthe columns 'max_speed' and 'length' are required. The correct fastest\npath can then be found by specifying `arc_column=length/max_speed`. If\nnot yet existing, the column containing the line length (\"length\") has\nto added to the attributes table using *[v.to.db](v.to.db.md)*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Arc backward direction cost column (number)",
+          "name": "arc_backward_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Arc forward/both direction(s) cost column (number)",
+          "name": "arc_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Arc layer",
+          "name": "arc_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "line,boundary",
+          "description": "Arc type",
+          "name": "arc_type",
+          "options": [
+            "line",
+            "boundary"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1000",
+          "description": "Maximum distance to the network",
+          "name": "dmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name of file containing start and end points. If not given, read from stdin Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Node cost column (number)",
+          "name": "node_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "2",
+          "description": "Node layer",
+          "name": "node_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "4",
+          "description": "Layer with unique categories used in turntable",
+          "name": "turn_cat_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "3",
+          "description": "Layer with turntable",
+          "name": "turn_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_net_path(input,  output,  arc_layer=\"1\",  arc_type=\"line,boundary\",  node_layer=\"2\",  file=None,  arc_column=None,  arc_backward_column=None,  node_column=None,  dmax=1000,  turn_layer=\"3\",  turn_cat_layer=\"4\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.net.path.md;xml:interface-description",
+      "token_estimate": 1510,
+      "tool": "v.net.path"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.net* is used for network preparation and maintenance. Its main use is\nto create a vector network from vector lines (*arcs* ) and points\n(*nodes*) by creating nodes from intersections in a map of vector lines\n(*node* operator), by connecting a vector lines map with a points map\n(*connect* operator), and by creating new lines between pairs of vector\npoints (*arcs* operator).\n\nA GIS network consists of topologically correct lines (arcs). That is,\nthe lines must be connected by shared vertices where real connections\nexist. In GRASS you also can add nodes to the network. These are\nspecially designated vertices used for analyzing network properties or\ncomputing cost/distance measures. That is, **not all vertices are\ntreated as nodes by default**. Only *[v.net.path](v.net.path.md)* can\nuse a network without nodes, they are required for all the other network\nmodules. In GRASS, network arcs are stored in one data layer (normally\nlayer 1) and nodes are stored in a different data layer (normally layer\n2).\n\n*v.net* offers two ways to add nodes to a network of arcs and one method\nto add arcs to a set of nodes:\n\n1. Use the *connect* operation to create nodes from a vector points\n    file and add these nodes to an existing vector network of arcs\n    (i.e., lines/boundaries). This is useful when the goal is to analyze\n    a set of places (points) in relation to a network--for example\n    travel costs between places. Only points within the *thresh*\n    (threshold) distance to a line/boundary will be connected as network\n    nodes. There are two ways to connect nodes. By default, *v.net* will\n    create new lines connecting each point to the closest line of the\n    network. If you use the *-s* flag, however, the new nodes will be\n    added on the closest line of the network at the point closest to the\n    point you wish to add. When using the *connect* operation, some\n    lines will share the same category. In order to assign unique costs\n    to each line, a new layer needs to be created with  \n    `v.category input=yourmap option=add cat=1 step=1 layer=3 output=newmap`  \n    followed by  \n    `v.db.addtable map=newmap layer=3 table=tablename`.\n2. Create nodes and arcs from a vector line/boundary file using the\n    *node* operation. This is useful if you are mostly interested in the\n    network itself and thus you can use intersections of the network as\n    start and end points. Nodes will be created at all intersections of\n    two or more lines. For an *arc* that consists of several segments\n    connected by vertices (the typical case), only the starting and\n    ending vertices are treated as network nodes.\n3. Create straight-line arcs between pairs of nodes with the *arcs*\n    option. This produces networks like those of airline flights between\n    airports. It is also similar to the kind of network created with\n    social networking software, making it possible to create\n    georeferenced social networks.\n\nWhile the arcs created with v.net will retain any attribute information\nassociated with the input vector line/boundary file in data layer 1,\nnodes created and stored in data layer 2 will not have any associated\nattribute information.\n\nFor nodes created using the *connect* and *arcs* operations (methods 1\nand 3 above), the nodes can be reconnected to the attribute table of the\ninput vector points file using the attribute table manager (\"manage\nlayers\" tab) or by running *[v.db.connect](v.db.connect.md)*.\n\nFor nodes created using the *nodes* operation (method 2 above), it is\npossible to create an attribute table for the new nodes in layer 2 using\nthe attribute table manager and connect it to layer 2 (\"manage layers\"\ntab) or to create a table with *[v.db.addtable](v.db.addtable.md)*,\nconnect it to layer 2 with *[v.db.connect](v.db.connect.md)*, and update\nthe new table with cat values with *[v.to.db](v.to.db.md)*.\n\nThe *turntable* operation creates a turntable with the costs for every\npossible turn on every possible node (intersection, crossroad) in given\nlayer (arc_layer). U-turns are taken in account too. Turntable is\ncreated in **turn_layer** and **turn_cat_layer**. Building the turntable\nallows you to model e.g. traffic code, where some turns may be\nprohibited. If features in analyzed network are changed, the turntable\nmust be created again (e.g. it includes v.net connect operation).\nTurntable name consists of output vector map name + \"\\_turntable\\_\" +\n\"t\" + \"\\_\" + turn_layer + \"\\_\" + \"tuc\" + \"\\_\" + turn_cat_layer + \"\\_\" +\n\"a\" + \"\\_\" + arc_layer e. g. roads_turntable_t_3_tuc_4_a_1\n\nThese modules are able to work with the turntable:\n*[v.net.alloc](v.net.alloc.md), [v.net.iso](v.net.iso.md),\n[v.net.path](v.net.path.md), [v.net.salesman](v.net.salesman.md)* For\nmore information about turns in the vector network analyses see the\n\"turns\" [wiki\npage](https://grasswiki.osgeo.org/wiki/Turns_in_the_vector_network_analysis).\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "v.net input=streets_wake output=streets_node operation=nodes\n# verify result\nv.category streets_node option=report",
+        "v.net input=streets_wake points=firestations out=streets_net \\\n      operation=connect threshold=500\n# verify result\nv.category streets_net option=report"
+      ],
+      "flags": [
+        "-c  For operation 'nodes'",
+        "-s  For operation 'connect'. By default, a new line from the point to the network is created."
+      ],
+      "notes": "For a vector map prepared for network analysis in GRASS, nodes are\nrepresented by the grass-internal geometry type *node* and arcs by the\ngeometry type *line*. If vector editing is required to modify the graph,\n*[g.gui.vdigit](g.gui.vdigit.md)* or *[v.edit](v.edit.md)* can be used.\nSee also the [Linear Referencing System](lrs.md) available in GRASS.",
+      "omissions": [
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "1",
+          "description": "Arc layer",
+          "name": "arc_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "line,boundary",
+          "description": "Arc type",
+          "name": "arc_type",
+          "options": [
+            "line",
+            "boundary"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Name of input file Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": "None",
+          "description": "Name of input vector line map (arcs)",
+          "name": "input",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "2",
+          "description": "Node layer",
+          "name": "node_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Operation to be performed",
+          "name": "operation",
+          "options": [
+            "nodes",
+            "connect",
+            "arcs",
+            "report",
+            "nreport",
+            "turntable"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of input vector point map (nodes)",
+          "name": "points",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Threshold",
+          "name": "threshold",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "4",
+          "description": "Layer with unique categories used in turntable",
+          "name": "turn_cat_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "3",
+          "description": "Turntable layer",
+          "name": "turn_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_net(input=None,  points=None,  output=None,  operation,  arc_layer=\"1\",  arc_type=\"line,boundary\",  node_layer=\"2\",  threshold=None,  file=None,  turn_layer=\"3\",  turn_cat_layer=\"4\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.net.md;xml:interface-description",
+      "token_estimate": 2093,
+      "tool": "v.net"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.net.flow* computes the maximum flow and minimum cut between two sets\nof nodes.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "v.net.flow input=roads output=roads_flow cut=roads_cut arc_column=SPEED \\\n           source_where=\"type=factory\" sink_where=\"type=store\"",
+        "v.net.flow input=network output=flow cut=cut arc_column=ones \\\n           source_cats=1-10 sink_cats=100-100"
+      ],
+      "flags": [],
+      "notes": "The two sets of nodes are called *sources* and *sink* and *v.net.flow*\nfinds the maximum flow from the former to the latter ones. Edge\ncapacities can be specified by **arc_column** for forward direction and\n**arc_backward_column** for backward direction. If the latter parameter\nis omitted then the same capacity is used in either direction. The sets\nare given by the respective **cats**, **layer** and **where**\nparameters. Maximum flow corresponds to the maximum amount of water\npossibly flowing through the network preserving the capacity constraints\nand minimum cut to the set of edges of minimum total capacity completely\nseparating sources from sinks. The cut produced by this module\ncorresponds to the first fully saturated edges from sources to sinks. An\nattribute table containing the flow information is linked to the\n**output** map. The table consists of two columns: *cat* and *flow* and\nstores the flow along each line. Negative flow means that \"water\" is\nflowing in the backward direction. **Cut** map contains the edges in the\nminimum cut.  \nA famous\n[result](https://en.wikipedia.org/wiki/Max-flow_min-cut_theorem) says\nthat the total amount of water flowing is equal to the minimum cut.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Arc backward direction cost column (number)",
+          "name": "arc_backward_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Arc forward/both direction(s) cost column (number)",
+          "name": "arc_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Arc layer",
+          "name": "arc_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map containing a minimum cut",
+          "name": "cut",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Node cost column (number)",
+          "name": "node_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "2",
+          "description": "Node layer",
+          "name": "node_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Sink category values",
+          "name": "sink_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Sink WHERE conditions of SQL statement without 'where' keyword",
+          "name": "sink_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Source category values",
+          "name": "source_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Source WHERE conditions of SQL statement without 'where' keyword",
+          "name": "source_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_net_flow(input,  arc_layer=\"1\",  node_layer=\"2\",  output,  cut,  arc_column=None,  arc_backward_column=None,  node_column=None,  source_cats=None,  source_where=None,  sink_cats=None,  sink_where=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.net.flow.md;xml:interface-description",
+      "token_estimate": 770,
+      "tool": "v.net.flow"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.net.allpairs* computes the shortest path between each selected node\nand all other selected nodes. The output is a vector with the selected\nnodes and the shortest paths.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [],
+      "flags": [
+        "-g  Use geodesic calculation for longitude-latitude projects"
+      ],
+      "notes": "An attribute table is created and linked to layer *arc_layer*. The table\ncontains four columns: *cat*, *from_cat*, *to_cat*, *cost*. Each *cat*\nentry denotes the category of the shortest path from the node with\ncategory *from_cat* to the node with category *to_cat*. If points are\nspecified by **cats, layer** or **where** parameters then the table is\nfilled only for the selected points.  \nIf **arc_backward_column** is not given then then the same costs are\nused for forward and backward arcs.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Arc backward direction cost column (number)",
+          "name": "arc_backward_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Arc forward/both direction(s) cost column (number)",
+          "name": "arc_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Arc layer",
+          "name": "arc_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Node cost column (number)",
+          "name": "node_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "2",
+          "description": "Node layer",
+          "name": "node_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_net_allpairs(input,  output,  arc_layer=\"1\",  node_layer=\"2\",  cats=None,  where=None,  arc_column=None,  arc_backward_column=None,  node_column=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.net.allpairs.md;xml:interface-description",
+      "token_estimate": 501,
+      "tool": "v.net.allpairs"
+    }
+  ],
+  "omissions": [
+    "v.clean: EXAMPLES",
+    "v.clean: DESCRIPTION (truncated)",
+    "v.net: EXAMPLES",
+    "v.net: DESCRIPTION (truncated)",
+    "v.net.flow: EXAMPLES"
+  ],
+  "tokens": 7127,
+  "tool": null
+}

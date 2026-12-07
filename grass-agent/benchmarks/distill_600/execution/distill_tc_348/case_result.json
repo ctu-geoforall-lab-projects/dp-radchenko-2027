@@ -1,0 +1,177 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=249129 (minimum 1)",
+          "expected": 1,
+          "observed": 249129,
+          "output": "distill_landuse_three_macro_tiers",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_landuse_three_macro_tiers",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=249270 (minimum 1)",
+          "expected": 1,
+          "observed": 249270,
+          "output": "distill_landuse_macro_mode3x3",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_landuse_macro_mode3x3",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "6650e27121b8f530cc4bec58f3ab30f812a7055d24dd091d53a804e48d9660ba",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "3c540e89d1840fb5b9a8aba518b570d16a0f2eb502d5fe1cd30f8108fde2cc2d",
+      "completion_tokens": 1814,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 21.854842649998318,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7068,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.import: DESCRIPTION (truncated)",
+        "r.import: NOTES (truncated)",
+        "r.clump: secondary EXAMPLES",
+        "r.patch: EXAMPLES",
+        "r.patch: DESCRIPTION (truncated)",
+        "r.patch: NOTES (truncated)",
+        "r.neighbors: EXAMPLES",
+        "r.neighbors: DESCRIPTION (truncated)",
+        "r.neighbors: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_landuse_macro_mode3x3",
+          "distill_landuse_three_macro_tiers"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6738,
+      "react_completion_tokens": 152,
+      "react_prompt_tokens": 8532,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.null",
+        "v.extract",
+        "r.import",
+        "r.clump",
+        "r.patch"
+      ],
+      "seeded_layers": [
+        "landuse"
+      ],
+      "seeded_matched_layers": [
+        "landuse"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "r.recode"
+          },
+          "status": "ok",
+          "tokens": 801,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "r.neighbors"
+          },
+          "status": "ok",
+          "tokens": 1257,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "edge_case",
+  "completed_at": "2026-12-02T18:43:32+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Recode the landuse raster on its native grid into a standalone integer raster named distill_landuse_three_macro_tiers where categories 1 through 2 become 10, categories 3 through 4 become 20, categories 5 through 6 become 30, and all other values become null, then apply a 3x3 modal filter to produce distill_landuse_macro_mode3x3.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_348",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

@@ -1,0 +1,65 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "r.mask: EXAMPLES",
+    "r.mask: DESCRIPTION (truncated)",
+    "r.slope.aspect: EXAMPLES",
+    "r.slope.aspect: DESCRIPTION (truncated)",
+    "r.sun: EXAMPLES",
+    "r.sun: DESCRIPTION (truncated)",
+    "r.sun: NOTES (truncated)"
+  ],
+  "manual_tokens": 7287,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.mask",
+    "r.slope.aspect",
+    "r.null",
+    "v.extrude",
+    "r.sun"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.mask",
+      "r.slope.aspect",
+      "r.null",
+      "v.extrude",
+      "r.sun"
+    ],
+    "layers": [
+      "elevation"
+    ],
+    "manual_tokens": 7287,
+    "matched_layers": [
+      "elevation"
+    ],
+    "omissions": [
+      "r.mask: EXAMPLES",
+      "r.mask: DESCRIPTION (truncated)",
+      "r.slope.aspect: EXAMPLES",
+      "r.slope.aspect: DESCRIPTION (truncated)",
+      "r.sun: EXAMPLES",
+      "r.sun: DESCRIPTION (truncated)",
+      "r.sun: NOTES (truncated)"
+    ],
+    "retrieved_cards": [
+      "r.mask",
+      "r.slope.aspect",
+      "r.null",
+      "v.extrude",
+      "r.sun"
+    ]
+  },
+  "synthesis_completion_tokens": 541,
+  "synthesis_prompt_tokens": 8329,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

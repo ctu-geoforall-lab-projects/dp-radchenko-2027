@@ -1,0 +1,306 @@
+{
+  "cards": [
+    {
+      "alternatives": [
+        "r.import \u2014 modern raster import wrapper",
+        "v.in.ogr \u2014 low-level vector OGR import"
+      ],
+      "constraints": [],
+      "description": "*v.import* imports vector data from files and database connections\nsupported by the [OGR](https://gdal.org/) library into the current\nproject (previously called location) and mapset. If the coordinate\nreference system (CRS) of the input does not match the CRS of the\nproject, the input is reprojected into the current project. In case that\nthe CRS of the input map does match the CRS of the project, the input is\nimported directly.\n\n### Supported Vector Formats\n\n*v.import* uses the OGR library which supports various vector data\nformats including [ESRI\nShapefile](https://gdal.org/en/stable/drivers/vector/shapefile.html),\n[Mapinfo File](https://gdal.org/en/stable/drivers/vector/mitab.html), UK\n.NTF, SDTS, TIGER, IHO S-57 (ENC), DGN, GML, GPX, AVCBin, REC, Memory,\nOGDI, and PostgreSQL, depending on the local OGR installation. For\ndetails see the [OGR web\nsite](https://gdal.org/en/stable/drivers/vector/). The OGR (Simple\nFeatures Library) is part of the [GDAL](https://gdal.org) library, hence\nGDAL needs to be installed to use *v.import*.\n\nThe list of actually supported formats can be printed by **-f** flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-f  List supported OGR formats and exit",
+        "-l  List available OGR layers in data source and exit",
+        "-o  Assume that the dataset has the same coordinate reference system (CRS) as the current project"
+      ],
+      "notes": "*v.import* checks the CRS metadata of the dataset to be imported against\nthat of the current project. If not identical a related error message is\nshown.  \nTo override this CRS check (i.e. to use current project's CRS) by\nassuming that the dataset has the same CRS as the current project the\n**-o** flag can be used. This is also useful when geodata to be imported\ndo not contain any CRS metadata at all. The user must be sure that the\nCRS is identical in order to avoid introducing data errors.\n\n### Topology cleaning\n\nWhen importing polygons, non-topological polygons are converted to\ntopological areas. If the input polygons contain errors (unexpected\noverlapping areas, small gaps between polygons, or warnings about being\nunable to calculate centroids), the import might need to be repeated\nusing a *snap* value as suggested in the output messages. The default\nvalue of `snap=-1` means that no snapping will be done.\n\nThe *snap* threshold defines the maximal distance from one to another\nvertex in map units (for latitude-longitude projects in degrees). If\nthere is no other vertex within *snap* distance, no snapping will be\ndone. Note that a too large value can severely damage area topology,\nbeyond repair.\n\n*Post-processing:* Snapped boundaries may need to be cleaned with\n*v.clean*, using its tools *break,rmdupl,rmsa*. For details, refer to\nthe *v.clean* manual page.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Index number of datum transform parameters",
+          "name": "datum_trans",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Encoding value for attribute data",
+          "name": "encoding",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "EPSG projection code",
+          "name": "epsg",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "input",
+          "description": "Output vector map extent",
+          "name": "extent",
+          "options": [
+            "input",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of OGR datasource to be imported",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "OGR layer name. If not given, all available layers are imported",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map (default: input)",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Snapping threshold for boundaries (map units)",
+          "name": "snap",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_import(input,  layer=None,  output=None,  extent=\"input\",  encoding=None,  snap=-1,  epsg=None,  datum_trans=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.import.md;xml:interface-description",
+      "token_estimate": 1151,
+      "tool": "v.import"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.segment* generates segments or points from input lines and from\npositions read from a text file or '`stdin`'. It includes the creation\nof parallel lines or points in given destination from the line.\n\nThe format is:\n\n```sh\nP <point id>   <line cat> <offset> [<side offset>]\nL <segment id> <line cat> <start offset> <end offset> [<side offset>]\n```\n\nThe offsets can be percent values of the line length. If the offsets are\nnegative, they start from the end node of the line. -0 means the end of\nthe line.\n\nThe user could send to `stdin` something like:\n\n```sh\nP 1 356 24.56\nP 2 495 12.31\nP 3 500 -12.31\nP 4 510 -20%\n...\n```\n\n(pipe or redirect from file into the command).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# extract lines from railroad map:\nv.extract input=railroads output=myrr cats=1\n\n# join segments into polyline and reassign category numbers\nv.build.polylines myrr out=myrr_pol\nv.category input=myrr_pol output=myrailroads option=add\n\n# zoom to an area of interest\ng.region vector=myrailroads -p\n\n# show line, category, direction (to find the beginning)\nd.mon wx0\nd.vect map=myrailroads display=shape,cat,dir lsize=12\n\n# extract line segment from 400m to 5000m from beginning of line 1\necho \"L 1 1 400 5000\" | v.segment input=myrailroads output=myrailroads_segl\nd.erase\nd.vect map=myrailroads\nd.vect map=myrailroads_segl col=green width=2\n\n# set node at 5000m from beginning of line 1\necho \"P 1 1 5000\" | v.segment input=myrailroads output=myrailroads_segp\nd.vect map=myrailroads_segp icon=basic/circle color=red fcolor=red size=5",
+        "v.segment input=myrailroads output=myrailroads_segl_side << EOF\nL 1 1 1000 2000 -500\nL 2 1 3000 4000 -500\nL 3 1 5000 6000 -500\nL 4 1 7000 8000 -500\nEOF\nd.erase\nd.vect map=myrailroads display=shape,dir\nd.vect -c map=myrailroads_segl_side width=2"
+      ],
+      "flags": [],
+      "notes": "A segment is only created for the first line found of the specified\ncategory.\n\nPoints are generated along the lines at the given distance(s) or\npercent(s) of the line length from the beginning or end, if offsets are\nnegative, of the vector line.\n\nThe side offset is the orthogonal distance from the line. Positive side\noffsets are to the right side of the line going forward, negative\noffsets are to the left (*d.vect* with *display=shape,dir* shows the\ndirection of vector lines). As the segment distance is measured along\nthe original line, side-offset lines will be longer than the start-end\nsegment distance for outside corners of curving lines, and shorter for\ninside corners.\n\nAll offsets are measured in map units (see \"*g.proj -p*\") or percents of\nthe line length, if followed by a % character.\n\nTo place a point in the middle of a line, 50% offset can be used or the\n*v.to.db* module may be used to find the line's length. Then half of\nthat distance can be used as the along-line offset.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector lines map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of file containing segment rules Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "rules",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_segment(input,  layer=\"1\",  output,  rules=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.segment.md;xml:interface-description",
+      "token_estimate": 1042,
+      "tool": "v.segment"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.to.lines* converts vector polygons (boundaries) to lines as well as\nvector points to lines via triangulations.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.to.lines input=boundary_municp output=boundary_municp_lines",
+        "v.to.lines input=geodetic_pts output=geodetic_pts_lines"
+      ],
+      "flags": [],
+      "notes": "*v.to.lines* is able to convert point data (via triangulation) and areas\nto lines (via boundary to line conversion). This script is a wrapper\nscript to *v.category*, *v.delaunay*, and *v.edit*.\n\nIn order to convert an ordered list of coordinates (ASCII table with\nx,y\\[,z\\] coordinates) into vector lines, use *v.in.lines*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "delaunay",
+          "description": "Method used for point interpolation",
+          "name": "method",
+          "options": [
+            "delaunay"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_lines(input,  output,  method=\"delaunay\",  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.lines.md;xml:interface-description",
+      "token_estimate": 303,
+      "tool": "v.to.lines"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.build.polylines* builds polylines from the lines or boundaries in a\nvector map.\n\nA line is defined by one start node, one end node and any number of\nvertices between the start and end nodes. The shortest possible line\nconsists of only two vertices where the coordinates of the start and end\nnodes are identical to those of the two vertices.\n\n*v.build.polylines* picks a line and from its start node, walks back as\nlong as exactly one other line of the same type is connected to this\nnode. Line directions are reversed as required, i.e. it does not matter\nif the next line is connected to the current node by its start or end\nnode. Once the start line of a polyline is identified, it walks forward\nand adds all vertices (in reverse order if needed) of connected lines to\nthe start line, i.e. the start line and connecting lines are reversed as\nneeded. That is, if a line is reversed depends on what node is initially\npicked for building polylines. If the direction of lines is important\n(it's not for boundaries to build areas), you have to manually change\nline directions with either *[v.edit](v.edit.md)* or the *[wxGUI vector\ndigitizer](wxGUI.vdigit.md)*.\n\nPolylines provide the most appropriate representation of curved lines\nwhen it is important that nodes serve to define topology rather than\ngeometry. Curved lines are usually digitized as polylines, but these are\nsometimes broken into their constituent straight line segments during\nconversion from one data format to another. *v.build.polylines* can be\nused to rebuild such broken polylines.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "*v.build.polylines* combines only lines of the same type to a new\npolyline, i.e. lines and boundaries are kept separate.\n\nCategory number(s) are assigned to a polyline based on **cats**\nparameter.\n\n- **cats=no** - No category number is assigned to a polyline. Also\n  attributes tables linked to the input vector map are not copied to the\n  output vector map.\n- **cats=first** - Assign to a polyline category number of the first\n  line. All linked attributes tables are copied to the output vector map\n  without filtering, but the categories are processed according to the\n  cats option.\n- **cats=multi** - If the lines that make up a polyline have different\n  category numbers then *v.build.polylines* will set the multiple\n  category numbers to a polyline. Also all linked attributes tables are\n  copied to the output vector map.\n- **cats=same** - Assigned lines to a polyline have same category\n  numbers in all layers. Linked attributes tables are copied to the\n  output vector map.\n\n*v.build.polylines* correctly handles **input** vector maps containing\nlines, boundaries, centroids and points. Lines and boundaries will be\nconverted to polylines. Areas are guaranteed to be preserved.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "no",
+          "description": "Category number mode",
+          "name": "cats",
+          "options": [
+            "no",
+            "first",
+            "multi",
+            "same"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "line,boundary",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "line",
+            "boundary"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_build_polylines(input,  output,  cats=\"no\",  type=\"line,boundary\",  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.build.polylines.md;xml:interface-description",
+      "token_estimate": 1029,
+      "tool": "v.build.polylines"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.in.geonames* imports Geonames.org country files (Gazetteer data) into\na GRASS vector points map. The country files can be downloaded from the\n[GeoNames Data Dump Server](https://download.geonames.org/export/dump/).\nOnly original files can be processed (unzip compressed file first).\nThese Geonames files are encoded in UTF-8 which is maintained in the\nGRASS database.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "*v.in.geonames* calls *[v.in.ascii](v.in.ascii.md)* to import data into\nGRASS.\n\nThe current DB connection is used to write the database table (see\n*[db.connect](db.connect.md)*). If importing into a [DBF\ndatabase](grass-dbf.md), the original column names longer that 10\ncharacters are shortened to 10 characters to meet the DBF column name\nrestrictions. If this is a problem consider choosing another database\ndriver with *[db.connect](db.connect.md)* (eg. to [SQLite\ndriver](grass-sqlite.md)).\n\nThe main 'geoname' table has the following fields\n\n```sh\ngeonameid         : integer id of record in geonames database\nname              : name of geographical point (utf8) varchar(200)\nasciiname         : name of geographical point in plain ascii characters, varchar(200)\nalternatenames    : alternatenames, comma separated varchar(4000)\nlatitude          : latitude in decimal degrees (wgs84)\nlongitude         : longitude in decimal degrees (wgs84)\nfeature class     : see https://www.geonames.org/export/codes.html, char(1)\nfeature code      : see https://www.geonames.org/export/codes.html, varchar(10)\ncountry code      : ISO-3166 2-letter country code, 2 characters\ncc2               : alternate country codes, comma separated, ISO-3166 2-letter country code, 60 characters\nadmin1 code       : fipscode (subject to change to iso code), isocode for the us and ch, see file admin1Codes.txt for display names of this code; varchar(20)\nadmin2 code       : code for the second administrative division, a county in the US, see file admin2Codes.txt; varchar(80)\nadmin3 code       : code for third level administrative division, varchar(20)\nadmin4 code       : code for fourth level administrative division, varchar(20)\npopulation        : integer\nelevation         : in meters, integer\ngtopo30           : average elevation of 30'x30' (ca 900mx900m) area in meters, integer\ntimezone          : the timezone id (see file https://download.geonames.org/export/dump/timeZones.txt)\nmodification date : date of last modification in yyyy-MM-dd format\n```",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of uncompressed geonames file (with .txt extension) Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_in_geonames(input,  output,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.in.geonames.md;xml:interface-description",
+      "token_estimate": 900,
+      "tool": "v.in.geonames"
+    }
+  ],
+  "omissions": [],
+  "tokens": 4424,
+  "tool": null
+}

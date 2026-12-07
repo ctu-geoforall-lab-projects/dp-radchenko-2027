@@ -1,0 +1,58 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.clip* module enables extracting those features of input vector map,\nwhich overlay features of clip map, as well as their storing in a new\nvector map.\n\nIn default, boundaries of clip map are dissolved before clipping.\nAlternatively, flag **-d** can be ticked to retain the boundaries of\nclip map. Flag **-r** facilitates clipping by current computational\nregion.\n\nIt is possible to clip vector maps consisting of points, lines, areas or\ncombinations of these. However, the current version does not fully\nsupport clipping of mixed geometry containing points. In such a case,\nthe output map will only store clipped lines and/or areas.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.extract input=boundary_county where=\"NAME='WAKE' OR NAME='JOHNSTON'\" output=county_WAKE_JOHNSTON\nv.clip input=railroads clip=county_WAKE_JOHNSTON output=railroads_WAKE_JOHNSTON",
+        "v.clip -d input=railroads clip=county_WAKE_JOHNSTON output=railroads_WAKE_JOHNSTON"
+      ],
+      "flags": [
+        "-d  Do not dissolve clip map",
+        "-r  Clip by region"
+      ],
+      "notes": "*v.clip* is a front-end to *[v.overlay](v.overlay.md)*, as well as\n*[v.select](v.select.md)*. Clipping of areas and/or lines can be\nachieved using *[v.overlay](v.overlay.md)*. Clipping of points can be\nperformed with *[v.select](v.select.md)*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of clip vector map",
+          "name": "clip",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map to be clipped",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_clip(input,  clip,  output,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.clip.md;xml:interface-description",
+      "token_estimate": 488,
+      "tool": "v.clip"
+    }
+  ],
+  "omissions": [],
+  "tokens": 488,
+  "tool": null
+}

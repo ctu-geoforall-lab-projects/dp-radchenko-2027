@@ -1,0 +1,82 @@
+{
+  "autonomous_fallback": true,
+  "duplicate_tool_calls": 1,
+  "fallback_reason": "no_progress_stall",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "v.distance: EXAMPLES",
+    "v.distance: DESCRIPTION (truncated)",
+    "v.surf.rst: DESCRIPTION (truncated)",
+    "v.surf.rst: NOTES (truncated)",
+    "r.grow.distance: EXAMPLES",
+    "r.walk: EXAMPLES",
+    "r.walk: DESCRIPTION (truncated)",
+    "r.walk: NOTES (truncated)",
+    "v.net.distance: EXAMPLES"
+  ],
+  "manual_tokens": 7023,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 30,
+  "react_prompt_tokens": 7777,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "v.distance",
+    "v.surf.rst",
+    "r.grow.distance",
+    "r.walk",
+    "v.net.distance"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "v.distance",
+      "v.surf.rst",
+      "r.grow.distance",
+      "r.walk",
+      "v.net.distance"
+    ],
+    "layers": [
+      "hospitals"
+    ],
+    "manual_tokens": 7023,
+    "matched_layers": [
+      "hospitals"
+    ],
+    "omissions": [
+      "v.distance: EXAMPLES",
+      "v.distance: DESCRIPTION (truncated)",
+      "v.surf.rst: DESCRIPTION (truncated)",
+      "v.surf.rst: NOTES (truncated)",
+      "r.grow.distance: EXAMPLES",
+      "r.walk: EXAMPLES",
+      "r.walk: DESCRIPTION (truncated)",
+      "r.walk: NOTES (truncated)",
+      "v.net.distance: EXAMPLES"
+    ],
+    "retrieved_cards": [
+      "v.distance",
+      "v.surf.rst",
+      "r.grow.distance",
+      "r.walk",
+      "v.net.distance"
+    ]
+  },
+  "synthesis_completion_tokens": 57,
+  "synthesis_prompt_tokens": 6723,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "map_name": "hospitals"
+      },
+      "cached": null,
+      "canonical_key": "describe_vector:{\"map_name\": \"hospitals\"}",
+      "observation": "Duplicate tool call rejected: describe_vector({\"map_name\": \"hospitals\"}) was already pre-fetched in Step 0. Refer to the earlier result above or emit the final executable Python script now.",
+      "status": "duplicate",
+      "tokens": 60,
+      "tool": "describe_vector",
+      "turn": 1
+    }
+  ]
+}

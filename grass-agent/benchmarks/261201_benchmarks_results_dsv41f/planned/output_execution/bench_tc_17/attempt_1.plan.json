@@ -1,0 +1,58 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The available elevation raster is the correct input for the requested elevation smoothing.",
+      "Because no exact moving-average module is in the candidate list, r.smooth.edgepreserve is used as the closest available smoothing tool."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "5x5 moving average requested; r.neighbors is not available in the candidate tool list, so the closest available smoothing tool is used"
+        ],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Smooth the elevation raster and write the result to bench_elevation_smoothed",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_elevation_smoothed"
+        ],
+        "tool": "r.smooth.edgepreserve"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 628,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 658,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.import",
+    "r.smooth.edgepreserve",
+    "r.resamp.rst",
+    "r.carve",
+    "r.sun",
+    "r.sunhours",
+    "r.walk",
+    "r.relief",
+    "r.horizon",
+    "r.to.rast3elev",
+    "r.cost",
+    "r.flow"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

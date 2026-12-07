@@ -1,0 +1,67 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "r.viewshed: EXAMPLES",
+    "r.viewshed: DESCRIPTION (truncated)",
+    "r.viewshed: NOTES (truncated)",
+    "r.horizon: EXAMPLES",
+    "r.horizon: DESCRIPTION (truncated)",
+    "r.sun: EXAMPLES",
+    "r.sun: DESCRIPTION (truncated)",
+    "r.sun: NOTES (truncated)"
+  ],
+  "manual_tokens": 7309,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.viewshed",
+    "r.horizon",
+    "r.sun",
+    "r.sunhours",
+    "r.to.rast3elev"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.viewshed",
+      "r.horizon",
+      "r.sun",
+      "r.sunhours",
+      "r.to.rast3elev"
+    ],
+    "layers": [
+      "elevation"
+    ],
+    "manual_tokens": 7309,
+    "matched_layers": [
+      "elevation"
+    ],
+    "omissions": [
+      "r.viewshed: EXAMPLES",
+      "r.viewshed: DESCRIPTION (truncated)",
+      "r.viewshed: NOTES (truncated)",
+      "r.horizon: EXAMPLES",
+      "r.horizon: DESCRIPTION (truncated)",
+      "r.sun: EXAMPLES",
+      "r.sun: DESCRIPTION (truncated)",
+      "r.sun: NOTES (truncated)"
+    ],
+    "retrieved_cards": [
+      "r.viewshed",
+      "r.horizon",
+      "r.sun",
+      "r.sunhours",
+      "r.to.rast3elev"
+    ]
+  },
+  "synthesis_completion_tokens": 233,
+  "synthesis_prompt_tokens": 8271,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

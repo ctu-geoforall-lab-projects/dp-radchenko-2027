@@ -1,0 +1,182 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=3240 (minimum 1)",
+          "expected": 1,
+          "observed": 3240,
+          "output": "distill_region_elev_250m",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_region_elev_250m",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=3016 (minimum 1)",
+          "expected": 1,
+          "observed": 3016,
+          "output": "distill_region_slope_250m",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_region_slope_250m",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "cf1cb8f7527e173b4e9c9d2cf1bee6b29f09c79393fa644e726177191ad4905d",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "f8b0657397bcf4419c115f10b3f0e10b096fdf0e5f4b1eb2144c8e7ffa602490",
+      "completion_tokens": 423,
+      "duplicate": false,
+      "duplicate_tool_calls": 1,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "elevation",
+        "boundary_region"
+      ],
+      "latency_s": 11.73397541200029,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7151,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.slope.aspect: EXAMPLES",
+        "r.slope.aspect: DESCRIPTION (truncated)",
+        "r.slope.aspect: NOTES (truncated)",
+        "v.surf.rst: DESCRIPTION (truncated)",
+        "v.surf.rst: NOTES (truncated)",
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.resamp.interp: DESCRIPTION (truncated)",
+        "g.region: EXAMPLES",
+        "g.region: DESCRIPTION (truncated)",
+        "g.region: NOTES (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_region_elev_250m",
+          "distill_region_slope_250m"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6865,
+      "react_completion_tokens": 135,
+      "react_prompt_tokens": 7844,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.slope.aspect",
+        "v.surf.rst",
+        "r.import",
+        "v.extrude",
+        "r.resamp.interp"
+      ],
+      "seeded_layers": [
+        "elevation",
+        "boundary_region"
+      ],
+      "seeded_matched_layers": [
+        "elevation",
+        "boundary_region"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "g.region"
+          },
+          "status": "ok",
+          "tokens": 1455,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "r.slope.aspect"
+          },
+          "status": "duplicate",
+          "tokens": 62,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T16:24:42+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Match the grid extent of the boundary_region vector layer at a 250-meter cell size, resample the elevation raster using bilinear interpolation to distill_region_elev_250m, and derive slope in degrees from that resampled surface as distill_region_slope_250m.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_084",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

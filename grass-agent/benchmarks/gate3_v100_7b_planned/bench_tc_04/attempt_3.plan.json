@@ -1,0 +1,55 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "The output raster will be a 30-meter resolution."
+        ],
+        "id": 1,
+        "inputs": [
+          "boundary_region"
+        ],
+        "intent": "Convert the boundary_region vector map to a raster map",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_region_raster"
+        ],
+        "tool": "v.to.rast"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 0,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 0,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.to.rast",
+    "r.to.vect",
+    "r.import",
+    "r.region",
+    "r.to.rast3",
+    "r.grow.distance",
+    "r.carve",
+    "v.in.region",
+    "v.what.rast",
+    "v.neighbors",
+    "r.walk",
+    "r.cost"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

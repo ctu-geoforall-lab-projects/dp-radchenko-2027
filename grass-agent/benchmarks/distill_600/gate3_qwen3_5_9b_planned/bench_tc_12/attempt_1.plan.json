@@ -1,0 +1,55 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "Default sun azimuth and altitude are used if not explicitly passed in tool arguments, but the tool name matches the requirement to compute shaded relief."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Create shaded relief raster from elevation data with specified sun position",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_relief"
+        ],
+        "tool": "r.relief"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 131,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 663,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.relief",
+    "r.import",
+    "r.sunhours",
+    "r.sun",
+    "r.shade",
+    "r.horizon",
+    "r.resamp.rst",
+    "r.his",
+    "r.sunmask",
+    "r.plane",
+    "r.geomorphon",
+    "r.slope.aspect"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

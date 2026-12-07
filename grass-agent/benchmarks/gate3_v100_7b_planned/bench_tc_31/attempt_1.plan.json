@@ -1,0 +1,55 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The input vector map 'hospitals' contains the necessary points to create a convex hull."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "hospitals"
+        ],
+        "intent": "Create a convex hull around the hospital points",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_hospitals_hull"
+        ],
+        "tool": "v.hull"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 112,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 581,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "v.hull",
+    "v.neighbors",
+    "v.voronoi",
+    "v.lrs.segment",
+    "v.to.points",
+    "v.in.db",
+    "v.segment",
+    "v.delaunay",
+    "v.in.region",
+    "v.buffer",
+    "v.lrs.where",
+    "v.what.vect"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

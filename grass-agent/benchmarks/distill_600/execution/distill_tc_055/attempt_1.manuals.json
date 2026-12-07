@@ -1,0 +1,688 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.thin* scans the named *input* raster map layer and thins non-NULL\ncells that denote linear features into linear features having a single\ncell width. Raster lines often need to be thinned (skeletonizing raster\nfeatures) to a single pixel width before they can be transformed to\nvector data.\n\n*r.thin* will thin only the non-NULL (no data) raster cells of the named\n*input* raster map layer within the current geographic region settings.\nThe cell width of the thinned *output* raster map layer will be equal to\nthe cell resolution of the currently set geographic region. All of the\nthinned linear features will have the width of a single cell.\n\n*r.thin* will create a new *output* raster data file containing the\nthinned linear features. *r.thin* assumes that linear features are\nencoded with positive values on a background of NULL's in the *input*\nraster data file, hence it creates a NULL/1 output map.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "*r.thin* only creates raster map layers. In order to create a vector\nmap, the user will need to run *[r.to.vect](r.to.vect.md)* on the\nresultant raster map.\n\n*r.thin* may create small spurs or \"dangling lines\" during the thinning\nprocess. These spurs may be removed (after creating a vector map layer)\nby *[v.clean](v.clean.md)* (*rmdangle* tool).\n\nThis code implements the thinning algorithm described in \"Analysis of\nThinning Algorithms Using Mathematical Morphology\" by Ben-Kwei Jang and\nRonlad T. Chin in *Transactions on Pattern Analysis and Machine\nIntelligence*, vol. 12, No. 6, June 1990. The definition Jang and Chin\ngive of the thinning process is \"successive removal of outer layers of\npixels from an object while retaining any pixels whose removal would\nalter the connectivity or shorten the legs of the skeleton.\"\n\nThe skeleton is finally thinned when the thinning process converges;\ni.e., \"no further pixels can be removed without altering the\nconnectivity or shortening the skeleton legs\" (p. 541). The authors\nprove that the thinning process described always converges and produces\none-pixel thick skeletons. The number of iterations depends on the\noriginal thickness of the object. Each iteration peels off the outside\npixels from the object. Therefore, if the object is \\<= n pixels thick,\nthe algorithm should converge in \\<= iterations.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "200",
+          "description": "Maximal number of iterations",
+          "name": "iterations",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_thin(input,  output,  iterations=200,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.thin.md;xml:interface-description",
+      "token_estimate": 842,
+      "tool": "r.thin"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.clean* allows the user to automatically fix topology of vector maps.\nSeveral tools may be listed to be executed sequentially. In this case,\nalso the threshold parameter requires several values to be listed\naccordingly. An error map is optionally written which stores the\nerroneous geometries.\n\n### Break lines/boundaries\n\nSetting *tool=break* breaks lines/boundaries at intersections and it also\nbreaks lines/boundaries forming a collapsed loop. For example,\n0.0;1.0;0.0 is broken at 1.0.\n\nThreshold does not apply (it is ignored), use an arbitrary value (e.g.,\n0) if *v.clean* is run with several tools.\n\nHint: Breaking lines should be followed by removing duplicates, e.g.\n*v.clean ... tool=break,rmdupl*. If the *-c* flag is used with *v.clean\n... tool=break*, duplicates are automatically removed.\n\n### Remove duplicate geometry features\n\nSetting *tool=rmdupl* removes geometry features with identical coordinates.\nCategories are merged. If a point and a centroid have identical\ncoordinates, one of them will be removed if both points and centroids\nare selected with *v.clean ... type=point,centroid*. The same applies\nfor lines and boundaries.\n\nThreshold does not apply (it is ignored), use an arbitrary value (e.g.,\n0) if *v.clean* is run with several tools.\n\nThe *rmdupl* tool should be used after breaking lines and breaking\npolygons.\n\n### Remove dangles or change boundary dangles to type line\n\nA line/boundary is considered to be a dangle if no other line of given\n*type* is on at least one end node. If a dangle is formed by several\nlines, such a string of lines is taken as one dangle and line lengths\nare summarized. Setting *tool=rmdangle* deletes a dangle if the (combined)\nlength is shorter than *thresh* or *thresh* \\< 0. If the combined length\nis larger than *thresh*, nothing is deleted.\n\nThreshold has to be given as maximum line/boundary length in map units;\nfor latitude-longitude projects in degrees. Dangles shorter than\n*thresh* are removed sequentially. All dangles will be removed if\n*thresh* \\< 0.\n\nWith *thresh* \\< 0, only closed loops and lines connecting loops will\nremain. This is useful to remove all incorrect boundaries after other\ncleaning operations with *thres* is \\< 0. Areas can then be successfully\nbuilt.\n\nTo preferentially remove shortest dangles first, a first pass with a\nsmall *thresh* value can be followed by subsequent passes with higher\n*thresh* values. This can be done as one *v.clean* job by listing the\ntool several times and by defining a list of increasing *thresh* values.\n\nSetting *tool=chdangle* is similar to the *rmdangle* tool, but works only on\nboundaries and changes dangling boundaries to lines instead of removing\nthem.\n\n### Remove or change bridges connecting an area and an island or two islands\n\nA bridge is an area type connection of an island (polygon in a polygon)\nto the outer polygon. This is topologically incorrect (but OGC Simple\nFeatures allow it). Setting *tool=rmbridge* removes bridges and setting\n*tool=chbridge* changes bridges to type line:\n\n```sh\n    +-------------+             +-------------+   +-------------+\n    |            P|  P: polygon |            P|   |            P|\n    |    +---+    |  I: island  |    +---+    |   |    +---+    |\n    |    | I |    |  B: bridge  |    | I |    |   |    | I |    |\n    |    |   |    |  L: line    |    |   |    |   |    |   |    |\n    |    +-+-+    |             |    +---+    |   |    +-.-+    |\n    |      |      |             |             |   |      .      |\n    |      | B    |             |             |   |      . L    |\n    |      |      |             |             |   |      .      |\n    +------+------+             +-------------+   +-------------+\n```\n\nIslands and areas must be already clean, i.e. without dangles or small\nangles, e.g. *v.clean ... type=boundary\ntool=rmdangle,rmsa,break,rmdupl,rmbridge thresh=-1,0,0,0,0*.\n\nThreshold does not apply (it is ignored), use an arbitrary value (e.g.,\n0) if *v.clean* is run with several tools.\n\n### Snap lines to vertex in threshold\n\nSetting *tool=snap* snaps vertices to another vertex not farther away than\n*thresh*. If there is no other vertex within *thresh*, no snapping will\nbe done. The *type* option can have a strong influence on the result. A\ntoo large threshold and *type=boundary* can severely damage area\ntopology, beyond repair.\n\nThreshold gives maximum distance to another vertex in map units, for\nlatitude-longitude projects in degrees.\n\nSnapped boundaries may need to be cleaned with *break,rmdupl,rmsa*. If\nthe *-c* flag is used with *v.clean tool=snap*, the sequence of\n*break,rmdupl,rmsa* is automatically repeated after snapping until no\nmore small angles a left. Additional cleaning with e.g.\n*tool=rmdangle*may be necessary.\n\n### Remove duplicate area centroids\n\nSetting *tool=rmdac* removes duplicate area centroids that can result from\ndeleting boundaries.\n\nThreshold does not apply (it is ignored), use an arbitrary value (e.g.,\n0) if *v.clean* is run with several tools.\n\n### Break (topologically clean) areas (imported from a non topological format)\n\nSetting *tool=bpol* breaks boundaries on each point shared between 2 and\nmore areas where angles of boundary segments are different and on all\nboundary nodes (start and end points of each boundary). The *bpol* tool\nbehaves similar to *break* for boundaries, but does not break collapsed\nloops. The *bpol* tool is faster than the *break* tool but needs more\nmemory.\n\nThreshold does not apply (it is ignored), use an arbitrary value (e.g.,\n0) if *v.clean* is run with several tools.\n\nThe *bpol* tool should be followed by *rmdupl*. If the *-c* flag is used\nwith *v.clean ... tool=bpol*, duplicates are automatically removed.\n\n[...]",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-b  Do not build topology for the output vector",
+        "-c  Combine tools with recommended follow-up tools"
+      ],
+      "notes": "The user does **not** have to run *[v.build](v.build.md)* on the\n*output* vector, unless the *-b* flag was used.\n\n[...]",
+      "omissions": [
+        "ALTERNATIVES",
+        "EXAMPLES",
+        "DESCRIPTION (truncated)"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name of output map where errors are written",
+          "name": "error",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "One value for each tool; for threshold units, see each tool",
+          "name": "threshold",
+          "options": [],
+          "required": false,
+          "type": "float | list[float] | str"
+        },
+        {
+          "default": null,
+          "description": "Cleaning tool",
+          "name": "tool",
+          "options": [
+            "break",
+            "snap",
+            "rmdangle",
+            "chdangle",
+            "rmbridge",
+            "chbridge",
+            "rmdupl",
+            "rmdac",
+            "bpol",
+            "prune",
+            "rmarea",
+            "rmline",
+            "rmsa"
+          ],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "point,line,boundary,centroid,area,face,kernel",
+          "description": "Input feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area",
+            "face",
+            "kernel"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_clean(input,  layer=\"-1\",  type=\"point,line,boundary,centroid,area,face,kernel\",  output,  error=None,  tool,  threshold=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.clean.md;xml:interface-description",
+      "token_estimate": 2212,
+      "tool": "v.clean"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.db.addcolumn* adds one or more column(s) to the attribute table\nconnected to a given vector map. It automatically checks the connection\nfor the specified layer.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.copy vect=roadsmajor,myroads\nv.db.addcolumn myroads columns=\"slope double precision\"\nv.info -c myroads",
+        "g.copy vect=roadsmajor,myroads\nv.db.addcolumn myroads columns=\"slope double precision,myname varchar(15)\"\nv.info -c myroads"
+      ],
+      "flags": [],
+      "notes": "*v.db.addcolumn* is a front-end to *db.execute* to allow easier usage.\nThe supported types of columns depend on the database backend. However,\nall backends should support VARCHAR, INT, DOUBLE PRECISION and DATE.\n\nThe existing database connection(s) can be verified with *v.db.connect*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name and type of the new column(s) ('name type [,name type, ...]')",
+          "name": "columns",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Layer number where to add column(s)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_db_addcolumn(map,  layer=\"1\",  columns,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.db.addcolumn.md;xml:interface-description",
+      "token_estimate": 338,
+      "tool": "v.db.addcolumn"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.vect.stats* counts the number of points in vector map *points*\nfalling into each area in vector map *areas*. Optionally statistics on\npoint attributes in *points* are calculated for each area. The results\nare either uploaded to the attribute table of the vector map *areas* or\nprinted to stdout.\n\n### Statistical methods\n\nUsing numeric attribute values of all points falling into a given area,\na new value is determined with the selected method. *v.vect.stats* can\nperform the following operations:\n\n**sum**  \nThe sum of values.\n\n**average**  \nThe average value of all point attributes (sum / count).\n\n**median**  \nThe value found half-way through a list of the attribute values, when\nthese are ranged in numerical order.\n\n**mode**  \nThe most frequently occurring value.\n\n**minimum**  \nThe minimum observed value.\n\n**min_cat**  \nThe point category corresponding to the minimum observed value.\n\n**maximum**  \nThe maximum observed value.\n\n**max_cat**  \nThe point category corresponding to the maximum observed value.\n\n**range**  \nThe range of the observed values.\n\n**stddev**  \nThe statistical standard deviation of the attribute values.\n\n**variance**  \nThe statistical variance of the attribute values.\n\n**diversity**  \nThe number of different attribute values.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# work on map copy for attribute editing\ng.copy vector=zipcodes_wake,myzipcodes_wake\n\n# set computational region: extent of ZIP code map, raster pixels\n# aligned to raster map\ng.region vector=myzipcodes_wake align=elev_state_500m -p\n#  generate random elevation points\nr.random elev_state_500m vector=rand5000 n=5000\nv.colors rand5000 color=elevation\n\n# visualization\nd.mon wx0\nd.vect myzipcodes_wake -c\nd.vect rand5000",
+        "v.vect.stats points=rand5000 area=myzipcodes_wake -p"
+      ],
+      "flags": [
+        "-p  First column is always area category"
+      ],
+      "notes": "Points not falling into any area are ignored. Areas without category (no\ncentroid attached or centroid without category) are ignored. If no\npoints are falling into a given area, the point count is set to 0 (zero)\nand the statistics result to \"null\".\n\nThe columns *count_column* and *stats_column* are created if not yet\nexisting. If they do already exist, the *count_column* must be of type\ninteger and the *stats_column* of type double precision.\n\nIn case that *v.vect.stats* complains about the *points_column* of the\ninput points vector map not being numeric, the module *v.db.update* can\nbe used to perform type casting, i.e. adding and populating an\nadditional numeric column with the values type converted from string\nattributes to floating point numbers.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of existing vector map with areas",
+          "name": "areas",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values for area map",
+          "name": "areas_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number for area map",
+          "name": "areas_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword for area map",
+          "name": "areas_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name to upload points count",
+          "name": "count_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "csv",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Method for aggregate statistics",
+          "name": "method",
+          "options": [
+            "sum",
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "min_cat",
+            "maximum",
+            "max_cat",
+            "range",
+            "stddev",
+            "variance",
+            "diversity"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of existing vector map with points",
+          "name": "points",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Category values for points map",
+          "name": "points_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name of points map to use for statistics",
+          "name": "points_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number for points map",
+          "name": "points_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword for points map",
+          "name": "points_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name to upload statistics",
+          "name": "stats_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point",
+          "description": "Feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_vect_stats(points,  areas,  type=\"point\",  points_layer=\"1\",  points_cats=None,  points_where=None,  areas_layer=\"1\",  areas_cats=None,  areas_where=None,  method=None,  points_column=None,  count_column=None,  stats_column=None,  separator=None,  format=\"plain\",  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.vect.stats.md;xml:interface-description",
+      "token_estimate": 1326,
+      "tool": "v.vect.stats"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "This module makes each cell value a function of the attribute values\nassigned to the vector points or centroids in an area around the cell\nwith a diameter of *size* around it, and stores the new cell values in\nthe *output* raster map layer. By default, the module just counts the\nnumber of points. The user can also choose amongst a variety of\naggregate statistics using the parameter *method*. These statistics are\ncalculated on the attributes in the *point_column*. Using the usual\n*cats* and *where* parameters the user can chose to take only a subset\nof the points into account.\n\nNote that *size* is defined as the diameter, and so has to be twice the\nwanted search radius, and that the module works within the current\ncomputational region which can be adjusted using\n[g.region](g.region.md). If the vector map falls completely outside the\ncurrent region, the module will stop with an error.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "count",
+          "description": "Method for aggregate statistics (count if non given)",
+          "name": "method",
+          "options": [
+            "count",
+            "sum",
+            "average",
+            "median",
+            "mode",
+            "minimum",
+            "maximum",
+            "range",
+            "stddev",
+            "variance",
+            "diversity"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output raster map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": "None",
+          "description": "Column name of points map to use for statistics",
+          "name": "points_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Neighborhood diameter in map units",
+          "name": "size",
+          "options": [],
+          "required": true,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_neighbors(input,  layer=\"1\",  output,  method=\"count\",  size,  points_column=None,  cats=None,  where=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.neighbors.md;xml:interface-description",
+      "token_estimate": 579,
+      "tool": "v.neighbors"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.to.db* loads vector map features or metrics into a database table, or\nprints them (or the SQL queries used to obtain them) in a form of a\nhuman-readable report. For uploaded/printed category values '-1' is used\nfor 'no category' and 'null'/'-' if category cannot be found or multiple\ncategories were found. For line azimuths '-1' is used for closed lines\n(start equals end).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.to.db map=soils type=centroid option=cat",
+        "v.to.db map=soils type=centroid option=area columns=area_size unit=h"
+      ],
+      "flags": [
+        "-p  Print only",
+        "-h  Print header",
+        "-s  Only print SQL statements",
+        "-c  Print also totals for option length, area, or count"
+      ],
+      "notes": "Measures of lengths and areas are always reported in meters, unless the\n*unit* parameter is set. The units *miles*, *feet*, *meters* and\n*kilometers* are square for *option=area*.\n\nFeet and acre units are always reported in their common versions (i.e.\nthe International Foot, exactly 5280 feet in a mile), even when the\ncoordinate reference system's standard map unit is the US Survey foot.\n\nWhen calculating perimeters in Latitude-Longitude CRS, the geodesic\ndistance between the vertices is used.\n\nWhen using *option=coor* on a vector area map, only coordinates of\ncentroids with unique category will be reported.\n\nWhen using *option=bbox* on a vector area map with more than one feature\nper category value, the results corresponds to the bounding box of all\nfeatures of same category taken together.\n\nLine azimuth is calculated as angle from the North direction to the line\nendnode direction at the line statnode. By default it's reported in\ndecimal degrees (0-360, CW) but it also may be reported in radians with\n*unit=radians*. Azimuth value **-1** is used to report closed line with\nit's startnode and endnode being in same place. Azimuth values make\nsense only if every vector line has only one entry in database (unique\nCAT value).\n\nIf the module is apparently slow *and* the map attributes are stored in\nan external DBMS such as PostgreSQL, it is highly recommended to create\nan index on the key (category) column.\n\nUploading the vector map attributes to a database requires a table\nattached to a given input vector *layer*. The **print only** (**-p**)\nmode doesn't require a table. Use *[db.execute](db.execute.md)* or\n*[v.db.addtable](v.db.addtable.md)* to create a table if needed.\n\nUpdating the table has to be done column-wise. The *column* will be\ncreated in the table if it doesn't already exist, except when using the\n**print only** (**-p**) mode. If the *column* exists, the\n**--overwrite** flag is required to overwrite it.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of attribute column(s) to populate",
+          "name": "columns",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (write to)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Value to upload",
+          "name": "option",
+          "options": [
+            "cat",
+            "area",
+            "compact",
+            "fd",
+            "perimeter",
+            "length",
+            "count",
+            "coor",
+            "start",
+            "end",
+            "sides",
+            "query",
+            "slope",
+            "sinuous",
+            "azimuth",
+            "bbox"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column used for 'query' option",
+          "name": "query_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Query layer number or name (read from)",
+          "name": "query_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "pipe",
+          "description": "Field separator for print mode",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,boundary,centroid",
+          "description": "Feature type",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Units",
+          "name": "units",
+          "options": [
+            "miles",
+            "feet",
+            "meters",
+            "kilometers",
+            "acres",
+            "hectares",
+            "radians",
+            "degrees"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_to_db(map,  layer=\"1\",  type=\"point,line,boundary,centroid\",  option,  columns,  units=None,  query_layer=\"1\",  query_column=None,  separator=\"pipe\",  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.to.db.md;xml:interface-description",
+      "token_estimate": 1218,
+      "tool": "v.to.db"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "The *g.copy* module creates a copy of existing raster maps, vector maps,\nor other elements. The copy is always created in the current mapset. The\nsource data can be in the current mapset, in an explicitly specified\nmapset, or in a mapset which is in the current mapset search path\n(typically the PERMANENT mapset).\n\nThe maps and other elements to copy are specified in pairs\n**from**,**to** according to their types. Although typically only one\nmap is copied in one module call, multiple pairs can be provided for\neach type and multiple types can be provided at the same time.\n\n### Relation to mapsets\n\nA user may access data stored under the other mapsets listed in their\nmapset search path. However, the user may only modify data stored under\ntheir own current mapset. *g.copy* allows the user to copy existing data\nfiles **from** other mapsets **to** the user's current mapset\n(`g.mapset -p`). The files to be copied must exist in the user's current\nmapset search path (`g.mapsets -p`) and project; output is sent to the\nrelevant data element directory(ies) under the user's current mapset.\n\n### Behavior on error\n\nErrors typically occur when a map or other element does not exist,\n**from** and **to** are the same, **to** element already exists and\noverwriting (e.g., by **--overwrite**) is not enabled, or the **to**\nelement has an illegal name. When only one map or other element is\nrequested to be copied and the copying is not possible or fails, an\nerror is reported.\n\nIf multiple maps or other elements are copied in one command, *g.copy*\nattempts to copy as much as possible even when problems occur with one\nof the elements. In that case, copying of the element causing problems\nis skipped, and *g.copy* proceeds with copying the remaining elements.\nIf nothing can be copied or an error occurred during one of the copy\noperations, an error message is reported after other possible copy\noperations were performed.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.copy raster=soils,soils.ph\ng.copy vector=roads,rds.old\n\n# or even combined:\ng.copy raster=soils,soils.ph vector=roads,rds.old",
+        "g.copy raster=soils@wilson,soils"
+      ],
+      "flags": [],
+      "notes": "",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "imagery group(s) to be copied",
+          "name": "group",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "paint label file(s) to be copied",
+          "name": "label",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "raster map(s) to be copied",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "3D raster map(s) to be copied",
+          "name": "raster_3d",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "region definition(s) to be copied",
+          "name": "region",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        },
+        {
+          "default": "None",
+          "description": "vector map(s) to be copied",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "from,to"
+        }
+      ],
+      "signature": "grass.tools.Tools.g_copy(raster=None,  raster_3d=None,  vector=None,  label=None,  region=None,  group=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/g.copy.md;xml:interface-description",
+      "token_estimate": 844,
+      "tool": "g.copy"
+    }
+  ],
+  "omissions": [
+    "v.clean: ALTERNATIVES",
+    "v.clean: EXAMPLES",
+    "v.clean: DESCRIPTION (truncated)"
+  ],
+  "tokens": 7360,
+  "tool": null
+}

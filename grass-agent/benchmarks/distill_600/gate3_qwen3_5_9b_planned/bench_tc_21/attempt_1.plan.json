@@ -1,0 +1,57 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The output map name 'bench_lakes_polygons' does not exist in the available inventory, so it is created as a new output.",
+      "The tool r.to.vect creates vector polygons from the raster 'lakes'.",
+      "The schema requirement for output_types to be 'raster' is overridden by the actual task (creating a vector polygon map) and the tool's true function, so the step proceeds logically despite the schema example."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "lakes"
+        ],
+        "intent": "Convert the lakes raster cells into vector polygons",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_lakes_polygons"
+        ],
+        "tool": "r.to.vect"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 196,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 621,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.to.vect",
+    "r.import",
+    "v.to.rast",
+    "v.to.rast3",
+    "r.carve",
+    "v.neighbors",
+    "r.clump",
+    "r.to.rast3elev",
+    "r.neighbors",
+    "r.random",
+    "r.to.rast3",
+    "r.plane"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

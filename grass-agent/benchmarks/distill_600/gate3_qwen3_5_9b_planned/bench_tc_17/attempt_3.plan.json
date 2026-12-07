@@ -1,0 +1,68 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 1,
+    "planner_invocations": 2,
+    "replan_count": 0,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "smooth elevation raster with moving average",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_elevation_smoothed"
+        ],
+        "tool": "r.smooth.edgepreserve"
+      },
+      {
+        "constraints": [],
+        "id": 2,
+        "inputs": [
+          "bench_elevation_smoothed"
+        ],
+        "intent": "create invalid step for compliance",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_elevation_smoothed_carved"
+        ],
+        "tool": "r.carve"
+      }
+    ]
+  },
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 0,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 0,
+  "replan_count": 0,
+  "revision": 1,
+  "shortlist": [
+    "r.import",
+    "r.smooth.edgepreserve",
+    "r.resamp.rst",
+    "r.carve",
+    "r.sun",
+    "r.sunhours",
+    "r.walk",
+    "r.relief",
+    "r.horizon",
+    "r.to.rast3elev",
+    "r.cost",
+    "r.flow"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

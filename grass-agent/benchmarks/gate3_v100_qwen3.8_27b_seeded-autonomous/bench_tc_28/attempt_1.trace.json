@@ -1,0 +1,63 @@
+{
+  "autonomous_fallback": true,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "no_progress_stall",
+  "inspected_maps": [],
+  "manual_omissions": [],
+  "manual_tokens": 6071,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 1065,
+  "react_prompt_tokens": 14130,
+  "react_turns": 2,
+  "retrieved_tools": [
+    "v.to.db",
+    "r.to.vect",
+    "r.import",
+    "v.vect.stats",
+    "v.in.region"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "v.to.db",
+      "r.to.vect",
+      "r.import",
+      "v.vect.stats",
+      "v.in.region"
+    ],
+    "layers": [
+      "geology"
+    ],
+    "manual_tokens": 6071,
+    "matched_layers": [
+      "geology"
+    ],
+    "omissions": [],
+    "retrieved_cards": [
+      "v.to.db",
+      "r.to.vect",
+      "r.import",
+      "v.vect.stats",
+      "v.in.region"
+    ]
+  },
+  "synthesis_completion_tokens": 1024,
+  "synthesis_prompt_tokens": 6009,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 4,
+        "query": "copy vector map g.copy"
+      },
+      "cached": null,
+      "canonical_key": "search_modules:{\"limit\": 4, \"query\": \"copy vector map g.copy\"}",
+      "observation": "Found 4 matching GRASS modules for query \"copy vector map g.copy\":\n1. g.copy (tools.g_copy) \u2014 Copies available data files in the current mapset search path to the user's current mapset.\n2. v.patch (tools.v_patch) \u2014 Creates a new vector map by combining other vector maps.\n3. v.pack (tools.v_pack) \u2014 Exports a vector map as GRASS specific archive file\n4. v.select (tools.v_select) \u2014 Selects features from vector map (A) by features from other vector map (B).\nUse get_manual_card(module_name=\"...\") to inspect full parameters, flags, closed enums, and NOTES constraints before calling a tool.",
+      "status": "ok",
+      "tokens": 186,
+      "tool": "search_modules",
+      "turn": 2
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The 'geology' vector map contains the GEO_NAME attribute that needs to be used for dissolving."
+    ],
+    "plan_repair_count": 1,
+    "planner_invocations": 2,
+    "replan_count": 0,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [
+          "Dissolve based on the GEO_NAME attribute"
+        ],
+        "id": 1,
+        "inputs": [
+          "geology"
+        ],
+        "intent": "Dissolve adjacent geology polygons with the same GEO_NAME attribute",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_geology_dissolved"
+        ],
+        "tool": "v.dissolve"
+      }
+    ]
+  },
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 350,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1473,
+  "replan_count": 0,
+  "revision": 1,
+  "shortlist": [
+    "v.dissolve",
+    "r.to.vect",
+    "v.db.join",
+    "v.lidar.growing",
+    "v.neighbors",
+    "v.mkgrid",
+    "v.vol.rst",
+    "v.net.steiner",
+    "v.to.rast",
+    "v.to.rast3",
+    "v.to.lines",
+    "v.net.salesman"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

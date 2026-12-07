@@ -1,0 +1,35 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [
+    "hospitals"
+  ],
+  "manual_omissions": [],
+  "manual_tokens": 0,
+  "max_tool_calls": 6,
+  "pipeline": "autonomous",
+  "react_completion_tokens": 32,
+  "react_prompt_tokens": 1627,
+  "react_turns": 2,
+  "retrieved_tools": [],
+  "seeded": false,
+  "step0": {},
+  "synthesis_completion_tokens": 128,
+  "synthesis_prompt_tokens": 1820,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "map_name": "hospitals"
+      },
+      "cached": null,
+      "canonical_key": "describe_vector:{\"map_name\": \"hospitals\"}",
+      "observation": "Vector Map: hospitals@PERMANENT\nTopology: primitives=160, points=160, lines=0, boundaries=0, centroids=0, areas=0, islands=0, is_3d=False\nAttribute Columns (16): cat (INTEGER), OBJECTID (INTEGER), AREA (DOUBLE PRECISION), PERIMETER (DOUBLE PRECISION), HLS_ (INTEGER), HLS_ID (INTEGER), NAME (CHARACTER), ADDRESS (CHARACTER), CITY (CHARACTER), ZIP (CHARACTER), COUNTY (CHARACTER), PHONE (CHARACTER), CANCER (CHARACTER), POLYGONID (INTEGER), SCALE (DOUBLE PRECISION), ANGLE (DOUBLE PRECISION)",
+      "status": "ok",
+      "tokens": 154,
+      "tool": "describe_vector",
+      "turn": 1
+    }
+  ]
+}

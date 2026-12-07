@@ -1,0 +1,47 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [
+    "schools"
+  ],
+  "manual_omissions": [],
+  "manual_tokens": 0,
+  "max_tool_calls": 6,
+  "pipeline": "autonomous",
+  "react_completion_tokens": 37,
+  "react_prompt_tokens": 1612,
+  "react_turns": 2,
+  "retrieved_tools": [],
+  "seeded": false,
+  "step0": {},
+  "synthesis_completion_tokens": 65,
+  "synthesis_prompt_tokens": 2072,
+  "tool_call_count": 2,
+  "tool_calls": [
+    {
+      "args": {
+        "map_name": "hospitals"
+      },
+      "cached": true,
+      "canonical_key": "describe_vector:{\"map_name\": \"hospitals\"}",
+      "observation": "Vector Map: hospitals@PERMANENT\nTopology: primitives=160, points=160, lines=0, boundaries=0, centroids=0, areas=0, islands=0, is_3d=False\nAttribute Columns (16): cat (INTEGER), OBJECTID (INTEGER), AREA (DOUBLE PRECISION), PERIMETER (DOUBLE PRECISION), HLS_ (INTEGER), HLS_ID (INTEGER), NAME (CHARACTER), ADDRESS (CHARACTER), CITY (CHARACTER), ZIP (CHARACTER), COUNTY (CHARACTER), PHONE (CHARACTER), CANCER (CHARACTER), POLYGONID (INTEGER), SCALE (DOUBLE PRECISION), ANGLE (DOUBLE PRECISION)",
+      "status": "ok",
+      "tokens": 154,
+      "tool": "describe_vector",
+      "turn": 1
+    },
+    {
+      "args": {
+        "map_name": "schools"
+      },
+      "cached": null,
+      "canonical_key": "describe_vector:{\"map_name\": \"schools\"}",
+      "observation": "Vector Map: schools@PERMANENT\nTopology: primitives=167, points=167, lines=0, boundaries=0, centroids=0, areas=0, islands=0, is_3d=False\nAttribute Columns (29): cat (INTEGER), TAG (CHARACTER), NAMESHORT (CHARACTER), NAMELONG (CHARACTER), CORECAPACI (DOUBLE PRECISION), MOBILEUNIT (DOUBLE PRECISION), MOBILECAPA (DOUBLE PRECISION), GLEVEL (CHARACTER), LOGRADE (CHARACTER), HIGRADE (CHARACTER), CALENDAR (CHARACTER), HASBASE (CHARACTER), ISMAGNET (CHARACTER), PHONE (CHARACTER), ADDRNUMBER (CHARACTER), ADDRPREFIX (CHARACTER), ADDRROOT (CHARACTER), ADDRTYPE (CHARACTER), ADDRSUFFIX (CHARACTER), ADDRCITY (CHARACTER), ADDRZIPCOD (CHARACTER), SPED (DOUBLE PRECISION), STATUS (CHARACTER), NODEID (CHARACTER), CAPACITYTO (DOUBLE PRECISION), ESL (CHARACTER), BOARDDIS2 (CHARACTER), PROJ_CAP (DOUBLE PRECISION), NOTES (CHARACTER)",
+      "status": "ok",
+      "tokens": 258,
+      "tool": "describe_vector",
+      "turn": 1
+    }
+  ]
+}

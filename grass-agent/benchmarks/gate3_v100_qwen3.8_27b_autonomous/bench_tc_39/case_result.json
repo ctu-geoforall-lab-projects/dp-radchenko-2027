@@ -1,0 +1,185 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=6 (minimum 1)",
+          "expected": 1,
+          "observed": 6,
+          "output": "bench_lake_buffer",
+          "passed": true,
+          "query": "v.info -t map=bench_lake_buffer",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "bench_lake_buffer",
+          "passed": true,
+          "query": "v.info -t map=bench_lake_buffer",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=16 (minimum 1)",
+          "expected": 1,
+          "observed": 16,
+          "output": "bench_lake_buffer_raster",
+          "passed": true,
+          "query": "r.univar -g -r map=bench_lake_buffer_raster",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "2d74540e1d4c8802239b8f497a449c87889c4ec5369c19d21a51c933c3a25433",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "859b88b181eb5fe3ae70c79ad49320d07532021b1846f801a93d7581e956b495",
+      "completion_tokens": 478,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 32.53300643991679,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 3806,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [
+          "bench_lake_buffer_raster"
+        ],
+        "vector": [
+          "bench_lake_buffer",
+          "lakes_polygons"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 4040,
+      "react_completion_tokens": 649,
+      "react_prompt_tokens": 12012,
+      "react_turns": 3,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 4,
+      "tool_calls": [
+        {
+          "args": {
+            "map_name": "lakes"
+          },
+          "status": "ok",
+          "tokens": 62,
+          "tool": "describe_raster",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "r.to.vect"
+          },
+          "status": "ok",
+          "tokens": 1235,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "v.buffer"
+          },
+          "status": "ok",
+          "tokens": 1277,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "v.to.rast"
+          },
+          "status": "ok",
+          "tokens": 1294,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T15:30:07+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Convert the lakes raster to polygons, create a 100-meter buffer around them, and rasterize the buffer. Write the buffered polygons to bench_lake_buffer and the raster to bench_lake_buffer_raster.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "qwen3.8:27b",
+    "num_ctx": 16384,
+    "pipeline": "autonomous",
+    "provider": "ollama",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_39",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

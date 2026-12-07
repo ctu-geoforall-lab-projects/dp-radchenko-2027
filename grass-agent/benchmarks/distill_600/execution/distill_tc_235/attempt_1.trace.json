@@ -1,0 +1,68 @@
+{
+  "autonomous_fallback": true,
+  "duplicate_tool_calls": 1,
+  "fallback_reason": "no_progress_stall",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "v.surf.rst: DESCRIPTION (truncated)",
+    "v.surf.rst: NOTES (truncated)"
+  ],
+  "manual_tokens": 7098,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 189,
+  "react_prompt_tokens": 7726,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.contour",
+    "v.surf.rst",
+    "r.surf.contour",
+    "v.segment",
+    "v.extrude"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.contour",
+      "v.surf.rst",
+      "r.surf.contour",
+      "v.segment",
+      "v.extrude"
+    ],
+    "layers": [
+      "elevation"
+    ],
+    "manual_tokens": 7098,
+    "matched_layers": [
+      "elevation"
+    ],
+    "omissions": [
+      "v.surf.rst: DESCRIPTION (truncated)",
+      "v.surf.rst: NOTES (truncated)"
+    ],
+    "retrieved_cards": [
+      "r.contour",
+      "v.surf.rst",
+      "r.surf.contour",
+      "v.segment",
+      "v.extrude"
+    ]
+  },
+  "synthesis_completion_tokens": 168,
+  "synthesis_prompt_tokens": 6676,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "module_name": "r.contour"
+      },
+      "cached": null,
+      "canonical_key": "get_manual_card:{\"module_name\": \"r.contour\"}",
+      "observation": "Duplicate tool call rejected: get_manual_card({\"module_name\": \"r.contour\"}) was already pre-fetched in Step 0. Refer to the earlier result above or emit the final executable Python script now.",
+      "status": "duplicate",
+      "tokens": 61,
+      "tool": "get_manual_card",
+      "turn": 1
+    }
+  ]
+}

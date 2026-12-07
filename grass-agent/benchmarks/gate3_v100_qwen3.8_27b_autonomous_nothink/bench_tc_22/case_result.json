@@ -1,0 +1,228 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=112 (minimum 1)",
+          "expected": 1,
+          "observed": 112,
+          "output": "bench_named_roads",
+          "passed": true,
+          "query": "v.info -t map=bench_named_roads",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=line, expected line",
+          "expected": "line",
+          "observed": "line",
+          "output": "bench_named_roads",
+          "passed": true,
+          "query": "v.info -t map=bench_named_roads",
+          "tolerance": null
+        },
+        {
+          "check": "any_of",
+          "detail": "any_of satisfied: alternative 1: all required columns present; alternative 2: missing columns ['STNAME']",
+          "expected": [
+            [
+              "cat",
+              "ROAD_NAME"
+            ],
+            [
+              "cat",
+              "STNAME"
+            ]
+          ],
+          "observed": [
+            [
+              "cat",
+              "MAJORRDS_",
+              "ROAD_NAME",
+              "MULTILANE",
+              "PROPYEAR",
+              "OBJECTID",
+              "SHAPE_LEN"
+            ],
+            [
+              "cat",
+              "MAJORRDS_",
+              "ROAD_NAME",
+              "MULTILANE",
+              "PROPYEAR",
+              "OBJECTID",
+              "SHAPE_LEN"
+            ]
+          ],
+          "output": "bench_named_roads",
+          "passed": true,
+          "query": "v.info -c map=bench_named_roads",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "cdef2a9f151686c1f7e1511d0ed9c7f00de7d084d949c9109406fe687929f582",
+      "autonomous_fallback": false,
+      "budget_tier": "initial",
+      "code_sha256": "a8c285460870a75b8c1567714cb20c0f163b2f80d709e7d1c258b3ed266ef283",
+      "completion_tokens": 70,
+      "duplicate": false,
+      "duplicate_tool_calls": 1,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 15.839634224306792,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 763,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "bench_named_roads"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 2786,
+      "react_completion_tokens": 181,
+      "react_prompt_tokens": 10289,
+      "react_turns": 5,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 6,
+      "tool_calls": [
+        {
+          "args": {
+            "map_name": "roadsmajor"
+          },
+          "status": "ok",
+          "tokens": 101,
+          "tool": "describe_vector",
+          "turn": 1
+        },
+        {
+          "args": {
+            "map_name": "streets"
+          },
+          "status": "ok",
+          "tokens": 275,
+          "tool": "describe_vector",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "select filter vector features by attribute query into new map"
+          },
+          "status": "ok",
+          "tokens": 389,
+          "tool": "search_modules",
+          "turn": 2
+        },
+        {
+          "args": {
+            "query": "extract named roads from road network"
+          },
+          "status": "ok",
+          "tokens": 391,
+          "tool": "search_modules",
+          "turn": 2
+        },
+        {
+          "args": {
+            "module_name": "v.extract"
+          },
+          "status": "ok",
+          "tokens": 763,
+          "tool": "get_manual_card",
+          "turn": 3
+        },
+        {
+          "args": {
+            "module_name": "v.extract"
+          },
+          "status": "duplicate",
+          "tokens": 59,
+          "tool": "get_manual_card",
+          "turn": 4
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "single_tool",
+  "completed_at": "2026-12-02T18:36:58+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Extract the named road features from the road network into bench_named_roads.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "qwen3.8:27b",
+    "num_ctx": 16384,
+    "pipeline": "autonomous",
+    "provider": "ollama",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "bench_tc_22",
+  "tier": 1,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

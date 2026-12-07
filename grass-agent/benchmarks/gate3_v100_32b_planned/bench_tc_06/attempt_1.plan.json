@@ -1,0 +1,72 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 1,
+    "planner_invocations": 2,
+    "replan_count": 0,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [
+          "use=val"
+        ],
+        "id": 1,
+        "inputs": [
+          "streams"
+        ],
+        "intent": "Rasterize the stream network",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "streams_raster"
+        ],
+        "tool": "v.to.rast"
+      },
+      {
+        "constraints": [
+          "dist=100"
+        ],
+        "id": 2,
+        "inputs": [
+          "streams_raster"
+        ],
+        "intent": "Buffer the stream network by 100 meters",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_streams_buffer_raster"
+        ],
+        "tool": "r.buffer"
+      }
+    ]
+  },
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 324,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1361,
+  "replan_count": 0,
+  "revision": 1,
+  "shortlist": [
+    "r.buffer",
+    "v.to.rast",
+    "v.to.db",
+    "d.rast",
+    "r.import",
+    "r.stream.extract",
+    "r.carve",
+    "v.to.rast3",
+    "v.net.path",
+    "r.grow.distance",
+    "v.rast.stats",
+    "v.net.flow"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The 'lakes' raster map is available and contains lake cells with category value 1.",
+      "The computational region is already set to cover the entire dataset extent."
+    ],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [],
+        "id": 1,
+        "inputs": [
+          "lakes"
+        ],
+        "intent": "Create a binary raster mask with 1 for lake cells (lakes = 1) and 0 elsewhere.",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_lakes_mask"
+        ],
+        "tool": "r.mask"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 134,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 1239,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.lake",
+    "r.mask",
+    "r.random",
+    "r.buffer",
+    "r.clump",
+    "r.plane",
+    "r.neighbors",
+    "r.fill.stats",
+    "r.category",
+    "r.region",
+    "r.in.pdal",
+    "r.patch"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

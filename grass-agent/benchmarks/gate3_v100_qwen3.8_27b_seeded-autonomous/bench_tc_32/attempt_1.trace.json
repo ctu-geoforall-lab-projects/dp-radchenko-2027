@@ -1,0 +1,75 @@
+{
+  "autonomous_fallback": true,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "no_progress_stall",
+  "inspected_maps": [],
+  "manual_omissions": [
+    "r.slope.aspect: EXAMPLES",
+    "r.slope.aspect: DESCRIPTION (truncated)",
+    "r.reclass: ALTERNATIVES",
+    "r.import: ALTERNATIVES",
+    "r.import: EXAMPLES"
+  ],
+  "manual_tokens": 7300,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 905,
+  "react_prompt_tokens": 8025,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.slope.aspect",
+    "r.reclass",
+    "v.to.db",
+    "r.to.vect",
+    "r.import"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.slope.aspect",
+      "r.reclass",
+      "v.to.db",
+      "r.to.vect",
+      "r.import"
+    ],
+    "layers": [
+      "elevation"
+    ],
+    "manual_tokens": 7300,
+    "matched_layers": [
+      "elevation"
+    ],
+    "omissions": [
+      "r.slope.aspect: EXAMPLES",
+      "r.slope.aspect: DESCRIPTION (truncated)",
+      "r.reclass: ALTERNATIVES",
+      "r.import: ALTERNATIVES",
+      "r.import: EXAMPLES"
+    ],
+    "retrieved_cards": [
+      "r.slope.aspect",
+      "r.reclass",
+      "v.to.db",
+      "r.to.vect",
+      "r.import"
+    ]
+  },
+  "synthesis_completion_tokens": 1024,
+  "synthesis_prompt_tokens": 6971,
+  "tool_call_count": 1,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 3,
+        "query": "r.mapcalc raster map calculator expression"
+      },
+      "cached": null,
+      "canonical_key": "search_modules:{\"limit\": 3, \"query\": \"r.mapcalc raster map calculator expression\"}",
+      "observation": "Found 3 matching GRASS modules for query \"r.mapcalc raster map calculator expression\":\n1. r.mapcalc (tools.r_mapcalc) \u2014 Raster map calculator. [Note: expression-based classification; alternatives: r.reclass (integer input only; rules file or stream), r.recode (rule-based recoding for categorical rasters)]\n2. r.what (tools.r_what) \u2014 Queries raster maps on their category values and category labels.\n3. r.region (tools.r_region) \u2014 Sets the boundary definitions for a raster map.\nUse get_manual_card(module_name=\"...\") to inspect full parameters, flags, closed enums, and NOTES constraints before calling a tool.",
+      "status": "ok",
+      "tokens": 193,
+      "tool": "search_modules",
+      "turn": 1
+    }
+  ]
+}

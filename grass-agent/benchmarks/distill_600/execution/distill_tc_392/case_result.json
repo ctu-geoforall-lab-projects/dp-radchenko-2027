@@ -1,0 +1,265 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [],
+      "ast_sha256": "c029a774fd54a274b200a34fd11b569714c273aeefc34ddae3f53078503dfd2a",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "37a64a8ed9e86626aa69b73b069782d0cfbc863f33fb1d2d7c895aa570b39fad",
+      "completion_tokens": 436,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": "grass.tools.session_tools.ToolError: Column <len_km> exists. To overwrite, use the --overwrite flag",
+      "exit_code": 1,
+      "failing_tool": "v.to.db",
+      "failure_mode": "general_exception",
+      "inspected_maps": [],
+      "latency_s": 11.426679538999451,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 5754,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "runtime_failed",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 5969,
+      "react_completion_tokens": 286,
+      "react_prompt_tokens": 12613,
+      "react_turns": 2,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.db.addcolumn",
+        "v.extract",
+        "r.import",
+        "v.lrs.where",
+        "v.segment"
+      ],
+      "seeded_layers": [
+        "roadsmajor"
+      ],
+      "seeded_matched_layers": [
+        "roadsmajor"
+      ],
+      "semantic_evaluated": false,
+      "semantic_passed": null,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "runtime",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 4,
+      "tool_calls": [
+        {
+          "args": {
+            "query": "copy vector map"
+          },
+          "status": "ok",
+          "tokens": 358,
+          "tool": "search_modules",
+          "turn": 1
+        },
+        {
+          "args": {
+            "query": "vector line length sinuosity attribute"
+          },
+          "status": "ok",
+          "tokens": 322,
+          "tool": "search_modules",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "v.to.db"
+          },
+          "status": "ok",
+          "tokens": 1218,
+          "tool": "get_manual_card",
+          "turn": 2
+        },
+        {
+          "args": {
+            "query": "update attribute column with SQL expression"
+          },
+          "status": "ok",
+          "tokens": 361,
+          "tool": "search_modules",
+          "turn": 2
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    },
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=355 (minimum 1)",
+          "expected": 1,
+          "observed": 355,
+          "output": "distill_roadsmajor_sinuosity_calc",
+          "passed": true,
+          "query": "v.info -t map=distill_roadsmajor_sinuosity_calc",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=line, expected line",
+          "expected": "line",
+          "observed": "line",
+          "output": "distill_roadsmajor_sinuosity_calc",
+          "passed": true,
+          "query": "v.info -t map=distill_roadsmajor_sinuosity_calc",
+          "tolerance": null
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=58 (minimum 1)",
+          "expected": 1,
+          "observed": 58,
+          "output": "distill_roadsmajor_curvy_lines",
+          "passed": true,
+          "query": "v.info -t map=distill_roadsmajor_curvy_lines",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=line, expected line",
+          "expected": "line",
+          "observed": "line",
+          "output": "distill_roadsmajor_curvy_lines",
+          "passed": true,
+          "query": "v.info -t map=distill_roadsmajor_curvy_lines",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "b8c15f3adcba027b2700b398bb7bfd3ffbdb9dbba09812de95896a31b56d1fb1",
+      "autonomous_fallback": false,
+      "budget_tier": "runtime",
+      "code_sha256": "1ea75f4ca9318050a87df6c6382916d4cc5b9b136151bd85090357635ea2231c",
+      "completion_tokens": 3378,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 38.393850807999115,
+      "log_path": "attempt_2.log",
+      "manual_card_tokens": 0,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_roadsmajor_curvy_lines",
+          "distill_roadsmajor_sinuosity_calc"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 2,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 6577,
+      "react_completion_tokens": 0,
+      "react_prompt_tokens": 0,
+      "react_turns": 0,
+      "replan_count": 0,
+      "script_path": "attempt_2.py",
+      "seeded_cards": [],
+      "seeded_layers": [],
+      "seeded_matched_layers": [],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_2.stderr",
+      "stdout_path": "attempt_2.stdout",
+      "timed_out": false,
+      "tool_call_count": 0,
+      "tool_calls": [],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 1,
+    "runtime_used": 1,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "edge_case",
+  "completed_at": "2026-12-02T19:11:42+00:00",
+  "failure_mode_transitions": [
+    "general_exception",
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": false,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Copy the roadsmajor vector lines to distill_roadsmajor_sinuosity_calc, add two double-precision attribute columns named len_km and sinuosity_val, populate len_km with line length in kilometers and sinuosity_val with line sinuosity, and extract only lines where sinuosity_val is strictly greater than 1.05 into distill_roadsmajor_curvy_lines.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_392",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

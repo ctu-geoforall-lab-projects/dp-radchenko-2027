@@ -1,0 +1,451 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.patch* allows the user to combine any number of vector maps together\nto create one composite vector map. If the table structures are\nidentical, attributes are transferred to the new table.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "v.patch input=geology,streams out=geol_streams",
+        "g.copy vect=roads,transport\n   v.patch -a input=railroads output=transport --overwrite"
+      ],
+      "flags": [
+        "-n  Applicable when input is points without topology",
+        "-z  Applicable when input is points with z coordinate but without topology",
+        "-e  Only the table of layer 1 is currently supported",
+        "-a  Append files to existing file (overwriting existing files must be activated)",
+        "-b  Advantageous when handling a large number of points"
+      ],
+      "notes": "Any vectors that are duplicated among the maps being patched together\n(e.g., border lines) will have to be edited or removed after *v.patch*\nis run. Such editing can be done automatically using\n*[v.clean](v.clean.md)*.\n\nLines may need to be snapped with *[v.clean](v.clean.md)\ntool=snap,break,rmdupl*.\n\nBoundaries may need to be cleaned with *[v.clean](v.clean.md)\ntool=break,rmdupl,rmsa* repeatedly until the *rmsa* tool (Remove small\nangles at nodes) no longer modifies any boundaries. If vector topology\nis still not clean, boundaries may also need to be snapped with\n*[v.clean](v.clean.md) tool=snap,break,rmdupl*.\n\nWhen using the *-e* flag, *v.patch* shifts category (cat) values in the\noutput so that category numbers from the different input maps do not\noverlap. This shift is applied to both the category values of the\nfeatures and the category values in the attribute tables. Hence, there\nis no need to run *[v.category](v.category.md)* and\n*[v.db.update](v.db.update.md)* beforehand.\n\nWhen using the *-a* flag, the user has to make sure that the features in\nthe different maps added to the output map do not have overlapping\ncategory numbers, unless identical category numbers reflect identical\nattributes, otherwise the attributes of the added maps are lost. To\navoid this, the user can use *v.category option=sum* to change category\nvalues of some of the maps before patching.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for output vector map where bounding boxes of input vector maps are written to",
+          "name": "bbox",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map(s)",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_patch(input,  output,  bbox=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.patch.md;xml:interface-description",
+      "token_estimate": 738,
+      "tool": "v.patch"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.extract* allows a user to select vector objects from an existing\nvector map and creates a new map containing only the selected objects.\nDatabase tables can be queried with SQL statements, if a connection is\nestablished. Dissolving (optional) is based on the output categories. If\n2 adjacent areas have the same output category, the boundary is removed.\n\nIf **cats**, **file**, **random** or **where** options are not\nspecified, all features of given type and layer are extracted.\nCategories are not changed in that case.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "v.extract -d cats=1,2,3,4 input=soils_wake output=soil_groupa type=area new=0",
+        "v.extract -d cats=1-4 input=soils_wake output=soil_groupa type=area new=-1"
+      ],
+      "flags": [
+        "-d  Dissolve common boundaries (default is no)",
+        "-t  Do not copy attributes (see also 'new' parameter)",
+        "-r  Reverse selection"
+      ],
+      "notes": "Only features with a category number in the selected layer will be\nextracted. So if you want to extract boundaries (which are usually\nwithout category, as that information is normally held in the area's\ncentroid) you must first use *[v.category](v.category.md)* to add them,\nor use **layer=-1**.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of attribute column for dissolving areas",
+          "name": "dissolve_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Input text file with category numbers/number ranges to be extracted Python API note: pass a path to a temporary rules file or an io.StringIO(...) object; do not pass inline rule text as a string.",
+          "name": "file",
+          "options": [],
+          "required": false,
+          "type": "str | io.StringIO"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name ('-1' for all layers)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Desired new category value (enter -1 to keep original categories)",
+          "name": "new",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Number of random categories matching vector objects to extract",
+          "name": "random",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "point,line,boundary,centroid,area,face",
+          "description": "Types to be extracted",
+          "name": "type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area",
+            "face"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_extract(input,  layer=\"1\",  type=\"point,line,boundary,centroid,area,face\",  cats=None,  where=None,  output,  file=None,  random=None,  new=-1,  dissolve_column=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.extract.md;xml:interface-description",
+      "token_estimate": 717,
+      "tool": "v.extract"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.db.update* assigns a new value to a column in the attribute table\nconnected to a given map. The *value* parameter allows updating with a\nliteral value. Alternatively, with the *qcol* parameter values can be\ncopied from another column in the table or be the result of a\ncombination or transformation of other columns.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "g.copy vect=lakes,mylakes\nv.db.select mylakes\nv.db.select mylakes where=\"FTYPE IS NULL\"\n\n# display the lakes, show undefined FTYPE lakes in red\ng.region vector=mylakes\nd.mon wx0\nd.vect mylakes where=\"FTYPE NOT NULL\" type=area col=blue\nd.vect mylakes where=\"FTYPE IS NULL\" type=area col=red\n\n# replace NULL with FTYPE WETLAND\nv.db.update mylakes col=FTYPE value=WETLAND \\\n            where=\"FTYPE IS NULL\"\nv.db.select mylakes",
+        "g.copy vect=fields,myfields\nv.db.addcolumn myfields col=\"polynum integer\"\nv.db.update myfields col=polynum qcol=\"cat*2\"\nv.db.select myfields"
+      ],
+      "flags": [],
+      "notes": "*v.db.update* is just a front-end to *db.execute* to allow easier usage.\n\nFor complex SQL UPDATE statements, *db.execute* should be used.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of attribute column to update",
+          "name": "column",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of other attribute column to query, can be combination of columns (e.g. co1+col2)",
+          "name": "query_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of SQLite extension file for extra functions (SQLite backend only)",
+          "name": "sqliteextra",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Literal value to update the column with",
+          "name": "value",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_db_update(map,  layer=\"1\",  column,  value=None,  query_column=None,  where=None,  sqliteextra=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.db.update.md;xml:interface-description",
+      "token_estimate": 388,
+      "tool": "v.db.update"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.proj* allows a user to convert a vector map in a specified mapset of\na specified project (different from current) with coordinate reference\nsystem (CRS) of source project to the vector map in a current mapset of\ncurrent project with CRS of current project (both CRSs are defined in\ntheir corresponding projects). The CRS information can be viewed and\nmanaged with *[g.proj](g.proj.md)*.\n\nFor an introduction to map CRSs (and the PROJ library), see the manual\npage of [r.proj](r.proj.md).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [],
+      "flags": [
+        "-l  List vector maps in input mapset and exit",
+        "-z  3D vector maps only",
+        "-w  Latlon output only, default is -180,180",
+        "-b  Recommended for massive point projection"
+      ],
+      "notes": "If **output** is not specified it is set to be the same as input map\nname.  \nIf **mapset** is not specified, its name is assumed to be the same as\nthe current mapset's name.  \nIf **dbase** is not specified it is assumed to be the current database.\nThe user only has to specify **dbase** if the source project is stored\nin another separate GRASS database.  \nIf **smax** is set to **0** the automated vertex densification is\ndisabled (not recommended).\n\n*v.proj* supports general datum transformations, making use of the\n*PROJ* co-ordinate system translation library.\n\nWhen projecting into a latlon project, east coordinates are wrapped by\nthe proj4 library to fit into the range -180,180. This is in most cases\nappropriate, but can cause errors the input vector crosses the datum\nline at 180E/W. In this case wrapping of east coordinates to -180,180\nneeds to be disabled with the **-w** flag.\n\nWhen reprojecting massive point clouds for which topology is not\nnecessary, the user can set the **-b** flag to suppress the building of\ntopology of the output map.\n\nIn order to preserve spatial detail, *v.proj* performs automated vertex\ndensification (as an alternative, *[v.split](v.split.md)* could be used\nbefore reprojecting. Without vertex densification, depending on the\nsource and target CRS (Coordinate Reference System), geometries can be\nsubstantially deformed (straight lines become curves, squares become\ntrapezoids, etc). The densification of linear features can help to avoid\ntopological errors.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Path to GRASS database of input project",
+          "name": "dbase",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of input vector map to re-project",
+          "name": "input",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Mapset containing input vector map",
+          "name": "mapset",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map (default: input)",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "PROJ pipeline for coordinate transformation",
+          "name": "pipeline",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Project (location) containing input vector map",
+          "name": "project",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "10000",
+          "description": "Maximum segment length in meters in output vector map",
+          "name": "smax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_proj(project,  mapset=None,  input=None,  dbase=None,  smax=10000,  output=None,  pipeline=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.proj.md;xml:interface-description",
+      "token_estimate": 917,
+      "tool": "v.proj"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.in.db* creates a new vector point map from database table or file\ncontaining coordinates.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes"
+      ],
+      "examples": [
+        "v.in.db driver=pg database=\"host=myserver.itc.it,dbname=mydb\" \\\n        table=pat_stazioni x=east y=north z=quota key=id output=pat_stazioni",
+        "v.in.db driver=pg database=\"host=myserver.itc.it,dbname=mydb\" \\\n        table=station x=\"x(geom)\" y=\"y(geom)\" z=\"z(geom)\" key=id out=meteostations"
+      ],
+      "flags": [
+        "-t  Use imported table as attribute table for new map"
+      ],
+      "notes": "If GRASS comes with [OGR](grass-ogr.md) support than *v.in.db* allows\nimporting data from different input files, eg. CSV or MS Excel (assuming\nthat GDAL/OGR library is compiled with this support).\n\n*v.in.db* creates key column \"cat\" automatically when **key** option is\nnot given. Note that this operation is possible to perform only when\n**-t** flag is not given. Currently, automated creation of key column is\nsupported only when default DB driver for output vector map is [SQLite\ndriver](grass-sqlite.md) otherwise **key** option must be specified by\nthe user. Default DB driver is defined by *[db.connect](db.connect.md)*.",
+      "omissions": [
+        "EXAMPLES"
+      ],
+      "parameters": [
+        {
+          "default": "$GISDBASE/$LOCATION_NAME/$MAPSET/sqlite/sqlite.db",
+          "description": "Name of database",
+          "name": "database",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "sqlite",
+          "description": "Name of database driver",
+          "name": "driver",
+          "options": [
+            "dbf",
+            "mysql",
+            "odbc",
+            "ogr",
+            "pg",
+            "sqlite"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of column containing category number",
+          "name": "key",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Input table name",
+          "name": "table",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of column containing x coordinate",
+          "name": "x",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of column containing y coordinate",
+          "name": "y",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of column containing z coordinate",
+          "name": "z",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_in_db(table,  driver=\"sqlite\",  database=\"$GISDBASE/$LOCATION_NAME/$MAPSET/sqlite/sqlite.db\",  x,  y,  z=None,  key=None,  where=None,  output,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.in.db.md;xml:interface-description",
+      "token_estimate": 551,
+      "tool": "v.in.db"
+    }
+  ],
+  "omissions": [
+    "v.patch: EXAMPLES",
+    "v.extract: EXAMPLES",
+    "v.db.update: EXAMPLES",
+    "v.in.db: EXAMPLES"
+  ],
+  "tokens": 3312,
+  "tool": null
+}

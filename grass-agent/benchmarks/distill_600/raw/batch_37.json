@@ -1,0 +1,11 @@
+{
+  "batch": 37,
+  "model": "gemini-4-argon",
+  "base_url": "https://opencode.ai/zen/go/v1",
+  "category_counts": {
+    "multi_step": 1
+  },
+  "focus_minimums": {},
+  "reasoning_effort": "medium",
+  "response": "{\"cases\": [{\"category\": \"multi_step\", \"prompt\": \"Import the staged parcels.gpkg file as a vector polygon layer named distill_parcels_imported_areas, then select all parcel polygons from it that contain or intersect any point from the firestations vector layer and save the matching parcels as distill_parcels_with_firestations.\", \"expected_tools\": [[\"v.import\", \"v.in.ogr\"], \"v.select\"], \"auxiliary_inputs\": [\"parcels.gpkg\"], \"outputs\": [{\"name\": \"distill_parcels_imported_areas\", \"type\": \"vector\", \"geometry\": \"area\"}, {\"name\": \"distill_parcels_with_firestations\", \"type\": \"vector\", \"geometry\": \"area\"}]}]}"
+}

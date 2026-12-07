@@ -1,0 +1,57 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [
+      "The task refers to a 'roads' shapefile, but no such map exists in the inventory. The closest listed vector map is 'roadsmajor'. Per rules, we use 'roadsmajor' as the input source for import."
+    ],
+    "plan_repair_count": 1,
+    "planner_invocations": 2,
+    "replan_count": 0,
+    "revision": 1,
+    "steps": [
+      {
+        "constraints": [
+          "Using roadsmajor as the source inventory map representing the target shapefile"
+        ],
+        "id": 1,
+        "inputs": [
+          "roadsmajor"
+        ],
+        "intent": "Import roads shapefile (mapped to available roadsmajor) into GRASS vector map",
+        "output_types": [
+          "vector"
+        ],
+        "outputs": [
+          "bench_imported_roads"
+        ],
+        "tool": "v.import"
+      }
+    ]
+  },
+  "plan_repair_count": 1,
+  "planner_completion_tokens": 489,
+  "planner_invocations": 2,
+  "planner_prompt_tokens": 1574,
+  "replan_count": 0,
+  "revision": 1,
+  "shortlist": [
+    "v.import",
+    "v.segment",
+    "v.to.lines",
+    "v.build.polylines",
+    "v.in.lines",
+    "v.in.geonames",
+    "v.in.e00",
+    "v.to.points",
+    "v.to.3d",
+    "v.external",
+    "v.external.out",
+    "v.db.select"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "non_null_count",
+          "detail": "n=15 (minimum 1)",
+          "expected": 1,
+          "observed": 15,
+          "output": "distill_firestations_on_geol",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_firestations_on_geol",
+          "tolerance": null
+        },
+        {
+          "check": "non_null_count",
+          "detail": "n=1014 (minimum 1)",
+          "expected": 1,
+          "observed": 1014,
+          "output": "distill_firestations_expanded_5c",
+          "passed": true,
+          "query": "r.univar -g -r map=distill_firestations_expanded_5c",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "b0ad57575d82250b2c8d1e8099d5c075690cee24bfb9a571e0595c34d2529dc2",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "a2a7ecdec5c0bcbfdfef666073467511a308f06e6d7145afb1d42131ea278c5f",
+      "completion_tokens": 335,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [
+        "geology",
+        "firestations"
+      ],
+      "latency_s": 15.319347042999652,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7347,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.category: EXAMPLES",
+        "r.category: NOTES (truncated)",
+        "v.to.rast: ALTERNATIVES",
+        "r.grow.distance: EXAMPLES",
+        "r.import: ALTERNATIVES",
+        "r.import: EXAMPLES",
+        "r.import: DESCRIPTION (truncated)",
+        "g.region: EXAMPLES",
+        "g.region: DESCRIPTION (truncated)"
+      ],
+      "new_maps": {
+        "raster": [
+          "distill_firestations_expanded_5c",
+          "distill_firestations_on_geol"
+        ],
+        "vector": []
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7201,
+      "react_completion_tokens": 510,
+      "react_prompt_tokens": 7778,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "r.category",
+        "v.to.rast",
+        "r.grow.distance",
+        "r.import",
+        "v.neighbors"
+      ],
+      "seeded_layers": [
+        "geology",
+        "firestations"
+      ],
+      "seeded_matched_layers": [
+        "geology",
+        "firestations"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "r.grow"
+          },
+          "status": "ok",
+          "tokens": 931,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "module_name": "g.region"
+          },
+          "status": "ok",
+          "tokens": 1623,
+          "tool": "get_manual_card",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T16:10:17+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Use the extent and cell size of the geology raster layer, convert the firestations vector points to a raster using their category values as distill_firestations_on_geol, and grow those rasterized points outward by a radius of 5 cells as distill_firestations_expanded_5c.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_052",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

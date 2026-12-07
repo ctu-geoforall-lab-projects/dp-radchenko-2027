@@ -1,0 +1,165 @@
+{
+  "cards": [
+    {
+      "alternatives": [
+        "r.import \u2014 modern raster import wrapper",
+        "v.in.ogr \u2014 low-level vector OGR import"
+      ],
+      "constraints": [],
+      "description": "*v.import* imports vector data from files and database connections\nsupported by the [OGR](https://gdal.org/) library into the current\nproject (previously called location) and mapset. If the coordinate\nreference system (CRS) of the input does not match the CRS of the\nproject, the input is reprojected into the current project. In case that\nthe CRS of the input map does match the CRS of the project, the input is\nimported directly.\n\n### Supported Vector Formats\n\n*v.import* uses the OGR library which supports various vector data\nformats including [ESRI\nShapefile](https://gdal.org/en/stable/drivers/vector/shapefile.html),\n[Mapinfo File](https://gdal.org/en/stable/drivers/vector/mitab.html), UK\n.NTF, SDTS, TIGER, IHO S-57 (ENC), DGN, GML, GPX, AVCBin, REC, Memory,\nOGDI, and PostgreSQL, depending on the local OGR installation. For\ndetails see the [OGR web\nsite](https://gdal.org/en/stable/drivers/vector/). The OGR (Simple\nFeatures Library) is part of the [GDAL](https://gdal.org) library, hence\nGDAL needs to be installed to use *v.import*.\n\nThe list of actually supported formats can be printed by **-f** flag.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [],
+      "flags": [
+        "-f  List supported OGR formats and exit",
+        "-l  List available OGR layers in data source and exit",
+        "-o  Assume that the dataset has the same coordinate reference system (CRS) as the current project"
+      ],
+      "notes": "*v.import* checks the CRS metadata of the dataset to be imported against\nthat of the current project. If not identical a related error message is\nshown.  \nTo override this CRS check (i.e. to use current project's CRS) by\nassuming that the dataset has the same CRS as the current project the\n**-o** flag can be used. This is also useful when geodata to be imported\ndo not contain any CRS metadata at all. The user must be sure that the\nCRS is identical in order to avoid introducing data errors.\n\n### Topology cleaning\n\nWhen importing polygons, non-topological polygons are converted to\ntopological areas. If the input polygons contain errors (unexpected\noverlapping areas, small gaps between polygons, or warnings about being\nunable to calculate centroids), the import might need to be repeated\nusing a *snap* value as suggested in the output messages. The default\nvalue of `snap=-1` means that no snapping will be done.\n\nThe *snap* threshold defines the maximal distance from one to another\nvertex in map units (for latitude-longitude projects in degrees). If\nthere is no other vertex within *snap* distance, no snapping will be\ndone. Note that a too large value can severely damage area topology,\nbeyond repair.\n\n*Post-processing:* Snapped boundaries may need to be cleaned with\n*v.clean*, using its tools *break,rmdupl,rmsa*. For details, refer to\nthe *v.clean* manual page.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Index number of datum transform parameters",
+          "name": "datum_trans",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "None",
+          "description": "Encoding value for attribute data",
+          "name": "encoding",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "EPSG projection code",
+          "name": "epsg",
+          "options": [],
+          "required": false,
+          "type": "int"
+        },
+        {
+          "default": "input",
+          "description": "Output vector map extent",
+          "name": "extent",
+          "options": [
+            "input",
+            "region"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of OGR datasource to be imported",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "OGR layer name. If not given, all available layers are imported",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map (default: input)",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "-1",
+          "description": "Snapping threshold for boundaries (map units)",
+          "name": "snap",
+          "options": [],
+          "required": false,
+          "type": "float"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_import(input,  layer=None,  output=None,  extent=\"input\",  encoding=None,  snap=-1,  epsg=None,  datum_trans=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.import.md;xml:interface-description",
+      "token_estimate": 1151,
+      "tool": "v.import"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.external* creates new vector map as a link to external OGR layer or\nPostGIS feature table. OGR (Simple Features Library) is part of the\n[GDAL](https://gdal.org) library, so you need to install GDAL to use\n*v.external* for external OGR layers. Note that a PostGIS feature table\ncan be linked also using built-in *GRASS-PostGIS data driver* (requires\nGRASS to be built with PostgreSQL support).",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.external input=/home/user/shape_data layer=test_shape output=grass_map",
+        "v.external input=\"PG:host=localhost user=postgres dbname=postgis\" -l\n\n...\npolymap\n..."
+      ],
+      "flags": [
+        "-o  Assume that the dataset has the same coordinate reference system as the current project",
+        "-j  Perform projection check only and exit",
+        "-f  List supported formats and exit",
+        "-l  List available layers in data source and exit",
+        "-t  Format: layer name,type,projection check,geometry",
+        "-b  Advantageous when handling a large number of points"
+      ],
+      "notes": "The simple feature data model used by OGR (or PostGIS) is very different\nfrom the topological format used by GRASS. Instead of true topology, so\ncalled 'pseudo topology' is created for data linked by *v.external*.\nUser should learn the difference between those two formats, because\n**some modules** working correctly with GRASS native data, **can produce\nwrong results** with input vector maps created by *v.external*.\n\n**Limitations:**\n\nDue to these data model differences *v.external* does not work with all\ndata formats. In general, for all formats that do not have a key column\n(e.g. SHAPE file), attributes are not accessible, and attributes would\nget lost when modifying the geometries. Therefore it is generally not\nsafe to link vector data with *v.external*. In many cases it does not\nmake sense to use *v.external* linked data with simple features, instead\nvector data should be imported with *v.import* or *v.in.ogr* to get true\ntopology support. Importantly, point cloud data which do not have\ntopology, can be linked with *v.external* as long as there are no\nattributes attached to these point cloud data, or if the format of the\npoint cloud data has a key column that allows linking vector geometries\nto attributes.\n\nSee *[v.db.connect](v.db.connect.md)* for an example of maintaining\nattributes in external DBMS in also writable mode.\n\n### Supported OGR vector formats\n\nTo list supported OGR formats, type\n\n```sh\nv.external -f\n```\n\nFor details see [GDAL web\nsite](https://gdal.org/en/stable/drivers/vector/).",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name of input OGR or PostGIS data source",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of OGR layer or PostGIS feature table to be linked",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for output GRASS vector map (default: input layer)",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_external(input,  layer=None,  where=None,  output=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.external.md;xml:interface-description",
+      "token_estimate": 932,
+      "tool": "v.external"
+    }
+  ],
+  "omissions": [],
+  "tokens": 2084,
+  "tool": null
+}

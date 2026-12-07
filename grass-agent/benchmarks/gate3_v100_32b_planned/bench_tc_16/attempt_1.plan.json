@@ -1,0 +1,55 @@
+{
+  "fallback": false,
+  "pipeline": "planned",
+  "plan": {
+    "assumptions": [],
+    "plan_repair_count": 0,
+    "planner_invocations": 1,
+    "replan_count": 0,
+    "revision": 0,
+    "steps": [
+      {
+        "constraints": [
+          "start_coordinates=635000,216500"
+        ],
+        "id": 1,
+        "inputs": [
+          "elevation"
+        ],
+        "intent": "Compute a least-cost surface across the elevation raster from the start coordinate",
+        "output_types": [
+          "raster"
+        ],
+        "outputs": [
+          "bench_cost_surface"
+        ],
+        "tool": "r.cost"
+      }
+    ]
+  },
+  "plan_repair_count": 0,
+  "planner_completion_tokens": 103,
+  "planner_invocations": 1,
+  "planner_prompt_tokens": 653,
+  "replan_count": 0,
+  "revision": 0,
+  "shortlist": [
+    "r.cost",
+    "v.surf.rst",
+    "r.import",
+    "r.walk",
+    "r.horizon",
+    "r.sun",
+    "r.drain",
+    "r.sunhours",
+    "r.relief",
+    "r.flow",
+    "r.surf.area",
+    "r.spreadpath"
+  ],
+  "shortlist_shortfall": false,
+  "validation": {
+    "errors": [],
+    "ok": true
+  }
+}

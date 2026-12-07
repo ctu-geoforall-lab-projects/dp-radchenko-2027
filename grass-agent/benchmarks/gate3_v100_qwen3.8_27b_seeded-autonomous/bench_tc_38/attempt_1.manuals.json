@@ -1,0 +1,527 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.db.addcolumn* adds one or more column(s) to the attribute table\nconnected to a given vector map. It automatically checks the connection\nfor the specified layer.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.copy vect=roadsmajor,myroads\nv.db.addcolumn myroads columns=\"slope double precision\"\nv.info -c myroads",
+        "g.copy vect=roadsmajor,myroads\nv.db.addcolumn myroads columns=\"slope double precision,myname varchar(15)\"\nv.info -c myroads"
+      ],
+      "flags": [],
+      "notes": "*v.db.addcolumn* is a front-end to *db.execute* to allow easier usage.\nThe supported types of columns depend on the database backend. However,\nall backends should support VARCHAR, INT, DOUBLE PRECISION and DATE.\n\nThe existing database connection(s) can be verified with *v.db.connect*.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": null,
+          "description": "Name and type of the new column(s) ('name type [,name type, ...]')",
+          "name": "columns",
+          "options": [],
+          "required": true,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "1",
+          "description": "Layer number where to add column(s)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of vector map",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_db_addcolumn(map,  layer=\"1\",  columns,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.db.addcolumn.md;xml:interface-description",
+      "token_estimate": 338,
+      "tool": "v.db.addcolumn"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.distance* finds the nearest element in vector map (**to**) for\nelements in vector map (**from**). Various information about the\nvectors' relationships (distance, category, etc.) may be uploaded to the\nattribute table attached to the first vector map, or printed to\n'stdout'. A new vector map may be created where lines connecting nearest\npoints on features are written. **dmin** and/or **dmax** can be used to\nlimit the search radius (in lat-long projects to be given in meters\nsince they are calculated as geodesic distances on a sphere).\n\nFor lines to lines, say line A to line B, *v.distance* calculates the\nshortest distance of each vertex in A with each segment (not vertex) in\nB. The module then calculates the shortest distance of each vertex in B\nto each segment in A. The overall shortest distance of A points to B\nsegments and B points to A segments is used. Additionally, *v.distance*\nchecks for intersections. In case of intersections, the first\nintersection found is used and the distance set to zero.\n\nFor lines to areas, the distance is set to zero if a line is (partially)\ninside an area. The first point of the line that is inside the area is\nused as common point. The distance is also set to zero if the line\nintersects with the outer ring or any of the inner rings (isles), in\nwhich case the fist intersection is used as common point.\n\nFor areas to areas, the module checks first for overlap or if one area\nis (partially) inside the other area. This is computationally quite\nintensive. If the outer rings of the two areas do not overlap, the\ndistance is calculated as above for lines to lines, treating the outer\nrings as two lines. Again, the first point encountered falling into an\narea is used as common point, or the first intersection point.\n\nFor anything else than points to lines, there can be several common\nlocations with zero distance, and the common location would then be the\nresult of an overlay consisting of several points, lines, or areas.\n*v.distance* selects in these cases a single point, and does not create\nan overlay like *[v.overlay](v.overlay.md)*. In this implementation, any\nshared point is as good as any other. Calculating an intersection is\ncostlier than to check if a vertex is inside a polygon. For example, if\na vertex of the boundary of the 'to' area is inside the 'from' area, it\nis a common location. For speed reasons, the distance is then set to\nzero and no further tests are done.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "v.distance from=pnt to=ln upload=cat column=linecat",
+        "v.distance from=pnt to=ar upload=cat column=areacat"
+      ],
+      "flags": [
+        "-p  First column is always category of 'from' feature called from_cat",
+        "-a  Output may be written to stdout using the '-p' flag or uploaded to a new table created by the 'table' option; multiple 'upload' options may be used.",
+        "-s"
+      ],
+      "notes": "If a nearest feature does not have a category, the attribute column is\nupdated to NULL.\n\nThe upload **column**(s) must already exist. Create one with\n*[v.db.addcolumn](v.db.addcolumn.md)*.\n\nIn lat-long projects *v.distance* gives distances (*dist*, *from_along*,\nand *to_along*) not in degrees but in meters calculated as geodesic\ndistances on a sphere.\n\nIf one or both of the input vector maps are 3D, the user is notified\naccordingly.\n\nThe *-p* flag prints the results to standard output. By default the\noutput is in form of a linear matrix. If only only variable is uploaded\nand a square matrix is desired, the user can set the *-s* flag.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Column name(s) where values specified by 'upload' option will be uploaded",
+          "name": "column",
+          "options": [],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "-1",
+          "description": "Maximum distance or -1 for no limit",
+          "name": "dmax",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "-1",
+          "description": "Minimum distance or -1 for no limit",
+          "name": "dmin",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of existing vector map (from)",
+          "name": "from",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (from)",
+          "name": "from_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Feature type (from)",
+          "name": "from_type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "Name for output vector map containing lines connecting nearest elements",
+          "name": "output",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "pipe",
+          "description": "Field separator for printing output to stdout",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name for new attribute table",
+          "name": "table",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of existing vector map (to)",
+          "name": "to",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Column name of nearest feature (used with upload=to_attr)",
+          "name": "to_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (to)",
+          "name": "to_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point,line,area",
+          "description": "Feature type (to)",
+          "name": "to_type",
+          "options": [
+            "point",
+            "line",
+            "boundary",
+            "centroid",
+            "area"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": null,
+          "description": "Values describing the relation between two nearest features",
+          "name": "upload",
+          "options": [
+            "cat",
+            "dist",
+            "to_x",
+            "to_y",
+            "to_along",
+            "to_angle",
+            "to_attr"
+          ],
+          "required": true,
+          "type": "str | list[str]"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_distance(from,  from_layer=\"1\",  from_type=\"point,line,area\",  to,  to_layer=\"1\",  to_type=\"point,line,area\",  output=None,  dmax=-1,  dmin=-1,  upload,  column=None,  to_column=None,  table=None,  separator=\"pipe\",  format=\"plain\",  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.distance.md;xml:interface-description",
+      "token_estimate": 1636,
+      "tool": "v.distance"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*v.net.distance* finds the nearest element in set *to* for every point\nin set *from*.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# connect schools to streets as layer 2\nv.net input=streets_wake points=schools_wake output=streets_net1 \\\n      operation=connect thresh=400 arc_layer=1 node_layer=2\n\n# connect hospitals to streets as layer 3\nv.net input=streets_net1 points=hospitals output=streets_net2 \\\n      operation=connect thresh=400 arc_layer=1 node_layer=3\n\n# inspect the result\nv.category in=streets_net2 op=report\n\n# shortest paths from schools (points in layer 2) to nearest hospitals (points in layer 3)\nv.net.distance in=streets_net2 out=schools_to_hospitals flayer=2 to_layer=3\n\n# visualization\ng.region vector=streets_wake\nd.mon wx0\nd.vect streets_wake color=220:220:220\nd.vect schools_wake color=green size=10\nd.vect map=hospitals icon=basic/cross3 size=15 color=black fcolor=red\nd.vect schools_to_hospitals",
+        "# add coordinates of pollution point source of pollution as vector\npollution.txt:\n634731.563206905|216390.501834892\n\nv.in.ascii input=pollution.txt output=pollution\n\n# add table to vector\nv.db.addtable map=pollution\n\n# add coordinates of sample points as vector\nsamples.txt:\n634813.332814905|216333.590706166\n634893.462007813|216273.763350851\n634918.660011082|216254.949609689\n\nv.in.ascii input=samples.txt output=samples\n\n# add table to vector\nv.db.addtable map=samples\n\n# connect samples and pollution to streams\nv.net -c input=streams points=samples output=streams_samples \\\n         operation=connect node_layer=3 threshold=10 \\\nv.net -c input=streams_samples points=pollution\n         output=streams_samples_pollution operation=connect \\\n         node_layer=4 threshold=10\n\n# check vector layers\nv.category input=streams_samples_pollution option=report\nLayer/table: 1/streams_samples_pollution\ntype       count        min        max\npoint          0          0          0\nline        8562      40102     101351\nboundary       0          0          0\ncentroid       0          0          0\narea           0          0          0\nface           0          0          0\nkernel         0          0          0\nall         8562      40102     101351\nLayer: 3\ntype       count        min        max\npoint          3          1          3\nline           0          0          0\nboundary       0          0          0\ncentroid       0          0          0\narea           0          0          0\nface           0          0          0\nkernel         0          0          0\nall            3          1          3\nLayer: 4\ntype       count        min        max\npoint          1          1          1\nline           0          0          0\nboundary       0          0          0\ncentroid       0          0          0\narea           0          0          0\nface           0          0          0\nkernel         0          0          0\nall            1          1          1\n\n# calculate distance between sample points and pollution point source\nv.net.distance input=streams_samples_pollution \\\n      output=distance_samples_to_pollution from_layer=3 to_layer=4\n\n# check results\nv.report map=distance_samples_to_pollution@vnettest option=length\ncat|tcat|dist|length\n1|1|100.0|100.0\n2|1|200.0|200.0\n3|1|231.446|231.446"
+      ],
+      "flags": [
+        "-g  Use geodesic calculation for longitude-latitude projects",
+        "-l  Write each output path as one line, not as original input segments."
+      ],
+      "notes": "These two sets are given by the respective **layer**, **where** and\n**cats** parameters. The type of *to* features is specified by\n**to_type** parameter. All *from* features are *points*. A table is\nlinked to **output** map containing various information about the\nrelation. More specifically, the table has three columns: *cat*, *tcat*\nand *dist* storing category of each *from* feature, category of the\nnearest *to* feature and the distance between them respectively.\n\nFurthermore, the **output** map contains the shortest path between each\n*cat*, *tcat* pair. Each path consists of several lines. If a line is on\nthe shortest path from a point then the category of this point is\nassigned to the line. Note that every line may contain more than one\ncategory value since a single line may be on the shortest path for more\nthan one *from* feature. And so the shortest paths can be easily\nobtained by querying lines with corresponding category number.\nAlternatively, unique paths can be created with the *-l* flag where each\npath will be a separate single line in the output.\n\nThe costs of arcs in forward and backward direction are specified by\n**arc_column** and **arc_backward_column** columns respectively. If\n**arc_backward_column** is not given, the same cost is used in both\ndirections.\n\n*v.net.distance* will not work if you are trying to find the nearest\nneighbors within a group of nodes, i.e. where *to* and *from* are the\nsame set of nodes, as the closest node will be the node itself and the\nresult will be zero-length paths. In order to find nearest neighbors\nwithin a group of nodes, you can either loop through each node as *to*\nand all other nodes as *from* or create a complete distance matrix with\n[v.net.allpairs](v.net.allpairs.md) and select the lowest non-zero\ndistance for each node.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Arc backward direction cost column (number)",
+          "name": "arc_backward_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Arc forward/both direction(s) cost column (number)",
+          "name": "arc_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Arc layer",
+          "name": "arc_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "line,boundary",
+          "description": "Arc type",
+          "name": "arc_type",
+          "options": [
+            "line",
+            "boundary"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "From category values",
+          "name": "from_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "From layer number or name",
+          "name": "from_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "From WHERE conditions of SQL statement without 'where' keyword",
+          "name": "from_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of input vector map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Node cost column (number)",
+          "name": "node_column",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "2",
+          "description": "Node layer",
+          "name": "node_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name for output vector map",
+          "name": "output",
+          "options": [],
+          "required": true,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "To category values",
+          "name": "to_cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name",
+          "name": "to_layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "point",
+          "description": "To feature type",
+          "name": "to_type",
+          "options": [
+            "point",
+            "line",
+            "boundary"
+          ],
+          "required": false,
+          "type": "str | list[str]"
+        },
+        {
+          "default": "None",
+          "description": "To WHERE conditions of SQL statement without 'where' keyword",
+          "name": "to_where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.v_net_distance(input,  output,  arc_layer=\"1\",  arc_type=\"line,boundary\",  node_layer=\"2\",  from_layer=\"1\",  from_cats=None,  from_where=None,  to_layer=\"1\",  to_type=\"point\",  to_cats=None,  to_where=None,  arc_column=None,  arc_backward_column=None,  node_column=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/v.net.distance.md;xml:interface-description",
+      "token_estimate": 2082,
+      "tool": "v.net.distance"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.grow.distance* generates raster maps representing the distance to the\nnearest non-null cell in the input map and/or the value of the nearest\nnon-null cell.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "g.region raster=streams_derived -p\nr.grow.distance input=streams_derived distance=dist_from_streams\nr.colors map=dist_from_streams color=rainbow",
+        "g.region raster=sea -p\nr.grow.distance -m input=sea distance=dist_from_sea_geodetic metric=geodesic\nr.colors map=dist_from_sea_geodetic color=rainbow"
+      ],
+      "flags": [
+        "-m  Output distances in meters instead of map units",
+        "-n  Calculate distance to nearest NULL cell"
+      ],
+      "notes": "The flag **-n** calculates the respective pixel distances to the nearest\nNULL cell.\n\nThe user has the option of specifying five different metrics which\ncontrol the geometry in which grown cells are created, (controlled by\nthe **metric** parameter): *Euclidean*, *Squared*, *Manhattan*,\n*Maximum*, and *Geodesic*.\n\nThe *Euclidean distance* or *Euclidean metric* is the \"ordinary\"\ndistance between two points that one would measure with a ruler, which\ncan be proven by repeated application of the Pythagorean theorem. The\nformula is given by:\n\n```sh\nd(dx,dy) = sqrt(dx^2 + dy^2)\n```\n\nCells grown using this metric would form isolines of distance that are\ncircular from a given point, with the distance given by the **radius**.\n\nThe *Squared* metric is the *Euclidean* distance squared, i.e. it simply\nomits the square-root calculation. This may be faster, and is sufficient\nif only relative values are required.\n\nThe *Manhattan metric*, or *Taxicab geometry*, is a form of geometry in\nwhich the usual metric of Euclidean geometry is replaced by a new metric\nin which the distance between two points is the sum of the (absolute)\ndifferences of their coordinates. The name alludes to the grid layout of\nmost streets on the island of Manhattan, which causes the shortest path\na car could take between two points in the city to have length equal to\nthe points' distance in taxicab geometry. The formula is given by:\n\n```sh\nd(dx,dy) = abs(dx) + abs(dy)\n```\n\nwhere cells grown using this metric would form isolines of distance that\nare rhombus-shaped from a given point.\n\nThe *Maximum metric* is given by the formula\n\n```sh\nd(dx,dy) = max(abs(dx),abs(dy))\n```\n\nwhere the isolines of distance from a point are squares.\n\nThe *Geodesic metric* is calculated as geodesic distance, to be used\nonly in latitude-longitude coordinate reference system. It is\nrecommended to use it along with the *-m* flag in order to output\ndistances in meters instead of map units.\n\nIf **minimum_distance** is given, all cells with a distance smaller than\n**minimum_distance** will be set to NULL.\n\nIf **maximum_distance** is given, all cells with a distance larger than\n**maximum_distance** will be set to NULL. The resultant output is\nequivalent to a buffer.\n\nIf both **minimum_distance** and **maximum_distance** are given, the\nresult will be similar to a doughnut, a restricted belt for a given\ndistance range. All cells outside this distance range will be set to\nNULL.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Name for distance output raster map",
+          "name": "distance",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        },
+        {
+          "default": null,
+          "description": "Name of input raster map",
+          "name": "input",
+          "options": [],
+          "required": true,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Maximum distance threshold",
+          "name": "maximum_distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "euclidean",
+          "description": "Metric",
+          "name": "metric",
+          "options": [
+            "euclidean",
+            "squared",
+            "maximum",
+            "manhattan",
+            "geodesic"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Minimum distance threshold",
+          "name": "minimum_distance",
+          "options": [],
+          "required": false,
+          "type": "float"
+        },
+        {
+          "default": "None",
+          "description": "Name for value output raster map",
+          "name": "value",
+          "options": [],
+          "required": false,
+          "type": "str | type(np.ndarray) | type(np.array) | type(gs.array.array)"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_grow_distance(input,  distance=None,  value=None,  metric=\"euclidean\",  minimum_distance=None,  maximum_distance=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.grow.distance.md;xml:interface-description",
+      "token_estimate": 1212,
+      "tool": "r.grow.distance"
+    },
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.distance* locates the closest points between \"objects\" in two raster\nmaps. An \"object\" is defined as all the grid cells that have the same\ncategory number, and closest means having the shortest \"straight-line\"\ndistance. The cell centers are considered for the distance calculation\n(two adjacent grid cells have the distance between their cell centers).\n\nThe output is an ascii list, one line per pair of objects, in the\nfollowing form:\n\n```sh\nfrom_category:to_category:distance:from_easting:from_northing:to_easting:to_northing\n```\n\n**from_category**  \nCategory number from map1\n\n**to_category**  \nCategory number from map2\n\n**distance**  \nThe distance in meters between \"from_category\" and \"to_category\"\n\n**from_easting,from_northing**  \nThe coordinates of the grid cell \"from_category\" which is closest to \"to_category\"\n\n**to_easting,to_northing**  \nThe coordinates of the grid cell \"to_category\" which is closest to \"from_category\"\n\n### Flags\n\n**-l** The -l flag outputs the category labels of the matched raster\nobjects at the beginning of the line, if they exist.\n\n**-o** The -o flag reports zero distance if the input rasters are\noverlapping.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "import pandas as pd\nimport grass.script as gs\n\nresult = gs.parse_command(\n    \"r.distance\", map=[\"zipcodes\", \"lakes\"], flags=\"l\", format=\"json\"\n)\ndf = pd.json_normalize(result)\nprint(df)"
+      ],
+      "flags": [
+        "-l  Include category labels in the output",
+        "-o  Report zero distance if rasters are overlapping",
+        "-n  Report null objects as *"
+      ],
+      "notes": "The output format lends itself to filtering. For example, to \"see\" lines\nconnecting each of the category pairs in two maps, filter the output\nusing awk and then into *d.graph*:\n\n```sh\nr.distance map=map1,map2 | \\\n  awk -F: '{print \"move\",$4,$5,\"\\ndraw\",$6,$7}' | d.graph -m\n```\n\nTo create a vector map of all the \"map1\" coordinates, filter the output\ninto awk and then into *v.in.ascii*:\n\n```sh\nr.distance map=map1,map2 | \\\n  awk -F: '{print $4,$5}' | v.in.ascii format=point output=name separator=space\n```",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "plain",
+          "description": "Output format",
+          "name": "format",
+          "options": [
+            "plain",
+            "csv",
+            "json"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": null,
+          "description": "Name of two input raster maps for computing inter-class distances",
+          "name": "map",
+          "options": [],
+          "required": true,
+          "type": "name1,name2"
+        },
+        {
+          "default": "None",
+          "description": "Field separator",
+          "name": "separator",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Sort output by distance",
+          "name": "sort",
+          "options": [
+            "asc",
+            "desc"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_distance(map,  separator=None,  sort=None,  format=\"plain\",  flags=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.distance.md;xml:interface-description",
+      "token_estimate": 788,
+      "tool": "r.distance"
+    }
+  ],
+  "omissions": [],
+  "tokens": 6057,
+  "tool": null
+}

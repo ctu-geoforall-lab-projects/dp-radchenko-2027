@@ -1,0 +1,63 @@
+{
+  "autonomous_fallback": false,
+  "duplicate_tool_calls": 0,
+  "fallback_reason": "",
+  "inspected_maps": [
+    "elevation"
+  ],
+  "manual_omissions": [
+    "r.slope.aspect: EXAMPLES",
+    "r.slope.aspect: DESCRIPTION (truncated)",
+    "r.geomorphon: EXAMPLES",
+    "r.flow: DESCRIPTION (truncated)",
+    "r.flow: NOTES (truncated)"
+  ],
+  "manual_tokens": 7258,
+  "max_tool_calls": 6,
+  "pipeline": "seeded-autonomous",
+  "react_completion_tokens": 0,
+  "react_prompt_tokens": 0,
+  "react_turns": 1,
+  "retrieved_tools": [
+    "r.slope.aspect",
+    "r.geomorphon",
+    "r.flow",
+    "r.relief",
+    "r.plane"
+  ],
+  "seeded": true,
+  "step0": {
+    "cards": [
+      "r.slope.aspect",
+      "r.geomorphon",
+      "r.flow",
+      "r.relief",
+      "r.plane"
+    ],
+    "layers": [
+      "elevation"
+    ],
+    "manual_tokens": 7258,
+    "matched_layers": [
+      "elevation"
+    ],
+    "omissions": [
+      "r.slope.aspect: EXAMPLES",
+      "r.slope.aspect: DESCRIPTION (truncated)",
+      "r.geomorphon: EXAMPLES",
+      "r.flow: DESCRIPTION (truncated)",
+      "r.flow: NOTES (truncated)"
+    ],
+    "retrieved_cards": [
+      "r.slope.aspect",
+      "r.geomorphon",
+      "r.flow",
+      "r.relief",
+      "r.plane"
+    ]
+  },
+  "synthesis_completion_tokens": 65,
+  "synthesis_prompt_tokens": 7490,
+  "tool_call_count": 0,
+  "tool_calls": []
+}

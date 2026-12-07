@@ -1,0 +1,211 @@
+{
+  "attempts": [
+    {
+      "assertion_results": [
+        {
+          "check": "feature_count",
+          "detail": "feature_count=220 (minimum 1)",
+          "expected": 1,
+          "observed": 220,
+          "output": "distill_streams_buf60m_corridor",
+          "passed": true,
+          "query": "v.info -t map=distill_streams_buf60m_corridor",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "distill_streams_buf60m_corridor",
+          "passed": true,
+          "query": "v.info -t map=distill_streams_buf60m_corridor",
+          "tolerance": null
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=304 (minimum 1)",
+          "expected": 1,
+          "observed": 304,
+          "output": "distill_railroads_buf60m_corridor",
+          "passed": true,
+          "query": "v.info -t map=distill_railroads_buf60m_corridor",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "distill_railroads_buf60m_corridor",
+          "passed": true,
+          "query": "v.info -t map=distill_railroads_buf60m_corridor",
+          "tolerance": null
+        },
+        {
+          "check": "feature_count",
+          "detail": "feature_count=57 (minimum 1)",
+          "expected": 1,
+          "observed": 57,
+          "output": "distill_stream_rail_conflict_60m",
+          "passed": true,
+          "query": "v.info -t map=distill_stream_rail_conflict_60m",
+          "tolerance": null
+        },
+        {
+          "check": "geometry_type",
+          "detail": "geometry=area, expected area",
+          "expected": "area",
+          "observed": "area",
+          "output": "distill_stream_rail_conflict_60m",
+          "passed": true,
+          "query": "v.info -t map=distill_stream_rail_conflict_60m",
+          "tolerance": null
+        }
+      ],
+      "ast_sha256": "ec50586d3c59f6507f33df93d0ee764fb89ec8cda6cc2cf550c96dc0163f9ea2",
+      "autonomous_fallback": true,
+      "budget_tier": "initial",
+      "code_sha256": "2f3ef2ba4b254febf2b417b2e598e991378fbfdc38fc863a230d600cf0f4e65e",
+      "completion_tokens": 355,
+      "duplicate": false,
+      "duplicate_tool_calls": 0,
+      "error_excerpt": null,
+      "exit_code": 0,
+      "failing_tool": null,
+      "failure_mode": null,
+      "inspected_maps": [],
+      "latency_s": 96.44864500999756,
+      "log_path": "attempt_1.log",
+      "manual_card_tokens": 7359,
+      "manual_context_tokens": 7372,
+      "manual_omissions": [
+        "r.import: ALTERNATIVES"
+      ],
+      "new_maps": {
+        "raster": [],
+        "vector": [
+          "distill_railroads_buf60m_corridor",
+          "distill_stream_rail_conflict_60m",
+          "distill_streams_buf60m_corridor"
+        ]
+      },
+      "num_ctx": 16384,
+      "ordinal": 1,
+      "outcome": "executed_ok",
+      "pipeline": "seeded-autonomous",
+      "pivot_used": false,
+      "plan_fallback": false,
+      "plan_repair_count": 0,
+      "plan_revision": 0,
+      "planned_tools": [],
+      "planner_completion_tokens": 0,
+      "planner_invocations": 0,
+      "planner_prompt_tokens": 0,
+      "prompt_tokens": 7454,
+      "react_completion_tokens": 159,
+      "react_prompt_tokens": 7477,
+      "react_turns": 1,
+      "replan_count": 0,
+      "script_path": "attempt_1.py",
+      "seeded_cards": [
+        "v.buffer",
+        "r.import",
+        "v.to.points",
+        "v.segment",
+        "v.lrs.where"
+      ],
+      "seeded_layers": [
+        "railroads",
+        "streams"
+      ],
+      "seeded_matched_layers": [
+        "railroads",
+        "streams"
+      ],
+      "semantic_evaluated": true,
+      "semantic_passed": true,
+      "shortlist_shortfall": false,
+      "signal_name": null,
+      "stage": "success",
+      "static_issues": [],
+      "static_passed": true,
+      "stderr_path": "attempt_1.stderr",
+      "stdout_path": "attempt_1.stdout",
+      "timed_out": false,
+      "tool_call_count": 2,
+      "tool_calls": [
+        {
+          "args": {
+            "module_name": "v.overlay"
+          },
+          "status": "ok",
+          "tokens": 1160,
+          "tool": "get_manual_card",
+          "turn": 1
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "intersect two polygon vector maps overlay"
+          },
+          "status": "ok",
+          "tokens": 222,
+          "tool": "search_modules",
+          "turn": 1
+        }
+      ],
+      "tool_swaps": [],
+      "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+      "wind_unchanged": true
+    }
+  ],
+  "auxiliary_inputs": [],
+  "budget_ledger": {
+    "runtime_limit": 2,
+    "runtime_remaining": 2,
+    "runtime_used": 0,
+    "static_limit": 2,
+    "static_remaining": 2,
+    "static_used": 0
+  },
+  "category": "multi_step",
+  "completed_at": "2026-12-02T19:29:27+00:00",
+  "failure_mode_transitions": [
+    null
+  ],
+  "final_script": "final.py",
+  "harness_version": "gate3",
+  "no_op_count": 0,
+  "pass_at_1": true,
+  "pass_at_executed": true,
+  "pass_at_healed": true,
+  "pass_at_semantic": true,
+  "prompt": "Buffer the streams vector lines by 60 meters into distill_streams_buf60m_corridor and the railroads vector lines by 60 meters into distill_railroads_buf60m_corridor, then intersect the two buffer maps to find conflict zones saved as distill_stream_rail_conflict_60m.",
+  "resume_key": {
+    "attempt1_source": "fresh",
+    "base_url": "https://opencode.ai/zen/go/v1",
+    "doc_sections": "schema,description,notes,examples",
+    "harness": "gate3",
+    "manual_context_tokens": 7372,
+    "max_retries": 2,
+    "max_runtime_retries": 2,
+    "max_static_retries": 2,
+    "max_tool_calls": 6,
+    "model": "deepseek-v4.1-flash",
+    "num_ctx": 16384,
+    "pipeline": "seeded-autonomous",
+    "provider": "openai-compat",
+    "timeout": 180
+  },
+  "schema_version": 1,
+  "semantic_declared": true,
+  "semantic_evaluated": true,
+  "status": "complete",
+  "tc_id": "distill_tc_444",
+  "tier": 2,
+  "wind_hash_after": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_hash_before": "35b0f2c7087414adcf0cd2f7f8de19f6a2bbebbcca4a444373a342936a9e6b80",
+  "wind_unchanged": true
+}

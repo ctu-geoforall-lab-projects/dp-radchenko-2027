@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/grass-agent/benchmarks/distill_600/gate3_qwen3_5_9b_seeded-autonomous/bench_tc_34/attempt_1.py", line 6, in <module>
+    with gs.RegionManager():
+         ^^
+NameError: name 'gs' is not defined

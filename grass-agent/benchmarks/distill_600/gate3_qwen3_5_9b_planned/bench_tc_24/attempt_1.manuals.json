@@ -1,0 +1,82 @@
+{
+  "cards": [
+    {
+      "alternatives": [],
+      "constraints": [],
+      "description": "*r.mask* facilitates the creation and management of a raster mask to\ncontrol raster operations. While the computational region specifies the\nextent (rectangular bounding box) and resolution, the mask specifies the\narea that should be considered for the operations and area which should\nbe ignored. The mask is represented as a raster map called `MASK` by\ndefault.\n\nThe mask is applied when *reading* an existing GRASS raster map, for\nexample when used as an input map in a module. The mask will block out\ncertain areas of a raster map from analysis and/or display, by \"hiding\"\nthem from sight of other GRASS modules. Data falling within the\nboundaries of the mask can be modified and operated upon by other GRASS\nraster modules; data falling outside the mask is treated as if it were\nNULL.\n\nBy default, *r.mask* converts any non-NULL value in the input map,\nincluding zero, to 1. All these areas will be part of the mask (see the\nnotes for more details). To only convert specific values (or range of\nvalues) to 1 and the rest to NULL, use the *maskcats* parameter.\n\nBecause the mask raster map created with *r.mask* is actually only a\nreclass map named `MASK` by default, it can be copied, renamed, removed,\nand used in analyses, just like other GRASS raster maps.\n\nThe user should be aware that a mask remains in place until it is\nremoved or renamed. To remove a mask and restore raster operations to\nnormal (i.e., all cells of the current region), remove the mask by\nsetting the **-r** flag (`r.mask -r`). Alternatively, a mask can be\nremoved using *g.remove* or by renaming it to any other name with\n*g.rename*.\n\nThe `GRASS_MASK` environment variable can be used to specify the raster\nmap which will be used as a mask. If the environment variable is not\ndefined, the name `MASK` is used instead.",
+      "doc_sections": [
+        "schema",
+        "description",
+        "notes",
+        "examples"
+      ],
+      "examples": [
+        "# set computation region to lakes raster map\ng.region raster=lakes -p\n# use lakes as mask\nr.mask raster=lakes\n# get statistics for elevation pixels of lakes:\nr.univar elevation",
+        "r.mask -r"
+      ],
+      "flags": [
+        "-i  Create inverse mask",
+        "-r  Remove existing mask (overrides other options)"
+      ],
+      "notes": "The above method for specifying a \"mask\" may seem counterintuitive.\nAreas inside the mask are not hidden; areas outside the mask will be\nignored until the mask is removed.\n\n*r.mask* uses *r.reclass* to create a reclassification of an existing\nraster map and names it `MASK` by default. A reclass map takes up less\nspace, but is affected by any changes to the underlying map from which\nit was created. The user can select category values from the input\nraster to use in the mask with the *maskcats* parameter; if *r.mask* is\nrun from the command line, the category values listed in *maskcats* must\nbe quoted (see example below). Note that the *maskcats* can only be used\nif the input map is an integer map.\n\n### Different ways to create a mask\n\nMask can be created using *r.mask* or by creating a mask raster map\ndirectly.\n\nThe *r.mask* tool creates a mask with values 1 and NULL. By default,\n*r.mask* converts all non-NULL cells to 1. If a raster with ones (1) and\nNULLs values is used with *r.mask*, all raster cells with value 1 will\nbe included in the computation, while those with NULL will be masked\nout.\n\n```sh\nr.mapcalc -s \"map1 = if(row() < col(), 1, null())\"\nr.mask raster=map1\n```\n\nIf a binary map with zeros and ones as values is used with *r.mask*, and\nboth NULLs and zeros should be masked out, the **maskcats** parameter\ncan be used to specify the values that should be masked out:\n\n```sh\nr.mapcalc -s \"map2 = if(row() < col(), 1, 0)\"\nr.mask raster=map2 maskcats=\"0\"\n```\n\nMask can also be created directly using any tools that have a raster as\noutput, by naming the output raster `MASK` (or whatever the `GRASS_MASK`\nenvironment variable is set to). Both NULLs and zeros will be masked out\nin the raster mask. This allows for creation of a simple binary raster\nwith only ones and zeros where cells with zeros in the mask raster are\nexcluded from the computation (behaving as if they were NULL). A raster\nwith zeros and ones can be created and used directly as a mask by naming\nthe output raster `MASK`, e.g., using raster algebra:\n\n```sh\nr.mapcalc -s \"MASK = if(row() < col(), 1, 0)\"\n```\n\n### Handling of floating-point maps\n\n*r.mask* treats floating-point maps the same as integer maps (except\nthat floating maps are not allowed in combination with the *maskcats*\nparameter); all non-NULL values of the input raster map are converted to\n1 and are thus part of the mask. In the example below, all raster cells\nare part of the mask, i.e., nothing is blocked out from analysis and/or\ndisplay.\n\n```sh\nr.mapcalc \"map3 = rand(0.0,1.0)\"\nr.mask raster=map3\n```\n\nHowever, when using another method than *r.mask* to create a mask, the\nuser should be aware that the mask is read as an integer map. If mask is\na floating-point map, the values will be converted to integers using the\nmap's quantisation rules (this defaults to round-to-nearest, but can be\nchanged with r.quant).\n\n```sh\nr.mapcalc \"map4 = rand(0.0,1.0)\"\ng.copy raster=map4,MASK\n```\n\nIn the example above, raster cells with a rounded value of 1 are part of\nthe mask, while raster cells with a rounded value of 0 are converted to\nNULL and consequently blocked out from analysis and/or display.",
+      "omissions": [],
+      "parameters": [
+        {
+          "default": "None",
+          "description": "Category values (vector)",
+          "name": "cats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "1",
+          "description": "Layer number or name (vector)",
+          "name": "layer",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "\\\"*",
+          "description": "Raster values to use for mask",
+          "name": "maskcats",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "Name of raster map to use as mask",
+          "name": "raster",
+          "options": [],
+          "required": false,
+          "type": "str | np.ndarray"
+        },
+        {
+          "default": "None",
+          "description": "Name of vector map to use as mask",
+          "name": "vector",
+          "options": [],
+          "required": false,
+          "type": "str"
+        },
+        {
+          "default": "None",
+          "description": "WHERE conditions of SQL statement without 'where' keyword (vector)",
+          "name": "where",
+          "options": [],
+          "required": false,
+          "type": "str"
+        }
+      ],
+      "signature": "grass.tools.Tools.r_mask(raster=None,  maskcats=\"\\\"*,  vector=None,  layer=\"1\",  cats=None,  where=None,  flags=None,  overwrite=None,  verbose=None,  quiet=None,  superquiet=None)",
+      "source": "markdown:/usr/lib64/grass85/docs/mkdocs/source/r.mask.md;xml:interface-description",
+      "token_estimate": 1849,
+      "tool": "r.mask"
+    }
+  ],
+  "omissions": [],
+  "tokens": 1849,
+  "tool": null
+}
